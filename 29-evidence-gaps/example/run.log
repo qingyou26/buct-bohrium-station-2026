@@ -1,0 +1,17 @@
+challenge : buct-20261126-29 (纳米出版物｜证据链缺口标注)
+deliverable: answer.md, 4296 chars (1997 CJK), 385 words
+
+[1/5] claim_rows                   PASS  observed: 5 matches (expected 5)
+[2/5] claim_checks                 PASS  observed: 5/5 patterns matched
+[3/5] gap_table                    PASS  observed: 5/5 patterns matched
+[4/5] summary_counts               PASS  observed: 4/4 patterns matched
+[5/5] fixture_declared             PASS  observed: 3/3 required items present
+
+SUMMARY: 5 checks, 5 passed, 0 failed
+negative controls: 3/3 detected
+  NC1                -> detected
+  NC2                -> detected
+  NC3                -> detected
+wrote execution/results/answer.md
+wrote execution/results/checks.json
+VERDICT: PASS
