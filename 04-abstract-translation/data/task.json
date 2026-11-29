@@ -1,0 +1,73 @@
+{
+  "cid": "buct-20261126-04",
+  "title": "文献翻译｜摘要中译保持术语一致",
+  "track": "文献翻译",
+  "skill_name": "abstract-translation-qa",
+  "skill_slug": "abstract-translation-qa.md",
+  "summary_cn": "把题面自带的英文摘要译成中文：8 条术语锁定唯一译名，数字与单位原样照录，不增删信息，并交付术语表、数字/单位逐项核对表与增删自查。",
+  "deliverable_label": "中文摘要译稿",
+  "deliverable_intro": "3 句英文摘要的中文终稿：8 条术语锁定唯一译名，7 处数值与 6 组数值—单位对逐项核验（未换算、未四舍五入），3 句对 3 句、9 个信息单元无增删；13 条禁用写法（11 条同义改写 + 2 条增补性表述）全部缺席。",
+  "notes": "题面自带英文摘要（12 周、240 人、5 mg/day、LDL-C 降 18.4% vs 6.1%、p<0.001、不良事件 9.2%）。术语统一、数字与单位原样、不增删信息是三条硬约束；翻译本身不难，难在逐项可核验：数值必须锚定到译文里的中文标点，否则原文段落会给译文兜底。",
+  "decision_note": "先锁 8 条术语再动笔；数值检查用中文标点锚定的 regex_all（如「18.4%，」「240 例」「接受 5」），使译文漏写或改写数值时即使原文段落仍在也会失败；单位用 contains_all 守住 mg/day、%、p< 的原样；术语用 forbidden 守住 11 条同义改写与 2 条增补性表述。三组负向对照分别改写单位、改写数字、替换术语，逐一验证三项检查各自可失败。",
+  "target_claims": [
+    "8 条术语全文只用唯一译名，13 条禁用写法 0 命中",
+    "7 处数值与 6 组数值—单位对原样保留，未换算、未四舍五入",
+    "3 句对 3 句、9 个信息单元无增删，未增补原文没有的结论"
+  ],
+  "requirement_map": [
+    {"requirement": "译成中文", "handling": "3 句摘要逐句译出，3 句对 3 句，术语与数值按表锁定", "evidence": "answer.md §3；checks.json → numbers_verbatim（6/6）"},
+    {"requirement": "术语统一", "handling": "8 条术语各锁定唯一译名，11 条同义改写由禁用写法清单逐条拦截", "evidence": "checks.json → term_consistency（0 命中）"},
+    {"requirement": "数字与单位原样", "handling": "7 处数值、6 组数值—单位对逐字保留；mg/day 不改为中文单位，不换算、不取整", "evidence": "checks.json → numbers_verbatim（6/6）、units_verbatim（6/6）"},
+    {"requirement": "不增加或删减信息", "handling": "9 个信息单元（I1–I9）逐一在位；未加入疗效判断、安全性结论、临床推荐等原文没有的内容", "evidence": "checks.json → term_consistency（增补性表述 0 命中）；answer.md §5"}
+  ],
+  "checks": [
+    {
+      "id": "numbers_verbatim",
+      "type": "regex_all",
+      "patterns": [
+        {"id": "weeks_12", "pattern": "12 周的随机试验"},
+        {"id": "n_240", "pattern": "240 例"},
+        {"id": "dose_5", "pattern": "接受 5"},
+        {"id": "pct_18_4", "pattern": "18\\.4%，"},
+        {"id": "pct_6_1_and_p", "pattern": "6\\.1%（p<0\\.001）"},
+        {"id": "pct_9_2", "pattern": "9\\.2%。"}
+      ],
+      "description": "6 个数值锚点以中文标点在译文中原位出现；改写、取整或漏写任一数值即失败，原文段落无法代偿。"
+    },
+    {
+      "id": "units_verbatim",
+      "type": "contains_all",
+      "strings": ["12 周", "5 mg/day", "18.4%", "6.1%", "p<0.001", "9.2%"],
+      "description": "6 组数值—单位对原样保留：mg/day 不改写为中文单位，% 与 p< 符号不变，不换算、不四舍五入。"
+    },
+    {
+      "id": "term_consistency",
+      "type": "forbidden",
+      "strings": ["参与者", "受试对象", "药物 X", "主要观察指标", "首要终点", "低密度脂蛋白", "安慰剂对照", "治疗臂", "副作用", "不良反应", "随机化试验", "显著降低心血管事件", "延长生存期"],
+      "description": "13 条禁用写法不得出现：11 条覆盖 8 个术语的同义改写，2 条拦截原文没有的增补性结论。"
+    }
+  ],
+  "controls": [
+    {"id": "NC1", "op": "replace", "text": "5 mg/day", "with": "5 mg/天", "expect_fail": "units_verbatim", "description": "把剂量单位 day 改写为中文「天」，单位不再原样"},
+    {"id": "NC2", "op": "replace", "text": "240 例", "with": "二百四十例", "expect_fail": "numbers_verbatim", "description": "把 240 改写为汉字数字，数值不再原字形"},
+    {"id": "NC3", "op": "replace", "text": "受试者", "with": "参与者", "expect_fail": "term_consistency", "description": "把研究对象术语替换为同义写法，术语表被绕过"}
+  ],
+  "envelope": [
+    {"param": "source_sentences", "min": 3, "max": 3, "unit": "sentence", "tested": true},
+    {"param": "numeric_tokens", "min": 7, "max": 7, "unit": "item", "tested": true},
+    {"param": "glossary_terms", "min": 8, "max": 8, "unit": "item", "tested": true}
+  ],
+  "failure_modes": [
+    {"condition": "原文单位在中文里没有对应写法（如 mg/day）", "symptom": "改写成中文单位会破坏「单位原样」，正确做法是原样照录并在核对表中说明，不得自行换算", "evidence_artifact": "answer_md"},
+    {"condition": "译文把 in placebo 提前作「安慰剂组」", "symptom": "语序调整本身不增删信息，但必须在增删自查中显式登记，否则无法与「擅自补充对照组信息」区分", "evidence_artifact": "answer_md"},
+    {"condition": "原文段落与译文同时出现在 answer.md", "symptom": "全文范围的数值检查会被原文代偿；因此数值检查必须用中文标点锚定译文片段", "evidence_artifact": "checks_json"}
+  ],
+  "limitations": [
+    "units_verbatim 在全文范围核对单位写法；若译文正文漏写某单位而核对表仍列有该行，该检查不会报错——这是把核对表视为交付物一部分的取舍，正文一侧由 numbers_verbatim 的锚点兜底。",
+    "增补性表述只能拦截清单内的 2 条写法，开放域新增结论无法自动发现，需人工复核 §5。",
+    "本包方法面向 3 句短摘要；更长段落需先做句对齐，才能逐句核验。"
+  ],
+  "skill_description": "Translate a supplied English abstract into Chinese while locking one rendering per term, keeping every numeral and unit verbatim (no conversion, no rounding), and adding no information. Ship a glossary, a number/unit reconciliation table and an add/omit self-check, backed by checks that fail when a term drifts, a numeral is rewritten, or a unit is converted. Trigger on: 摘要中译, 术语一致翻译, 数字单位原样, translate abstract keep terms, 术语表驱动翻译.",
+  "deliverable_actual": "3 句中文终稿，8 条术语锁定，7 处数值 + 6 组单位核对，13 条禁用写法 0 命中",
+  "deliverable_reference": "术语统一、数字与单位原样、不增删信息的摘要中译"
+}
