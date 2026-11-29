@@ -1,0 +1,98 @@
+{
+  "challenge_id": "buct-20261126-17",
+  "checks": [
+    {
+      "id": "graph_fidelity",
+      "description": "已有图谱必须被完整复述：8 个节点 N01–N08 与 10 条边 E01–E10 各自独立成行。删掉任一条（例如把边编号 E07 抹掉）即有一条模式不再匹配。",
+      "pass": true,
+      "observed": "18/18 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "material_sentences",
+      "description": "构造材料②必须落成 10 句可在表格里逐句引用的编号句 M1–M10（每句独立成行、句首为「M编号：」）；少于 10 说明材料被删句、多于 10 说明重复编号。",
+      "pass": true,
+      "observed": "10 matches (expected 10)",
+      "detail": {
+        "count": 10
+      }
+    },
+    {
+      "id": "new_edges",
+      "description": "新增边表恰有 7 行（验收带 5–9 条，实测 7），且每行都挂一个 M1–M9 依据句编号（编号写错或整行缺失都会让计数下降）。少于 5 为漏抽，多于 9 为注水造边。",
+      "pass": true,
+      "observed": "7 matches (expected 7)",
+      "detail": {
+        "count": 7
+      }
+    },
+    {
+      "id": "new_nodes",
+      "description": "新增节点表恰有 3 行（N09、N10、N11），编号与已有图谱的 N01–N08 不重号；新增节点数被改少或改多即失配。",
+      "pass": true,
+      "observed": "3 matches (expected 3)",
+      "detail": {
+        "count": 3
+      }
+    },
+    {
+      "id": "conflicts",
+      "description": "冲突表恰有 4 行（F01–F04），对应 2 条关系冲突与 2 条数值冲突；漏标或凑数都会让计数偏离 4。",
+      "pass": true,
+      "observed": "4 matches (expected 4)",
+      "detail": {
+        "count": 4
+      }
+    },
+    {
+      "id": "conflict_reasons",
+      "description": "每条冲突行都必须带「关系冲突」或「数值冲突」之一（不接受「待定」「疑似」等非法类型），且「冲突原因」列有不少于 6 字的成文内容；把某条的类型改非法或把原因留空，计数即下降。",
+      "pass": true,
+      "observed": "4 matches (expected 4)",
+      "detail": {
+        "count": 4
+      }
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "negative_controls": [
+    {
+      "id": "NC1",
+      "mutation": "抹掉一条新增边（G04 的编号改成 G04X），新增边从 7 条掉到 6 条",
+      "expected_to_fail": "new_edges",
+      "detected": true,
+      "checks_that_failed": [
+        "new_edges"
+      ]
+    },
+    {
+      "id": "NC2",
+      "mutation": "把 F03 的冲突类型改成非法的「待定」，该条不再有可判定的冲突类型",
+      "expected_to_fail": "conflict_reasons",
+      "detected": true,
+      "checks_that_failed": [
+        "conflict_reasons"
+      ]
+    },
+    {
+      "id": "NC3",
+      "mutation": "抹掉已有图谱的一条边编号（E07），已有图谱不再被完整复述",
+      "expected_to_fail": "graph_fidelity",
+      "detected": true,
+      "checks_that_failed": [
+        "graph_fidelity"
+      ]
+    }
+  ],
+  "controls_summary": {
+    "total": 3,
+    "detected": 3
+  },
+  "verdict": "pass"
+}
