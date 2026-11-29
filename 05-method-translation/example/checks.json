@@ -1,0 +1,265 @@
+{
+  "challenge_id": "buct-20261126-05",
+  "checks": [
+    {
+      "pass": true,
+      "observed": "6/6 numeric tokens preserved",
+      "detail": {
+        "expected": [
+          "48",
+          "0.1",
+          "7.4",
+          "600",
+          "298",
+          "64"
+        ],
+        "found_in_translation": [
+          "48",
+          "0.1",
+          "7.4",
+          "600",
+          "298",
+          "64"
+        ],
+        "missing": [],
+        "unexpected": []
+      },
+      "id": "numbers_preserved",
+      "description": "Every numeral in the source appears unchanged in the translation, and no new numeral appears."
+    },
+    {
+      "pass": true,
+      "observed": "5/5 unit-numeral pairs kept verbatim",
+      "detail": {
+        "pairs": {
+          "h": true,
+          "M": true,
+          "pH": true,
+          "MHz": true,
+          "K": true
+        },
+        "policy": "no conversion, no rounding"
+      },
+      "id": "units_preserved",
+      "description": "Numeral-unit pairs (48 h, 0.1 M, pH 7.4, 600 MHz, 298 K) kept verbatim, no conversion."
+    },
+    {
+      "pass": true,
+      "observed": "8/8 glossary terms applied consistently",
+      "detail": {
+        "terms": [
+          {
+            "en": "samples",
+            "zh": "样品",
+            "occurrences_in_source": 1,
+            "rendering_used": true,
+            "forbidden_variants_found": [],
+            "pass": true
+          },
+          {
+            "en": "lyophilized",
+            "zh": "冷冻干燥",
+            "occurrences_in_source": 1,
+            "rendering_used": true,
+            "forbidden_variants_found": [],
+            "pass": true
+          },
+          {
+            "en": "redissolved",
+            "zh": "复溶",
+            "occurrences_in_source": 1,
+            "rendering_used": true,
+            "forbidden_variants_found": [],
+            "pass": true
+          },
+          {
+            "en": "spectra",
+            "zh": "光谱",
+            "occurrences_in_source": 1,
+            "rendering_used": true,
+            "forbidden_variants_found": [],
+            "pass": true
+          },
+          {
+            "en": "spectrometer",
+            "zh": "谱仪",
+            "occurrences_in_source": 1,
+            "rendering_used": true,
+            "forbidden_variants_found": [],
+            "pass": true
+          },
+          {
+            "en": "scans",
+            "zh": "扫描",
+            "occurrences_in_source": 1,
+            "rendering_used": true,
+            "forbidden_variants_found": [],
+            "pass": true
+          },
+          {
+            "en": "acquired",
+            "zh": "采集",
+            "occurrences_in_source": 1,
+            "rendering_used": true,
+            "forbidden_variants_found": [],
+            "pass": true
+          },
+          {
+            "en": "PBS",
+            "zh": "PBS",
+            "occurrences_in_source": 1,
+            "rendering_used": true,
+            "forbidden_variants_found": [],
+            "pass": true
+          }
+        ]
+      },
+      "id": "glossary_consistent",
+      "description": "Each glossary term uses the single agreed Chinese rendering and no forbidden variant."
+    },
+    {
+      "pass": true,
+      "observed": "3/3 passive predicates carried into an agentless patient-subject construction",
+      "detail": {
+        "clauses": [
+          {
+            "id": "P1",
+            "en_surface": "Samples were lyophilized",
+            "zh_surface": "样品经冷冻干燥",
+            "zh_construction": "patient-subject + 经 (agentless passive)",
+            "source_passive_found": true,
+            "rendering_found": true,
+            "agent_suppressed": true,
+            "pass": true
+          },
+          {
+            "id": "P2",
+            "en_surface": "redissolved",
+            "zh_surface": "复溶于 0.1 M PBS（pH 7.4）中",
+            "zh_construction": "patient-subject + 于……中 (agentless passive)",
+            "source_passive_found": true,
+            "rendering_found": true,
+            "agent_suppressed": true,
+            "pass": true
+          },
+          {
+            "id": "P3",
+            "en_surface": "Spectra were acquired",
+            "zh_surface": "光谱在 Bruker Avance III 600 MHz 谱仪上于 298 K 采集",
+            "zh_construction": "patient-subject + 在……上 (locative/instrumental fronting, agentless passive)",
+            "source_passive_found": true,
+            "rendering_found": true,
+            "agent_suppressed": true,
+            "pass": true
+          }
+        ]
+      },
+      "id": "passive_semantics_preserved",
+      "description": "Every source passive maps to an agentless patient-subject construction in Chinese."
+    },
+    {
+      "pass": true,
+      "observed": "0 explicit agents introduced",
+      "detail": {
+        "forbidden_markers": [
+          "由实验",
+          "被人",
+          "我们",
+          "实验者",
+          "研究者",
+          "操作者",
+          "本课题组"
+        ],
+        "hit": []
+      },
+      "id": "no_agent_introduced",
+      "description": "The translation introduces no actor absent from the source."
+    },
+    {
+      "pass": true,
+      "observed": "0 unsupported additions, zh/en length ratio 0.527",
+      "detail": {
+        "forbidden_additions": [
+          "室温",
+          "超纯水",
+          "氮气",
+          "三次",
+          "平行",
+          "重复实验",
+          "过夜",
+          "离心"
+        ],
+        "hit": [],
+        "length_ratio": 0.527,
+        "allowed_ratio": [
+          0.35,
+          0.95
+        ]
+      },
+      "id": "no_information_added",
+      "description": "No unsupported detail is added and the length ratio stays in range."
+    },
+    {
+      "pass": true,
+      "observed": "2/2 source sentences aligned, 14/14 content units covered",
+      "detail": {
+        "segment_ids": [
+          "S1",
+          "S2"
+        ],
+        "source_sentences": 2,
+        "translated_sentences": 2,
+        "all_segments_translated": true,
+        "content_units_covered": 14,
+        "content_units_total": 14,
+        "uncovered": []
+      },
+      "id": "sentence_alignment_complete",
+      "description": "Sentence count matches and every source content unit is covered."
+    }
+  ],
+  "summary": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0
+  },
+  "negative_controls": [
+    {
+      "id": "NC1_dropped_number",
+      "mutation": "dropping '48 h' from the translation",
+      "expected_to_fail": "numbers_preserved",
+      "check_failed": true,
+      "detected": true,
+      "observed": "5/6 numeric tokens preserved"
+    },
+    {
+      "id": "NC2_added_detail",
+      "mutation": "injecting an unsupported '在室温下'",
+      "expected_to_fail": "no_information_added",
+      "check_failed": true,
+      "detected": true,
+      "observed": "1 unsupported addition(s) found: 室温"
+    },
+    {
+      "id": "NC3_wrong_term",
+      "mutation": "using the forbidden variant '溶解' for redissolved",
+      "expected_to_fail": "glossary_consistent",
+      "check_failed": true,
+      "detected": true,
+      "observed": "7/8 glossary terms applied consistently"
+    },
+    {
+      "id": "NC4_voice_flip",
+      "mutation": "collapsing the passive clause into a bare '光谱采集'",
+      "expected_to_fail": "passive_semantics_preserved",
+      "check_failed": true,
+      "detected": true,
+      "observed": "2/3 passive predicates carried into an agentless patient-subject construction"
+    }
+  ],
+  "controls_summary": {
+    "total": 4,
+    "detected": 4
+  },
+  "verdict": "pass"
+}
