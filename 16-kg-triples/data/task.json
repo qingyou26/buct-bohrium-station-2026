@@ -1,0 +1,106 @@
+{
+  "cid": "buct-20261126-16",
+  "title": "知识图谱｜实体关系三元组抽取",
+  "track": "知识图谱",
+  "skill_name": "entity-relation-triples",
+  "skill_slug": "entity-relation-triples.md",
+  "summary_cn": "从文本中抽取实体关系三元组（头实体、关系、尾实体），关系限定为 使用/属于/验证/对比 四类，每条三元组附原文句子作为证据。",
+  "deliverable_label": "实体关系三元组表",
+  "deliverable_intro": "对自建示例输入（fixture，钠离子电池正极材料，7 段 13 句 S1–S13）抽出 12 条三元组：关系全部落在 使用/属于/验证/对比 四类闭集内（分别 5/2/3/2 条），每条三元组只挂一个证据句编号（S1–S12），并逐字附上该句原文；同时给出实体归一表与关系统计表（合计 12）。fixture 已显式标注为构造材料，非真实文献数据。",
+  "notes": "题面只给抽取规则、不给待抽文本，所以先造一份显式标注的 fixture（钠离子电池正极材料，7 段 13 句），再按四类闭集抽三元组；关键是关系不许越界、每条边必须挂一个真实存在且逐字对得上的证据句编号，不能为凑数造边。",
+  "decision_note": "把「关系闭集」「证据可核」「四类覆盖」拆成三条互相独立的计数/匹配检查，任一被破坏都只掉对应那一项：关系列写进第五类、证据编号指向不存在的 S99、把两条「对比」边并成「使用」，三者分别由 relation_domain、evidence_ids、relation_coverage 捕获。fixture 自建并在正文首段显式声明，避免把示例当成真实实验数据。",
+  "target_claims": [
+    "12 条三元组，关系全部落在 使用/属于/验证/对比 四类闭集内，没有第五类关系",
+    "四类关系各至少 1 条：使用 5、属于 2、验证 3、对比 2，合计 12",
+    "每条三元组只有一个证据句编号，12 个编号都是 fixture 中真实存在的 S1–S12，且证据原句逐字可核",
+    "关系统计表与三元组表数字一致（5/2/3/2，合计 12，分母 12）"
+  ],
+  "requirement_map": [
+    {"requirement": "输出三元组（头实体、关系、尾实体）", "handling": "三元组表 12 行，每行 头实体/关系/尾实体 三列齐全；answer.json 的 triples 数组同构", "evidence": "checks.json → triple_rows"},
+    {"requirement": "关系限定为 使用/属于/验证/对比 四类", "handling": "12 条关系全部落在闭集内（使用 5、属于 2、验证 3、对比 2），无第五类", "evidence": "checks.json → relation_domain"},
+    {"requirement": "四类关系各至少 1 条（不得缺类）", "handling": "使用 5、属于 2、验证 3、对比 2，四类均非空", "evidence": "checks.json → relation_coverage"},
+    {"requirement": "每条三元组附原文句子作为证据（编号必须真实存在）", "handling": "每条唯一证据句编号 S1–S12，且「证据原句」列以同一编号开头并与 fixture 同编号句子逐字一致", "evidence": "checks.json → evidence_ids"},
+    {"requirement": "结构化三元组输出", "handling": "answer.json 顶层 cid/fixture_sentences/relations/counts/triples，triples 每项含 head/relation/tail/evidence_id/sentence", "evidence": "checks.json → answer_json_keys"},
+    {"requirement": "关系统计（四类各多少条）", "handling": "统计表四类各一行，条数 5/2/3/2、占比 5/12–2/12、合计 12，与三元组表一致", "evidence": "checks.json → stats_table"}
+  ],
+  "checks": [
+    {
+      "id": "answer_json_keys",
+      "type": "json_keys",
+      "keys": ["cid", "fixture_sentences", "relations", "counts", "triples"],
+      "description": "answer.json 顶层必须同时含 triples（结构化三元组数组）、relations（四类闭集）、counts、fixture_sentences、cid；缺任一项即机器不可读。"
+    },
+    {
+      "id": "triple_rows",
+      "type": "count_matches",
+      "pattern": "^\\| T\\d{2} \\|",
+      "flags": 8,
+      "expected": 12,
+      "description": "三元组表恰有 12 行（验收带 8–16 条，实测 12）：少于 12 说明漏抽，多于 12 说明注水造边；行以 T01–T12 编号开头。"
+    },
+    {
+      "id": "relation_domain",
+      "type": "count_matches",
+      "pattern": "^\\| T\\d{2} \\|(?:[^|]*\\|)\\s*(?:使用|属于|验证|对比)\\s*\\|",
+      "flags": 8,
+      "expected": 12,
+      "description": "12 行的关系列全部取自 使用/属于/验证/对比 四类闭集；任一行的关系被改成第五类（如「影响」）计数即从 12 下降。"
+    },
+    {
+      "id": "relation_coverage",
+      "type": "regex_all",
+      "flags": 8,
+      "patterns": [
+        {"id": "使用", "pattern": "^\\| T\\d{2} \\|(?:[^|]*\\|)\\s*使用\\s*\\|"},
+        {"id": "属于", "pattern": "^\\| T\\d{2} \\|(?:[^|]*\\|)\\s*属于\\s*\\|"},
+        {"id": "验证", "pattern": "^\\| T\\d{2} \\|(?:[^|]*\\|)\\s*验证\\s*\\|"},
+        {"id": "对比", "pattern": "^\\| T\\d{2} \\|(?:[^|]*\\|)\\s*对比\\s*\\|"}
+      ],
+      "description": "四类关系各至少 1 条：某一类被并掉（例如两条「对比」边都改成「使用」）时该类的模式不再匹配。"
+    },
+    {
+      "id": "evidence_ids",
+      "type": "count_matches",
+      "pattern": "^\\| T\\d{2} \\|(?:[^|]*\\|){3}\\s*(S(?:1[0-3]|[1-9]))\\s*\\|\\s*\\1[：:]",
+      "flags": 8,
+      "expected": 12,
+      "description": "每条三元组的证据编号必须是 fixture 里真实存在的 S1–S13 之一，且「证据原句」列以同一编号开头（编号与原句一致，不是随手写的 S99）。"
+    },
+    {
+      "id": "stats_table",
+      "type": "regex_all",
+      "flags": 8,
+      "patterns": [
+        {"id": "使用类", "pattern": "^\\| \\*\\*使用\\*\\* \\| 5 \\| 5/12 \\|"},
+        {"id": "属于类", "pattern": "^\\| \\*\\*属于\\*\\* \\| 2 \\| 2/12 \\|"},
+        {"id": "验证类", "pattern": "^\\| \\*\\*验证\\*\\* \\| 3 \\| 3/12 \\|"},
+        {"id": "对比类", "pattern": "^\\| \\*\\*对比\\*\\* \\| 2 \\| 2/12 \\|"},
+        {"id": "合计", "pattern": "^\\| \\*\\*合计\\*\\* \\| 12 \\| 12/12 \\|"}
+      ],
+      "description": "关系统计表四类各一行且条数与三元组表一致（使用 5、属于 2、验证 3、对比 2、合计 12，分母 12）；任一数字被改动即失配。"
+    }
+  ],
+  "controls": [
+    {"id": "NC1", "op": "replace", "text": "| S6 |", "with": "| S99 |", "expect_fail": "evidence_ids", "description": "把 T06 的证据句编号改成 fixture 里不存在的 S99"},
+    {"id": "NC2", "op": "replace", "text": "| T09 | XPS | 验证 |", "with": "| T09 | XPS | 影响 |", "expect_fail": "relation_domain", "description": "把 T09 的关系改成第五类「影响」（非法关系）"},
+    {"id": "NC3", "op": "replace", "text": "| 对比 |", "with": "| 使用 |", "expect_fail": "relation_coverage", "description": "把两条「对比」边都并成「使用」，四类覆盖缺一类"}
+  ],
+  "envelope": [
+    {"param": "triple_count", "min": 8, "max": 16, "unit": "triple", "tested": true},
+    {"param": "fixture_sentences", "min": 13, "max": 13, "unit": "sentence", "tested": true},
+    {"param": "relation_types", "min": 4, "max": 4, "unit": "closed_set", "tested": true}
+  ],
+  "failure_modes": [
+    {"condition": "证据句编号指向 fixture 中不存在的句子（如 S99）", "symptom": "evidence_ids 计数从 12 掉到 11，检查失败", "evidence_artifact": "checks_json"},
+    {"condition": "出现四类之外的关系（如「影响」「导致」）", "symptom": "relation_domain 计数下降，检查失败", "evidence_artifact": "checks_json"},
+    {"condition": "某一类关系被整体并入另一类", "symptom": "relation_coverage 中该类的模式不再匹配，检查失败", "evidence_artifact": "checks_json"},
+    {"condition": "一句话被用来支撑多条边", "symptom": "同一句可复用于多条三元组，但每条三元组仍只能有一个证据编号；需要拆句或声明主边，否则证据链含混", "evidence_artifact": "answer_md"}
+  ],
+  "limitations": [
+    "关系是 使用/属于/验证/对比 四类闭集，无法表达「促进/抑制/导致/来源于」等语义；这类句子在本口径下只能弃抽，S13 即为因此未成边的例子。",
+    "fixture 为自建材料：材料体系（NFM/NVP）与 128/105 mAh/g、92%/85% 等数值均为设定值，不代表任何真实实验或文献结论。",
+    "「一句一边」口径会漏掉同句内的次要关系（如 S6 的等效电路拟合），这是召回上的主动取舍，已在正文声明。",
+    "证据一致性检查用正则校验「编号 + 原句首段」匹配，未做逐字 diff；逐字核对由作者人工完成。"
+  ],
+  "skill_description": "Extract entity-relation triples from a short scientific text with a closed relation set (使用/属于/验证/对比), attach exactly one verbatim evidence sentence to every triple, and prove the extraction with machine checks that fail on out-of-set relations, dangling evidence ids, or a collapsed relation class. Trigger on: 实体关系三元组, knowledge graph triple extraction, 知识图谱抽取, 关系限定四类, 每条三元组附证据句."
+}
