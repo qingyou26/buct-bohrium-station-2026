@@ -1,0 +1,100 @@
+{
+  "challenge_id": "buct-20261126-25",
+  "checks": [
+    {
+      "id": "labels_5",
+      "description": "修复后代码恰好 5 个 label（一公式一 label；align 两行共用一号，只标一次）。",
+      "pass": true,
+      "observed": "5 matches (expected 5)",
+      "detail": {
+        "count": 5
+      }
+    },
+    {
+      "id": "labels_unique",
+      "description": "无重复 label：用反向引用匹配“同名 label 再次出现”，期望 0 次；与 labels_5 合用即 5 个 label 各出现一次。",
+      "pass": true,
+      "observed": "0 matches (expected 0)",
+      "detail": {
+        "count": 0
+      }
+    },
+    {
+      "id": "refs_8",
+      "description": "修复后代码恰好 8 处公式引用，且全部用 \\eqref 写在 ch2: 命名空间内。",
+      "pass": true,
+      "observed": "8 matches (expected 8)",
+      "detail": {
+        "count": 8
+      }
+    },
+    {
+      "id": "refs_resolve",
+      "description": "8 处引用逐条写死（每处都有固定上下文锚点，并要求其目标 label 已定义），另加 1 条白名单断言：不存在指向 ch2: 命名空间外未知 target 的引用。",
+      "pass": true,
+      "observed": "9/9 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "align_consistent",
+      "description": "align 两条内容行各恰好一个对齐点：行内只允许紧贴等号的一个 &（fixture 的坏行用空格隔开且多一个 &，不会命中），计数 2 与 align 行数一致。",
+      "pass": true,
+      "observed": "2 matches (expected 2)",
+      "detail": {
+        "count": 2
+      }
+    },
+    {
+      "id": "issue_table",
+      "description": "问题清单 8 条（≥6），每条以 | I<k> | 开头，覆盖三类故障。",
+      "pass": true,
+      "observed": "8 matches (expected 8)",
+      "detail": {
+        "count": 8
+      }
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "negative_controls": [
+    {
+      "id": "NC1",
+      "mutation": "给误差式重复贴一个 continuity label，回到“两式共用 label”的原始故障（label 数 5→6）",
+      "expected_to_fail": "labels_5",
+      "detected": true,
+      "checks_that_failed": [
+        "labels_5",
+        "labels_unique"
+      ]
+    },
+    {
+      "id": "NC2",
+      "mutation": "追加一处指向不存在 label 的引用（ref 数 8→9，同时触发白名单断言）",
+      "expected_to_fail": "refs_8",
+      "detected": true,
+      "checks_that_failed": [
+        "refs_8",
+        "refs_resolve"
+      ]
+    },
+    {
+      "id": "NC3",
+      "mutation": "把 align 第 1 行的对齐点与等号拆开，破坏“每行恰好一个对齐点”的一致性（计数 2→1）",
+      "expected_to_fail": "align_consistent",
+      "detected": true,
+      "checks_that_failed": [
+        "align_consistent"
+      ]
+    }
+  ],
+  "controls_summary": {
+    "total": 3,
+    "detected": 3
+  },
+  "verdict": "pass"
+}
