@@ -1,0 +1,220 @@
+{
+  "cid": "buct-20261126-23",
+  "title": "语言润色｜长句拆分与逻辑连接",
+  "track": "语言润色",
+  "skill_name": "long-sentence-splitting",
+  "skill_slug": "long-sentence-splitting.md",
+  "summary_cn": "把一句含 4 个从句的 72 词英文长句拆成 4 个短句，补足 because / However / Consequently 三类逻辑连接词，保持学术语气，并逐处说明拆分理由与逻辑关系。",
+  "deliverable_label": "长句拆分稿与拆分说明",
+  "deliverable_actual": "72 词原句 → 4 个短句（3–4 区间）+ 4 行拆分说明 + 3 类连接词",
+  "deliverable_reference": "题面：把含 4 个从句的长句拆成 3-4 个短句，补足逻辑连接词，保持学术语气，输出拆分说明。",
+  "deliverable_intro": "交付一份自包含的长句拆分报告：§1 是按题面主题（膜分离）自建并显式标注的示例长句（fixture，构造材料；1 句 72 词，含 which / because / when / so that 4 个从句），§2 是拆成的 4 个短句（按「背景与用途 → 问题与条件 → 直接后果 → 运行代价」重排），§3 是 4 行拆分说明表（每行含拆分位置、拆分理由、所用连接词、逻辑关系；共 because / However / Consequently 3 类连接词，第 3 句以 Such fouling 指代承接而不硬加连接词），§4 列出 5 项可失败的机器检查与 3 组负向对照。",
+  "notes": "题面没有给原文，必须自建并显式标注 fixture，不能把示例句当成真实论文原句。拆分的难点不是把逗号改句号，而是先标出从句边界（which / because / when / so that），再决定每一段独立成句后靠哪个连接词承接：因果、转折、结果各一类，避免句句都加连接词。原文术语（PES、cross-flow modules、permeate flux）与事实内容一律不动。",
+  "decision_note": "先在 fixture 上把 4 个从句标记钉死（which 定语从句、because 原因、when 时间、so that 结果），再按语义链重排成 4 句，保证句数落在 3–4 区间且每句只有一个主要信息点；连接词按逻辑关系分配（because 原因、However 转折、Consequently 结果），第 3 句用 Such fouling 回指而非再塞连接词，避免机械连接。机器检查刻意做成可失败：从句检查只看 §1，句数检查用「3 或 4 个编号行」的正则，连接词检查只看 §2（fixture 与说明表里的词不算数），拆分理由检查逐行要求四列非空。",
+  "target_claims": [
+    "§1 fixture 原句 72 词，含 which / because / when / so that 四个从句标记（≥4）",
+    "§2 拆为 4 个短句，落在题面 3–4 句区间；§2 内出现 because / However / Consequently 3 类连接词",
+    "§3 四行说明逐处给出拆分理由、连接词与逻辑关系；3 组负向对照分别击败 original_clauses / split_sentence_count / connector_variety"
+  ],
+  "requirement_map": [
+    {
+      "requirement": "原句含 4 个从句",
+      "handling": "§1 原句 72 词，含 which 非限制性定语从句、because 原因状语从句、when 时间状语从句、so that 结果状语从句",
+      "evidence": "checks.json → original_clauses"
+    },
+    {
+      "requirement": "拆成 3-4 个短句",
+      "handling": "§2 拆为 4 个编号短句（区间上限），按语义链重排，不改变事实内容",
+      "evidence": "checks.json → split_sentence_count"
+    },
+    {
+      "requirement": "补足逻辑连接词",
+      "handling": "because 表原因、However 表转折、Consequently 表结果，共 3 类；第 3 句用 Such fouling 指代承接，避免机械连接",
+      "evidence": "checks.json → connector_variety"
+    },
+    {
+      "requirement": "保持学术语气",
+      "handling": "保留 PES、cross-flow modules、permeate flux 等术语与客观陈述，不用口语化改写，不增删结论",
+      "evidence": "checks.json → split_reasons"
+    },
+    {
+      "requirement": "输出拆分说明",
+      "handling": "§3 四行表格：S1–S4 各含拆分位置、拆分理由、所用连接词、逻辑关系",
+      "evidence": "checks.json → split_reasons"
+    },
+    {
+      "requirement": "题目未给原文，需显式标注 fixture、不得冒充真实数据",
+      "handling": "首段与 §1 标题双重声明「示例输入（fixture，构造材料，非真实论文原文）」",
+      "evidence": "checks.json → fixture_labeled"
+    }
+  ],
+  "checks": [
+    {
+      "id": "original_clauses",
+      "type": "regex_all",
+      "patterns": [
+        {
+          "id": "which",
+          "pattern": "## 一、[^#]*?\\bwhich\\b"
+        },
+        {
+          "id": "because",
+          "pattern": "## 一、[^#]*?\\bbecause\\b"
+        },
+        {
+          "id": "when",
+          "pattern": "## 一、[^#]*?\\bwhen\\b"
+        },
+        {
+          "id": "so_that",
+          "pattern": "## 一、[^#]*?\\bso that\\b"
+        }
+      ],
+      "description": "§1 fixture 原句内同时出现 which（定语从句）、because（原因）、when（时间）、so that（结果）四个从句标记，达到「≥4」的下限；少任何一个都不算 4 个从句。"
+    },
+    {
+      "id": "split_sentence_count",
+      "type": "count_matches",
+      "pattern": "(?m)^## 二、[^\\n]*\\n\\n(?:[1-4]\\. [^\\n]+\\n\\n){3,4}## 三、",
+      "expected": 1,
+      "description": "§2 拆分稿恰为 3–4 个编号短句（正则要求「## 二、」与「## 三、」之间是 3 或 4 个「N. 句子」行，整段只匹配一次），本稿取 4 句；合并成 1 句或拆成 5 句都会失配。"
+    },
+    {
+      "id": "connector_variety",
+      "type": "regex_all",
+      "patterns": [
+        {
+          "id": "because",
+          "pattern": "## 二、[^#]*?\\bbecause\\b"
+        },
+        {
+          "id": "however",
+          "pattern": "## 二、[^#]*?\\bHowever,"
+        },
+        {
+          "id": "consequently",
+          "pattern": "## 二、[^#]*?\\bConsequently,"
+        }
+      ],
+      "description": "§2 拆分稿内出现 because（原因）、However（转折）、Consequently（结果）三类逻辑连接词，达到「≥3 种」；检索范围限定在 §2，不靠 fixture 或说明表凑数。"
+    },
+    {
+      "id": "split_reasons",
+      "type": "regex_all",
+      "patterns": [
+        {
+          "id": "S1",
+          "pattern": "(?m)^\\| S1 \\| [^|\\n]+ \\| [^|\\n]+ \\| [^|\\n]+ \\| [^|\\n]+ \\|$"
+        },
+        {
+          "id": "S2",
+          "pattern": "(?m)^\\| S2 \\| [^|\\n]+ \\| [^|\\n]+ \\| [^|\\n]+ \\| [^|\\n]+ \\|$"
+        },
+        {
+          "id": "S3",
+          "pattern": "(?m)^\\| S3 \\| [^|\\n]+ \\| [^|\\n]+ \\| [^|\\n]+ \\| [^|\\n]+ \\|$"
+        },
+        {
+          "id": "S4",
+          "pattern": "(?m)^\\| S4 \\| [^|\\n]+ \\| [^|\\n]+ \\| [^|\\n]+ \\| [^|\\n]+ \\|$"
+        }
+      ],
+      "description": "§3 说明表 S1–S4 四行齐全，每行都填有「拆分位置 / 拆分理由 / 所用连接词 / 逻辑关系」四项内容；删掉任一行或留空任一格都会失败，保证 4 处拆分各有理由。"
+    },
+    {
+      "id": "fixture_labeled",
+      "type": "contains_all",
+      "strings": [
+        "示例输入（fixture，构造材料",
+        "非真实论文原文"
+      ],
+      "description": "首段与 §1 双重声明 fixture 为构造材料、非真实论文原文，防止把示例句冒充真实文献数据。"
+    }
+  ],
+  "controls": [
+    {
+      "id": "NC1",
+      "op": "replace",
+      "text": "membranes, which are widely used",
+      "with": "membranes, widely used",
+      "expect_fail": "original_clauses",
+      "description": "把 §1 的 which 定语从句改成同位语（widely used），从句标记从 4 个减到 3 个"
+    },
+    {
+      "id": "NC2",
+      "op": "replace",
+      "text": "1. Polyethersulfone (PES) ultrafiltration membranes are widely used for protein purification because they offer high mechanical strength and good chemical stability.\n\n2. However, these membranes still suffer from severe fouling when they are exposed to protein-rich feed streams in cross-flow modules.\n\n3. Such fouling sharply reduces the permeate flux and shortens the membrane service life.\n\n4. Consequently, frequent chemical cleaning is required, and the overall separation efficiency of the process declines markedly during long-term industrial operation.",
+      "with": "1. Polyethersulfone (PES) ultrafiltration membranes, which are widely used for protein purification because they offer high mechanical strength and good chemical stability. However, these membranes still suffer from severe fouling when they are exposed to protein-rich feed streams in cross-flow modules. Consequently, frequent chemical cleaning is required, and the overall separation efficiency of the process declines markedly during long-term industrial operation.",
+      "expect_fail": "split_sentence_count",
+      "description": "把 §2 的 4 个编号短句合并成 1 个编号条目，句数从 4 掉到 1，越过 3–4 区间"
+    },
+    {
+      "id": "NC3",
+      "op": "replace",
+      "text": "However, these membranes",
+      "with": "These membranes",
+      "expect_fail": "connector_variety",
+      "description": "删去 §2 第 2 句的转折连接词 However，连接词只剩 because 与 Consequently 两类"
+    }
+  ],
+  "envelope": [
+    {
+      "param": "fixture_words",
+      "min": 70,
+      "max": 90,
+      "unit": "word",
+      "tested": true
+    },
+    {
+      "param": "clause_markers",
+      "min": 4,
+      "max": 5,
+      "unit": "marker",
+      "tested": true
+    },
+    {
+      "param": "split_sentences",
+      "min": 3,
+      "max": 4,
+      "unit": "sentence",
+      "tested": true
+    },
+    {
+      "param": "connector_types",
+      "min": 3,
+      "max": 4,
+      "unit": "type",
+      "tested": true
+    },
+    {
+      "param": "reason_rows",
+      "min": 4,
+      "max": 4,
+      "unit": "row",
+      "tested": true
+    }
+  ],
+  "failure_modes": [
+    {
+      "condition": "原句含 5 个以上从句或超过 90 词",
+      "symptom": "3–4 句放不下全部信息，需要允许拆成 5 句并把拆分说明扩到 5 行，此时 split_sentence_count 的上限应同步调整。",
+      "evidence_artifact": "checks_json"
+    },
+    {
+      "condition": "原句本身没有显式连接词（纯并列）",
+      "symptom": "拆分后仍需要自补 3 类连接词，但逻辑关系只能按语义判断，说明表要标注推断依据。",
+      "evidence_artifact": "answer_md"
+    },
+    {
+      "condition": "把 fixture 当成真实论文原句引用",
+      "symptom": "fixture_labeled 检查失败，且违反题面「不得冒充真实数据」的要求。",
+      "evidence_artifact": "checks_json"
+    }
+  ],
+  "limitations": [
+    "fixture 为按题面主题构造的示例长句，不是真实论文原句，膜材料、工况与结论均为示例设定。",
+    "从句数按显式标记（which / because / when / so that）统计，不含省略 that 的隐性从句；若原句有隐性从句，需人工补标。",
+    "连接词只覆盖 because / However / Consequently 三类；更细的逻辑关系（如让步、对照）需在说明表中人工注明。"
+  ],
+  "skill_description": "Split one 70–90 word English sentence carrying four or more subordinate clauses into 3–4 short academic sentences, add explicit logical connectors (cause, contrast, result) without changing the facts, and deliver a row-by-row split rationale table (position, reason, connector, logical relation). Trigger on: 长句拆分, split a long sentence, 拆分说明, 逻辑连接词, 学术长句改写."
+}
