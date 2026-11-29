@@ -1,0 +1,122 @@
+{
+  "cid": "buct-20261126-17",
+  "title": "知识图谱｜图谱补全与冲突标注",
+  "track": "知识图谱",
+  "skill_name": "graph-completion-conflict",
+  "skill_slug": "graph-completion-conflict.md",
+  "summary_cn": "给定一张已有小图谱（8 节点、10 边）与一段新材料，找出可新增的节点与边，并把与现有图谱冲突的条目标出来（同头尾不同关系、数值矛盾），逐条给出冲突原因。",
+  "deliverable_label": "图谱补全与冲突标注表",
+  "deliverable_intro": "对自建构造材料（fixture：8 节点 / 10 边的 PB-Fe 图谱 + 10 句新材料 M1–M10）做补全与冲突标注：确定性新增 3 个节点（N09 Ar 气氛退火工序、N10 抗坏血酸、N11 200 圈容量保持率）与 7 条边（G01–G07，全部落在 6 类关系闭集内，每条挂唯一依据句 M2–M7）；另有 4 条与图谱冲突的条目——2 条关系冲突（F01 使用 vs 条件、F02 制约 vs 去除）与 2 条数值冲突（F03 145 vs 132 mAh/g、F04 0.1 vs 0.05 mol/L），4 条全部写明冲突类型、图谱现有条目、新材料条目与判定原因。补全后图谱 11 节点 / 17 边，无悬空边。fixture 已在正文首段显式声明为构造材料，非真实文献数据。",
+  "notes": "题面只给任务、不给图谱与材料，所以先用显式声明构造一份 8 节点 / 10 边的已有图谱和 10 句新材料，再做补全与冲突标注。关键是三类东西不能混：可新增的边（头或尾新）、与图谱冲突的条目（同头同尾不同关系，或同头同关系同尾数值不同）、以及因口径不同而既不新增也不冲突的表述；每条冲突必须写清判定口径和原因，不能只标不释。",
+  "decision_note": "把「已有图谱复述」「新材料可引用」「新增边」「新增节点」「冲突条数」「每条冲突有原因」拆成 6 项互不重叠的机器检查：图谱 18 个编号逐条复述、材料 10 句逐句编号、每条新增边必须挂 M 句依据、冲突行必须带关系冲突/数值冲突二选一的类型与不少于 6 字的成文原因。负向对照分别打掉三条不同检查（抹掉一条新增边编号、把一条冲突的类型改成非法值、抹掉已有图谱的一条边编号），证明三项检查都不是空转。冲突先定口径再判定：±3% 重复性容差、关系闭集的方向约束都写在正文，避免把「新边」误判成「冲突」。",
+  "target_claims": [
+    "已有图谱被完整复述：8 个节点 N01–N08、10 条边 E01–E10 逐条在正文出现",
+    "新增 3 个节点与 7 条边，7 条新增边全部落在 6 类关系闭集内且每条挂唯一依据句（M2–M7）",
+    "冲突条目恰 4 条：关系冲突 2（F01、F02）、数值冲突 2（F03、F04）",
+    "每条冲突都给出冲突类型与成文原因（原因不少于 6 字），没有只标不释的条目",
+    "补全后图谱 11 节点 / 17 边，7 条新增边的 14 个端点全部命中已有或新增节点，无悬空边"
+  ],
+  "requirement_map": [
+    {"requirement": "给定一张已有图谱（构造材料为 8 节点、10 边）", "handling": "§1 逐行列出 8 个节点（N01–N08）与 10 条边（E01–E10），并给出关系闭集与规模核验（无悬空边、无孤立节点）", "evidence": "checks.json → graph_fidelity"},
+    {"requirement": "给定一段新材料（须可逐句引用）", "handling": "§2 给出 10 句构造材料 M1–M10，每句独立成行、句首带编号，供新增边与冲突条目引用", "evidence": "checks.json → material_sentences"},
+    {"requirement": "找出可新增的节点", "handling": "§3 给出 3 个新增节点 N09 / N10 / N11，各附类型、属性、依据句与可连接的边", "evidence": "checks.json → new_nodes"},
+    {"requirement": "找出可新增的边", "handling": "§4 给出 7 条新增边 G01–G07，每条含头节点、关系、尾节点、数值口径与依据句；7 条落在验收带 5–9 条内", "evidence": "checks.json → new_edges"},
+    {"requirement": "标出与现有图谱冲突的条目", "handling": "§5.2 给出 4 条冲突（F01–F04）：2 条同头同尾不同关系、2 条同头同关系同尾数值矛盾", "evidence": "checks.json → conflicts"},
+    {"requirement": "给出冲突原因", "handling": "§5.2 每条冲突的「冲突原因」列给出成文原因（≥6 字），并配 §5.1 判定口径与 §5.3 处置统计", "evidence": "checks.json → conflict_reasons"}
+  ],
+  "checks": [
+    {
+      "id": "graph_fidelity",
+      "type": "regex_all",
+      "flags": 8,
+      "patterns": [
+        {"id": "N01", "pattern": "^\\| N01 \\|"},
+        {"id": "N02", "pattern": "^\\| N02 \\|"},
+        {"id": "N03", "pattern": "^\\| N03 \\|"},
+        {"id": "N04", "pattern": "^\\| N04 \\|"},
+        {"id": "N05", "pattern": "^\\| N05 \\|"},
+        {"id": "N06", "pattern": "^\\| N06 \\|"},
+        {"id": "N07", "pattern": "^\\| N07 \\|"},
+        {"id": "N08", "pattern": "^\\| N08 \\|"},
+        {"id": "E01", "pattern": "^\\| E01 \\|"},
+        {"id": "E02", "pattern": "^\\| E02 \\|"},
+        {"id": "E03", "pattern": "^\\| E03 \\|"},
+        {"id": "E04", "pattern": "^\\| E04 \\|"},
+        {"id": "E05", "pattern": "^\\| E05 \\|"},
+        {"id": "E06", "pattern": "^\\| E06 \\|"},
+        {"id": "E07", "pattern": "^\\| E07 \\|"},
+        {"id": "E08", "pattern": "^\\| E08 \\|"},
+        {"id": "E09", "pattern": "^\\| E09 \\|"},
+        {"id": "E10", "pattern": "^\\| E10 \\|"}
+      ],
+      "description": "已有图谱必须被完整复述：8 个节点 N01–N08 与 10 条边 E01–E10 各自独立成行。删掉任一条（例如把边编号 E07 抹掉）即有一条模式不再匹配。"
+    },
+    {
+      "id": "material_sentences",
+      "type": "count_matches",
+      "pattern": "^M(?:[1-9]|10)：",
+      "flags": 8,
+      "expected": 10,
+      "description": "构造材料②必须落成 10 句可在表格里逐句引用的编号句 M1–M10（每句独立成行、句首为「M编号：」）；少于 10 说明材料被删句、多于 10 说明重复编号。"
+    },
+    {
+      "id": "new_edges",
+      "type": "count_matches",
+      "pattern": "^\\| G0[1-7] \\|(?:[^|]*\\|){4}\\s*M[1-9]\\s*\\|",
+      "flags": 8,
+      "expected": 7,
+      "description": "新增边表恰有 7 行（验收带 5–9 条，实测 7），且每行都挂一个 M1–M9 依据句编号（编号写错或整行缺失都会让计数下降）。少于 5 为漏抽，多于 9 为注水造边。"
+    },
+    {
+      "id": "new_nodes",
+      "type": "count_matches",
+      "pattern": "^\\| N(?:09|10|11) \\|",
+      "flags": 8,
+      "expected": 3,
+      "description": "新增节点表恰有 3 行（N09、N10、N11），编号与已有图谱的 N01–N08 不重号；新增节点数被改少或改多即失配。"
+    },
+    {
+      "id": "conflicts",
+      "type": "count_matches",
+      "pattern": "^\\| F0[1-4] \\|",
+      "flags": 8,
+      "expected": 4,
+      "description": "冲突表恰有 4 行（F01–F04），对应 2 条关系冲突与 2 条数值冲突；漏标或凑数都会让计数偏离 4。"
+    },
+    {
+      "id": "conflict_reasons",
+      "type": "count_matches",
+      "pattern": "^\\| F0[1-4] \\|\\s*(?:关系冲突|数值冲突)\\s*\\|(?:[^|]*\\|){2}\\s*[^\\s|][^|]{5,}\\|",
+      "flags": 8,
+      "expected": 4,
+      "description": "每条冲突行都必须带「关系冲突」或「数值冲突」之一（不接受「待定」「疑似」等非法类型），且「冲突原因」列有不少于 6 字的成文内容；把某条的类型改非法或把原因留空，计数即下降。"
+    }
+  ],
+  "controls": [
+    {"id": "NC1", "op": "replace", "text": "| G04 |", "with": "| G04X |", "expect_fail": "new_edges", "description": "抹掉一条新增边（G04 的编号改成 G04X），新增边从 7 条掉到 6 条"},
+    {"id": "NC2", "op": "replace", "text": "| F03 | 数值冲突 |", "with": "| F03 | 待定 |", "expect_fail": "conflict_reasons", "description": "把 F03 的冲突类型改成非法的「待定」，该条不再有可判定的冲突类型"},
+    {"id": "NC3", "op": "replace", "text": "| E07 |", "with": "| E07X |", "expect_fail": "graph_fidelity", "description": "抹掉已有图谱的一条边编号（E07），已有图谱不再被完整复述"}
+  ],
+  "envelope": [
+    {"param": "existing_nodes", "min": 8, "max": 8, "unit": "node", "tested": true},
+    {"param": "existing_edges", "min": 10, "max": 10, "unit": "edge", "tested": true},
+    {"param": "material_sentences", "min": 10, "max": 10, "unit": "sentence", "tested": true},
+    {"param": "new_edges", "min": 5, "max": 9, "unit": "edge", "tested": true},
+    {"param": "new_nodes", "min": 2, "max": 4, "unit": "node", "tested": true},
+    {"param": "conflicts", "min": 3, "max": 6, "unit": "item", "tested": true}
+  ],
+  "failure_modes": [
+    {"condition": "新材料中出现图谱已有的同头同尾边但关系不同（如「使用」被写成「条件」）", "symptom": "若直接新增该边，会出现同对节点多关系并存的歧义；应记入冲突表并写明关系方向口径", "evidence_artifact": "answer_md"},
+    {"condition": "数值差异落在重复性容差内（±3% 以内）", "symptom": "不能判为数值冲突，应按同一取值的重复测量处理，冲突表不应收录", "evidence_artifact": "checks_json"},
+    {"condition": "材料中的表述只能支撑半条边（有头无尾，或关系无法落在闭集内）", "symptom": "不成边，记入 §6 的说明，不为凑数拆边或造边", "evidence_artifact": "answer_md"},
+    {"condition": "同一句材料同时支撑多条边（M4 支撑 G03 与 G04、M9 同时触发 F02 与 F04）", "symptom": "一句多边是允许的，但每条边仍只能挂一个依据句编号；需在 §6 声明哪些句被复用，避免证据链含混", "evidence_artifact": "answer_md"}
+  ],
+  "limitations": [
+    "两份输入（已有图谱、新材料）均为本作品自行构造的 fixture，材料体系与全部数值为设定值，补全与冲突结论只对该 fixture 成立，不能外推到真实 PB-Fe 体系。",
+    "关系闭集为 6 类（使用/条件/性能/去除/制约/验证），无法表达「促进」「抑制」「来源于」「优于」等更细语义；落在闭集外的表述一律不成边。",
+    "数值冲突的 ±3% 容差是 fixture 自定的演示口径，不是行业标准；真实场景需要用同批次重复实验的标准差实测得到。",
+    "冲突判定只做「同头同尾不同关系」与「同头同关系同尾不同数值」两类，未做跨句推理冲突（例如两条边组合后推出矛盾）与单位换算冲突。",
+    "answer.json 与 answer.md 同源生成，条数一致性由 §6 与 §0 的计数表人工核对；机器检查以 answer.md 的行计数为准。"
+  ],
+  "skill_description": "Given an existing small knowledge graph and a paragraph of new material, propose the nodes and edges that can be safely added, then mark every statement that conflicts with the graph (same head and tail but a different relation, or a numeric contradiction) and write the reason for each conflict. Trigger on: 图谱补全, knowledge graph completion with conflict annotation, 冲突标注, 同头尾不同关系, 数值矛盾, 已有图谱与新材料对齐."
+}
