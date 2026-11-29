@@ -1,0 +1,19 @@
+challenge : buct-20261126-27 (LaTeX 排版｜参考文献 bib 与正文同步)
+deliverable: answer.md, 9160 chars (2416 CJK), 785 words
+
+[1/6] cites_5                      PASS  observed: 5 matches (expected 5)
+[2/6] cite_keys_resolve            PASS  observed: 6/6 patterns matched
+[3/6] bib_entries_7                PASS  observed: 7 matches (expected 7)
+[4/6] bibkey_unique                PASS  observed: 0 matches (expected 0)
+[5/6] problem_rows_5               PASS  observed: 5 matches (expected 5)
+[6/6] records_ok                   PASS  observed: 5/5 patterns matched
+
+SUMMARY: 6 checks, 6 passed, 0 failed
+negative controls: 3/3 detected
+  NC1                -> detected
+  NC2                -> detected
+  NC3                -> detected
+wrote execution/results/answer.md
+wrote execution/results/answer.json
+wrote execution/results/checks.json
+VERDICT: PASS
