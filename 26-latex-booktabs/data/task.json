@@ -1,0 +1,217 @@
+{
+  "cid": "buct-20261126-26",
+  "title": "LaTeX 排版｜三线表与图注规范",
+  "track": "LaTeX 排版",
+  "skill_name": "latex-booktabs-tablefix",
+  "skill_slug": "latex-booktabs-tablefix.md",
+  "summary_cn": "把一张自建 fixture 的 Word 结果表转成 booktabs 三线表（顶线/栏目线/底线，无竖线），并给出图注与表注的规范写法（含单位、显著性标记说明），输出完整可编译文档骨架与逐元素转换对照表；用 5 项可失败检查加 3 组负向对照证明列数、三线、单位与显著性说明齐备。",
+  "deliverable_label": "booktabs 三线表与图表注规范",
+  "deliverable_intro": "按题面规格自造 fixture（6 列 × 7 行 Word 全框线表，含独立单位行与 20 个显著性上标），给出完整文档骨架：tabular 列格式 lccccc 恰 6 列、列分隔符 30 个、\\toprule/\\midrule/\\bottomrule 各 1 条、竖线全删；图注含单位与误差棒说明，表注含字母含义+Tukey HSD+p<0.05+n=3；另附 11 行转换对照与图表注正反例表。未使用 LaTeX 编译器。",
+  "deliverable_actual": "6 列三线表 / 3 条线 / 30 个制表位 / 图注含单位 / 表注含显著性说明",
+  "notes": "题面要求把 Word 表转成 booktabs 三线表并给出图注与表注规范写法（含单位、显著性标记），输出可直接编译的代码；关键点是先做元素台账再改排版：全框线 15 条线只留 3 条、独立单位行并入表头量名、显著性上标逐格保留、字母含义与检验方法写进表注、图注必须自带单位。本机无 LaTeX 编译器，只能做结构与命令的静态自洽检查，不得声称编译通过。",
+  "decision_note": "题面没给表格，所以先造一个显式标注为 fixture 的 Word 表（6 列、两行表头含独立单位行、20 个显著性上标、全框线），把题面点名的三个难点（单位、显著性标记、三线）都写实；再用 5 项检查分别对应三线齐备、列格式 6 列、逐行制表位 30 个、表注显著性说明、图注含单位；3 组负向对照分别打掉三线、列数、图注单位，各自命中不同检查，证明检查不是空转。",
+  "target_claims": [
+    "6 列表格转成 booktabs 三线表：\\toprule、\\midrule、\\bottomrule 各 1 条且无竖线，列格式 lccccc 与 fixture 的 6 列一致",
+    "6 行表体每行 5 个列分隔符，共 30 个制表位，逐行都是 6 列",
+    "表注给出显著性标记的完整说明：同一列内不同小写字母差异显著（Tukey HSD，p < 0.05），相同字母不显著，n = 3",
+    "图注自带单位 L·m^-2·h^-1、误差棒含义与测定条件，可脱离正文独立读懂"
+  ],
+  "requirement_map": [
+    {
+      "requirement": "把 Word 表格转成 booktabs 三线表",
+      "handling": "删掉全框线的 12 条线，只留顶线/栏目线/底线各 1 条；竖线 0 条",
+      "evidence": "checks.json → booktabs_rules"
+    },
+    {
+      "requirement": "tabular 列数与 fixture 列数一致",
+      "handling": "列格式 lccccc 恰 6 列，且 6 行 × 5 个列分隔符 = 30 个制表位逐行核过",
+      "evidence": "checks.json → tabular_6cols / cells_30"
+    },
+    {
+      "requirement": "含单位",
+      "handling": "原表独立单位行并入表头量名，写成 量/(单位)；图注另写 单位：L·m^-2·h^-1",
+      "evidence": "checks.json → caption_units"
+    },
+    {
+      "requirement": "含显著性标记（及其说明）",
+      "handling": "20 个上标逐格保留为 \\textsuperscript{}，表注解释字母含义 + Tukey HSD + p < 0.05 + n = 3",
+      "evidence": "checks.json → sig_legend"
+    },
+    {
+      "requirement": "给出图注的规范写法",
+      "handling": "第 3.2 节 6 条规则 + 图注正反例对照（位置、编号、单位、条件、误差棒、不写结论）",
+      "evidence": "answer_md §3.2"
+    },
+    {
+      "requirement": "给出表注的规范写法",
+      "handling": "第 3.1 节 5 条规则 + 表注正反例对照（位置、字号、注：起头、必须交代的四类信息、单位不进表注）",
+      "evidence": "answer_md §3.1"
+    },
+    {
+      "requirement": "输出可直接编译的代码",
+      "handling": "第 2 节给出 ctexart 完整文档骨架（导言区 + table + figure + \\begin{document}），插图路径以占位符标注",
+      "evidence": "checks.json → booktabs_rules / tabular_6cols"
+    },
+    {
+      "requirement": "转换对照（每个原表元素落到哪）",
+      "handling": "第 4 节 11 行 C1–C11，逐条给出原表元素 → 三线表落点 → 依据",
+      "evidence": "answer_md §4"
+    },
+    {
+      "requirement": "不得声称编译通过（本机无编译器）",
+      "handling": "只声称结构与命令自洽，写入第 6 节限制与 limitations",
+      "evidence": "answer_md §6"
+    }
+  ],
+  "checks": [
+    {
+      "id": "booktabs_rules",
+      "type": "regex_all",
+      "patterns": [
+        {
+          "id": "rule_top",
+          "pattern": "(?m)^[ \\t]*\\\\toprule[ \\t]*$"
+        },
+        {
+          "id": "rule_mid",
+          "pattern": "(?m)^[ \\t]*\\\\midrule[ \\t]*$"
+        },
+        {
+          "id": "rule_bottom",
+          "pattern": "(?m)^[ \\t]*\\\\bottomrule[ \\t]*$"
+        }
+      ],
+      "description": "三线表三条线各至少 1 次且各自独占一行：顶线、栏目线、底线齐备；删掉任一条（例如把栏目线退回成逐行加线）即失败。"
+    },
+    {
+      "id": "tabular_6cols",
+      "type": "count_matches",
+      "pattern": "\\\\begin\\{tabular\\}\\{[lcrS]{6}\\}",
+      "expected": 1,
+      "description": "tabular 列格式恰为 6 列（l + 5 个数值列），与 fixture 的 6 列一致；写成 5 列或 7 列即失败。"
+    },
+    {
+      "id": "cells_30",
+      "type": "count_matches",
+      "pattern": "&",
+      "expected": 30,
+      "description": "表内列分隔符 30 个 = 6 行 × 5 个制表位；任何一行多/少一列都会让计数偏离 30，证明列数与 fixture 逐行一致而非只在列格式里对。"
+    },
+    {
+      "id": "sig_legend",
+      "type": "regex_all",
+      "patterns": [
+        {
+          "id": "sig_letters",
+          "pattern": "(?m)^[ \\t]*\\{\\\\footnotesize 注：(?=[^\\n]*数据为 mean \\$\\\\pm\\$ SD)(?=[^\\n]*不同小写字母表示差异显著)(?=[^\\n]*相同字母表示差异不显著)"
+        },
+        {
+          "id": "sig_test",
+          "pattern": "(?m)^[ \\t]*\\{\\\\footnotesize 注：(?=[^\\n]*Tukey HSD)(?=[^\\n]*\\$p < 0\\.05\\$)(?=[^\\n]*\\$n = 3\\$)"
+        }
+      ],
+      "description": "表注写出显著性标记说明：字母含义（不同小写字母显著 / 相同字母不显著）+ 检验方法 + p 值 + 样本量；删掉字母含义或删掉 p 值即失败。"
+    },
+    {
+      "id": "caption_units",
+      "type": "regex_all",
+      "patterns": [
+        {
+          "id": "cap_units",
+          "pattern": "(?m)^[ \\t]*\\\\caption\\{纯水通量(?=[^\\n]*单位：L·m\\$\\^\\{-2\\}\\$·h\\$\\^\\{-1\\}\\$)(?=[^\\n]*误差棒为 SD)"
+        },
+        {
+          "id": "cap_condition",
+          "pattern": "(?m)^[ \\t]*\\\\caption\\{纯水通量(?=[^\\n]*0\\.1~MPa)(?=[^\\n]*\\$n = 3\\$)"
+        }
+      ],
+      "description": "图注行自带单位（L·m^-2·h^-1）、误差棒说明、样本量与测定条件；把单位从图注里删掉即失败（图注必须能脱离正文独立读懂）。"
+    }
+  ],
+  "controls": [
+    {
+      "id": "NC1",
+      "op": "remove",
+      "text": "\\midrule\n",
+      "expect_fail": "booktabs_rules",
+      "description": "删掉栏目线 \\midrule，回到 Word 网格表式的“没有表头分隔线”状态（三线只剩两条）"
+    },
+    {
+      "id": "NC2",
+      "op": "replace",
+      "text": "{lccccc}",
+      "with": "{lcccc}",
+      "expect_fail": "tabular_6cols",
+      "description": "列格式少写一个 c，变成 5 列，与 fixture 的 6 列不符"
+    },
+    {
+      "id": "NC3",
+      "op": "replace",
+      "text": "单位：L·m$^{-2}$·h$^{-1}$；误差棒为 SD，$n = 3$",
+      "with": "误差棒为 SD，$n = 3$",
+      "expect_fail": "caption_units",
+      "description": "把单位从图注里删掉，图注不再自带单位"
+    }
+  ],
+  "envelope": [
+    {
+      "param": "columns",
+      "min": 6,
+      "max": 6,
+      "unit": "column",
+      "tested": true
+    },
+    {
+      "param": "data_rows",
+      "min": 5,
+      "max": 5,
+      "unit": "row",
+      "tested": true
+    },
+    {
+      "param": "booktabs_rules",
+      "min": 3,
+      "max": 3,
+      "unit": "rule",
+      "tested": true
+    },
+    {
+      "param": "significance_marks",
+      "min": 20,
+      "max": 20,
+      "unit": "cell",
+      "tested": true
+    }
+  ],
+  "failure_modes": [
+    {
+      "condition": "表格列数 > 6（例如把显著性字母拆成独立列）",
+      "symptom": "tabular_6cols 与 cells_30 的期望值都要改；拆列后 5 个制表位/行不再成立。",
+      "evidence_artifact": "checks_json"
+    },
+    {
+      "condition": "表中出现 & 以外的制表符（如 \\& 转义或正文里的 &）",
+      "symptom": "cells_30 只统计 & 字面量，正文里出现 & 会让计数偏离，需把正文的 & 写成中文“与”。",
+      "evidence_artifact": "checks_json"
+    },
+    {
+      "condition": "期刊要求数值按小数点对齐",
+      "symptom": "需改用 siunitx 的 S 列，列格式不再是 lccccc，tabular_6cols 的模式与 cells_30 的口径都要跟着改。",
+      "evidence_artifact": "checks_json"
+    },
+    {
+      "condition": "插图文件缺失",
+      "symptom": "\\includegraphics 的占位路径不存在时无法真正编译；静态检查只能证明结构与命令自洽。",
+      "evidence_artifact": "answer_md"
+    }
+  ],
+  "limitations": [
+    "本机没有 LaTeX 编译器，未实际编译；“可直接编译”只由三线命令齐备、列数与制表位数一致、题注/表注位置符合约定的静态检查间接保证，不构成编译通过的证据。",
+    "插图路径 fig3-2-pvp-flux.pdf 为占位符，仓库内无该文件；要真正编译需替换为实际图片（或临时换成 mwe 包的 example-image-a）。",
+    "fixture 是按题面规格自造的 Word 表，数值、膜编号、显著性字母均为演示占位值，不是真实实验数据，也不代表任何真实论文的表格。",
+    "未使用 siunitx，单位以文本+数学模式上标书写，因此不保证数值按小数点对齐；改用 S 列需同时调整列格式检查与制表位计数口径。",
+    "未涉及 longtable、threeparttable、subcaption 等扩展；跨页表、脚注式表注、多子图需另加宏包，本文只给规范写法不给宏包级实现。"
+  ],
+  "skill_description": "Convert a Word result table into a booktabs three-line table (toprule/midrule/bottomrule, no vertical rules), fold the standalone unit row into the column heads, keep significance superscripts, and write journal-grade figure and table notes that carry units, error-bar definitions and the significance legend. Trigger on: Word 表格转三线表, booktabs 三线表, 三线表排版, 图注规范, 表注规范, convert table to booktabs.",
+  "skill_md": "---\nname: latex-booktabs-tablefix\ndescription: \"Convert a Word grid table into a booktabs three-line table and write figure/table notes that carry units and significance legends.\"\n---\n\n# latex-booktabs-tablefix\n\n## 何时用\n\nWord 里带全框线的结果表要投中文期刊/学位论文：需要三线表、单位进表头、显著性上标有说明、图注自带单位。\n\n## 步骤\n\n1. 建元素台账：列、行、表头分层、单位行、显著性标记、表注、跨页、合并单元格，逐项抄下来。\n2. 定列格式：列数 = 台账列数；首列 l，数值列 c（要对齐小数点则改 S + siunitx）。\n3. 删线：只留 toprule / midrule / bottomrule 各一条，竖线与数据行之间的横线全部删除。\n4. 单位：把独立单位行并入量名，写成 量/(单位)；`±` 走数学模式，`%` 写成 `\\%`。\n5. 显著性：上标用 `\\textsuperscript{}`，含义、检验方法、p 值与 n 写进表注（`\\footnotesize`，以“注：”起头）。\n6. 图注：图下方居中、编号与图题间留空、自带单位与条件、误差棒含义与 n、不写结论。\n7. 静态自检：三条线齐备、列格式字母数 = 列数、每行列分隔符数 = 列数 − 1、表注显著性说明、图注含单位；关键检查各配一组负向对照。\n8. 没有编译器就明说：只声称“结构与命令自洽”，不声称“编译通过”。\n\n## 调用\n\n```bash\npython3 src/reproduce.py\n```\n"
+}
