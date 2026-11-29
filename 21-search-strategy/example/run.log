@@ -1,0 +1,20 @@
+challenge : buct-20261126-21 (参考文献｜检索式与证据链整理)
+deliverable: answer.md, 9738 chars
+
+parsed    : 3 databases, 3 query blocks, 5 included, 5 excluded
+
+[1/6] databases_ge2        PASS  observed: 3 个数据库（Web of Science Core Collection、Scopus、CNKI 中国知网）+ 3 条检索式，名单与检索式数一致
+[2/6] time_range           PASS  observed: 2015-01-01 至 2026-11-26；3/3 条检索式写全时间限定（PY= / PUBYEAR / 年 BETWEEN）
+[3/6] boolean_operators    PASS  observed: 6 类算符：AND 15 / OR 36 / NOT 1 / NEAR 1 / 短语 16 / 截词 5；清单表 6/6 与实算一致
+[4/6] five_included        PASS  observed: 5 篇入选（ABCDE）；入选理由 5/5 条达标（≥25 字）；证据要素 5/5 条
+[5/6] exclusion_reasons    PASS  observed: 5 条排除记录（X1、X2、X3、X4、X5）；排除理由 5/5 条达标（≥10 字且对应 X1–X5）
+[6/6] fixture_declared     PASS  observed: 5 处“示例，非真实文献”声明（需 ≥3），必备表述 3/3
+
+SUMMARY: 6 checks, 6 passed, 0 failed
+negative controls: 3/3 detected
+  NC1    -> detected (databases_ge2)
+  NC2    -> detected (boolean_operators)
+  NC3    -> detected (five_included)
+wrote execution/results/answer.md
+wrote execution/results/checks.json
+VERDICT: PASS
