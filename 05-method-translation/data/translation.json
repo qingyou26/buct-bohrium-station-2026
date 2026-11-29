@@ -1,0 +1,58 @@
+{
+  "produced_by": "agent:deepseek-v4.1-flash (DeepSeek Harness)",
+  "method": "受事主语句 + 介词结构承接英文被动语态；术语按 data/glossary.json 强制；数值单位逐项锁定",
+  "passive_map": [
+    {
+      "id": "P1",
+      "segment": "S1",
+      "en_surface": "Samples were lyophilized",
+      "en_voice": "passive, agent suppressed",
+      "zh_surface": "样品经冷冻干燥",
+      "zh_construction": "patient-subject + 经 (agentless passive)",
+      "agent_explicit": false,
+      "tense_note": "英文一般过去时 + 完成语义，中文用「经」标记处理过程，不额外加时态助词"
+    },
+    {
+      "id": "P2",
+      "segment": "S1",
+      "en_surface": "redissolved",
+      "en_voice": "passive (elliptical, shares subject with P1), agent suppressed",
+      "zh_surface": "复溶于 0.1 M PBS（pH 7.4）中",
+      "zh_construction": "patient-subject + 于……中 (agentless passive)",
+      "agent_explicit": false,
+      "tense_note": "英文省略主语与 be 动词，中文同样省略，靠「于……中」保持受事视角"
+    },
+    {
+      "id": "P3",
+      "segment": "S2",
+      "en_surface": "Spectra were acquired",
+      "en_voice": "passive, agent suppressed (instrument fronted)",
+      "zh_surface": "光谱在 Bruker Avance III 600 MHz 谱仪上于 298 K 采集",
+      "zh_construction": "patient-subject + 在……上 (locative/instrumental fronting, agentless passive)",
+      "agent_explicit": false,
+      "tense_note": "英文过去时被动，中文以受事主语 + 状语前置表达同一事件，不补出「由某人」"
+    }
+  ],
+  "passive_predicates_in_source": 3,
+  "coverage_map": [
+    {"en": "Samples", "zh": "样品", "segment": "S1"},
+    {"en": "lyophilized", "zh": "冷冻干燥", "segment": "S1"},
+    {"en": "48 h", "zh": "48 h", "segment": "S1"},
+    {"en": "redissolved", "zh": "复溶", "segment": "S1"},
+    {"en": "0.1 M PBS", "zh": "0.1 M PBS", "segment": "S1"},
+    {"en": "pH 7.4", "zh": "pH 7.4", "segment": "S1"},
+    {"en": "Spectra", "zh": "光谱", "segment": "S2"},
+    {"en": "acquired", "zh": "采集", "segment": "S2"},
+    {"en": "Bruker Avance III", "zh": "Bruker Avance III", "segment": "S2"},
+    {"en": "600 MHz", "zh": "600 MHz", "segment": "S2"},
+    {"en": "spectrometer", "zh": "谱仪", "segment": "S2"},
+    {"en": "298 K", "zh": "298 K", "segment": "S2"},
+    {"en": "64 scans", "zh": "64 次", "segment": "S2"},
+    {"en": "per sample", "zh": "每个样品", "segment": "S2"}
+  ],
+  "agent_markers_forbidden": ["由实验", "被人", "我们", "实验者", "研究者", "操作者", "本课题组"],
+  "additions_forbidden": ["室温", "超纯水", "氮气", "三次", "平行", "重复实验", "过夜", "离心"],
+  "numbers_expected": ["48", "0.1", "7.4", "600", "298", "64"],
+  "units_expected": ["h", "M", "MHz", "K", "pH"],
+  "scan_counter_zh": "次"
+}
