@@ -1,0 +1,104 @@
+{
+  "cid": "buct-20261126-18",
+  "title": "知识图谱｜从图谱生成可答问题集",
+  "track": "知识图谱",
+  "skill_name": "graph-question-generation",
+  "skill_slug": "graph-question-generation.md",
+  "summary_cn": "给定一张小图谱（8 节点、10 边），生成 6 个可被图谱回答的问题，为每个问题标注需要走的路径（节点 → 边 → 节点），并指出 2 个图谱无法回答的问题、说明缺的是哪条边或哪个节点。",
+  "deliverable_label": "可答问题集（含图谱路径）",
+  "deliverable_intro": "对自建构造材料（fixture：g-C3N4 光催化产氢体系，8 节点 N01–N08、10 边 E01–E10）生成 6 个可答问题：每题给出「节点 —边→ 节点」路径（边数 2、2、2、2、2、3，全部 ≥1，全部沿边方向正向遍历），答案一律取自节点属性或边的数值列，6 条路径合计覆盖全部 10 条边；另给 2 个不可答问题——X1 缺边（E11：Pt 负载量与产氢速率在 5 wt% 口径下的定量边）、X2 缺节点（N09：比表面积），并逐条说明为什么答不了；最后给出 6 行逐题可答性核验（路径边数 ≥1、端点都在图谱内、答案唯一、结论为可答）。fixture 已在正文首段显式声明为构造材料，非真实文献数据。",
+  "notes": "题面只给「8 节点、10 边」的规模要求、不给图谱本体，所以先显式声明并构造一张 8 节点 / 10 边的小图谱，再据图出题。关键是问题必须真能沿边查到答案：每题都要写出「节点 → 边 → 节点」的路径，终点节点与答案口径要能被核验；2 个不可答问题必须指到具体缺失的边或节点编号，而且这些编号在图谱里确实不存在，不能拿「路径太长」冒充不可答。",
+  "decision_note": "把「图谱复述」「问题条数」「每题路径边数≥1」「2 个不可答问题都指到缺失项」「逐题核验」拆成 6 项互不重叠的行计数检查：图谱 8 节点与 10 条边各自成行、Q1–Q6 六行、每行路径必须含至少一段「节点 —边→ 节点」、X1/X2 的缺失项必须写成图谱中不存在的 E11 或 N09、V1–V6 每行必须给出 ≥1 的路径边数且结论为「可答」。三组负向对照分别打掉 path_edges（删掉 Q5 路径里的 E06 段）、unanswerable（把缺失边 E11 改成图谱里已有的 E10）、verification（把 V3 的路径边数改成 0），证明三项检查都不是空转。",
+  "target_claims": [
+    "图谱被完整复述：8 个节点 N01–N08、10 条边 E01–E10 逐条在正文出现，无悬空边",
+    "6 个可答问题 Q1–Q6 各有一条「节点 → 边 → 节点」路径，路径边数为 2、2、2、2、2、3，全部 ≥1",
+    "6 条路径合计覆盖 10 条边中的全部 10 条，答案均取自节点属性或边数值列，无图外推断",
+    "2 个不可答问题各指到一个图谱中确实不存在的缺失项：X1 缺边 E11、X2 缺节点 N09",
+    "逐题可答性核验 6 行与 6 问一一对应，核验结论全部为「可答」，不可答的 2 问单列"
+  ],
+  "requirement_map": [
+    {"requirement": "给定一张小图谱（8 节点）", "handling": "§1.1 逐行列出 N01–N08 共 8 个节点，含类型与关键属性；§1.4 给出规模核验", "evidence": "checks.json → graph_nodes"},
+    {"requirement": "给定一张小图谱（10 边）", "handling": "§1.2 逐行列出 E01–E10 共 10 条边，含头、关系、尾与数值口径；§1.3 给出 7 类关系闭集", "evidence": "checks.json → graph_edges"},
+    {"requirement": "生成 6 个可被图谱回答的问题", "handling": "§2 给出 Q1–Q6 六个问题，每题附「图谱内答案」列，答案全部来自节点属性或边数值", "evidence": "checks.json → question_rows"},
+    {"requirement": "标注每个问题需要走的路径（节点 → 边 → 节点）", "handling": "§2 路径列用「节点 —边编号→ 节点」写出边序列（边数 2/2/2/2/2/3），§4 再逐题核验边数 ≥1", "evidence": "checks.json → path_edges"},
+    {"requirement": "指出 2 个图谱无法回答的问题", "handling": "§3 给出 X1（缺边 E11）与 X2（缺节点 N09），缺失项编号均不在图谱内，并逐条给出「为什么答不了」", "evidence": "checks.json → unanswerable"},
+    {"requirement": "逐题可答性核验", "handling": "§4 给出 V1–V6 六行核验：路径边数、端点是否在图谱内、是否有唯一答案、结论；结论全部为「可答」", "evidence": "checks.json → verification"}
+  ],
+  "checks": [
+    {
+      "id": "graph_nodes",
+      "type": "count_matches",
+      "pattern": "^\\| N0[1-8] \\|",
+      "flags": 8,
+      "expected": 8,
+      "description": "节点表恰有 8 行（N01–N08），每行以「| N编号 |」独立成行；题面要求的 8 节点被复述，删一行或多一行即失配。"
+    },
+    {
+      "id": "graph_edges",
+      "type": "count_matches",
+      "pattern": "^\\| E(?:0[1-9]|10) \\|",
+      "flags": 8,
+      "expected": 10,
+      "description": "边表恰有 10 行（E01–E10），每行以「| E编号 |」独立成行；边被少列或重复列都让计数偏离 10。"
+    },
+    {
+      "id": "question_rows",
+      "type": "count_matches",
+      "pattern": "^\\| Q[1-6] \\|",
+      "flags": 8,
+      "expected": 6,
+      "description": "问题表恰有 6 行（Q1–Q6）；少于 6 为题量不足，多于 6 为超量（题面要求 6 个）。"
+    },
+    {
+      "id": "path_edges",
+      "type": "count_matches",
+      "pattern": "^\\| Q[1-6] \\|(?:[^|]*\\|){2}\\s*N\\d{2}(?:\\s*—E\\d{2}→\\s*N\\d{2})+\\s*\\|",
+      "flags": 8,
+      "expected": 6,
+      "description": "6 个问题每题都必须有一条含至少一段「节点 —边→ 节点」的路径（路径边数 ≥1）；把某题路径改成单个节点（0 条边）时该行不再匹配，计数从 6 下降。"
+    },
+    {
+      "id": "unanswerable",
+      "type": "count_matches",
+      "pattern": "^\\| X[12] \\|(?:[^|]*\\|){1}\\s*缺失(?:边|节点)\\s*\\|\\s*(?:E1[12]|N09)\\s*\\|",
+      "flags": 8,
+      "expected": 2,
+      "description": "2 个不可答问题各要写清缺失类型（缺失边 / 缺失节点）与缺失项编号，且编号必须是图谱中确实不存在的 E11、E12 或 N09；把缺失项改成图谱里已有的编号（如 E10）即失配。"
+    },
+    {
+      "id": "verification",
+      "type": "count_matches",
+      "pattern": "^\\| V[1-6] \\|\\s*[1-9]\\d*\\s*\\|(?:[^|]*\\|){2}\\s*可答\\s*\\|",
+      "flags": 8,
+      "expected": 6,
+      "description": "逐题可答性核验表 6 行（V1–V6），每行的「路径边数」必须是 ≥1 的整数、结论必须是「可答」；把某行的路径边数改成 0 或结论改成「不可答」，计数即下降。"
+    }
+  ],
+  "controls": [
+    {"id": "NC1", "op": "replace", "text": "N01 —E06→ N07", "with": "N01 → N07", "expect_fail": "path_edges", "description": "删掉 Q5 路径里的边 E06，该题路径退化成 0 条边的单跳，路径边数不再 ≥1"},
+    {"id": "NC2", "op": "replace", "text": "E11", "with": "E10", "expect_fail": "unanswerable", "description": "把 X1 的缺失边编号 E11 改成图谱里已存在的 E10，缺失项不再是真正的图谱缺口"},
+    {"id": "NC3", "op": "replace", "text": "| V3 | 2 |", "with": "| V3 | 0 |", "expect_fail": "verification", "description": "把 V3 的路径边数从 2 改成 0，逐题核验出现「边数 0」的不合格行"}
+  ],
+  "envelope": [
+    {"param": "graph_nodes", "min": 8, "max": 8, "unit": "node", "tested": true},
+    {"param": "graph_edges", "min": 10, "max": 10, "unit": "edge", "tested": true},
+    {"param": "questions", "min": 6, "max": 6, "unit": "question", "tested": true},
+    {"param": "path_edge_count", "min": 1, "max": 5, "unit": "edge", "tested": true},
+    {"param": "unanswerable", "min": 2, "max": 2, "unit": "question", "tested": true},
+    {"param": "edge_coverage", "min": 10, "max": 10, "unit": "edge", "tested": true}
+  ],
+  "failure_modes": [
+    {"condition": "问题需要图谱外的常识或比较级（如「为什么最好」「是否优于商业样品」）", "symptom": "答案无法从节点属性或边数值读出，应改写问题或计入不可答，不得靠人工补知识作答", "evidence_artifact": "answer_md"},
+    {"condition": "同一问题在图谱内存在多条同头同尾同关系但数值不同的边", "symptom": "该问题只有「口径唯一」时才可答，否则应记为不可答或注明口径；本图谱不存在此情形，故 6 题均可答", "evidence_artifact": "checks_json"},
+    {"condition": "反向遍历（沿箭头逆向）", "symptom": "会破坏「路径 = 边序列」的可回查性；本作品统一只写正向路径，若需反向必须另行标注方向", "evidence_artifact": "answer_md"},
+    {"condition": "把「路径较长但连通」的问题当成不可答", "symptom": "不可答只能由缺边或缺节点造成，路径长度不是判据；X1 的起点与终点虽连通，但缺的是负载量口径的边", "evidence_artifact": "answer_md"}
+  ],
+  "limitations": [
+    "小图谱为本作品自行构造的 fixture（g-C3N4 光催化产氢体系），1.86 mmol·g⁻¹·h⁻¹、4.2%、4.6 倍、1.8 倍等数值均为设定值，问题集与可答性结论只对该图谱成立。",
+    "图谱关系为 7 类闭集（使用/条件/负载/性能/增强/提升/制约），无法表达「优于」「导致」「来源于」等语义；问题也相应只用闭集内的边来组织。",
+    "只构造正向路径，未标注反向或多跳聚合（如两跳求交、计数类）问题；这类问题需要额外的查询算子，未纳入本次 6 问。",
+    "不可答问题只覆盖「缺边」与「缺节点」两类缺口，未覆盖「节点存在但边方向相反」「口径不一致」等更细的不可答情形。",
+    "answer.json 与 answer.md 同源生成，条数一致性由 §0 与 §4 的计数表人工核对；机器检查以 answer.md 的行计数为准。"
+  ],
+  "skill_description": "Turn a small knowledge graph into a verified question set: write questions whose answers can be read off the graph, annotate the node → edge → node path for each one, prove every path has at least one edge, and list unanswerable questions with the exact missing edge or node. Trigger on: 图谱生成问题, knowledge graph question generation, 可答问题集, 标注图谱路径, 图谱无法回答的问题."
+}
