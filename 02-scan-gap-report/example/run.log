@@ -1,0 +1,23 @@
+pages parsed      : 3
+text pages        : [3]
+blocks recovered  : 8
+target / found    : 8 / 4
+missing           : 4 (title, abstract, sec1, sec2)
+coverage          : 50.0%
+skew (page cm)    : 1.398 deg
+noise lines       : 2
+degraded route    : degraded_no_ocr_honest_gap_report
+
+[1/5] coverage_counts  PASS  observed: 8 目标 / 4 找到 / 4 缺失 / 覆盖率 50.0%
+[2/5] missing_pages    PASS  observed: p01=2 p02=2 p03=0；缺失块页码 一致
+[3/5] found_verbatim   PASS  observed: 4/4 块逐字匹配
+[4/5] noise_filtered   PASS  observed: 2 条噪声剔除，0 条混入正文
+[5/5] degraded_route   PASS  observed: 路径 degraded_no_ocr_honest_gap_report；OCR 可用 0/7；缺失项残留猜测 0
+
+SUMMARY: 5 checks, 5 passed, 0 failed
+negative controls: 3/3 detected
+  NC1                      -> coverage_counts    detected
+  NC2                      -> missing_pages      detected
+  NC3                      -> degraded_route     detected
+wrote execution/results/{structure.json,checks.json,answer.md}
+VERDICT: PASS
