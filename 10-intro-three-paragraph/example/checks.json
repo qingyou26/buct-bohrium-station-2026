@@ -1,0 +1,91 @@
+{
+  "challenge_id": "buct-20261126-10",
+  "checks": [
+    {
+      "id": "three_paragraphs",
+      "description": "引言恰好 3 段：只数 INTRO 块内以「**第X段·角色**」开头的段落标记，三个角色各一次；多一段、少一段或角色写错都失败。",
+      "pass": true,
+      "observed": "3 matches (expected 3)",
+      "detail": {
+        "count": 3
+      }
+    },
+    {
+      "id": "five_citations",
+      "description": "引用清单恰好 5 条：只数编号表格行；删掉一条变 4、补第 6 条变 6，都会失败。",
+      "pass": true,
+      "observed": "5 matches (expected 5)",
+      "detail": {
+        "count": 5
+      }
+    },
+    {
+      "id": "citation_years",
+      "description": "每条引用都带四位年份：第 1–5 行逐行匹配「行号 + 作者 +（YYYY）」，任何一行年份缺失或写成「年份不详」即失败。",
+      "pass": true,
+      "observed": "5/5 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "gap_sentence",
+      "description": "缺口句存在且被标注：INTRO 块内出现「研究缺口在于」，且缺口句标注节明确指认它为第二段末句；只有说明文字而没有正文缺口句不算。",
+      "pass": true,
+      "observed": "2/2 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "no_result_numbers_in_intro",
+      "description": "引言正文不含结果数值：小数（如 3.2）、百分号、正负号、比值（如 1:1）、带单位数值（如 37 mg）一律 0 命中；四位引用年份如（1967）不在统计之列。",
+      "pass": true,
+      "observed": "0 matches (expected 0)",
+      "detail": {
+        "count": 0
+      }
+    }
+  ],
+  "summary": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0
+  },
+  "negative_controls": [
+    {
+      "id": "NC1",
+      "mutation": "删掉整个第二段（含缺口句）：段落数由 3 变 2，three_paragraphs 失败，gap_sentence 同时失败",
+      "expected_to_fail": "three_paragraphs",
+      "detected": true,
+      "checks_that_failed": [
+        "three_paragraphs",
+        "gap_sentence"
+      ]
+    },
+    {
+      "id": "NC2",
+      "mutation": "删掉引用清单第 5 条整行：引用数由 5 变 4，five_citations 失败，citation_years 同时失败",
+      "expected_to_fail": "five_citations",
+      "detected": true,
+      "checks_that_failed": [
+        "five_citations",
+        "citation_years"
+      ]
+    },
+    {
+      "id": "NC3",
+      "mutation": "把一组结果数值（pH 7.4、3.2、37%）塞回第三段开头，无结果数值检查应命中",
+      "expected_to_fail": "no_result_numbers_in_intro",
+      "detected": true,
+      "checks_that_failed": [
+        "no_result_numbers_in_intro"
+      ]
+    }
+  ],
+  "controls_summary": {
+    "total": 3,
+    "detected": 3
+  },
+  "verdict": "pass"
+}
