@@ -1,0 +1,179 @@
+{
+  "nanopub_id": "NP-BUCT-20261126-28",
+  "version": "1.0",
+  "data_provenance": {
+    "fixture": true,
+    "synthetic": true,
+    "label": "示例输入（fixture，合成实验数据）",
+    "generator": "generate_fixture.py",
+    "seed": 20261126,
+    "files": [
+      "nanopub_fixture.csv",
+      "nanopub_stability.csv",
+      "nanopub_stats.json",
+      "fig1_groups_synthetic.png",
+      "fig2_stability_synthetic.png"
+    ],
+    "disclaimer": "全部数值为合成 fixture，不是实测数据，不得用于材料选型、性能比较或引用。"
+  },
+  "claim": {
+    "id": "C1",
+    "text": "在 0.2 MPa、25 ℃、pH 7.4、1 g/L BSA 条件下，4 h 多巴胺（PDA）浸涂使 PES 纳滤膜的 BSA 截留率由 92.1% 升至 98.6%（Δ=+6.5 个百分点，n=3，p=0.003），同时纯水通量由 45.2 降至 38.7 L·m⁻²·h⁻¹·bar⁻¹（−14.4%，p=0.001）。",
+    "sentence_count": 1,
+    "falsifiable_if": "独立重复实验中 M3 与 M0 的 BSA 截留率差 <2 个百分点，或该比较 p>0.05，或 M3 通量不低于 M0。",
+    "scope": "单批次平板膜；0.2 MPa、25 ℃、1 g/L BSA/PBS（pH 7.4）；不外推到其他污染物、离子强度或更高压力。"
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "type": "statistical_comparison",
+      "value": "BSA 截留率 92.1±1.1%（M0）→ 98.6±1.3%（M3），Δ=+6.5 个百分点",
+      "statistics": {
+        "test": "Welch 双尾 t 检验",
+        "t": 6.61,
+        "df": 3.89,
+        "p": 0.003,
+        "n": 3,
+        "delta_pp": 6.5,
+        "mean_sd_M0": "92.1±1.1",
+        "mean_sd_M3": "98.6±1.3"
+      },
+      "source": {
+        "table": "表 1",
+        "table_rows": "第 2 行（M0）、第 5 行（M3）",
+        "column": "bsa_rejection_pct",
+        "file": "nanopub_fixture.csv",
+        "csv_rows": "第 2-4 行、第 11-13 行",
+        "figure": "图 1a（fig1_groups_synthetic.png）"
+      }
+    },
+    {
+      "id": "E2",
+      "type": "statistical_comparison",
+      "value": "纯水通量 45.2±1.0（M0）→ 38.7±0.9 L·m⁻²·h⁻¹·bar⁻¹（M3），Δ=−6.5（−14.4%）",
+      "statistics": {
+        "test": "Welch 双尾 t 检验",
+        "t": -8.37,
+        "df": 3.96,
+        "p": 0.001,
+        "n": 3,
+        "delta": -6.5,
+        "delta_pct": -14.4,
+        "mean_sd_M0": "45.2±1.0",
+        "mean_sd_M3": "38.7±0.9"
+      },
+      "source": {
+        "table": "表 1",
+        "table_rows": "第 2 行（M0）、第 5 行（M3）",
+        "column": "water_flux_LMH_bar",
+        "file": "nanopub_fixture.csv",
+        "csv_rows": "第 2-4 行、第 11-13 行",
+        "figure": "图 1b（fig1_groups_synthetic.png）"
+      }
+    },
+    {
+      "id": "E3",
+      "type": "spectroscopic_characterization",
+      "value": "XPS N 原子分数 0.4±0.1（M0）→ 3.2±0.2 at%（M3），为 M0 的 8.0 倍；接触角 71.3±1.2°→49.8±1.1° 佐证 PDA 沉积",
+      "statistics": {
+        "test": "单因素 ANOVA",
+        "F": 135.0,
+        "df1": 3,
+        "df2": 8,
+        "p": "<0.001",
+        "n": 3,
+        "fold_change": 8.0,
+        "mean_sd_M0": "0.4±0.1",
+        "mean_sd_M3": "3.2±0.2"
+      },
+      "source": {
+        "table": "表 1",
+        "table_rows": "第 2 行（M0）、第 5 行（M3），第 4-6 列",
+        "column": "xps_n_atomic_pct",
+        "file": "nanopub_fixture.csv",
+        "csv_rows": "第 2-4 行、第 11-13 行",
+        "figure": "图 1c（fig1_groups_synthetic.png）"
+      }
+    },
+    {
+      "id": "E4",
+      "type": "stability",
+      "value": "M3 在 24 h 错流运行中截留率 98.6→98.2%（Δ=−0.4 个百分点，p=0.15），通量 38.7→37.5 L·m⁻²·h⁻¹·bar⁻¹（−3.1%，p=0.002）",
+      "statistics": {
+        "test": "配对 t 检验（同一膜片 1 h vs 24 h）",
+        "n": 3,
+        "rejection": {
+          "t": -2.31,
+          "df": 2,
+          "p": 0.15,
+          "delta_pp": -0.4,
+          "mean_1h": 98.6,
+          "mean_24h": 98.2
+        },
+        "flux": {
+          "t": -20.78,
+          "df": 2,
+          "p": 0.002,
+          "delta_pct": -3.1,
+          "mean_1h": 38.7,
+          "mean_24h": 37.5
+        }
+      },
+      "source": {
+        "table": "表 3",
+        "table_rows": "第 2 行（1 h）、第 6 行（24 h）",
+        "file": "nanopub_stability.csv",
+        "csv_rows": "第 2-4 行、第 14-16 行",
+        "figure": "图 2（fig2_stability_synthetic.png）"
+      }
+    }
+  ],
+  "method": {
+    "membrane": "18 wt% PES + 2 wt% PVP（K30）溶于 NMP，60 ℃ 搅拌 12 h，真空脱泡 4 h；200 μm 刮刀在 25 ℃ 去离子水浴相转化，浸泡 24 h（换水 3 次）。",
+    "pda_coating": "多巴胺盐酸盐 2 g/L 溶于 10 mM Tris-HCl（pH 8.5），25 ℃ 敞口氧化浸涂 0/1/2/4 h（M0–M3），去离子水冲洗 3 次，4 ℃ 保存并于 48 h 内测试。",
+    "filtration": "错流池，有效膜面积 12.6 cm²，0.2 MPa、25 ℃、1 g/L BSA（66 kDa，PBS pH 7.4）；纯水预压 30 min；通量由定时称量渗透液质量计算（ρ=0.997 g/cm³）；截留率按 1−Cp/Cf 由 280 nm 吸光度计算；进料液每 2 h 更换。",
+    "characterization": "水接触角 OCA 20（每膜 5 点）；XPS Al Kα，N 1s 399.8 eV（每膜 3 点），N 原子分数由全谱归一化。",
+    "statistics": "以膜片为独立重复（n=3）；mean±SD；两组比较 Welch 双尾 t 检验，四组剂量趋势单因素 ANOVA，稳定性配对 t 检验；p<0.05 为显著；p 保留 3 位小数，t、df 保留 2 位小数。",
+    "key_parameters": {
+      "PES_wt_pct": 18,
+      "PVP_wt_pct": 2,
+      "cast_thickness_um": 200,
+      "coagulation_bath_C": 25,
+      "PDA_g_per_L": 2,
+      "Tris_mM": 10,
+      "Tris_pH": 8.5,
+      "coating_time_h": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "operating_pressure_MPa": 0.2,
+      "temperature_C": 25,
+      "BSA_g_per_L": 1,
+      "BSA_kDa": 66,
+      "PBS_pH": 7.4,
+      "membrane_area_cm2": 12.6,
+      "precompaction_min": 30,
+      "n_replicates": 3,
+      "significance_level": 0.05
+    },
+    "reproduce": "python generate_fixture.py 由 nanopub_fixture.csv、nanopub_stability.csv 重算表 2 全部统计量并重绘 图 1、图 2；数据表与统计量仅用标准库，绘图用 Pillow（缺 Pillow 时跳过绘图，CSV 与统计量照常写出），无网络。"
+  },
+  "confidence": {
+    "level": "medium",
+    "rationale": "两个端点均达强统计标准（E1 p=0.003≤0.01、效应量 6.5 个百分点；E2 p=0.001、通量代价 14.4%），并有 E3 独立谱学旁证；但仅 n=3、单批次、单一实验室，E4 稳定性仅 24 h 且配对检验功效不足（p=0.15 只说明未检出显著变化），故整体定为 medium 而非 high。",
+    "criteria": {
+      "raise_to_high": "至少 2 个独立批次重复、n≥5、跨实验室复现，且 7 天以上稳定性与抗污染循环数据齐全。",
+      "downgrade_to_low": "E1 的 p>0.05，或截留率增益 <2 个百分点，或通量损失 >30%，或 XPS 未检出 N 信号（PDA 未沉积）。"
+    },
+    "overall_rule": "整体强度取四条证据强度的最小值。"
+  },
+  "limitations": [
+    "数据为合成 fixture：全部数值由 generate_fixture.py 人工设定并可重建，仅用于演示声明式打包格式，任何真实结论须以实测数据替换后重新评级。",
+    "样本量小：n=3 张膜片、单批次、单一实验室，未做独立重复与跨实验室验证；E4 配对检验功效不足，未检出显著变化不等于证明稳定。",
+    "体系单一：只测 1 g/L BSA（66 kDa）在 0.2 MPa、25 ℃、pH 7.4 下的表现，未覆盖其他污染物、离子强度、pH 或更高压力，主张不可外推。",
+    "稳定性时长短：仅 24 h，未评估长期运行、化学清洗与抗污染循环。",
+    "机制证据有限：XPS N 原子分数与接触角只证明 PDA 沉积趋势，未给出涂层厚度、交联度或选择性层的定量结构模型。"
+  ]
+}
