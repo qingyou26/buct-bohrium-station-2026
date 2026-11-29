@@ -1,0 +1,109 @@
+{
+  "cid": "buct-20261126-19",
+  "title": "参考文献｜格式统一与查重",
+  "track": "参考文献",
+  "skill_name": "reference-normalization",
+  "skill_slug": "reference-normalization.md",
+  "summary_cn": "把 12 条格式混乱的参考文献统一为 GB/T 7714 数字顺序制，按 DOI 或题名完全一致合并重复条目，并逐条标出缺卷期、页码、DOI 的字段。",
+  "deliverable_label": "规范化参考文献表与查重报告",
+  "deliverable_intro": "交付一份自包含的参考文献整理报告：12 条合成 fixture（明确标注为非真实文献）去重合并为 9 条 GB/T 7714 数字顺序制著录，给出 2 组重复的合并依据（DOI 或题名完全一致）与 4 条缺失字段标注，并附 answer.json 结构化结果。",
+  "notes": "题面没有给原始列表，因此必须构造并显式标注 12 条合成 fixture；格式统一的关键是著录项顺序（作者. 题名[文献类型]. 刊名, 年, 卷(期): 页码. DOI.）不能乱。判重只能依据 DOI 或题名完全一致，不能凭“看起来像”合并；缺失字段只标注、不虚构补全。",
+  "decision_note": "先固定 fixture 的 12 条（含 3→1 与 2→1 两组重复、4 条字段缺失），再按首次出现顺序编号 N1–N9；合并记录继承组内最完整条目的字段，因此 R9 缺 DOI 但 N1 不标缺失。所有检查用可被负向对照击败的结构计数与证据串，避免自证。",
+  "target_claims": [
+    "12 条合成输入去重后得到 9 条规范化著录（3→1、2→1 两组）",
+    "2 组重复分别以 DOI 完全相同、题名完全相同为判据合并",
+    "4 条存在字段缺失，合计 7 处（DOI 3、卷 1、期 1、页码 1），逐条标注且不虚构",
+    "9 条全部为 GB/T 7714 数字顺序制，含文献类型标识与年份，著录项顺序正确"
+  ],
+  "requirement_map": [
+    {"requirement": "输入为 12 条格式混乱的参考文献", "handling": "构造 R1–R12 共 12 条合成 fixture，逐条保留原始混乱写法并声明非真实文献", "evidence": "checks.json → fixture_12"},
+    {"requirement": "统一为 GB/T 7714 数字顺序制", "handling": "按“作者. 题名[文献类型]. 刊名, 年, 卷(期): 页码. DOI.”重排，按首次出现顺序编号 N1–N9", "evidence": "checks.json → type_and_year"},
+    {"requirement": "合并重复条目", "handling": "R1/R5/R9 以 DOI 与题名完全一致合并为 N1；R3/R11 以 DOI 与题名完全一致合并为 N3；12−3=9", "evidence": "checks.json → normalized_9；synthetic_and_dedup"},
+    {"requirement": "标出缺卷期/页码/DOI 的条目", "handling": "N2 缺 DOI；N4 缺卷、期、DOI；N5 缺页码、DOI；N9 缺 DOI，共 4 条 7 处，只标注不补写", "evidence": "checks.json → missing_marks"},
+    {"requirement": "answer.json 提供结构化结果", "handling": "包含 fixture、normalized、duplicates、missing、summary 五个顶层键", "evidence": "checks.json → answer_json_keys"},
+    {"requirement": "明确标注 fixture 为合成数据，不得冒充真实文献", "handling": "报告首段与 fixture 章节双重声明 DOI 为 10.5555 示例前缀、作者题名刊名均为虚构", "evidence": "checks.json → synthetic_and_dedup"}
+  ],
+  "checks": [
+    {
+      "id": "fixture_12",
+      "type": "count_matches",
+      "pattern": "(?m)^R\\d{1,2}[.．、]\\s",
+      "expected": 12,
+      "description": "fixture 原始条目恰好 12 条，编号 R1–R12 各一行。"
+    },
+    {
+      "id": "normalized_9",
+      "type": "count_matches",
+      "pattern": "(?m)^N\\d{1,2}[.．]\\s",
+      "expected": 9,
+      "description": "12 条输入按两组重复（3→1、2→1）去重后规范化条目为 9 条。"
+    },
+    {
+      "id": "type_and_year",
+      "type": "count_matches",
+      "pattern": "(?m)^N\\d{1,2}[.．]\\s.+\\[(?:J|M|C)\\]\\.\\s.+[，,]\\s*(?:19|20)\\d{2}(?=[，,:：])",
+      "expected": 9,
+      "description": "9 条规范化条目每条都含文献类型标识（[J]/[M]/[C]）且著录年份紧跟刊名或出版者后的逗号，顺序为“题名[类型]. 来源, 年...”。"
+    },
+    {
+      "id": "synthetic_and_dedup",
+      "type": "contains_all",
+      "strings": ["示例输入（fixture，合成数据，非真实文献）", "重复组数：2", "DOI 完全相同", "题名完全相同"],
+      "description": "报告显式声明合成 fixture，并给出 2 组重复的判重依据（DOI/题名完全一致）。"
+    },
+    {
+      "id": "missing_marks",
+      "type": "count_matches",
+      "pattern": "缺\\s?(?:卷|期|页码|DOI)",
+      "expected": 7,
+      "description": "缺失字段标注共 7 处：N2 缺 DOI、N4 缺卷/缺期/缺 DOI、N5 缺页码/缺 DOI、N9 缺 DOI；不把“无”写成“有”。"
+    },
+    {
+      "id": "answer_json_keys",
+      "type": "json_keys",
+      "keys": ["fixture", "normalized", "duplicates", "missing", "summary"],
+      "description": "answer.json 提供 fixture、normalized、duplicates、missing、summary 五个结构化字段。"
+    }
+  ],
+  "controls": [
+    {
+      "id": "NC1",
+      "op": "remove",
+      "text": ", 2021",
+      "expect_fail": "type_and_year",
+      "description": "删掉 N1/N8 著录中的年份，破坏 GB/T 7714 的“来源, 年, 卷(期)”顺序"
+    },
+    {
+      "id": "NC2",
+      "op": "append",
+      "text": "\nN10. 张伟, 李娜, 王强. 聚醚砜超滤膜的相分离调控及其抗污染性能. 膜科学与技术, 2021, 41(3): 45-53.\n",
+      "expect_fail": "normalized_9",
+      "description": "把一组重复（R1/R5/R9）之外再抄成第三条 N10，规范化条数变成 10"
+    },
+    {
+      "id": "NC3",
+      "op": "replace",
+      "text": "缺页码",
+      "with": "页码齐全",
+      "expect_fail": "missing_marks",
+      "description": "把 N5 缺页码的条目误标成页码齐全，缺失字段从 7 处降到 6 处"
+    }
+  ],
+  "envelope": [
+    {"param": "raw_entries", "min": 12, "max": 12, "unit": "item", "tested": true},
+    {"param": "duplicate_groups", "min": 2, "max": 2, "unit": "group", "tested": true},
+    {"param": "normalized_entries", "min": 9, "max": 9, "unit": "item", "tested": true},
+    {"param": "missing_field_marks", "min": 7, "max": 7, "unit": "mark", "tested": true}
+  ],
+  "failure_modes": [
+    {"condition": "某条文献缺作者或题名", "symptom": "无法用 DOI/题名判重，只能保留原条目并标注，不得仅凭相似题名合并。", "evidence_artifact": "answer_md"},
+    {"condition": "同一文献存在中英文两个版本", "symptom": "题名不同但可能是同一作品，不能自动判重，需 DOI 或原文核实；本 fixture 未构造该情形。", "evidence_artifact": "answer_md"},
+    {"condition": "合并组内各条缺失字段不同", "symptom": "合并记录应继承组内最完整条目的字段，不能用缺失版本覆盖完整版本。", "evidence_artifact": "answer_json"}
+  ],
+  "limitations": [
+    "fixture 为合成数据，DOI 统一使用 10.5555 示例前缀，作者、题名、卷期页码均为虚构，刊名仅作格式占位，不代表任何真实文献。",
+    "判重仅采用 DOI 完全相同或题名完全相同两种硬判据；题名近似、翻译差异、拼写变体不在自动判重范围内。",
+    "缺失字段只按 fixture 原文判断，未联网补全，也未用外部数据库核对。"
+  ],
+  "skill_description": "Normalize a messy reference list to GB/T 7714 numeric style: fix field order and punctuation, deduplicate only on identical DOI or identical title, and flag entries missing volume/issue/pages/DOI without inventing data. Trigger on: 参考文献格式统一, GB/T 7714, 查重合并, reference dedup, 缺失卷期页码."
+}
