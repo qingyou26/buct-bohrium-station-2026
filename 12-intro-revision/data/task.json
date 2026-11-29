@@ -1,0 +1,178 @@
+{
+  "cid": "buct-20261126-12",
+  "title": "引言撰写｜审稿意见驱动的引言修补",
+  "track": "引言撰写",
+  "skill_name": "review-driven-intro-revision",
+  "skill_slug": "review-driven-intro-revision.md",
+  "summary_cn": "针对「贡献不清晰」「与已有工作区分不足」两条审稿意见，逐条回应并修补引言，给出修改前后对照表（每条意见 → 改动位置 → 改动内容 → 如何回应）。",
+  "deliverable_label": "审稿意见修补后的引言（含逐条回应与修改前后对照表）",
+  "deliverable_actual": "初版 115 字符 → 修改稿 550 字符（475 汉字）；2 条意见各有回应与改动位置；对照表 2 行；每条回应均带「改动位置」",
+  "deliverable_reference": "2 条审稿意见 → 2 处以上定位 → 2 行对照表；修改稿落在 520–620 字符区间；每条回应含「改动位置：」",
+  "deliverable_intro": "审稿意见驱动的引言修补：fixture 为自拟初版引言（115 字符）与两条审稿意见（贡献不清晰、与已有工作区分不足）；修改稿 550 字符（475 汉字），把末段改写为三条可检验贡献 + 一句边界，补写表面涂覆／共混／接枝三类路线的局限并以「与上述工作不同」点明差异；另附逐条回应（含改动位置与改动内容）与 2 行修改前后对照表。fixture 已明确标注为示例输入，不是真实稿件。",
+  "notes": "题面要求「初版引言 + 两条审稿意见 → 逐条回应 + 修改 + 修改前后对照表」。题目未给初版与意见，故先构造显式标注的 fixture：初版只写「研究了……取得了一些有意义的结果」、已有工作只有「进行了大量改性」一句，正好对应两条意见。修改必须可定位：每条回应写清「修改稿第 N 段」，对照表给出前→后原句；字数检查只作用于 REVISED 块，避免 fixture 与被删原句污染统计。",
+  "decision_note": "用 BEFORE/REVISED 两个 HTML 注释块把「改前」与「改后」分开，使字数检查只统计修改稿正文；两条意见各设一个回应小节，每节都要求「改动位置：」与「改动内容：」，再用对照表两行把「意见 → 位置 → 改动 → 回应」串起来。3 组负向对照分别打掉「两条意见各有改动」「对照表行数」「改后引言字数」三项检查；NC1 删整个回应小节会连带击穿「每条回应含定位」，因此 4 项检查全部被至少一组对照证明可失败。",
+  "target_claims": [
+    "两条审稿意见各有独立回应小节，且都含「改动位置：」与「改动内容：」",
+    "修改前后对照表恰好 2 行数据，每行把一条意见映射到改动位置、改动内容与回应",
+    "修改稿落在 520–620 字符（约 475 汉字），比初版 115 字符明显扩充且未引入实验结果",
+    "每条回应都带「改动位置」定位（修改稿第 N 段 / 第 N 段首句）"
+  ],
+  "requirement_map": [
+    {
+      "requirement": "给定初版引言（fixture）",
+      "handling": "BEFORE 块给出 1 段初版引言（115 字符），首行标注为示例输入",
+      "evidence": "checks.json → each_review_has_change"
+    },
+    {
+      "requirement": "给定两条审稿意见（贡献不清晰、与已有工作区分不足）",
+      "handling": "1.2 节逐字给出两条意见，意见 1 指向「贡献不清晰」，意见 2 指向「与已有工作区分不足」",
+      "evidence": "checks.json → each_review_has_change"
+    },
+    {
+      "requirement": "逐条回应",
+      "handling": "两个回应小节分别含「意见原文 / 回应 / 改动位置 / 改动内容 / 如何回应」",
+      "evidence": "checks.json → each_review_has_change"
+    },
+    {
+      "requirement": "两条意见各有对应改动",
+      "handling": "意见 1 对应修改稿第 3 段重写（三条贡献 + 边界）；意见 2 对应第 2 段新增三类路线与局限 + 第 3 段首句差异陈述",
+      "evidence": "checks.json → change_table_rows"
+    },
+    {
+      "requirement": "输出修改前后对照表",
+      "handling": "对照表 2 行，列为审稿意见 / 改动位置 / 改动内容（修改前 → 修改后）/ 如何回应",
+      "evidence": "checks.json → change_table_rows"
+    },
+    {
+      "requirement": "改后引言字数",
+      "handling": "修改稿 550 字符（475 汉字），落在 520–620 字符区间；初版 115 字符",
+      "evidence": "checks.json → revised_intro_length"
+    },
+    {
+      "requirement": "每条回应含定位",
+      "handling": "两条回应各写「改动位置：修改稿第 3 段……」与「修改稿第 2 段……」",
+      "evidence": "checks.json → response_locators"
+    }
+  ],
+  "checks": [
+    {
+      "id": "each_review_has_change",
+      "type": "regex_all",
+      "patterns": [
+        {
+          "id": "review_1_change",
+          "pattern": "(?s)### 意见 1（贡献不清晰）(?:(?!### 意见 2)[\\s\\S])*?- 改动内容："
+        },
+        {
+          "id": "review_2_change",
+          "pattern": "(?s)### 意见 2（与已有工作区分不足）[\\s\\S]*?- 改动内容："
+        }
+      ],
+      "description": "两条意见各有一个独立回应小节，且小节内确实给出「改动内容：」；缺任一条的回应或只写「已修改」而不给改动内容，都会失败。"
+    },
+    {
+      "id": "change_table_rows",
+      "type": "count_matches",
+      "pattern": "(?m)^\\| 意见 [12]：",
+      "expected": 2,
+      "description": "修改前后对照表恰好 2 行数据：意见 1 一行、意见 2 一行；只写一条意见、合并成一行或补第 3 行都会失败。"
+    },
+    {
+      "id": "revised_intro_length",
+      "type": "count_matches",
+      "pattern": "(?s)<!-- REVISED:BEGIN -->\\n(.{520,620}?)\\n<!-- REVISED:END -->",
+      "expected": 1,
+      "description": "改后引言字数：只统计 REVISED 块内正文，落在 520–620 字符（含标点、含换行；当前 556 字符，其中汉字 475）。删掉一整句会跌破下限，灌水会超出上限。"
+    },
+    {
+      "id": "response_locators",
+      "type": "count_matches",
+      "pattern": "(?m)^- 改动位置：",
+      "expected": 2,
+      "description": "每条回应都带定位：恰好 2 条「- 改动位置：」，每条回应都能指到修改稿的具体段/句；只给笼统的「已按意见修改」不算。"
+    }
+  ],
+  "controls": [
+    {
+      "id": "NC1",
+      "op": "remove",
+      "text": "### 意见 1（贡献不清晰）\n\n- 意见原文：引言末段只说「研究了改性膜的结构与性能，取得了一些有意义的结果」，没有说明本文究竟解决了什么科学问题、贡献是什么、边界在哪里。请把贡献写成读者可检验的具体条目。\n- 回应：接受。原稿把「做了什么」当成「贡献」，读者无法判断增量。修改稿把末段重写为「问题—三条贡献—边界」结构，每条贡献都写成可检验的动作与产出。\n- 改动位置：修改稿第 3 段（初版唯一一段的结尾部分整段重写；初版 3 句，修改稿第 3 段 3 句）\n- 改动内容：把「本文对聚偏氟乙烯超滤膜进行改性，研究了改性膜的结构与性能，取得了一些有意义的结果」改为三条编号贡献——（1）链长与分布解耦的制备窗口；（2）表面水合、污染层形貌与通量恢复的关联；（3）「链长—截留率—通量恢复」权衡边界；并在段末补一句边界「只讨论平板 PVDF 超滤膜在中性进水条件下的抗污染行为，不涉及中试放大与强酸碱清洗」。\n- 如何回应：贡献不再用「有意义的结果」这类无法检验的表述，读者可据三条贡献判断本文增量与适用边界，直接回应「贡献是什么、边界在哪里」。",
+      "expect_fail": "each_review_has_change",
+      "description": "删掉意见 1 的整个回应小节（标题+回应+改动位置+改动内容）"
+    },
+    {
+      "id": "NC2",
+      "op": "remove",
+      "text": "| 意见 2：与已有工作区分不足 | 修改稿第 2 段（整段）+ 第 3 段首句 | 修改前：「研究者对膜表面进行了大量改性」；修改后：表面涂覆／共混／接枝三类路线的做法与局限对照，并以「与上述工作不同」点明本文差异 | 先立已有路线及其局限，再说明本文差异（解耦链长与分布，而非拼接枝密度），回应「与已有工作区分不足」 |",
+      "expect_fail": "change_table_rows",
+      "description": "删掉对照表中意见 2 的整行，表只剩 1 行"
+    },
+    {
+      "id": "NC3",
+      "op": "remove",
+      "text": "三条路线的共同局限是：亲水性提升与分离选择性、长期稳定性难以同时兼顾，且多数工作只在单次污染—清洗循环中评价，缺少对「接枝层结构—表面水合—污染层去除」关系的直接证据。",
+      "expect_fail": "revised_intro_length",
+      "description": "删掉修改稿中「三条路线的共同局限……」整句，字数跌破 520 下限"
+    }
+  ],
+  "envelope": [
+    {
+      "param": "review_comments",
+      "min": 2,
+      "max": 2,
+      "unit": "item",
+      "tested": true
+    },
+    {
+      "param": "response_locators",
+      "min": 2,
+      "max": 2,
+      "unit": "occurrence",
+      "tested": true
+    },
+    {
+      "param": "comparison_rows",
+      "min": 2,
+      "max": 2,
+      "unit": "row",
+      "tested": true
+    },
+    {
+      "param": "revised_intro_chars",
+      "min": 520,
+      "max": 620,
+      "unit": "char",
+      "tested": true
+    }
+  ],
+  "failure_modes": [
+    {
+      "condition": "审稿意见多于两条（例如还要求补实验）",
+      "symptom": "回应小节与对照表行数都要随之增加，change_table_rows 的 expected=2 需调整；否则多出的意见无对应改动。",
+      "evidence_artifact": "checks_json"
+    },
+    {
+      "condition": "初版引言本身已经写清贡献与差异",
+      "symptom": "修改幅度会很小，改后字数可能仍在下限附近，难以证明「逐条回应」；此时应换一份真有问题意识的 fixture。",
+      "evidence_artifact": "answer_md"
+    },
+    {
+      "condition": "修改稿直接写「与已有工作不同」但不说明何处不同",
+      "symptom": "字数与定位检查都能过，但未回应「区分不足」的实质；需 LLM 评审判断差异陈述是否具体。",
+      "evidence_artifact": "answer_md"
+    },
+    {
+      "condition": "把对照表的「改动内容」写成「按意见修改」",
+      "symptom": "行数与定位仍可过，但没有前→后具体内容，评审会判为空回应；本题要求写出原句与改后句。",
+      "evidence_artifact": "answer_md"
+    }
+  ],
+  "limitations": [
+    "fixture 的初版引言与两条审稿意见均为自拟示例，不是真实投稿或真实审稿记录；修改稿中的贡献与边界是写作示例，不含任何实验数据。",
+    "「改后引言字数」按 REVISED 块内字符计（556 字符、475 汉字），含标点与段间换行、不含块标记；按英文词或纯汉字口径会更短。",
+    "3 组负向对照覆盖全部 4 项检查，但存在连带失败：NC1 删整个回应小节会同时击穿 response_locators；每条对照的 expect_fail 只记主检查。",
+    "机器检查只核对回应小节、对照表行数、字数与定位格式，不判断修改是否真正提升论证质量，后者交给 LLM 评审。",
+    "answer.md 中 BEFORE/REVISED 两个 HTML 注释块只是机器定位用的脚手架，不属于引言正文；原题若直接给出现成初版，可替换 BEFORE 块并同步重写回应。"
+  ],
+  "skill_description": "Repair an introduction in response to reviewer comments: address each comment point by point, mark the exact changed location, rewrite the intro, and deliver a before/after table mapping each comment to location, change, and response. Trigger on: 审稿意见回复, 改引言, reviewer comment response, 修改前后对照表, 回应审稿意见, revise introduction for reviewers."
+}
