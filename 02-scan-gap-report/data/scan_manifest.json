@@ -1,0 +1,65 @@
+{
+  "profile": "constructed hybrid scan: p1-p2 raster only, p3 born-digital text layer",
+  "note": "Page map of the digitisation job. Input to the pipeline; it carries block identity only, never body text.",
+  "pages": 3,
+  "page_map": [
+    {
+      "page": 1,
+      "role": "front_matter",
+      "expected_items": [
+        {
+          "id": "title",
+          "kind": "title",
+          "label": "标题"
+        },
+        {
+          "id": "abstract",
+          "kind": "abstract",
+          "label": "摘要"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "role": "body_part_1",
+      "expected_items": [
+        {
+          "id": "sec1",
+          "kind": "section_body",
+          "label": "第 1 章正文"
+        },
+        {
+          "id": "sec2",
+          "kind": "section_body",
+          "label": "第 2 章正文"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "role": "body_part_2",
+      "expected_items": [
+        {
+          "id": "sec3",
+          "kind": "section_body",
+          "label": "第 3 章正文"
+        },
+        {
+          "id": "sec4",
+          "kind": "section_body",
+          "label": "第 4 章正文"
+        },
+        {
+          "id": "sec5",
+          "kind": "section_body",
+          "label": "第 5 章正文"
+        },
+        {
+          "id": "refs",
+          "kind": "references",
+          "label": "参考文献"
+        }
+      ]
+    }
+  ]
+}
