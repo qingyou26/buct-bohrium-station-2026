@@ -1,0 +1,70 @@
+{
+  "fixture": "constructed_hybrid_scan",
+  "fixture_note": "Not a real paper: p1-p2 are a raster placeholder with no text layer, p3 is a born-digital page.",
+  "pages": 3,
+  "skew_deg": 1.4,
+  "image_only_pages": [
+    1,
+    2
+  ],
+  "text_pages": [
+    3
+  ],
+  "target_items": 8,
+  "found": [
+    {
+      "id": "sec3",
+      "page": 3,
+      "opening": "The selective layer controls both the flux and the rejection of the membrane."
+    },
+    {
+      "id": "sec4",
+      "page": 3,
+      "opening": "Concentration polarisation raises the solute concentration at the membrane surface above the bulk value."
+    },
+    {
+      "id": "sec5",
+      "page": 3,
+      "opening": "Polydopamine deposition for 6 h gives the best compromise between permeability and selectivity for the membranes studied here."
+    },
+    {
+      "id": "refs",
+      "page": 3,
+      "opening": "1. Chen Y., Wang L., Zhang H. Polydopamine-coated polyethersulfone membranes. J. Membr. Sci. Eng. 44 (2026) 137-149."
+    }
+  ],
+  "missing": [
+    {
+      "id": "title",
+      "page": 1,
+      "reason": "page image-only: no text layer to extract"
+    },
+    {
+      "id": "abstract",
+      "page": 1,
+      "reason": "page image-only: no text layer to extract"
+    },
+    {
+      "id": "sec1",
+      "page": 2,
+      "reason": "page image-only: no text layer to extract"
+    },
+    {
+      "id": "sec2",
+      "page": 2,
+      "reason": "page image-only: no text layer to extract"
+    }
+  ],
+  "noise": [
+    {
+      "page": 3,
+      "kind": "running_head",
+      "text": "Journal of Membrane Science and Engineering  Vol. 44, No. 3 (2026) 137-149"
+    },
+    {
+      "page": 3,
+      "kind": "folio",
+      "text": "- 137 -"
+    }
+  ]
+}
