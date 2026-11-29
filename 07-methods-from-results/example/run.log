@@ -1,0 +1,17 @@
+challenge : buct-20261126-07 (方法撰写｜从结果反推方法段)
+deliverable: answer.md, 1851 chars (930 CJK), 122 words
+
+[1/5] methods_block_length         PASS  observed: 1 matches (expected 1)
+[2/5] methods_three_parts_ethics   PASS  observed: 5/5 patterns matched
+[3/5] methods_three_groups         PASS  observed: 3/3 patterns matched
+[4/5] methods_statistics           PASS  observed: 5/5 patterns matched
+[5/5] methods_no_result_numbers    PASS  observed: 0 matches (expected 0)
+
+SUMMARY: 5 checks, 5 passed, 0 failed
+negative controls: 3/3 detected
+  NC1                -> detected
+  NC2                -> detected
+  NC3                -> detected
+wrote execution/results/answer.md
+wrote execution/results/checks.json
+VERDICT: PASS
