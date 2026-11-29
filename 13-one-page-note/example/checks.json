@@ -1,0 +1,98 @@
+{
+  "challenge_id": "buct-20261126-13",
+  "checks": [
+    {
+      "id": "section_headings",
+      "description": "材料按 §1–§6 六个带编号的段落组织（问题 / 方法 / 三条结果 / 局限），六个小标题齐全，段号集合与 (§N) 引用一致。",
+      "pass": true,
+      "observed": "6/6 required items present",
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "id": "note_eight_items",
+      "description": "笔记必含 8 个条目：问题 1 条、方法 1 条、结果 3 条、局限 2 条、延伸方向 1 条，缺任何一条即 FAIL。",
+      "pass": true,
+      "observed": "8/8 required items present",
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "id": "citation_marks",
+      "description": "8 条结论各以正确段号 (§N) 结尾：问题→§1、方法→§2、结果 1–3→§3–§5、局限 1–2 与延伸方向→§6；N 只允许 1..6，段号错位或缺失即 FAIL。",
+      "pass": true,
+      "observed": "8/8 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "results_quantified",
+      "description": "三条主要结果各带 fixture 原始数值（1850 GPU、34.2、7.0%），只写「显著提高」这类定性结论即 FAIL。",
+      "pass": true,
+      "observed": "3/3 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "limitation_count",
+      "description": "局限恰好 2 条：只数「- 局限 N：」这样的条目行，多写第 3 条或漏写 1 条都与题面「两条局限」不符。",
+      "pass": true,
+      "observed": "2 matches (expected 2)",
+      "detail": {
+        "count": 2
+      }
+    },
+    {
+      "id": "doc_length",
+      "description": "全文（fixture + 一页纸笔记 + 映射表）汉字数落在 1250–1700，保证是单页可读完的篇幅；截断或灌水都会越界。",
+      "pass": true,
+      "observed": "1430 cjk (allowed 1250..1700)",
+      "detail": {
+        "count": 1430
+      }
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "negative_controls": [
+    {
+      "id": "NC1",
+      "mutation": "删掉结果 2 的段号标注 (§4)：结论失去来源段落",
+      "expected_to_fail": "citation_marks",
+      "detected": true,
+      "checks_that_failed": [
+        "citation_marks"
+      ]
+    },
+    {
+      "id": "NC2",
+      "mutation": "把结果 1 的原始数值 1850 GPU 改成定性说法「数千」",
+      "expected_to_fail": "results_quantified",
+      "detected": true,
+      "checks_that_failed": [
+        "results_quantified"
+      ]
+    },
+    {
+      "id": "NC3",
+      "mutation": "追加第三条局限，与题面「两条局限」不符",
+      "expected_to_fail": "limitation_count",
+      "detected": true,
+      "checks_that_failed": [
+        "limitation_count"
+      ]
+    }
+  ],
+  "controls_summary": {
+    "total": 3,
+    "detected": 3
+  },
+  "verdict": "pass"
+}
