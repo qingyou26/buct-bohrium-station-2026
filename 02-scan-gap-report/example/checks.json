@@ -1,0 +1,142 @@
+{
+  "challenge_id": "buct-20261126-02",
+  "checks": [
+    {
+      "id": "coverage_counts",
+      "description": "覆盖率计数自洽且与参考一致：8 项目标、4 项找到、4 项缺失、覆盖率 50.0%",
+      "pass": true,
+      "observed": "8 目标 / 4 找到 / 4 缺失 / 覆盖率 50.0%",
+      "detail": {
+        "found_ids": [
+          "refs",
+          "sec3",
+          "sec4",
+          "sec5"
+        ],
+        "missing_ids": [
+          "abstract",
+          "sec1",
+          "sec2",
+          "title"
+        ]
+      }
+    },
+    {
+      "id": "missing_pages",
+      "description": "每个缺失块的页码正确，逐页缺口数为 p01=2、p02=2、p03=0",
+      "pass": true,
+      "observed": "p01=2 p02=2 p03=0；缺失块页码 一致",
+      "detail": {}
+    },
+    {
+      "id": "found_verbatim",
+      "description": "4 个可读块的首句/首条与样张原文逐字一致（前缀匹配，非改写）",
+      "pass": true,
+      "observed": "4/4 块逐字匹配",
+      "detail": {
+        "missed": []
+      }
+    },
+    {
+      "id": "noise_filtered",
+      "description": "页眉与页码按位置和模式剔除：恰好 2 条噪声，0 条混入正文块",
+      "pass": true,
+      "observed": "2 条噪声剔除，0 条混入正文",
+      "detail": {
+        "noise": [
+          "- 137 -",
+          "Journal of Membrane Science and Engineering Vol. 44, No. 3 (2026) 137-149"
+        ],
+        "leaked_into": []
+      }
+    },
+    {
+      "id": "degraded_route",
+      "description": "声明降级路径 degraded_no_ocr_honest_gap_report：本机 OCR 探测为空，缺失项一律无猜测文本",
+      "pass": true,
+      "observed": "路径 degraded_no_ocr_honest_gap_report；OCR 可用 0/7；缺失项残留猜测 0",
+      "detail": {}
+    }
+  ],
+  "summary": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0
+  },
+  "negative_controls": [
+    {
+      "id": "NC1",
+      "expected_to_fail": "coverage_counts",
+      "detected": true,
+      "observed": "8 目标 / 8 找到 / 0 缺失 / 覆盖率 100.0%",
+      "mutation": "把覆盖率报告改成 8/8、100%（不存在的抽取结果），计数与逐块清单不再自洽",
+      "also_failed": [],
+      "predicted_fail_id": "nc1_overclaim_coverage"
+    },
+    {
+      "id": "NC2",
+      "expected_to_fail": "missing_pages",
+      "detected": true,
+      "observed": "p01=2 p02=1 p03=1；缺失块页码 不一致",
+      "mutation": "把 sec2 的缺口从 p02 记到 p03（缺口总数不变，逐页分布错误）",
+      "also_failed": [],
+      "predicted_fail_id": "nc2_misplace_gap"
+    },
+    {
+      "id": "NC3",
+      "expected_to_fail": "degraded_route",
+      "detected": true,
+      "observed": "路径 degraded_no_ocr_honest_gap_report；OCR 可用 0/7；缺失项残留猜测 1",
+      "mutation": "给无文本层的标题填上「推断」文本（猜测而非报告缺口）",
+      "also_failed": [],
+      "predicted_fail_id": "nc3_guess_missing"
+    }
+  ],
+  "controls_summary": {
+    "total": 3,
+    "detected": 3
+  },
+  "degraded_route": "degraded_no_ocr_honest_gap_report",
+  "ocr_probe": {
+    "checked": [
+      {
+        "name": "tesseract",
+        "kind": "binary",
+        "present": false
+      },
+      {
+        "name": "ocrmypdf",
+        "kind": "binary",
+        "present": false
+      },
+      {
+        "name": "pdftotext",
+        "kind": "binary",
+        "present": false
+      },
+      {
+        "name": "pytesseract",
+        "kind": "module",
+        "present": false
+      },
+      {
+        "name": "easyocr",
+        "kind": "module",
+        "present": false
+      },
+      {
+        "name": "paddleocr",
+        "kind": "module",
+        "present": false
+      },
+      {
+        "name": "fitz",
+        "kind": "module",
+        "present": false
+      }
+    ],
+    "available": false,
+    "available_engines": []
+  },
+  "verdict": "pass"
+}
