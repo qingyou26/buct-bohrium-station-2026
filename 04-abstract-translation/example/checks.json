@@ -1,0 +1,71 @@
+{
+  "challenge_id": "buct-20261126-04",
+  "checks": [
+    {
+      "id": "numbers_verbatim",
+      "description": "6 个数值锚点以中文标点在译文中原位出现；改写、取整或漏写任一数值即失败，原文段落无法代偿。",
+      "pass": true,
+      "observed": "6/6 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "units_verbatim",
+      "description": "6 组数值—单位对原样保留：mg/day 不改写为中文单位，% 与 p< 符号不变，不换算、不四舍五入。",
+      "pass": true,
+      "observed": "6/6 required items present",
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "id": "term_consistency",
+      "description": "13 条禁用写法不得出现：11 条覆盖 8 个术语的同义改写，2 条拦截原文没有的增补性结论。",
+      "pass": true,
+      "observed": "13/13 forbidden items absent",
+      "detail": {
+        "hits": []
+      }
+    }
+  ],
+  "summary": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0
+  },
+  "negative_controls": [
+    {
+      "id": "NC1",
+      "mutation": "把剂量单位 day 改写为中文「天」，单位不再原样",
+      "expected_to_fail": "units_verbatim",
+      "detected": true,
+      "checks_that_failed": [
+        "units_verbatim"
+      ]
+    },
+    {
+      "id": "NC2",
+      "mutation": "把 240 改写为汉字数字，数值不再原字形",
+      "expected_to_fail": "numbers_verbatim",
+      "detected": true,
+      "checks_that_failed": [
+        "numbers_verbatim"
+      ]
+    },
+    {
+      "id": "NC3",
+      "mutation": "把研究对象术语替换为同义写法，术语表被绕过",
+      "expected_to_fail": "term_consistency",
+      "detected": true,
+      "checks_that_failed": [
+        "term_consistency"
+      ]
+    }
+  ],
+  "controls_summary": {
+    "total": 3,
+    "detected": 3
+  },
+  "verdict": "pass"
+}
