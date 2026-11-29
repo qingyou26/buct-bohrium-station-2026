@@ -1,0 +1,89 @@
+{
+  "challenge_id": "buct-20261126-08",
+  "checks": [
+    {
+      "id": "repro_block_length",
+      "description": "补全后的方法段（不含块标记）长度落在 400–1000 字符：低于 400 说明把剂量、周期或检测项目删残，高于 1000 说明把清单内容混进了方法段。",
+      "pass": true,
+      "observed": "1 matches (expected 1)",
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "id": "five_elements",
+      "description": "五类可复现性要素在补全段中都要有落脚点：试剂来源（供应商）、仪器型号（型号）、软件版本（版本）、随机化、盲法、数据可用性，六项锚点缺一即失败。",
+      "pass": true,
+      "observed": "6/6 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "todo_markers",
+      "description": "缺失信息必须留下显式 TODO（…）标记，恰好 6 处：试剂供应商与货号、仪器型号、软件版本、随机化、盲法、数据可用性。少一处说明被静默删掉或改写，多一处说明把可补信息也推给了 TODO。",
+      "pass": true,
+      "observed": "6 matches (expected 6)",
+      "detail": {
+        "count": 6
+      }
+    },
+    {
+      "id": "no_fabricated_values",
+      "description": "fixture 未给出任何厂家名、型号编号与软件版本号，因此这些典型编造值一律不得出现：出现任一项即说明 TODO 被填成了虚构值。",
+      "pass": true,
+      "observed": "13/13 forbidden items absent",
+      "detail": {
+        "hits": []
+      }
+    },
+    {
+      "id": "checklist_table",
+      "description": "可复现性清单必须是「要素/状态/依据」三列表，且同时出现「已补」与「待补」两种状态；只给方法段不给清单，或清单缺一列都会失败。",
+      "pass": true,
+      "observed": "3/3 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    }
+  ],
+  "summary": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0
+  },
+  "negative_controls": [
+    {
+      "id": "NC1",
+      "mutation": "追加一句把 TODO 填成编造值的说明（Agilent 1260 / SPSS 26.0 / Sigma-Aldrich），编造值检查应命中",
+      "expected_to_fail": "no_fabricated_values",
+      "detected": true,
+      "checks_that_failed": [
+        "no_fabricated_values"
+      ]
+    },
+    {
+      "id": "NC2",
+      "mutation": "删掉五类要素中的「数据可用性」锚点，五类要素检查应失败",
+      "expected_to_fail": "five_elements",
+      "detected": true,
+      "checks_that_failed": [
+        "five_elements"
+      ]
+    },
+    {
+      "id": "NC3",
+      "mutation": "把软件版本处的 TODO 改写成「见补充材料」，TODO 数量从 6 变 5，TODO 标记检查应失败",
+      "expected_to_fail": "todo_markers",
+      "detected": true,
+      "checks_that_failed": [
+        "todo_markers"
+      ]
+    }
+  ],
+  "controls_summary": {
+    "total": 3,
+    "detected": 3
+  },
+  "verdict": "pass"
+}
