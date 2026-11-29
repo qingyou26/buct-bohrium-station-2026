@@ -1,0 +1,213 @@
+{
+  "cid": "buct-20261126-10",
+  "title": "引言撰写｜三段式引言与研究缺口",
+  "track": "引言撰写",
+  "skill_name": "three-paragraph-introduction",
+  "skill_slug": "three-paragraph-introduction.md",
+  "summary_cn": "围绕「金属离子与人工甜味剂的配位作用」写 3 段引言（领域背景 / 已有工作与缺口 / 本文贡献），引用 5 篇可确认的经典工作，只写作者+年份+要点，并在段内明确标出研究缺口，不编造文献。",
+  "deliverable_label": "三段式引言（含 5 条引用清单与缺口句标注）",
+  "deliverable_actual": "3 段 / 5 条引用 / 5 个年份 / 缺口句 1 处 / 段内 0 个结果数值",
+  "deliverable_reference": "3 段引言 + 5 条「作者—年份—要点—代表性」引用 + 缺口句标注；只写作者与年份，无标题、无页码、无结果数值",
+  "deliverable_intro": "三段式引言：第一段说明人工甜味剂作为多齿配体的配位化学背景，第二段评述大环金属识别、稳定常数汇编与甜味剂环境示踪三条脉络并落到研究缺口，第三段给出本文的三条可检验贡献；正文 1095 字符（汉字 881），5 篇引用只以「作者+年份」出现在段内，另附 5 行引用清单（作者/年份/要点/为什么代表）、缺口句标注与「未虚构标题与页码」的真实性声明。",
+  "notes": "题面要求 3 段（背景 / 已有工作与缺口 / 本文贡献）、5 篇代表性工作、只写作者+年份+要点、不得编造文献。题目不给文献清单，所以只能选能确认「作者—年份—贡献」对应关系的公认工作（冠醚、主客体化学、穴醚、稳定常数汇编、人工甜味剂环境标记物），确认不了的一律不写；没有给主题，故自选「金属离子与人工甜味剂的配位作用」。",
+  "decision_note": "先用 HTML 注释把三段正文包成 INTRO 块，使「段数、缺口句、是否含结果数值」三项检查只作用于正文，不会被引用清单里的年份与说明性数字污染。5 篇引用全部限定为公开可核验的经典工作，只写作者+年份+要点，不写标题与页码，从格式上排除虚构标题/page 的可能。3 组负向对照分别打掉「3 段」「5 条引用」「无结果数值」三项检查；其中 NC1 删整段会连带击穿缺口句检查、NC2 删一行会连带击穿年份检查，因此 5 项检查全部被至少一组对照证明可失败。",
+  "target_claims": [
+    "引言恰好 3 段，段落角色分别为领域背景、已有工作与缺口、本文贡献",
+    "引用恰好 5 条，每条都有作者与四位年份，且只写作者+年份+要点，不含标题与页码",
+    "第二段末句是明确的研究缺口句（以「研究缺口在于」起头）",
+    "正文段内不含任何结果数值（小数、百分号、正负号、比值或带单位数值均为 0 命中）"
+  ],
+  "requirement_map": [
+    {
+      "requirement": "写成 3 段引言",
+      "handling": "INTRO 块内恰好 3 个段落标记：第一段·领域背景、第二段·已有工作与缺口、第三段·本文贡献",
+      "evidence": "checks.json → three_paragraphs"
+    },
+    {
+      "requirement": "领域背景 / 已有工作与缺口 / 本文贡献三段式",
+      "handling": "三段分别承担背景（甜味剂是多齿配体）、评述与缺口（三条脉络未交汇）、贡献（三条可检验工作）",
+      "evidence": "checks.json → three_paragraphs"
+    },
+    {
+      "requirement": "引用 5 篇代表性工作",
+      "handling": "引用清单恰好 5 行：Pedersen 1967、Cram 1974、Lehn 1978、Martell & Smith 1974、Buerge et al. 2009",
+      "evidence": "checks.json → five_citations"
+    },
+    {
+      "requirement": "只写作者+年份+要点",
+      "handling": "段内只出现「作者（年份）」；清单列为作者（年份）/要点/为什么代表，不写标题、期刊、页码",
+      "evidence": "checks.json → citation_years"
+    },
+    {
+      "requirement": "不得编造文献",
+      "handling": "只选公开可核验的经典工作，answer.md 第四节写明「引用的 5 篇均为公认代表性工作，作者+年份为公开信息，未虚构标题与页码」；机器只核对格式，真实性交 LLM 评审",
+      "evidence": "checks.json → citation_years"
+    },
+    {
+      "requirement": "有明确的研究缺口句",
+      "handling": "第二段末句「研究缺口在于：现有工作尚未回答……」；另在缺口句标注节给出缺口层级与不是空缺口的理由",
+      "evidence": "checks.json → gap_sentence"
+    },
+    {
+      "requirement": "引言不堆结果数字",
+      "handling": "INTRO 段内只有 5 个四位年份，共 20 个数字位；小数、百分号、正负号、比值、带单位数值均为 0 命中",
+      "evidence": "checks.json → no_result_numbers_in_intro"
+    }
+  ],
+  "checks": [
+    {
+      "id": "three_paragraphs",
+      "type": "count_matches",
+      "pattern": "(?m)^\\*\\*第[一二三]段·(?:领域背景|已有工作与缺口|本文贡献)\\*\\*",
+      "expected": 3,
+      "description": "引言恰好 3 段：只数 INTRO 块内以「**第X段·角色**」开头的段落标记，三个角色各一次；多一段、少一段或角色写错都失败。"
+    },
+    {
+      "id": "five_citations",
+      "type": "count_matches",
+      "pattern": "(?m)^\\| \\d+ \\| ",
+      "expected": 5,
+      "description": "引用清单恰好 5 条：只数编号表格行；删掉一条变 4、补第 6 条变 6，都会失败。"
+    },
+    {
+      "id": "citation_years",
+      "type": "regex_all",
+      "patterns": [
+        {
+          "id": "cite_1",
+          "pattern": "(?m)^\\| 1 \\| [^\\n]*?（(?:19|20)\\d{2}）"
+        },
+        {
+          "id": "cite_2",
+          "pattern": "(?m)^\\| 2 \\| [^\\n]*?（(?:19|20)\\d{2}）"
+        },
+        {
+          "id": "cite_3",
+          "pattern": "(?m)^\\| 3 \\| [^\\n]*?（(?:19|20)\\d{2}）"
+        },
+        {
+          "id": "cite_4",
+          "pattern": "(?m)^\\| 4 \\| [^\\n]*?（(?:19|20)\\d{2}）"
+        },
+        {
+          "id": "cite_5",
+          "pattern": "(?m)^\\| 5 \\| [^\\n]*?（(?:19|20)\\d{2}）"
+        }
+      ],
+      "description": "每条引用都带四位年份：第 1–5 行逐行匹配「行号 + 作者 +（YYYY）」，任何一行年份缺失或写成「年份不详」即失败。"
+    },
+    {
+      "id": "gap_sentence",
+      "type": "regex_all",
+      "patterns": [
+        {
+          "id": "gap_in_intro",
+          "pattern": "(?s)<!-- INTRO:BEGIN -->(?:(?!-- INTRO:END -->)[\\s\\S])*?研究缺口在于"
+        },
+        {
+          "id": "gap_annotated",
+          "pattern": "(?m)^- 缺口句（第二段末句）：「研究缺口在于"
+        }
+      ],
+      "description": "缺口句存在且被标注：INTRO 块内出现「研究缺口在于」，且缺口句标注节明确指认它为第二段末句；只有说明文字而没有正文缺口句不算。"
+    },
+    {
+      "id": "no_result_numbers_in_intro",
+      "type": "count_matches",
+      "pattern": "(?s)<!-- INTRO:BEGIN -->(?:(?!-- INTRO:END -->)[\\s\\S])*?(?:\\d+\\.\\d+|%|±|‰|\\d+\\s*:\\s*\\d+|\\d+\\s*(?:℃|MPa|mg|mmol|μmol|nm|kDa))",
+      "expected": 0,
+      "description": "引言正文不含结果数值：小数（如 3.2）、百分号、正负号、比值（如 1:1）、带单位数值（如 37 mg）一律 0 命中；四位引用年份如（1967）不在统计之列。"
+    }
+  ],
+  "controls": [
+    {
+      "id": "NC1",
+      "op": "remove",
+      "text": "**第二段·已有工作与缺口** 配位化学早已为大环与穴状受体的金属识别提供了成熟范式：Pedersen（1967）发现冠醚对碱金属与碱土金属离子具有尺寸选择性络合，Cram（1974）把预组织受体对客体的选择性包合发展为主客体化学，Lehn（1978）则以三维穴醚实现了对金属离子的高选择性束缚。与此同时，Martell & Smith（1974）系统临界汇编了金属—配体稳定常数，为配位热力学提供可比较的基准；Buerge et al.（2009）把安赛蜜作为生活污水的理想标记物，证实人工甜味剂已在水环境中普遍存在。然而这两条脉络并未真正交汇：环境与分析研究多把甜味剂视为不参与配位的「惰性示踪剂」，配位化学研究又极少以甜味剂为配体；甜味剂—金属体系的稳定常数、配位计量比、pH 依赖的形态分布，以及共存离子与食品基质下的竞争行为，均缺乏系统数据。研究缺口在于：现有工作尚未回答「人工甜味剂在真实食品与环境条件下以何种配位形态存在，这种形态又如何反过来改变其甜味感知与环境迁移」。",
+      "expect_fail": "three_paragraphs",
+      "description": "删掉整个第二段（含缺口句）：段落数由 3 变 2，three_paragraphs 失败，gap_sentence 同时失败"
+    },
+    {
+      "id": "NC2",
+      "op": "remove",
+      "text": "| 5 | Buerge et al.（2009） | 证实安赛蜜等人工甜味剂在水环境中普遍检出，可作生活污水标记物 | 人工甜味剂环境化学的高被引代表作，支撑「甜味剂被当作惰性示踪剂」的判断 |",
+      "expect_fail": "five_citations",
+      "description": "删掉引用清单第 5 条整行：引用数由 5 变 4，five_citations 失败，citation_years 同时失败"
+    },
+    {
+      "id": "NC3",
+      "op": "replace",
+      "text": "本文以糖精、安赛蜜",
+      "with": "该体系在 pH 7.4 下的结合常数为 3.2，去除率提高了 37%；本文以糖精、安赛蜜",
+      "expect_fail": "no_result_numbers_in_intro",
+      "description": "把一组结果数值（pH 7.4、3.2、37%）塞回第三段开头，无结果数值检查应命中"
+    }
+  ],
+  "envelope": [
+    {
+      "param": "paragraph_count",
+      "min": 3,
+      "max": 3,
+      "unit": "paragraph",
+      "tested": true
+    },
+    {
+      "param": "cited_works",
+      "min": 5,
+      "max": 5,
+      "unit": "item",
+      "tested": true
+    },
+    {
+      "param": "citations_with_year",
+      "min": 5,
+      "max": 5,
+      "unit": "item",
+      "tested": true
+    },
+    {
+      "param": "result_numbers_in_intro",
+      "min": 0,
+      "max": 0,
+      "unit": "occurrence",
+      "tested": true
+    },
+    {
+      "param": "intro_length_chars",
+      "min": 900,
+      "max": 1300,
+      "unit": "char",
+      "tested": true
+    }
+  ],
+  "failure_modes": [
+    {
+      "condition": "目标期刊要求参考表给出标题、期刊、卷页与 DOI",
+      "symptom": "本题只写作者+年份的格式不满足投稿要求；补全必须逐条核对原文，核对不了只能标 TODO，不能凭印象补标题页码。",
+      "evidence_artifact": "answer_md"
+    },
+    {
+      "condition": "主题换成膜分离或别的体系",
+      "symptom": "5 条引用必须整体替换为对应领域的公认工作，缺口句与第三段贡献也要重写，不能沿用本清单。",
+      "evidence_artifact": "answer_md"
+    },
+    {
+      "condition": "把第 5 条（Buerge 等，环境示踪）说成配位化学代表",
+      "symptom": "评审会认为引用与论点错位；它只用于支撑「甜味剂被当惰性示踪剂」这一缺口判断。",
+      "evidence_artifact": "checks_json"
+    },
+    {
+      "condition": "缺口句只写「研究较少」",
+      "symptom": "gap_sentence 仍可通过字面检查，但论证上是空缺口；本题要求缺口由已有工作的预设推出，需人工/LLM 评审把关。",
+      "evidence_artifact": "answer_md"
+    }
+  ],
+  "limitations": [
+    "引用只到「作者+年份」粒度，未给标题与页码，无法仅凭清单直接检索；核验依赖作者—年份与公开学科史，这也是本题「不得编造」约束下的取舍。",
+    "第 5 篇（Buerge 等 2009）属于环境化学而非配位化学，入选是为了支撑「甜味剂被当作惰性示踪剂」的缺口判断，不代表配位化学脉络。",
+    "3 组负向对照覆盖全部 5 项检查，但存在连带失败：NC1 同时击穿 gap_sentence，NC2 同时击穿 citation_years；每条对照的 expect_fail 只记主检查。",
+    "机器检查核对段数、条目数、年份格式、缺口词与数值形态，不判断论证是否成立、引用是否贴切，后者交给 LLM 评审。",
+    "answer.md 中的 HTML 注释（INTRO 块标记）只是机器定位用的脚手架，不属于引言正文。"
+  ],
+  "skill_description": "Write a three-paragraph introduction (domain background / prior work and gap / this work's contribution) that cites five representative works as author+year only, states an explicit research gap, and keeps every result number out of the introduction. Trigger on: 三段式引言, 写引言三段, introduction with research gap, 引言引用五篇, 作者年份引用, three-paragraph introduction."
+}
