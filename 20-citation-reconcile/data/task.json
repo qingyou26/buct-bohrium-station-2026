@@ -1,0 +1,109 @@
+{
+  "cid": "buct-20261126-20",
+  "title": "参考文献｜正文引用与列表对账",
+  "track": "参考文献",
+  "skill_name": "citation-reconciliation",
+  "skill_slug": "citation-reconciliation.md",
+  "summary_cn": "给定一篇正文的 20 处引用标记（编号 [1]–[22] 混用）与文末 22 条文献列表，用脚本把正文标记与列表条目双向对齐，找出未被引用、被多次引用、编号错位三类问题，输出可逐格复核的对账表与修正建议。",
+  "deliverable_label": "正文引用与文献列表对账表",
+  "deliverable_intro": "交付一份自包含的对账报告：标注为 fixture 的正文（6 段、20 处引用标记、编号 [1]–[22] 混用）与 22 条文献列表（明确声明为构造数据、非真实文献），由 src/reproduce.py 解析重算后给出三类问题（未被引用 4 条、被多次引用 2 条、编号错位 3 条，合计 9 条）、9 行对账表、22 行编号引用次数统计表（合计 20 次）以及逐条修正建议。",
+  "notes": "题面没有给原始稿件，因此必须自建并显式标注 fixture；三类问题要按“编号归属”互斥计数（未被引用=正文 0 次、被多次引用=≥2 次、编号错位=括注作者/年份与该号条目不符）。本题的 6 项检查不是字符串匹配，而是由 src/reproduce.py 解析正文标记、列表条目、对账表、次数表后重算比对：任何一个数字对不上就失败，因此表格不能手填。编号错位必须指出“应改成哪个编号”，否则只算发现问题、没算解决问题。",
+  "decision_note": "先固定 fixture 的三类缺陷结构（4 条未引用 15/17/20/22、2 条各引 2 次 3/8、3 处括注与该号条目不符 5/12/19，其中第 19 处与正确条目同年不同作者，专门用来证明“只比年份会漏检”），再让检查脚本从正文重算三类集合与逐号次数，最后与报告中的两张表逐格核对。检查因此可被真实击败：改一格次数、删一行对账表、删掉构造数据声明，都会让不同检查失败。",
+  "target_claims": [
+    "正文 20 处引用标记、列表 22 条，被引 18 条（单次 16 + 两次 2 = 20 次），三类问题按编号归属互斥计数共 9 条",
+    "未被引用 4 条（[15]/[17]/[20]/[22]）、被多次引用 2 条（[3]/[8] 各 2 次）、编号错位 3 条（[5]→[11]、[12]→[18]、[19]→[9]）",
+    "对账表 9 行与问题总数一致，22 行次数表逐号与正文重算结果一致、合计 20 次",
+    "正文与文献列表均为显式声明的构造数据（fixture），DOI 使用 10.5555 示例前缀，不代表任何真实文献"
+  ],
+  "requirement_map": [
+    {"requirement": "正文含 20 处引用标记，编号 [1]–[22] 混用", "handling": "六段节选共 20 处 [k] 标记，用到 18 个不同编号（[3]、[8] 各 2 次），非顺序编码", "evidence": "checks.json → body_and_list"},
+    {"requirement": "文末 22 条文献列表", "handling": "列表 [1]–[22] 连续无缺号，作者/年份可解析", "evidence": "checks.json → body_and_list"},
+    {"requirement": "找出未被引用的条目", "handling": "重算正文 0 次的条目为 [15]、[17]、[20]、[22]，共 4 条", "evidence": "checks.json → class_counts"},
+    {"requirement": "找出被多次引用的条目", "handling": "[3] 与 [8] 各出现 2 次，共 2 条", "evidence": "checks.json → class_counts"},
+    {"requirement": "找出编号错位（正文 [k] 指向的条目与作者/年份不符）", "handling": "[5] 括注马超/2019 实为 [11]、[12] 括注 Tanaka/2023 实为 [18]、[19] 括注周敏/2016 实为 [9]，共 3 条并给出应改编号", "evidence": "checks.json → mismatch_evidence"},
+    {"requirement": "对账表行数与问题总数一致", "handling": "对账表 P01–P09 共 9 行 = 4 + 2 + 3；每行类型、次数与重算结果一致，9 条问题在修正建议中均有处理", "evidence": "checks.json → table_rows_total"},
+    {"requirement": "每个编号在正文的出现次数与列表统计一致", "handling": "22 行次数表逐号与正文重算值一致，合计 20 次，无缺号无越界", "evidence": "checks.json → count_consistency"},
+    {"requirement": "fixture 必须显式声明为构造数据", "handling": "首段“输入性质声明”、第二/三节标题、文末再次声明，共 4 处“（fixture，构造数据，非真实文献）”，并写明 DOI 为 10.5555 示例前缀、不代表任何真实文献", "evidence": "checks.json → fixture_declared"}
+  ],
+  "checks": [
+    {
+      "id": "fixture_declared",
+      "type": "semantic_parse",
+      "implementation": "src/reproduce.py",
+      "description": "构造数据声明齐全：“（fixture，构造数据，非真实文献）”至少出现 3 次，且含“输入性质声明”“非真实文献”“不代表任何真实文献”，DOI 使用 10.5555 示例前缀。"
+    },
+    {
+      "id": "body_and_list",
+      "type": "semantic_parse",
+      "implementation": "src/reproduce.py",
+      "description": "解析正文得 20 处 [k] 标记、18 个不同编号（[3]、[8] 各 2 次），解析列表得 22 条且编号 1–22 连续，所有被引编号都能在列表中找到。"
+    },
+    {
+      "id": "class_counts",
+      "type": "semantic_parse",
+      "implementation": "src/reproduce.py",
+      "description": "从正文与列表重算三类问题，与报告写明的 4 / 2 / 3 / 合计 9 逐项相等，且三类各至少 1 条。"
+    },
+    {
+      "id": "table_rows_total",
+      "type": "semantic_parse",
+      "implementation": "src/reproduce.py",
+      "description": "对账表 P01–P09 共 9 行，等于三类问题之和；每行的类型与次数与重算一致，9 条问题在修正建议章节均有处理（提到对应编号）。"
+    },
+    {
+      "id": "count_consistency",
+      "type": "semantic_parse",
+      "implementation": "src/reproduce.py",
+      "description": "22 行编号次数表覆盖 [1]–[22] 每个编号，逐号次数与正文重算值一致，合计等于 20 处标记。"
+    },
+    {
+      "id": "mismatch_evidence",
+      "type": "semantic_parse",
+      "implementation": "src/reproduce.py",
+      "description": "3 条编号错位逐条给出正文括注作者/年份、列表实际条目作者/年份，并给出按括注反查到的正确编号（[5]→[11]、[12]→[18]、[19]→[9]）。"
+    }
+  ],
+  "controls": [
+    {
+      "id": "NC1",
+      "op": "replace",
+      "text": "| [3] | 2 | 被多次引用 |",
+      "with": "| [3] | 1 | 被多次引用 |",
+      "expect_fail": "count_consistency",
+      "description": "把次数表里 [3] 的 2 次改成 1 次，逐号统计与正文重算不符"
+    },
+    {
+      "id": "NC2",
+      "op": "remove",
+      "text": "| P06 | 被多次引用 | [8] | 2 | 陈曦/2020 | 陈曦/2020（2 次） | 两处论述角度不同可保留，但须确认引用的是同一篇，避免一稿多引 |\n",
+      "expect_fail": "table_rows_total",
+      "description": "删掉对账表 P06 一行，行数 8 少于问题总数 9"
+    },
+    {
+      "id": "NC3",
+      "op": "remove",
+      "text": "（fixture，构造数据，非真实文献）",
+      "expect_fail": "fixture_declared",
+      "description": "删掉全部构造数据声明，fixture 被当成真实数据"
+    }
+  ],
+  "envelope": [
+    {"param": "body_citation_markers", "min": 20, "max": 20, "unit": "mark", "tested": true},
+    {"param": "reference_entries", "min": 22, "max": 22, "unit": "item", "tested": true},
+    {"param": "uncited_entries", "min": 1, "max": 4, "unit": "item", "tested": true},
+    {"param": "multi_cited_entries", "min": 1, "max": 2, "unit": "item", "tested": true},
+    {"param": "mismatched_markers", "min": 1, "max": 3, "unit": "item", "tested": true}
+  ],
+  "failure_modes": [
+    {"condition": "同一编号既是“被多次引用”又是“编号错位”", "symptom": "三类问题不再互斥，行数会大于三类之和；须在口径里写死优先级（错位 > 多次 > 未引用）并在表里标明。", "evidence_artifact": "answer_md"},
+    {"condition": "同一作者同年发表两篇文献", "symptom": "只比“首作者+年份”无法区分，会把正确编号误判为错位；须改用 DOI 或题名比对，本题 fixture 未构造该情形。", "evidence_artifact": "answer_md"},
+    {"condition": "正文标记写成 [3,5] 或 [3-5] 合引形式", "symptom": "单标记正则失配，计数会少；对账前须先把合引拆成单号再统计。", "evidence_artifact": "answer_md"}
+  ],
+  "limitations": [
+    "正文与 22 条文献全部为构造数据（fixture），作者、题名、刊名、卷期页码、DOI 均虚构，DOI 使用 10.5555 示例前缀，不代表任何真实文献。",
+    "错位判定只用“首作者 + 出版年”两个字段，不做题名相似度匹配；作者年份都正确但指向另一篇同年同作者文献的情形检测不出。",
+    "次数表统计的是“编号被写的次数”，不是“文献被真正阅读的次数”；编号错位改正后各号次数会变化，报告已单列改正后影响。",
+    "未联网核对任何条目，缺失信息一律不补写。"
+  ],
+  "skill_description": "Reconcile in-text citation markers against a reference list: count occurrences per number, find uncited entries, multiply-cited entries and number mismatches (where the author/year annotation disagrees with the entry that number points to), and report a row-per-problem table with the correct number each mismatch should use. Trigger on: 正文引用与列表对账, 引用次数核对, 未被引用条目, 编号错位, citation reconciliation, uncited references."
+}
