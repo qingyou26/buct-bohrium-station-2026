@@ -1,0 +1,211 @@
+{
+  "cid": "buct-20261126-24",
+  "title": "语言润色｜时态与主谓一致审校",
+  "track": "语言润色",
+  "skill_name": "tense-agreement-proofreading",
+  "skill_slug": "tense-agreement-proofreading.md",
+  "summary_cn": "审校一段 205 词的方法与结果混合英文段落，修正 8 处时态、主谓一致、单复数与冠词问题，输出修改稿并逐条列出原句、改句、问题类型与语法依据。",
+  "deliverable_label": "时态与主谓一致审校稿",
+  "deliverable_actual": "205 词 fixture（8 处错误）→ 修改稿 + 8 行修改表（4 类问题）",
+  "deliverable_reference": "题面：审校一段 200 词的方法与结果混合段落，修正时态、主谓一致、单复数与冠词问题，逐条列出修改项与依据。",
+  "deliverable_intro": "交付一份自包含的审校报告：§1 是按题面主题（PES 超滤膜的方法与结果）自建并显式标注的示例段落（fixture，构造材料；205 词，刻意植入 8 处错误），§2 是逐处修正后的修改稿（方法与结果统一为一般过去时），§3 是 8 行修改表（E1–E8，每行含原句、改句、问题类型、语法依据；覆盖时态 3 处、主谓一致 2 处、单复数 2 处、冠词 1 处共 4 类问题），§4 列出 6 项可失败的机器检查与 3 组负向对照。",
+  "notes": "题面没有给原文，必须自建并显式标注 fixture，不能把示例段落当成真实实验记录。审校不是凭语感改句子，而是逐处定位：先标出每个谓语的主语中心词判断主谓一致，再按「方法段描述已完成动作、结果段陈述已得观测」统一为一般过去时，最后处理单复数与冠词。8 处错误要对应 8 行修改表，且问题类型去重后不少于 3 类；修改稿除这 8 处外不动原文措辞，避免引入新错误。",
+  "decision_note": "fixture 按「制备方法 → 表征方法 → 结果」组织，让时态错误落在方法段的 is stirred / is removed 与结果段的 is 0.87，主谓一致错误落在 flux were / angles was（主语中心词分别为单数、复数），单复数错误落在 three pH value / three cleaning cycle，冠词错误落在 a ultrafiltration。修改表按出现顺序编号 E1–E8，问题类型逐行标注（同类错误出现两次也各占一行），语法依据只写可核对的规则。机器检查刻意做成可失败：8 行用行首计数，类型覆盖用 4 条带表格竖线的正则，错误串检查只扫描 §2（§3「原句」列按题意保留错句），时态用「过去时谓语在场」与「现在时谓语为零」两条互补检查。",
+  "target_claims": [
+    "§1 fixture 205 词，含 8 处刻意植入的错误；§3 修改表恰有 8 行，覆盖时态、主谓一致、单复数、冠词 4 类问题（≥3 类）",
+    "§2 修改稿不再出现 fixture 的 8 个错误串，且方法与结果谓语统一为一般过去时",
+    "3 组负向对照分别击败 revision_rows / error_type_coverage / revised_clean 三项不同检查"
+  ],
+  "requirement_map": [
+    {
+      "requirement": "审校一段 200 词的方法与结果混合段落",
+      "handling": "§1 fixture 205 词，前半为制备与表征方法、后半为通量/截留率/接触角/恢复率结果",
+      "evidence": "checks.json → revision_rows"
+    },
+    {
+      "requirement": "修正时态问题",
+      "handling": "is stirred → was stirred、is removed → was removed、ratio is 0.87 → was 0.87，方法段与结果段统一过去时",
+      "evidence": "checks.json → tense_consistency；no_present_tense"
+    },
+    {
+      "requirement": "修正主谓一致问题",
+      "handling": "flux were measured → was measured（中心词 flux 单数）、angles was 62° → were 62°（中心词 angles 复数）",
+      "evidence": "checks.json → error_type_coverage"
+    },
+    {
+      "requirement": "修正单复数与冠词问题",
+      "handling": "three pH value → values、three cleaning cycle → cycles；a ultrafiltration → an ultrafiltration",
+      "evidence": "checks.json → error_type_coverage"
+    },
+    {
+      "requirement": "逐条列出修改项与依据",
+      "handling": "§3 8 行表格：E1–E8 各含原句、改句、问题类型、语法依据，类型去重后 4 类",
+      "evidence": "checks.json → revision_rows；error_type_coverage"
+    },
+    {
+      "requirement": "题目未给原文，需显式标注 fixture、不得冒充真实数据",
+      "handling": "首段显式声明「示例输入（fixture，构造材料，非真实实验记录）」并说明数值为示例设定",
+      "evidence": "checks.json → fixture_labeled"
+    }
+  ],
+  "checks": [
+    {
+      "id": "revision_rows",
+      "type": "count_matches",
+      "pattern": "(?m)^\\| E[1-8] \\|",
+      "expected": 8,
+      "description": "§3 修改表恰有 8 行（E1–E8），与 fixture 植入的 8 处问题一一对应；删行或多行都会被计数抓住。"
+    },
+    {
+      "id": "error_type_coverage",
+      "type": "regex_all",
+      "patterns": [
+        {
+          "id": "tense",
+          "pattern": "(?m)^\\| E\\d+ \\|[^\\n]*\\| 时态 \\|"
+        },
+        {
+          "id": "agreement",
+          "pattern": "(?m)^\\| E\\d+ \\|[^\\n]*\\| 主谓一致 \\|"
+        },
+        {
+          "id": "number",
+          "pattern": "(?m)^\\| E\\d+ \\|[^\\n]*\\| 单复数 \\|"
+        },
+        {
+          "id": "article",
+          "pattern": "(?m)^\\| E\\d+ \\|[^\\n]*\\| 冠词 \\|"
+        }
+      ],
+      "description": "8 行的问题类型覆盖时态、主谓一致、单复数、冠词 4 类（去重后 4 ≥ 3）；把某一类的唯一一行改成别的类型即失败。"
+    },
+    {
+      "id": "revised_clean",
+      "type": "count_matches",
+      "pattern": "## 二、[^#]*?(?:is stirred|is removed|a ultrafiltration|were measured|was 62°|three pH value\\.|ratio is 0\\.87|three cleaning cycle\\.)",
+      "expected": 0,
+      "description": "§2 修改稿内不得残留 fixture 的 8 个错误串（检索范围限定 §2，§3 的「原句」列按题意保留错句）；命中任一错误串即失败。"
+    },
+    {
+      "id": "tense_consistency",
+      "type": "regex_all",
+      "patterns": [
+        {
+          "id": "prepared",
+          "pattern": "## 二、[^#]*?\\bwere prepared\\b"
+        },
+        {
+          "id": "stirred",
+          "pattern": "## 二、[^#]*?\\bwas stirred\\b"
+        },
+        {
+          "id": "measured",
+          "pattern": "## 二、[^#]*?\\bwas measured\\b"
+        },
+        {
+          "id": "showed",
+          "pattern": "## 二、[^#]*?\\bshowed\\b"
+        },
+        {
+          "id": "recovery",
+          "pattern": "## 二、[^#]*?\\bwas 0\\.87\\b"
+        }
+      ],
+      "description": "§2 的方法谓语（were prepared、was stirred、was measured）与结果谓语（showed、was 0.87）均为一般过去时，证明「方法过去时、结果过去时」的时态统一。"
+    },
+    {
+      "id": "no_present_tense",
+      "type": "count_matches",
+      "pattern": "## 二、[^#]*?\\b(?:is|are|am|has|have|does|do|shows|show|remains|remain|exhibits|exhibit|decreases|decrease|increases|increase|requires|require)\\b",
+      "expected": 0,
+      "description": "§2 修改稿内不出现现在时谓语（is / are / has / have 等），与方法、结果统一用一般过去时的要求一致。"
+    },
+    {
+      "id": "fixture_labeled",
+      "type": "contains_all",
+      "strings": [
+        "示例输入（fixture，构造材料",
+        "非真实实验记录"
+      ],
+      "description": "首段显式声明 fixture 为构造材料、非真实实验记录，防止把示例段落冒充真实实验数据。"
+    }
+  ],
+  "controls": [
+    {
+      "id": "NC1",
+      "op": "remove",
+      "text": "| E7 | After four fouling–cleaning cycles, the flux recovery ratio is 0.87 | After four fouling–cleaning cycles, the flux recovery ratio was 0.87 | 时态 | 结果句陈述已完成实验的观测值，用一般过去时 was，与全段时态一致 |",
+      "expect_fail": "revision_rows",
+      "description": "删掉 E7（ratio is 0.87 → was）整行，修改表从 8 行变 7 行"
+    },
+    {
+      "id": "NC2",
+      "op": "replace",
+      "text": "| 冠词 |",
+      "with": "| 时态 |",
+      "expect_fail": "error_type_coverage",
+      "description": "把 E3 的问题类型从「冠词」改成「时态」，4 类问题只剩 3 类中的 3 类（冠词消失）"
+    },
+    {
+      "id": "NC3",
+      "op": "replace",
+      "text": "ratio was 0.87",
+      "with": "ratio is 0.87",
+      "expect_fail": "revised_clean",
+      "description": "把修改稿与 E7 改句的 was 0.87 改回 is 0.87，错误串重新出现在 §2，时态检查同时被打掉"
+    }
+  ],
+  "envelope": [
+    {
+      "param": "fixture_words",
+      "min": 190,
+      "max": 215,
+      "unit": "word",
+      "tested": true
+    },
+    {
+      "param": "planted_errors",
+      "min": 8,
+      "max": 8,
+      "unit": "error",
+      "tested": true
+    },
+    {
+      "param": "revision_rows",
+      "min": 8,
+      "max": 8,
+      "unit": "row",
+      "tested": true
+    },
+    {
+      "param": "error_types",
+      "min": 3,
+      "max": 4,
+      "unit": "type",
+      "tested": true
+    }
+  ],
+  "failure_modes": [
+    {
+      "condition": "原段落超过 6 处同类错误",
+      "symptom": "8 行修改表放不下，需要按类合并或扩表；本作品按「每处一行」处理，同类错误出现两次也各占一行。",
+      "evidence_artifact": "answer_md"
+    },
+    {
+      "condition": "原文本身没有冠词错误",
+      "symptom": "4 类问题凑不齐时应如实减少类别并说明，不能为凑类别去改本来正确的冠词。",
+      "evidence_artifact": "answer_md"
+    },
+    {
+      "condition": "把结果段的观测值改写成现在时（如「通量保持稳定」）",
+      "symptom": "no_present_tense 命中，说明时态统一不能只改方法段。",
+      "evidence_artifact": "checks_json"
+    }
+  ],
+  "limitations": [
+    "fixture 为按题面主题构造的示例段落，不是真实实验记录，膜材料、测试条件与数值均为示例设定。",
+    "时态判断按「方法段描述已完成动作、结果段陈述已得观测」的统一口径；若期刊要求结果用现在时，需按目标期刊规范调整。",
+    "机器检查覆盖 8 个固定错误串与 4 类类型标签，不覆盖语义层面的措辞问题（如逻辑连接、冗余表达），那属于另一类润色检查。"
+  ],
+  "skill_description": "Proofread a 200-word mixed methods-and-results paragraph in English: fix tense, subject-verb agreement, number and article errors, unify methods and results in the simple past, and deliver an 8-row correction table (original, revised, error type, grammatical basis) with at least three distinct error types. Trigger on: 时态审校, 主谓一致, 语法校对, tense and agreement check, 修改表, proofread a methods paragraph."
+}
