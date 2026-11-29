@@ -1,0 +1,19 @@
+challenge : buct-20261126-28 (纳米出版物｜声明式结果打包)
+deliverable: answer.md, 6202 chars (1628 CJK), 797 words
+
+[1/6] json_keys                    PASS  observed: 5/5 keys present
+[2/6] evidence_count               PASS  observed: 4 matches (expected 4)
+[3/6] evidence_provenance          PASS  observed: 4/4 patterns matched
+[4/6] confidence_enum              PASS  observed: 1/1 patterns matched
+[5/6] numbers_consistency          PASS  observed: 12/12 numbers present
+[6/6] single_claim                 PASS  observed: 1 matches (expected 1)
+
+SUMMARY: 6 checks, 6 passed, 0 failed
+negative controls: 3/3 detected
+  NC1                -> detected
+  NC2                -> detected
+  NC3                -> detected
+wrote execution/results/answer.md
+wrote execution/results/answer.json
+wrote execution/results/checks.json
+VERDICT: PASS
