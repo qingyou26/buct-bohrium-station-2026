@@ -1,0 +1,16 @@
+challenge : buct-20261126-09 (方法撰写｜方法段压缩到 300 词)
+deliverable: answer.md, 279 chars (70 CJK), 47 words
+
+[1/4] total_length                 PASS  observed: 221 chars (allowed 200..300)
+[2/4] key_parameters               PASS  observed: 23/23 required items present
+[3/4] key_numbers                  PASS  observed: 19/19 numbers present
+[4/4] no_filler                    PASS  observed: 6/6 forbidden items absent
+
+SUMMARY: 4 checks, 4 passed, 0 failed
+negative controls: 3/3 detected
+  NC1                -> detected
+  NC2                -> detected
+  NC3                -> detected
+wrote execution/results/answer.md
+wrote execution/results/checks.json
+VERDICT: PASS
