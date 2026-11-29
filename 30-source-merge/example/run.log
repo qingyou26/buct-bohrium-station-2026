@@ -1,0 +1,19 @@
+challenge : buct-20261126-30 (纳米出版物｜多来源合并与去重)
+deliverable: answer.md, 5203 chars (2051 CJK), 524 words
+
+[1/6] sources_three                PASS  observed: 4/4 patterns matched
+[2/6] single_claim                 PASS  observed: 1 matches (expected 1)
+[3/6] diff_rows                    PASS  observed: 3 matches (expected 3)
+[4/6] selection_rule               PASS  observed: 5/5 patterns matched
+[5/6] confidence_enum              PASS  observed: 1/1 patterns matched
+[6/6] json_keys                    PASS  observed: 5/5 keys present
+
+SUMMARY: 6 checks, 6 passed, 0 failed
+negative controls: 3/3 detected
+  NC1                -> detected
+  NC2                -> detected
+  NC3                -> detected
+wrote execution/results/answer.md
+wrote execution/results/answer.json
+wrote execution/results/checks.json
+VERDICT: PASS
