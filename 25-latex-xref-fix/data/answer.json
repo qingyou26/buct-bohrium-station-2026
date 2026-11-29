@@ -1,0 +1,164 @@
+{
+  "cid": "buct-20261126-25",
+  "fixture_kind": "synthetic (statement supplies no source fragment); not the statement's original text",
+  "labels": {
+    "ch2:eq:continuity": {
+      "formula": 1,
+      "env": "equation",
+      "content": "nabla . u = 0",
+      "used_by_refs": [
+        "ref01",
+        "ref05"
+      ]
+    },
+    "ch2:eq:momentum": {
+      "formula": 2,
+      "env": "equation",
+      "content": "rho (du/dt + u.grad u) = -grad p + mu lap u + f",
+      "used_by_refs": [
+        "ref02",
+        "ref08"
+      ]
+    },
+    "ch2:eq:darcy": {
+      "formula": 3,
+      "env": "align",
+      "rows": 2,
+      "note": "第二行 \\nonumber，两行共用一个编号",
+      "used_by_refs": [
+        "ref04",
+        "ref06"
+      ]
+    },
+    "ch2:eq:reynolds": {
+      "formula": 4,
+      "env": "equation",
+      "content": "Re = rho U L / mu",
+      "used_by_refs": [
+        "ref03"
+      ]
+    },
+    "ch2:eq:error": {
+      "formula": 5,
+      "env": "equation",
+      "content": "epsilon = |u_num - u_exact| / u_exact",
+      "used_by_refs": [
+        "ref07"
+      ]
+    }
+  },
+  "refs": {
+    "ref01": {
+      "site": "正文第 1 段第 1 处",
+      "macro": "\\eqref",
+      "target": "ch2:eq:continuity"
+    },
+    "ref02": {
+      "site": "正文第 1 段第 2 处",
+      "macro": "\\eqref",
+      "target": "ch2:eq:momentum"
+    },
+    "ref03": {
+      "site": "正文第 1 段第 3 处",
+      "macro": "\\eqref",
+      "target": "ch2:eq:reynolds",
+      "fixture_status": "undefined"
+    },
+    "ref04": {
+      "site": "正文第 2 段第 1 处",
+      "macro": "\\eqref",
+      "target": "ch2:eq:darcy",
+      "fixture_status": "shadowed_by_duplicate_label"
+    },
+    "ref05": {
+      "site": "正文第 2 段第 2 处",
+      "macro": "\\eqref",
+      "target": "ch2:eq:continuity"
+    },
+    "ref06": {
+      "site": "正文第 2 段第 3 处",
+      "macro": "\\eqref",
+      "target": "ch2:eq:darcy",
+      "fixture_status": "shadowed_by_duplicate_label"
+    },
+    "ref07": {
+      "site": "正文第 3 段第 1 处",
+      "macro": "\\eqref",
+      "target": "ch2:eq:error",
+      "fixture_status": "label_outside_environment"
+    },
+    "ref08": {
+      "site": "正文第 3 段第 2 处",
+      "macro": "\\eqref",
+      "target": "ch2:eq:momentum"
+    }
+  },
+  "issues": [
+    {
+      "id": "I1",
+      "kind": "编号重复",
+      "location": "fixture 第 3 式（align）与第 4 式（Re 方程）",
+      "fix": "拆成 ch2:eq:darcy 与 ch2:eq:reynolds，统一 ch2: 前缀",
+      "basis": "label 全局唯一，重复定义报 multiply defined，后写者覆盖先写者"
+    },
+    {
+      "id": "I2",
+      "kind": "引用未定义",
+      "location": "第 2 段见式 eq:reynolds",
+      "fix": "补 ch2:eq:reynolds 并在 Re 方程内定义",
+      "basis": "eqref 目标必须已定义，否则输出 ?? 并报 Reference undefined"
+    },
+    {
+      "id": "I3",
+      "kind": "引用未定义",
+      "location": "末段式 ref eq:reynolds",
+      "fix": "同上，并把公式引用由 ref 改为 eqref",
+      "basis": "与 I2 同因：Re 方程缺 label，两处引用都悬空"
+    },
+    {
+      "id": "I4",
+      "kind": "对齐错误",
+      "location": "fixture align 第 1 行 2 个 &、第 2 行 1 个 &",
+      "fix": "两行各留 1 个对齐点，删去第三列",
+      "basis": "align 每行 & 数 = 列数 - 1，多余 & 报 Extra alignment tab"
+    },
+    {
+      "id": "I5",
+      "kind": "标签位置错误",
+      "location": "误差式 label 在 end equation 之后",
+      "fix": "移入 equation 环境内、end 之前",
+      "basis": "label 绑定最近一次 refstepcounter，环境外会随文档结构漂移"
+    },
+    {
+      "id": "I6",
+      "kind": "引用宏不统一",
+      "location": "正文对公式混用 ref 与 eqref",
+      "fix": "公式统一 eqref，并用 ~ 连接“式”",
+      "basis": "ref 只输出数字，eqref 输出带括号编号"
+    },
+    {
+      "id": "I7",
+      "kind": "命名空间过宽",
+      "location": "fixture 全部 label 只有 eq: 前缀",
+      "fix": "统一为 ch2:eq: 前缀",
+      "basis": "label 全局唯一，跨章 input 时 eq:darcy 会与其它章撞名"
+    },
+    {
+      "id": "I8",
+      "kind": "编号未抑制",
+      "location": "fixture align 第 2 行（kappa 定义）",
+      "fix": "第 2 行加 nonumber",
+      "basis": "不抑制会多占一个编号，后文编号整体后移"
+    }
+  ],
+  "counts": {
+    "formulas": 5,
+    "labels": 5,
+    "refs": 8,
+    "issues": 8,
+    "align_rows": 2
+  },
+  "limitations": [
+    "no LaTeX compiler on this machine; static label/ref consistency only, no compilation claim"
+  ]
+}
