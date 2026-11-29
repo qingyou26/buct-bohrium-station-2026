@@ -1,0 +1,2662 @@
+{
+  "pages": 3,
+  "sections": [
+    {
+      "title": "1. Introduction",
+      "page": 1,
+      "number": 1,
+      "block_id": "p01-b005"
+    },
+    {
+      "title": "2. Materials and Methods",
+      "page": 1,
+      "number": 2,
+      "block_id": "p01-b008"
+    },
+    {
+      "title": "3. Results and Discussion",
+      "page": 1,
+      "number": 3,
+      "block_id": "p01-b014"
+    },
+    {
+      "title": "4. Mechanism Analysis",
+      "page": 2,
+      "number": 4,
+      "block_id": "p02-b003"
+    },
+    {
+      "title": "5. Conclusion",
+      "page": 3,
+      "number": 5,
+      "block_id": "p03-b003"
+    },
+    {
+      "title": "6. Outlook",
+      "page": 3,
+      "number": 6,
+      "block_id": "p03-b005"
+    }
+  ],
+  "paragraphs": [
+    {
+      "page": 1,
+      "first_sentence": "Ultrafiltration membranes are widely used in water treatment, food processing and biopharmaceutical separation.",
+      "text": "Ultrafiltration membranes are widely used in water treatment, food processing and biopharmaceutical separation. Polyethersulfone is the dominant material for these membranes because of its chemical stability and mechanical strength. Its intrinsic hydrophobicity, however, makes the surface prone to protein adsorption, which reduces flux and shortens service life.",
+      "block_id": "p01-b006"
+    },
+    {
+      "page": 1,
+      "first_sentence": "Surface modification is the standard route to control fouling.",
+      "text": "Surface modification is the standard route to control fouling. Grafting hydrophilic polymers, blending with amphiphilic additives and coating with polydopamine have all been reported. Polydopamine is attractive because it deposits spontaneously in aqueous solution and adheres to almost any substrate, but the thickness of the coating is difficult to control and the trade-off between permeability and rejection is rarely quantified in one series of samples.",
+      "block_id": "p01-b007"
+    },
+    {
+      "page": 1,
+      "first_sentence": "PES membranes with a nominal molecular weight cut-off of 50 kDa were used as received.",
+      "text": "PES membranes with a nominal molecular weight cut-off of 50 kDa were used as received. Dopamine hydrochloride was dissolved in 10 mM Tris buffer at pH 8.5 to a concentration of 2 g L-1 and the membranes were immersed for 2, 4, 6, 8, 10 or 12 h at 25 deg C under gentle shaking. After deposition the membranes were rinsed with deionised water for 30 min.",
+      "block_id": "p01-b009"
+    },
+    {
+      "page": 1,
+      "first_sentence": "The pure water flux was measured in a cross-flow cell at 0.1 MPa and 25 deg C.",
+      "text": "The pure water flux was measured in a cross-flow cell at 0.1 MPa and 25 deg C. The effective membrane area was 12.6 cm2 and each sample was measured three times. The flux was calculated from the permeate volume collected over a fixed interval.",
+      "block_id": "p01-b010"
+    },
+    {
+      "page": 1,
+      "first_sentence": "Rejection was measured with a 1 g L-1 bovine serum albumin solution at pH 7.4 and the concentration was read at 280 nm.",
+      "text": "Rejection was measured with a 1 g L-1 bovine serum albumin solution at pH 7.4 and the concentration was read at 280 nm. Surface morphology was imaged by field emission scanning electron microscopy at 5 kV after gold sputtering for 60 s.",
+      "block_id": "p01-b012"
+    },
+    {
+      "page": 1,
+      "first_sentence": "Static water contact angles were measured with 2 uL droplets and five points were averaged for each sample.",
+      "text": "Static water contact angles were measured with 2 uL droplets and five points were averaged for each sample. Fouling tests ran three cycles of 60 min protein filtration followed by 30 min hydraulic cleaning at 0.1 MPa. All values are reported as mean plus or minus standard deviation of three independent membranes.",
+      "block_id": "p01-b013"
+    },
+    {
+      "page": 1,
+      "first_sentence": "Table 1 summarises the permeability and rejection of the whole series.",
+      "text": "Table 1 summarises the permeability and rejection of the whole series. The contact angle falls monotonically with deposition time, from 71.4 deg for the pristine membrane to 38.2 deg after 12 h, which confirms that the PDA layer grows steadily and exposes hydrophilic groups.",
+      "block_id": "p01-b015"
+    },
+    {
+      "page": 1,
+      "first_sentence": "The pure water flux follows the opposite trend.",
+      "text": "The pure water flux follows the opposite trend. Between 2 h and 6 h the flux drops by 8.1 L m-2 h-1 bar-1 and between 6 h and 12 h it drops by a further 6.4 L m-2 h-1 bar-1. The levelling of the curve after 8 h suggests that the coating becomes diffusion limited and the additional mass no longer blocks new pores.",
+      "block_id": "p01-b016"
+    },
+    {
+      "page": 2,
+      "first_sentence": "Rejection rises from 92.1% to 98.6% over the same interval and then plateaus.",
+      "text": "Rejection rises from 92.1% to 98.6% over the same interval and then plateaus. The gain is largest between 4 h and 6 h, where the coating closes the defects that dominate the sieving of a 66 kDa protein. The selectivity gain therefore comes at a cost of roughly 15% of the initial flux.",
+      "block_id": "p02-b001"
+    },
+    {
+      "page": 2,
+      "first_sentence": "Fouling resistance was quantified by the flux recovery ratio after three cycles.",
+      "text": "Fouling resistance was quantified by the flux recovery ratio after three cycles. The pristine membrane recovered 61.3% of its initial flux, whereas the 6 h sample recovered 88.5%. The improvement is consistent with the contact angle data and with the reduced adhesion of the protein layer observed after cleaning.",
+      "block_id": "p02-b002"
+    },
+    {
+      "page": 2,
+      "first_sentence": "The deposition proceeds through the oxidation of dopamine to quinone, followed by intramolecular cyclisation and oxidative polymerisation.",
+      "text": "The deposition proceeds through the oxidation of dopamine to quinone, followed by intramolecular cyclisation and oxidative polymerisation. The resulting layer contains catechol and amine groups that can form hydrogen bonds with water, which explains the drop in contact angle.",
+      "block_id": "p02-b004"
+    },
+    {
+      "page": 2,
+      "first_sentence": "The permeability loss has two contributions.",
+      "text": "The permeability loss has two contributions. The first is the reduction of the effective pore radius by the coating, which follows directly from the Hagen-Poiseuille relation and is the dominant term below 6 h. The second is the increase of the hydraulic resistance of the layer itself, which dominates above 8 h.",
+      "block_id": "p02-b005"
+    },
+    {
+      "page": 2,
+      "first_sentence": "The rejection of the modified membrane can be described by the same sieving model once the effective pore radius is replaced by the radius of the coated pore.",
+      "text": "The rejection of the modified membrane can be described by the same sieving model once the effective pore radius is replaced by the radius of the coated pore. The measured rejection was converted to an effective pore radius with the following relation.",
+      "block_id": "p02-b007"
+    },
+    {
+      "page": 2,
+      "first_sentence": "The calculated radius decreases from 4.2 nm for the pristine membrane to 3.1 nm after 12 h.",
+      "text": "The calculated radius decreases from 4.2 nm for the pristine membrane to 3.1 nm after 12 h. This is consistent with the thickness estimated from the SEM cross sections and with the flux decline predicted by the resistance-in-series model.",
+      "block_id": "p02-b009"
+    },
+    {
+      "page": 3,
+      "first_sentence": "Polydopamine deposition for 6 h gives the best compromise between permeability and selectivity for the PES membranes studied here.",
+      "text": "Polydopamine deposition for 6 h gives the best compromise between permeability and selectivity for the PES membranes studied here. The contact angle falls to 42.8 deg, the BSA rejection reaches 98.6% and the flux recovery ratio after three cycles reaches 88.5%, while the pure water flux retains 82% of its original value.",
+      "block_id": "p03-b004"
+    },
+    {
+      "page": 3,
+      "first_sentence": "Two questions remain open.",
+      "text": "Two questions remain open. The first is the long-term stability of the coating under continuous chlorine exposure, which was not tested here. The second is the scalability of the deposition step, because the 6 h bath time is compatible with batch but not with continuous membrane production. Both are being addressed in a follow-up study.",
+      "block_id": "p03-b006"
+    }
+  ],
+  "equations": [
+    {
+      "number": 1,
+      "page": 1,
+      "text": "J = V / (A * t * dP)",
+      "block_id": "p01-b011"
+    },
+    {
+      "number": 2,
+      "page": 2,
+      "text": "R = (1 - Cp / Cf) * 100%",
+      "block_id": "p02-b008"
+    }
+  ],
+  "table": {
+    "rows": 9,
+    "cols": 5,
+    "page_start": 2,
+    "page_end": 3,
+    "rows_per_page": 2,
+    "block_id": "p02-t001"
+  },
+  "missing": [
+    {
+      "page": 2,
+      "x": 315.0,
+      "y": 520.8,
+      "w": 243.0,
+      "h": 46.0,
+      "reason": "filled region without a text layer (image-only)",
+      "recovered_text": null,
+      "block_id": "p02-m001"
+    }
+  ],
+  "blocks": [
+    {
+      "col": 0,
+      "y": 722.0,
+      "y_last": 722.0,
+      "size": 15.0,
+      "lines": [
+        {
+          "y": 722.0,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 722.0,
+              "size": 15.0,
+              "text": "Polyethersulfone Ultrafiltration Membranes Modified with"
+            }
+          ],
+          "text": "Polyethersulfone Ultrafiltration Membranes Modified with",
+          "x": 54.0,
+          "size": 15.0
+        }
+      ],
+      "text": "Polyethersulfone Ultrafiltration Membranes Modified with",
+      "page": 1,
+      "kind": "title",
+      "id": "p01-b001"
+    },
+    {
+      "col": 0,
+      "y": 704.0,
+      "y_last": 704.0,
+      "size": 15.0,
+      "lines": [
+        {
+          "y": 704.0,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 704.0,
+              "size": 15.0,
+              "text": "Polydopamine: Structure, Permeability and Antifouling Performance"
+            }
+          ],
+          "text": "Polydopamine: Structure, Permeability and Antifouling Performance",
+          "x": 54.0,
+          "size": 15.0
+        }
+      ],
+      "text": "Polydopamine: Structure, Permeability and Antifouling Performance",
+      "page": 1,
+      "kind": "title",
+      "id": "p01-b002"
+    },
+    {
+      "col": 0,
+      "y": 686.0,
+      "y_last": 686.0,
+      "size": 8.5,
+      "lines": [
+        {
+          "y": 686.0,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 686.0,
+              "size": 8.5,
+              "text": "Y. Chen, L. Wang, H. Zhang   |   School of Materials Science, Beijing University of Chemical Technology"
+            }
+          ],
+          "text": "Y. Chen, L. Wang, H. Zhang   |   School of Materials Science, Beijing University of Chemical Technology",
+          "x": 54.0,
+          "size": 8.5
+        }
+      ],
+      "text": "Y. Chen, L. Wang, H. Zhang   |   School of Materials Science, Beijing University of Chemical Technology",
+      "page": 1,
+      "kind": "meta",
+      "id": "p01-b003"
+    },
+    {
+      "col": 0,
+      "y": 660.0,
+      "y_last": 597.73,
+      "size": 8.5,
+      "lines": [
+        {
+          "y": 660.0,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 660.0,
+              "size": 8.5,
+              "text": "Abstract: Polydopamine (PDA) coatings were deposited on polyethersulfone (PES) ultrafiltration membranes to improve"
+            }
+          ],
+          "text": "Abstract: Polydopamine (PDA) coatings were deposited on polyethersulfone (PES) ultrafiltration membranes to improve",
+          "x": 54.0,
+          "size": 8.5
+        },
+        {
+          "y": 649.62,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 649.62,
+              "size": 8.5,
+              "text": "surface hydrophilicity and antifouling performance. The deposition time was varied from 2 h to 12 h and the resulting"
+            }
+          ],
+          "text": "surface hydrophilicity and antifouling performance. The deposition time was varied from 2 h to 12 h and the resulting",
+          "x": 54.0,
+          "size": 8.5
+        },
+        {
+          "y": 639.24,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 639.24,
+              "size": 8.5,
+              "text": "membranes were characterised by water contact angle, pure water flux and bovine serum albumin rejection. A 6 h"
+            }
+          ],
+          "text": "membranes were characterised by water contact angle, pure water flux and bovine serum albumin rejection. A 6 h",
+          "x": 54.0,
+          "size": 8.5
+        },
+        {
+          "y": 628.86,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 628.86,
+              "size": 8.5,
+              "text": "deposition reduced the contact angle from 71.4 deg to 42.8 deg and raised the BSA rejection from 92.1% to 98.6%,"
+            }
+          ],
+          "text": "deposition reduced the contact angle from 71.4 deg to 42.8 deg and raised the BSA rejection from 92.1% to 98.6%,",
+          "x": 54.0,
+          "size": 8.5
+        },
+        {
+          "y": 618.48,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 618.48,
+              "size": 8.5,
+              "text": "while the pure water flux decreased from 45.2 to 38.7 L m-2 h-1 bar-1. The flux recovery ratio after three fouling"
+            }
+          ],
+          "text": "while the pure water flux decreased from 45.2 to 38.7 L m-2 h-1 bar-1. The flux recovery ratio after three fouling",
+          "x": 54.0,
+          "size": 8.5
+        },
+        {
+          "y": 608.11,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 608.11,
+              "size": 8.5,
+              "text": "cycles increased from 61.3% to 88.5%. The results indicate that a compact PDA layer trades permeability for"
+            }
+          ],
+          "text": "cycles increased from 61.3% to 88.5%. The results indicate that a compact PDA layer trades permeability for",
+          "x": 54.0,
+          "size": 8.5
+        },
+        {
+          "y": 597.73,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 597.73,
+              "size": 8.5,
+              "text": "selectivity and antifouling resistance."
+            }
+          ],
+          "text": "selectivity and antifouling resistance.",
+          "x": 54.0,
+          "size": 8.5
+        }
+      ],
+      "text": "Abstract: Polydopamine (PDA) coatings were deposited on polyethersulfone (PES) ultrafiltration membranes to improve surface hydrophilicity and antifouling performance. The deposition time was varied from 2 h to 12 h and the resulting membranes were characterised by water contact angle, pure water flux and bovine serum albumin rejection. A 6 h deposition reduced the contact angle from 71.4 deg to 42.8 deg and raised the BSA rejection from 92.1% to 98.6%, while the pure water flux decreased from 45.2 to 38.7 L m-2 h-1 bar-1. The flux recovery ratio after three fouling cycles increased from 61.3% to 88.5%. The results indicate that a compact PDA layer trades permeability for selectivity and antifouling resistance.",
+      "page": 1,
+      "kind": "abstract",
+      "id": "p01-b004"
+    },
+    {
+      "col": 0,
+      "y": 557.0,
+      "y_last": 557.0,
+      "size": 11.5,
+      "lines": [
+        {
+          "y": 557.0,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 557.0,
+              "size": 11.5,
+              "text": "1. Introduction"
+            }
+          ],
+          "text": "1. Introduction",
+          "x": 54.0,
+          "size": 11.5
+        }
+      ],
+      "text": "1. Introduction",
+      "page": 1,
+      "kind": "heading",
+      "id": "p01-b005"
+    },
+    {
+      "col": 0,
+      "y": 543.4,
+      "y_last": 462.2,
+      "size": 9.5,
+      "lines": [
+        {
+          "y": 543.4,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 543.4,
+              "size": 9.5,
+              "text": "Ultrafiltration membranes are widely used in water"
+            }
+          ],
+          "text": "Ultrafiltration membranes are widely used in water",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 531.8,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 531.8,
+              "size": 9.5,
+              "text": "treatment, food processing and biopharmaceutical"
+            }
+          ],
+          "text": "treatment, food processing and biopharmaceutical",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 520.2,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 520.2,
+              "size": 9.5,
+              "text": "separation. Polyethersulfone is the dominant"
+            }
+          ],
+          "text": "separation. Polyethersulfone is the dominant",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 508.6,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 508.6,
+              "size": 9.5,
+              "text": "material for these membranes because of its"
+            }
+          ],
+          "text": "material for these membranes because of its",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 497.0,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 497.0,
+              "size": 9.5,
+              "text": "chemical stability and mechanical strength. Its"
+            }
+          ],
+          "text": "chemical stability and mechanical strength. Its",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 485.4,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 485.4,
+              "size": 9.5,
+              "text": "intrinsic hydrophobicity, however, makes the"
+            }
+          ],
+          "text": "intrinsic hydrophobicity, however, makes the",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 473.8,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 473.8,
+              "size": 9.5,
+              "text": "surface prone to protein adsorption, which reduces"
+            }
+          ],
+          "text": "surface prone to protein adsorption, which reduces",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 462.2,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 462.2,
+              "size": 9.5,
+              "text": "flux and shortens service life."
+            }
+          ],
+          "text": "flux and shortens service life.",
+          "x": 54.0,
+          "size": 9.5
+        }
+      ],
+      "text": "Ultrafiltration membranes are widely used in water treatment, food processing and biopharmaceutical separation. Polyethersulfone is the dominant material for these membranes because of its chemical stability and mechanical strength. Its intrinsic hydrophobicity, however, makes the surface prone to protein adsorption, which reduces flux and shortens service life.",
+      "page": 1,
+      "kind": "paragraph",
+      "id": "p01-b006"
+    },
+    {
+      "col": 0,
+      "y": 447.6,
+      "y_last": 343.2,
+      "size": 9.5,
+      "lines": [
+        {
+          "y": 447.6,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 447.6,
+              "size": 9.5,
+              "text": "Surface modification is the standard route to"
+            }
+          ],
+          "text": "Surface modification is the standard route to",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 436.0,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 436.0,
+              "size": 9.5,
+              "text": "control fouling. Grafting hydrophilic polymers,"
+            }
+          ],
+          "text": "control fouling. Grafting hydrophilic polymers,",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 424.4,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 424.4,
+              "size": 9.5,
+              "text": "blending with amphiphilic additives and coating"
+            }
+          ],
+          "text": "blending with amphiphilic additives and coating",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 412.8,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 412.8,
+              "size": 9.5,
+              "text": "with polydopamine have all been reported."
+            }
+          ],
+          "text": "with polydopamine have all been reported.",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 401.2,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 401.2,
+              "size": 9.5,
+              "text": "Polydopamine is attractive because it deposits"
+            }
+          ],
+          "text": "Polydopamine is attractive because it deposits",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 389.6,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 389.6,
+              "size": 9.5,
+              "text": "spontaneously in aqueous solution and adheres to"
+            }
+          ],
+          "text": "spontaneously in aqueous solution and adheres to",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 378.0,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 378.0,
+              "size": 9.5,
+              "text": "almost any substrate, but the thickness of the"
+            }
+          ],
+          "text": "almost any substrate, but the thickness of the",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 366.4,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 366.4,
+              "size": 9.5,
+              "text": "coating is difficult to control and the trade-off"
+            }
+          ],
+          "text": "coating is difficult to control and the trade-off",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 354.8,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 354.8,
+              "size": 9.5,
+              "text": "between permeability and rejection is rarely"
+            }
+          ],
+          "text": "between permeability and rejection is rarely",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 343.2,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 343.2,
+              "size": 9.5,
+              "text": "quantified in one series of samples."
+            }
+          ],
+          "text": "quantified in one series of samples.",
+          "x": 54.0,
+          "size": 9.5
+        }
+      ],
+      "text": "Surface modification is the standard route to control fouling. Grafting hydrophilic polymers, blending with amphiphilic additives and coating with polydopamine have all been reported. Polydopamine is attractive because it deposits spontaneously in aqueous solution and adheres to almost any substrate, but the thickness of the coating is difficult to control and the trade-off between permeability and rejection is rarely quantified in one series of samples.",
+      "page": 1,
+      "kind": "paragraph",
+      "id": "p01-b007"
+    },
+    {
+      "col": 0,
+      "y": 325.6,
+      "y_last": 325.6,
+      "size": 11.5,
+      "lines": [
+        {
+          "y": 325.6,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 325.6,
+              "size": 11.5,
+              "text": "2. Materials and Methods"
+            }
+          ],
+          "text": "2. Materials and Methods",
+          "x": 54.0,
+          "size": 11.5
+        }
+      ],
+      "text": "2. Materials and Methods",
+      "page": 1,
+      "kind": "heading",
+      "id": "p01-b008"
+    },
+    {
+      "col": 0,
+      "y": 312.0,
+      "y_last": 230.8,
+      "size": 9.5,
+      "lines": [
+        {
+          "y": 312.0,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 312.0,
+              "size": 9.5,
+              "text": "PES membranes with a nominal molecular weight"
+            }
+          ],
+          "text": "PES membranes with a nominal molecular weight",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 300.4,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 300.4,
+              "size": 9.5,
+              "text": "cut-off of 50 kDa were used as received. Dopamine"
+            }
+          ],
+          "text": "cut-off of 50 kDa were used as received. Dopamine",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 288.8,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 288.8,
+              "size": 9.5,
+              "text": "hydrochloride was dissolved in 10 mM Tris buffer"
+            }
+          ],
+          "text": "hydrochloride was dissolved in 10 mM Tris buffer",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 277.2,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 277.2,
+              "size": 9.5,
+              "text": "at pH 8.5 to a concentration of 2 g L-1 and the"
+            }
+          ],
+          "text": "at pH 8.5 to a concentration of 2 g L-1 and the",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 265.6,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 265.6,
+              "size": 9.5,
+              "text": "membranes were immersed for 2, 4, 6, 8, 10 or 12 h"
+            }
+          ],
+          "text": "membranes were immersed for 2, 4, 6, 8, 10 or 12 h",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 254.0,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 254.0,
+              "size": 9.5,
+              "text": "at 25 deg C under gentle shaking. After deposition"
+            }
+          ],
+          "text": "at 25 deg C under gentle shaking. After deposition",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 242.4,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 242.4,
+              "size": 9.5,
+              "text": "the membranes were rinsed with deionised water for"
+            }
+          ],
+          "text": "the membranes were rinsed with deionised water for",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 230.8,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 230.8,
+              "size": 9.5,
+              "text": "30 min."
+            }
+          ],
+          "text": "30 min.",
+          "x": 54.0,
+          "size": 9.5
+        }
+      ],
+      "text": "PES membranes with a nominal molecular weight cut-off of 50 kDa were used as received. Dopamine hydrochloride was dissolved in 10 mM Tris buffer at pH 8.5 to a concentration of 2 g L-1 and the membranes were immersed for 2, 4, 6, 8, 10 or 12 h at 25 deg C under gentle shaking. After deposition the membranes were rinsed with deionised water for 30 min.",
+      "page": 1,
+      "kind": "paragraph",
+      "id": "p01-b009"
+    },
+    {
+      "col": 0,
+      "y": 216.2,
+      "y_last": 158.2,
+      "size": 9.5,
+      "lines": [
+        {
+          "y": 216.2,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 216.2,
+              "size": 9.5,
+              "text": "The pure water flux was measured in a cross-flow"
+            }
+          ],
+          "text": "The pure water flux was measured in a cross-flow",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 204.6,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 204.6,
+              "size": 9.5,
+              "text": "cell at 0.1 MPa and 25 deg C. The effective"
+            }
+          ],
+          "text": "cell at 0.1 MPa and 25 deg C. The effective",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 193.0,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 193.0,
+              "size": 9.5,
+              "text": "membrane area was 12.6 cm2 and each sample was"
+            }
+          ],
+          "text": "membrane area was 12.6 cm2 and each sample was",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 181.4,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 181.4,
+              "size": 9.5,
+              "text": "measured three times. The flux was calculated from"
+            }
+          ],
+          "text": "measured three times. The flux was calculated from",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 169.8,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 169.8,
+              "size": 9.5,
+              "text": "the permeate volume collected over a fixed"
+            }
+          ],
+          "text": "the permeate volume collected over a fixed",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 158.2,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 158.2,
+              "size": 9.5,
+              "text": "interval."
+            }
+          ],
+          "text": "interval.",
+          "x": 54.0,
+          "size": 9.5
+        }
+      ],
+      "text": "The pure water flux was measured in a cross-flow cell at 0.1 MPa and 25 deg C. The effective membrane area was 12.6 cm2 and each sample was measured three times. The flux was calculated from the permeate volume collected over a fixed interval.",
+      "page": 1,
+      "kind": "paragraph",
+      "id": "p01-b010"
+    },
+    {
+      "col": 0,
+      "y": 143.6,
+      "y_last": 143.6,
+      "size": 9.5,
+      "lines": [
+        {
+          "y": 143.6,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 97.74,
+              "y": 143.6,
+              "size": 9.5,
+              "text": "J = V / (A * t * dP)"
+            },
+            {
+              "page": 1,
+              "x": 283.0,
+              "y": 143.6,
+              "size": 9.5,
+              "text": "(1)"
+            }
+          ],
+          "text": "J = V / (A * t * dP) (1)",
+          "x": 97.74,
+          "size": 9.5
+        }
+      ],
+      "text": "J = V / (A * t * dP) (1)",
+      "page": 1,
+      "kind": "equation",
+      "id": "p01-b011"
+    },
+    {
+      "col": 0,
+      "y": 128.0,
+      "y_last": 81.6,
+      "size": 9.5,
+      "lines": [
+        {
+          "y": 128.0,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 128.0,
+              "size": 9.5,
+              "text": "Rejection was measured with a 1 g L-1 bovine serum"
+            }
+          ],
+          "text": "Rejection was measured with a 1 g L-1 bovine serum",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 116.4,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 116.4,
+              "size": 9.5,
+              "text": "albumin solution at pH 7.4 and the concentration"
+            }
+          ],
+          "text": "albumin solution at pH 7.4 and the concentration",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 104.8,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 104.8,
+              "size": 9.5,
+              "text": "was read at 280 nm. Surface morphology was imaged"
+            }
+          ],
+          "text": "was read at 280 nm. Surface morphology was imaged",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 93.2,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 93.2,
+              "size": 9.5,
+              "text": "by field emission scanning electron microscopy at"
+            }
+          ],
+          "text": "by field emission scanning electron microscopy at",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 81.6,
+          "col": 0,
+          "spans": [
+            {
+              "page": 1,
+              "x": 54.0,
+              "y": 81.6,
+              "size": 9.5,
+              "text": "5 kV after gold sputtering for 60 s."
+            }
+          ],
+          "text": "5 kV after gold sputtering for 60 s.",
+          "x": 54.0,
+          "size": 9.5
+        }
+      ],
+      "text": "Rejection was measured with a 1 g L-1 bovine serum albumin solution at pH 7.4 and the concentration was read at 280 nm. Surface morphology was imaged by field emission scanning electron microscopy at 5 kV after gold sputtering for 60 s.",
+      "page": 1,
+      "kind": "paragraph",
+      "id": "p01-b012"
+    },
+    {
+      "col": 1,
+      "y": 560.0,
+      "y_last": 490.4,
+      "size": 9.5,
+      "lines": [
+        {
+          "y": 560.0,
+          "col": 1,
+          "spans": [
+            {
+              "page": 1,
+              "x": 315.0,
+              "y": 560.0,
+              "size": 9.5,
+              "text": "Static water contact angles were measured with 2"
+            }
+          ],
+          "text": "Static water contact angles were measured with 2",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 548.4,
+          "col": 1,
+          "spans": [
+            {
+              "page": 1,
+              "x": 315.0,
+              "y": 548.4,
+              "size": 9.5,
+              "text": "uL droplets and five points were averaged for each"
+            }
+          ],
+          "text": "uL droplets and five points were averaged for each",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 536.8,
+          "col": 1,
+          "spans": [
+            {
+              "page": 1,
+              "x": 315.0,
+              "y": 536.8,
+              "size": 9.5,
+              "text": "sample. Fouling tests ran three cycles of 60 min"
+            }
+          ],
+          "text": "sample. Fouling tests ran three cycles of 60 min",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 525.2,
+          "col": 1,
+          "spans": [
+            {
+              "page": 1,
+              "x": 315.0,
+              "y": 525.2,
+              "size": 9.5,
+              "text": "protein filtration followed by 30 min hydraulic"
+            }
+          ],
+          "text": "protein filtration followed by 30 min hydraulic",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 513.6,
+          "col": 1,
+          "spans": [
+            {
+              "page": 1,
+              "x": 315.0,
+              "y": 513.6,
+              "size": 9.5,
+              "text": "cleaning at 0.1 MPa. All values are reported as"
+            }
+          ],
+          "text": "cleaning at 0.1 MPa. All values are reported as",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 502.0,
+          "col": 1,
+          "spans": [
+            {
+              "page": 1,
+              "x": 315.0,
+              "y": 502.0,
+              "size": 9.5,
+              "text": "mean plus or minus standard deviation of three"
+            }
+          ],
+          "text": "mean plus or minus standard deviation of three",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 490.4,
+          "col": 1,
+          "spans": [
+            {
+              "page": 1,
+              "x": 315.0,
+              "y": 490.4,
+              "size": 9.5,
+              "text": "independent membranes."
+            }
+          ],
+          "text": "independent membranes.",
+          "x": 315.0,
+          "size": 9.5
+        }
+      ],
+      "text": "Static water contact angles were measured with 2 uL droplets and five points were averaged for each sample. Fouling tests ran three cycles of 60 min protein filtration followed by 30 min hydraulic cleaning at 0.1 MPa. All values are reported as mean plus or minus standard deviation of three independent membranes.",
+      "page": 1,
+      "kind": "paragraph",
+      "id": "p01-b013"
+    },
+    {
+      "col": 1,
+      "y": 472.8,
+      "y_last": 472.8,
+      "size": 11.5,
+      "lines": [
+        {
+          "y": 472.8,
+          "col": 1,
+          "spans": [
+            {
+              "page": 1,
+              "x": 315.0,
+              "y": 472.8,
+              "size": 11.5,
+              "text": "3. Results and Discussion"
+            }
+          ],
+          "text": "3. Results and Discussion",
+          "x": 315.0,
+          "size": 11.5
+        }
+      ],
+      "text": "3. Results and Discussion",
+      "page": 1,
+      "kind": "heading",
+      "id": "p01-b014"
+    },
+    {
+      "col": 1,
+      "y": 459.2,
+      "y_last": 401.2,
+      "size": 9.5,
+      "lines": [
+        {
+          "y": 459.2,
+          "col": 1,
+          "spans": [
+            {
+              "page": 1,
+              "x": 315.0,
+              "y": 459.2,
+              "size": 9.5,
+              "text": "Table 1 summarises the permeability and rejection"
+            }
+          ],
+          "text": "Table 1 summarises the permeability and rejection",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 447.6,
+          "col": 1,
+          "spans": [
+            {
+              "page": 1,
+              "x": 315.0,
+              "y": 447.6,
+              "size": 9.5,
+              "text": "of the whole series. The contact angle falls"
+            }
+          ],
+          "text": "of the whole series. The contact angle falls",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 436.0,
+          "col": 1,
+          "spans": [
+            {
+              "page": 1,
+              "x": 315.0,
+              "y": 436.0,
+              "size": 9.5,
+              "text": "monotonically with deposition time, from 71.4 deg"
+            }
+          ],
+          "text": "monotonically with deposition time, from 71.4 deg",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 424.4,
+          "col": 1,
+          "spans": [
+            {
+              "page": 1,
+              "x": 315.0,
+              "y": 424.4,
+              "size": 9.5,
+              "text": "for the pristine membrane to 38.2 deg after 12 h,"
+            }
+          ],
+          "text": "for the pristine membrane to 38.2 deg after 12 h,",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 412.8,
+          "col": 1,
+          "spans": [
+            {
+              "page": 1,
+              "x": 315.0,
+              "y": 412.8,
+              "size": 9.5,
+              "text": "which confirms that the PDA layer grows steadily"
+            }
+          ],
+          "text": "which confirms that the PDA layer grows steadily",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 401.2,
+          "col": 1,
+          "spans": [
+            {
+              "page": 1,
+              "x": 315.0,
+              "y": 401.2,
+              "size": 9.5,
+              "text": "and exposes hydrophilic groups."
+            }
+          ],
+          "text": "and exposes hydrophilic groups.",
+          "x": 315.0,
+          "size": 9.5
+        }
+      ],
+      "text": "Table 1 summarises the permeability and rejection of the whole series. The contact angle falls monotonically with deposition time, from 71.4 deg for the pristine membrane to 38.2 deg after 12 h, which confirms that the PDA layer grows steadily and exposes hydrophilic groups.",
+      "page": 1,
+      "kind": "paragraph",
+      "id": "p01-b015"
+    },
+    {
+      "col": 1,
+      "y": 386.6,
+      "y_last": 317.0,
+      "size": 9.5,
+      "lines": [
+        {
+          "y": 386.6,
+          "col": 1,
+          "spans": [
+            {
+              "page": 1,
+              "x": 315.0,
+              "y": 386.6,
+              "size": 9.5,
+              "text": "The pure water flux follows the opposite trend."
+            }
+          ],
+          "text": "The pure water flux follows the opposite trend.",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 375.0,
+          "col": 1,
+          "spans": [
+            {
+              "page": 1,
+              "x": 315.0,
+              "y": 375.0,
+              "size": 9.5,
+              "text": "Between 2 h and 6 h the flux drops by 8.1 L m-2"
+            }
+          ],
+          "text": "Between 2 h and 6 h the flux drops by 8.1 L m-2",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 363.4,
+          "col": 1,
+          "spans": [
+            {
+              "page": 1,
+              "x": 315.0,
+              "y": 363.4,
+              "size": 9.5,
+              "text": "h-1 bar-1 and between 6 h and 12 h it drops by a"
+            }
+          ],
+          "text": "h-1 bar-1 and between 6 h and 12 h it drops by a",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 351.8,
+          "col": 1,
+          "spans": [
+            {
+              "page": 1,
+              "x": 315.0,
+              "y": 351.8,
+              "size": 9.5,
+              "text": "further 6.4 L m-2 h-1 bar-1. The levelling of the"
+            }
+          ],
+          "text": "further 6.4 L m-2 h-1 bar-1. The levelling of the",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 340.2,
+          "col": 1,
+          "spans": [
+            {
+              "page": 1,
+              "x": 315.0,
+              "y": 340.2,
+              "size": 9.5,
+              "text": "curve after 8 h suggests that the coating becomes"
+            }
+          ],
+          "text": "curve after 8 h suggests that the coating becomes",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 328.6,
+          "col": 1,
+          "spans": [
+            {
+              "page": 1,
+              "x": 315.0,
+              "y": 328.6,
+              "size": 9.5,
+              "text": "diffusion limited and the additional mass no"
+            }
+          ],
+          "text": "diffusion limited and the additional mass no",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 317.0,
+          "col": 1,
+          "spans": [
+            {
+              "page": 1,
+              "x": 315.0,
+              "y": 317.0,
+              "size": 9.5,
+              "text": "longer blocks new pores."
+            }
+          ],
+          "text": "longer blocks new pores.",
+          "x": 315.0,
+          "size": 9.5
+        }
+      ],
+      "text": "The pure water flux follows the opposite trend. Between 2 h and 6 h the flux drops by 8.1 L m-2 h-1 bar-1 and between 6 h and 12 h it drops by a further 6.4 L m-2 h-1 bar-1. The levelling of the curve after 8 h suggests that the coating becomes diffusion limited and the additional mass no longer blocks new pores.",
+      "page": 1,
+      "kind": "paragraph",
+      "id": "p01-b016"
+    },
+    {
+      "col": 0,
+      "y": 722.0,
+      "y_last": 664.0,
+      "size": 9.5,
+      "lines": [
+        {
+          "y": 722.0,
+          "col": 0,
+          "spans": [
+            {
+              "page": 2,
+              "x": 54.0,
+              "y": 722.0,
+              "size": 9.5,
+              "text": "Rejection rises from 92.1% to 98.6% over the same"
+            }
+          ],
+          "text": "Rejection rises from 92.1% to 98.6% over the same",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 710.4,
+          "col": 0,
+          "spans": [
+            {
+              "page": 2,
+              "x": 54.0,
+              "y": 710.4,
+              "size": 9.5,
+              "text": "interval and then plateaus. The gain is largest"
+            }
+          ],
+          "text": "interval and then plateaus. The gain is largest",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 698.8,
+          "col": 0,
+          "spans": [
+            {
+              "page": 2,
+              "x": 54.0,
+              "y": 698.8,
+              "size": 9.5,
+              "text": "between 4 h and 6 h, where the coating closes the"
+            }
+          ],
+          "text": "between 4 h and 6 h, where the coating closes the",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 687.2,
+          "col": 0,
+          "spans": [
+            {
+              "page": 2,
+              "x": 54.0,
+              "y": 687.2,
+              "size": 9.5,
+              "text": "defects that dominate the sieving of a 66 kDa"
+            }
+          ],
+          "text": "defects that dominate the sieving of a 66 kDa",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 675.6,
+          "col": 0,
+          "spans": [
+            {
+              "page": 2,
+              "x": 54.0,
+              "y": 675.6,
+              "size": 9.5,
+              "text": "protein. The selectivity gain therefore comes at a"
+            }
+          ],
+          "text": "protein. The selectivity gain therefore comes at a",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 664.0,
+          "col": 0,
+          "spans": [
+            {
+              "page": 2,
+              "x": 54.0,
+              "y": 664.0,
+              "size": 9.5,
+              "text": "cost of roughly 15% of the initial flux."
+            }
+          ],
+          "text": "cost of roughly 15% of the initial flux.",
+          "x": 54.0,
+          "size": 9.5
+        }
+      ],
+      "text": "Rejection rises from 92.1% to 98.6% over the same interval and then plateaus. The gain is largest between 4 h and 6 h, where the coating closes the defects that dominate the sieving of a 66 kDa protein. The selectivity gain therefore comes at a cost of roughly 15% of the initial flux.",
+      "page": 2,
+      "kind": "paragraph",
+      "id": "p02-b001"
+    },
+    {
+      "col": 0,
+      "y": 649.4,
+      "y_last": 579.8,
+      "size": 9.5,
+      "lines": [
+        {
+          "y": 649.4,
+          "col": 0,
+          "spans": [
+            {
+              "page": 2,
+              "x": 54.0,
+              "y": 649.4,
+              "size": 9.5,
+              "text": "Fouling resistance was quantified by the flux"
+            }
+          ],
+          "text": "Fouling resistance was quantified by the flux",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 637.8,
+          "col": 0,
+          "spans": [
+            {
+              "page": 2,
+              "x": 54.0,
+              "y": 637.8,
+              "size": 9.5,
+              "text": "recovery ratio after three cycles. The pristine"
+            }
+          ],
+          "text": "recovery ratio after three cycles. The pristine",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 626.2,
+          "col": 0,
+          "spans": [
+            {
+              "page": 2,
+              "x": 54.0,
+              "y": 626.2,
+              "size": 9.5,
+              "text": "membrane recovered 61.3% of its initial flux,"
+            }
+          ],
+          "text": "membrane recovered 61.3% of its initial flux,",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 614.6,
+          "col": 0,
+          "spans": [
+            {
+              "page": 2,
+              "x": 54.0,
+              "y": 614.6,
+              "size": 9.5,
+              "text": "whereas the 6 h sample recovered 88.5%. The"
+            }
+          ],
+          "text": "whereas the 6 h sample recovered 88.5%. The",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 603.0,
+          "col": 0,
+          "spans": [
+            {
+              "page": 2,
+              "x": 54.0,
+              "y": 603.0,
+              "size": 9.5,
+              "text": "improvement is consistent with the contact angle"
+            }
+          ],
+          "text": "improvement is consistent with the contact angle",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 591.4,
+          "col": 0,
+          "spans": [
+            {
+              "page": 2,
+              "x": 54.0,
+              "y": 591.4,
+              "size": 9.5,
+              "text": "data and with the reduced adhesion of the protein"
+            }
+          ],
+          "text": "data and with the reduced adhesion of the protein",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 579.8,
+          "col": 0,
+          "spans": [
+            {
+              "page": 2,
+              "x": 54.0,
+              "y": 579.8,
+              "size": 9.5,
+              "text": "layer observed after cleaning."
+            }
+          ],
+          "text": "layer observed after cleaning.",
+          "x": 54.0,
+          "size": 9.5
+        }
+      ],
+      "text": "Fouling resistance was quantified by the flux recovery ratio after three cycles. The pristine membrane recovered 61.3% of its initial flux, whereas the 6 h sample recovered 88.5%. The improvement is consistent with the contact angle data and with the reduced adhesion of the protein layer observed after cleaning.",
+      "page": 2,
+      "kind": "paragraph",
+      "id": "p02-b002"
+    },
+    {
+      "col": 0,
+      "y": 562.2,
+      "y_last": 562.2,
+      "size": 11.5,
+      "lines": [
+        {
+          "y": 562.2,
+          "col": 0,
+          "spans": [
+            {
+              "page": 2,
+              "x": 54.0,
+              "y": 562.2,
+              "size": 11.5,
+              "text": "4. Mechanism Analysis"
+            }
+          ],
+          "text": "4. Mechanism Analysis",
+          "x": 54.0,
+          "size": 11.5
+        }
+      ],
+      "text": "4. Mechanism Analysis",
+      "page": 2,
+      "kind": "heading",
+      "id": "p02-b003"
+    },
+    {
+      "col": 0,
+      "y": 548.6,
+      "y_last": 490.6,
+      "size": 9.5,
+      "lines": [
+        {
+          "y": 548.6,
+          "col": 0,
+          "spans": [
+            {
+              "page": 2,
+              "x": 54.0,
+              "y": 548.6,
+              "size": 9.5,
+              "text": "The deposition proceeds through the oxidation of"
+            }
+          ],
+          "text": "The deposition proceeds through the oxidation of",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 537.0,
+          "col": 0,
+          "spans": [
+            {
+              "page": 2,
+              "x": 54.0,
+              "y": 537.0,
+              "size": 9.5,
+              "text": "dopamine to quinone, followed by intramolecular"
+            }
+          ],
+          "text": "dopamine to quinone, followed by intramolecular",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 525.4,
+          "col": 0,
+          "spans": [
+            {
+              "page": 2,
+              "x": 54.0,
+              "y": 525.4,
+              "size": 9.5,
+              "text": "cyclisation and oxidative polymerisation. The"
+            }
+          ],
+          "text": "cyclisation and oxidative polymerisation. The",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 513.8,
+          "col": 0,
+          "spans": [
+            {
+              "page": 2,
+              "x": 54.0,
+              "y": 513.8,
+              "size": 9.5,
+              "text": "resulting layer contains catechol and amine groups"
+            }
+          ],
+          "text": "resulting layer contains catechol and amine groups",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 502.2,
+          "col": 0,
+          "spans": [
+            {
+              "page": 2,
+              "x": 54.0,
+              "y": 502.2,
+              "size": 9.5,
+              "text": "that can form hydrogen bonds with water, which"
+            }
+          ],
+          "text": "that can form hydrogen bonds with water, which",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 490.6,
+          "col": 0,
+          "spans": [
+            {
+              "page": 2,
+              "x": 54.0,
+              "y": 490.6,
+              "size": 9.5,
+              "text": "explains the drop in contact angle."
+            }
+          ],
+          "text": "explains the drop in contact angle.",
+          "x": 54.0,
+          "size": 9.5
+        }
+      ],
+      "text": "The deposition proceeds through the oxidation of dopamine to quinone, followed by intramolecular cyclisation and oxidative polymerisation. The resulting layer contains catechol and amine groups that can form hydrogen bonds with water, which explains the drop in contact angle.",
+      "page": 2,
+      "kind": "paragraph",
+      "id": "p02-b004"
+    },
+    {
+      "col": 0,
+      "y": 476.0,
+      "y_last": 406.4,
+      "size": 9.5,
+      "lines": [
+        {
+          "y": 476.0,
+          "col": 0,
+          "spans": [
+            {
+              "page": 2,
+              "x": 54.0,
+              "y": 476.0,
+              "size": 9.5,
+              "text": "The permeability loss has two contributions. The"
+            }
+          ],
+          "text": "The permeability loss has two contributions. The",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 464.4,
+          "col": 0,
+          "spans": [
+            {
+              "page": 2,
+              "x": 54.0,
+              "y": 464.4,
+              "size": 9.5,
+              "text": "first is the reduction of the effective pore"
+            }
+          ],
+          "text": "first is the reduction of the effective pore",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 452.8,
+          "col": 0,
+          "spans": [
+            {
+              "page": 2,
+              "x": 54.0,
+              "y": 452.8,
+              "size": 9.5,
+              "text": "radius by the coating, which follows directly from"
+            }
+          ],
+          "text": "radius by the coating, which follows directly from",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 441.2,
+          "col": 0,
+          "spans": [
+            {
+              "page": 2,
+              "x": 54.0,
+              "y": 441.2,
+              "size": 9.5,
+              "text": "the Hagen-Poiseuille relation and is the dominant"
+            }
+          ],
+          "text": "the Hagen-Poiseuille relation and is the dominant",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 429.6,
+          "col": 0,
+          "spans": [
+            {
+              "page": 2,
+              "x": 54.0,
+              "y": 429.6,
+              "size": 9.5,
+              "text": "term below 6 h. The second is the increase of the"
+            }
+          ],
+          "text": "term below 6 h. The second is the increase of the",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 418.0,
+          "col": 0,
+          "spans": [
+            {
+              "page": 2,
+              "x": 54.0,
+              "y": 418.0,
+              "size": 9.5,
+              "text": "hydraulic resistance of the layer itself, which"
+            }
+          ],
+          "text": "hydraulic resistance of the layer itself, which",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 406.4,
+          "col": 0,
+          "spans": [
+            {
+              "page": 2,
+              "x": 54.0,
+              "y": 406.4,
+              "size": 9.5,
+              "text": "dominates above 8 h."
+            }
+          ],
+          "text": "dominates above 8 h.",
+          "x": 54.0,
+          "size": 9.5
+        }
+      ],
+      "text": "The permeability loss has two contributions. The first is the reduction of the effective pore radius by the coating, which follows directly from the Hagen-Poiseuille relation and is the dominant term below 6 h. The second is the increase of the hydraulic resistance of the layer itself, which dominates above 8 h.",
+      "page": 2,
+      "kind": "paragraph",
+      "id": "p02-b005"
+    },
+    {
+      "col": 0,
+      "y": 166.0,
+      "y_last": 166.0,
+      "size": 8.5,
+      "lines": [
+        {
+          "y": 166.0,
+          "col": 0,
+          "spans": [
+            {
+              "page": 2,
+              "x": 54.0,
+              "y": 166.0,
+              "size": 8.5,
+              "text": "Table 1. Permeability and rejection of pristine and PDA-modified PES membranes"
+            }
+          ],
+          "text": "Table 1. Permeability and rejection of pristine and PDA-modified PES membranes",
+          "x": 54.0,
+          "size": 8.5
+        }
+      ],
+      "text": "Table 1. Permeability and rejection of pristine and PDA-modified PES membranes",
+      "page": 2,
+      "kind": "caption",
+      "id": "p02-b006"
+    },
+    {
+      "col": 1,
+      "y": 722.0,
+      "y_last": 664.0,
+      "size": 9.5,
+      "lines": [
+        {
+          "y": 722.0,
+          "col": 1,
+          "spans": [
+            {
+              "page": 2,
+              "x": 315.0,
+              "y": 722.0,
+              "size": 9.5,
+              "text": "The rejection of the modified membrane can be"
+            }
+          ],
+          "text": "The rejection of the modified membrane can be",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 710.4,
+          "col": 1,
+          "spans": [
+            {
+              "page": 2,
+              "x": 315.0,
+              "y": 710.4,
+              "size": 9.5,
+              "text": "described by the same sieving model once the"
+            }
+          ],
+          "text": "described by the same sieving model once the",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 698.8,
+          "col": 1,
+          "spans": [
+            {
+              "page": 2,
+              "x": 315.0,
+              "y": 698.8,
+              "size": 9.5,
+              "text": "effective pore radius is replaced by the radius of"
+            }
+          ],
+          "text": "effective pore radius is replaced by the radius of",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 687.2,
+          "col": 1,
+          "spans": [
+            {
+              "page": 2,
+              "x": 315.0,
+              "y": 687.2,
+              "size": 9.5,
+              "text": "the coated pore. The measured rejection was"
+            }
+          ],
+          "text": "the coated pore. The measured rejection was",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 675.6,
+          "col": 1,
+          "spans": [
+            {
+              "page": 2,
+              "x": 315.0,
+              "y": 675.6,
+              "size": 9.5,
+              "text": "converted to an effective pore radius with the"
+            }
+          ],
+          "text": "converted to an effective pore radius with the",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 664.0,
+          "col": 1,
+          "spans": [
+            {
+              "page": 2,
+              "x": 315.0,
+              "y": 664.0,
+              "size": 9.5,
+              "text": "following relation."
+            }
+          ],
+          "text": "following relation.",
+          "x": 315.0,
+          "size": 9.5
+        }
+      ],
+      "text": "The rejection of the modified membrane can be described by the same sieving model once the effective pore radius is replaced by the radius of the coated pore. The measured rejection was converted to an effective pore radius with the following relation.",
+      "page": 2,
+      "kind": "paragraph",
+      "id": "p02-b007"
+    },
+    {
+      "col": 1,
+      "y": 649.4,
+      "y_last": 649.4,
+      "size": 9.5,
+      "lines": [
+        {
+          "y": 649.4,
+          "col": 1,
+          "spans": [
+            {
+              "page": 2,
+              "x": 358.74,
+              "y": 649.4,
+              "size": 9.5,
+              "text": "R = (1 - Cp / Cf) * 100%"
+            },
+            {
+              "page": 2,
+              "x": 544.0,
+              "y": 649.4,
+              "size": 9.5,
+              "text": "(2)"
+            }
+          ],
+          "text": "R = (1 - Cp / Cf) * 100% (2)",
+          "x": 358.74,
+          "size": 9.5
+        }
+      ],
+      "text": "R = (1 - Cp / Cf) * 100% (2)",
+      "page": 2,
+      "kind": "equation",
+      "id": "p02-b008"
+    },
+    {
+      "col": 1,
+      "y": 633.8,
+      "y_last": 587.4,
+      "size": 9.5,
+      "lines": [
+        {
+          "y": 633.8,
+          "col": 1,
+          "spans": [
+            {
+              "page": 2,
+              "x": 315.0,
+              "y": 633.8,
+              "size": 9.5,
+              "text": "The calculated radius decreases from 4.2 nm for"
+            }
+          ],
+          "text": "The calculated radius decreases from 4.2 nm for",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 622.2,
+          "col": 1,
+          "spans": [
+            {
+              "page": 2,
+              "x": 315.0,
+              "y": 622.2,
+              "size": 9.5,
+              "text": "the pristine membrane to 3.1 nm after 12 h. This"
+            }
+          ],
+          "text": "the pristine membrane to 3.1 nm after 12 h. This",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 610.6,
+          "col": 1,
+          "spans": [
+            {
+              "page": 2,
+              "x": 315.0,
+              "y": 610.6,
+              "size": 9.5,
+              "text": "is consistent with the thickness estimated from"
+            }
+          ],
+          "text": "is consistent with the thickness estimated from",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 599.0,
+          "col": 1,
+          "spans": [
+            {
+              "page": 2,
+              "x": 315.0,
+              "y": 599.0,
+              "size": 9.5,
+              "text": "the SEM cross sections and with the flux decline"
+            }
+          ],
+          "text": "the SEM cross sections and with the flux decline",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 587.4,
+          "col": 1,
+          "spans": [
+            {
+              "page": 2,
+              "x": 315.0,
+              "y": 587.4,
+              "size": 9.5,
+              "text": "predicted by the resistance-in-series model."
+            }
+          ],
+          "text": "predicted by the resistance-in-series model.",
+          "x": 315.0,
+          "size": 9.5
+        }
+      ],
+      "text": "The calculated radius decreases from 4.2 nm for the pristine membrane to 3.1 nm after 12 h. This is consistent with the thickness estimated from the SEM cross sections and with the flux decline predicted by the resistance-in-series model.",
+      "page": 2,
+      "kind": "paragraph",
+      "id": "p02-b009"
+    },
+    {
+      "col": 0,
+      "y": 742.0,
+      "y_last": 742.0,
+      "size": 8.5,
+      "lines": [
+        {
+          "y": 742.0,
+          "col": 0,
+          "spans": [
+            {
+              "page": 3,
+              "x": 54.0,
+              "y": 742.0,
+              "size": 8.5,
+              "text": "Table 1 (continued)"
+            }
+          ],
+          "text": "Table 1 (continued)",
+          "x": 54.0,
+          "size": 8.5
+        }
+      ],
+      "text": "Table 1 (continued)",
+      "page": 3,
+      "kind": "caption",
+      "id": "p03-b001"
+    },
+    {
+      "col": 0,
+      "y": 626.0,
+      "y_last": 615.0,
+      "size": 8.5,
+      "lines": [
+        {
+          "y": 626.0,
+          "col": 0,
+          "spans": [
+            {
+              "page": 3,
+              "x": 54.0,
+              "y": 626.0,
+              "size": 8.5,
+              "text": "WCA: water contact angle; LMH/bar: L m-2 h-1 bar-1; FRR: flux recovery ratio after three cycles."
+            }
+          ],
+          "text": "WCA: water contact angle; LMH/bar: L m-2 h-1 bar-1; FRR: flux recovery ratio after three cycles.",
+          "x": 54.0,
+          "size": 8.5
+        },
+        {
+          "y": 615.0,
+          "col": 0,
+          "spans": [
+            {
+              "page": 3,
+              "x": 54.0,
+              "y": 615.0,
+              "size": 8.5,
+              "text": "All values are means of three membranes; the coefficient of variation was below 4%."
+            }
+          ],
+          "text": "All values are means of three membranes; the coefficient of variation was below 4%.",
+          "x": 54.0,
+          "size": 8.5
+        }
+      ],
+      "text": "WCA: water contact angle; LMH/bar: L m-2 h-1 bar-1; FRR: flux recovery ratio after three cycles. All values are means of three membranes; the coefficient of variation was below 4%.",
+      "page": 3,
+      "kind": "note",
+      "id": "p03-b002"
+    },
+    {
+      "col": 0,
+      "y": 583.0,
+      "y_last": 583.0,
+      "size": 11.5,
+      "lines": [
+        {
+          "y": 583.0,
+          "col": 0,
+          "spans": [
+            {
+              "page": 3,
+              "x": 54.0,
+              "y": 583.0,
+              "size": 11.5,
+              "text": "5. Conclusion"
+            }
+          ],
+          "text": "5. Conclusion",
+          "x": 54.0,
+          "size": 11.5
+        }
+      ],
+      "text": "5. Conclusion",
+      "page": 3,
+      "kind": "heading",
+      "id": "p03-b003"
+    },
+    {
+      "col": 0,
+      "y": 569.4,
+      "y_last": 499.8,
+      "size": 9.5,
+      "lines": [
+        {
+          "y": 569.4,
+          "col": 0,
+          "spans": [
+            {
+              "page": 3,
+              "x": 54.0,
+              "y": 569.4,
+              "size": 9.5,
+              "text": "Polydopamine deposition for 6 h gives the best"
+            }
+          ],
+          "text": "Polydopamine deposition for 6 h gives the best",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 557.8,
+          "col": 0,
+          "spans": [
+            {
+              "page": 3,
+              "x": 54.0,
+              "y": 557.8,
+              "size": 9.5,
+              "text": "compromise between permeability and selectivity"
+            }
+          ],
+          "text": "compromise between permeability and selectivity",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 546.2,
+          "col": 0,
+          "spans": [
+            {
+              "page": 3,
+              "x": 54.0,
+              "y": 546.2,
+              "size": 9.5,
+              "text": "for the PES membranes studied here. The contact"
+            }
+          ],
+          "text": "for the PES membranes studied here. The contact",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 534.6,
+          "col": 0,
+          "spans": [
+            {
+              "page": 3,
+              "x": 54.0,
+              "y": 534.6,
+              "size": 9.5,
+              "text": "angle falls to 42.8 deg, the BSA rejection reaches"
+            }
+          ],
+          "text": "angle falls to 42.8 deg, the BSA rejection reaches",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 523.0,
+          "col": 0,
+          "spans": [
+            {
+              "page": 3,
+              "x": 54.0,
+              "y": 523.0,
+              "size": 9.5,
+              "text": "98.6% and the flux recovery ratio after three"
+            }
+          ],
+          "text": "98.6% and the flux recovery ratio after three",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 511.4,
+          "col": 0,
+          "spans": [
+            {
+              "page": 3,
+              "x": 54.0,
+              "y": 511.4,
+              "size": 9.5,
+              "text": "cycles reaches 88.5%, while the pure water flux"
+            }
+          ],
+          "text": "cycles reaches 88.5%, while the pure water flux",
+          "x": 54.0,
+          "size": 9.5
+        },
+        {
+          "y": 499.8,
+          "col": 0,
+          "spans": [
+            {
+              "page": 3,
+              "x": 54.0,
+              "y": 499.8,
+              "size": 9.5,
+              "text": "retains 82% of its original value."
+            }
+          ],
+          "text": "retains 82% of its original value.",
+          "x": 54.0,
+          "size": 9.5
+        }
+      ],
+      "text": "Polydopamine deposition for 6 h gives the best compromise between permeability and selectivity for the PES membranes studied here. The contact angle falls to 42.8 deg, the BSA rejection reaches 98.6% and the flux recovery ratio after three cycles reaches 88.5%, while the pure water flux retains 82% of its original value.",
+      "page": 3,
+      "kind": "paragraph",
+      "id": "p03-b004"
+    },
+    {
+      "col": 1,
+      "y": 719.0,
+      "y_last": 719.0,
+      "size": 11.5,
+      "lines": [
+        {
+          "y": 719.0,
+          "col": 1,
+          "spans": [
+            {
+              "page": 3,
+              "x": 315.0,
+              "y": 719.0,
+              "size": 11.5,
+              "text": "6. Outlook"
+            }
+          ],
+          "text": "6. Outlook",
+          "x": 315.0,
+          "size": 11.5
+        }
+      ],
+      "text": "6. Outlook",
+      "page": 3,
+      "kind": "heading",
+      "id": "p03-b005"
+    },
+    {
+      "col": 1,
+      "y": 705.4,
+      "y_last": 624.2,
+      "size": 9.5,
+      "lines": [
+        {
+          "y": 705.4,
+          "col": 1,
+          "spans": [
+            {
+              "page": 3,
+              "x": 315.0,
+              "y": 705.4,
+              "size": 9.5,
+              "text": "Two questions remain open. The first is the"
+            }
+          ],
+          "text": "Two questions remain open. The first is the",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 693.8,
+          "col": 1,
+          "spans": [
+            {
+              "page": 3,
+              "x": 315.0,
+              "y": 693.8,
+              "size": 9.5,
+              "text": "long-term stability of the coating under"
+            }
+          ],
+          "text": "long-term stability of the coating under",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 682.2,
+          "col": 1,
+          "spans": [
+            {
+              "page": 3,
+              "x": 315.0,
+              "y": 682.2,
+              "size": 9.5,
+              "text": "continuous chlorine exposure, which was not tested"
+            }
+          ],
+          "text": "continuous chlorine exposure, which was not tested",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 670.6,
+          "col": 1,
+          "spans": [
+            {
+              "page": 3,
+              "x": 315.0,
+              "y": 670.6,
+              "size": 9.5,
+              "text": "here. The second is the scalability of the"
+            }
+          ],
+          "text": "here. The second is the scalability of the",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 659.0,
+          "col": 1,
+          "spans": [
+            {
+              "page": 3,
+              "x": 315.0,
+              "y": 659.0,
+              "size": 9.5,
+              "text": "deposition step, because the 6 h bath time is"
+            }
+          ],
+          "text": "deposition step, because the 6 h bath time is",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 647.4,
+          "col": 1,
+          "spans": [
+            {
+              "page": 3,
+              "x": 315.0,
+              "y": 647.4,
+              "size": 9.5,
+              "text": "compatible with batch but not with continuous"
+            }
+          ],
+          "text": "compatible with batch but not with continuous",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 635.8,
+          "col": 1,
+          "spans": [
+            {
+              "page": 3,
+              "x": 315.0,
+              "y": 635.8,
+              "size": 9.5,
+              "text": "membrane production. Both are being addressed in a"
+            }
+          ],
+          "text": "membrane production. Both are being addressed in a",
+          "x": 315.0,
+          "size": 9.5
+        },
+        {
+          "y": 624.2,
+          "col": 1,
+          "spans": [
+            {
+              "page": 3,
+              "x": 315.0,
+              "y": 624.2,
+              "size": 9.5,
+              "text": "follow-up study."
+            }
+          ],
+          "text": "follow-up study.",
+          "x": 315.0,
+          "size": 9.5
+        }
+      ],
+      "text": "Two questions remain open. The first is the long-term stability of the coating under continuous chlorine exposure, which was not tested here. The second is the scalability of the deposition step, because the 6 h bath time is compatible with batch but not with continuous membrane production. Both are being addressed in a follow-up study.",
+      "page": 3,
+      "kind": "paragraph",
+      "id": "p03-b006"
+    }
+  ],
+  "abstract": {
+    "text": "Abstract: Polydopamine (PDA) coatings were deposited on polyethersulfone (PES) ultrafiltration membranes to improve surface hydrophilicity and antifouling performance. The deposition time was varied from 2 h to 12 h and the resulting membranes were characterised by water contact angle, pure water flux and bovine serum albumin rejection. A 6 h deposition reduced the contact angle from 71.4 deg to 42.8 deg and raised the BSA rejection from 92.1% to 98.6%, while the pure water flux decreased from 45.2 to 38.7 L m-2 h-1 bar-1. The flux recovery ratio after three fouling cycles increased from 61.3% to 88.5%. The results indicate that a compact PDA layer trades permeability for selectivity and antifouling resistance.",
+    "page": 1,
+    "block_id": "p01-b004"
+  }
+}
