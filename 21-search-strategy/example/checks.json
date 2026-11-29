@@ -1,0 +1,154 @@
+{
+  "challenge_id": "buct-20261126-21",
+  "checks": [
+    {
+      "id": "databases_ge2",
+      "description": "“数据库：”一行列出 ≥2 个数据库，且检索式代码块数量与数据库数一致（本题 3 库 3 式），库名在策略章节可查。",
+      "pass": true,
+      "observed": "3 个数据库（Web of Science Core Collection、Scopus、CNKI 中国知网）+ 3 条检索式，名单与检索式数一致",
+      "detail": {
+        "databases": [
+          "Web of Science Core Collection",
+          "Scopus",
+          "CNKI 中国知网"
+        ],
+        "blocks": 3
+      }
+    },
+    {
+      "id": "time_range",
+      "description": "写明起止日期（2015-01-01 至 2026-11-26），且每条检索式代码块都带时间限定（PY= / PUBYEAR / 年 BETWEEN）。",
+      "pass": true,
+      "observed": "2015-01-01 至 2026-11-26；3/3 条检索式写全时间限定（PY= / PUBYEAR / 年 BETWEEN）",
+      "detail": {
+        "time_range": {
+          "start": "2015-01-01",
+          "end": "2026-11-26"
+        },
+        "blocks_with_time": 3,
+        "blocks": 3
+      }
+    },
+    {
+      "id": "boolean_operators",
+      "description": "从检索式代码块实算 AND/OR/NOT/NEAR/短语/截词六类算符；AND、OR、NOT 三类必须齐全，不同算符类型 ≥3，且算符清单表 6 行次数与实算逐项相等。",
+      "pass": true,
+      "observed": "6 类算符：AND 15 / OR 36 / NOT 1 / NEAR 1 / 短语 16 / 截词 5；清单表 6/6 与实算一致",
+      "detail": {
+        "counts": {
+          "AND": 15,
+          "OR": 36,
+          "NOT": 1,
+          "NEAR": 1,
+          "phrase": 16,
+          "trunc": 5
+        },
+        "distinct_types": 6,
+        "core_present": [
+          "AND",
+          "OR",
+          "NOT"
+        ],
+        "table": {
+          "AND": 15,
+          "OR": 36,
+          "NOT": 1,
+          "NEAR": 1,
+          "phrase": 16,
+          "trunc": 5
+        },
+        "table_mismatch": []
+      }
+    },
+    {
+      "id": "five_included",
+      "description": "入选文献恰好 5 篇（A–E 连续），每条入选理由 ≥25 字，并给出可复核的证据要素字段；正文写明“入选文献：5 篇”。",
+      "pass": true,
+      "observed": "5 篇入选（ABCDE）；入选理由 5/5 条达标（≥25 字）；证据要素 5/5 条",
+      "detail": {
+        "ids": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "thin_reasons": [],
+        "with_evidence": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "stated": 5
+      }
+    },
+    {
+      "id": "exclusion_reasons",
+      "description": "排除记录恰好 5 条（X1–X5），每条排除理由 ≥10 字且分别对应 X1–X5 排除标准；正文写明“排除理由：5 条”。",
+      "pass": true,
+      "observed": "5 条排除记录（X1、X2、X3、X4、X5）；排除理由 5/5 条达标（≥10 字且对应 X1–X5）",
+      "detail": {
+        "ids": [
+          "X1",
+          "X2",
+          "X3",
+          "X4",
+          "X5"
+        ],
+        "bad": [],
+        "stated": 5
+      }
+    },
+    {
+      "id": "fixture_declared",
+      "description": "“（示例，非真实文献）”至少 3 处，且含“构造数据”“不代表任何真实文献”“10.5555”，构造条目不得冒充真实文献。",
+      "pass": true,
+      "observed": "5 处“示例，非真实文献”声明（需 ≥3），必备表述 3/3",
+      "detail": {
+        "decl_count": 5,
+        "missing": []
+      }
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "negative_controls": [
+    {
+      "id": "NC1",
+      "mutation": "把数据库名单压到 1 个，数据库数 <2 且与 3 条检索式对不上",
+      "expected_to_fail": "databases_ge2",
+      "detected": true,
+      "checks_that_failed": [
+        "databases_ge2"
+      ]
+    },
+    {
+      "id": "NC2",
+      "mutation": "删掉 NOT 那一行，布尔算符只剩 AND/OR，六类算符次数与清单不再一致",
+      "expected_to_fail": "boolean_operators",
+      "detected": true,
+      "checks_that_failed": [
+        "boolean_operators"
+      ]
+    },
+    {
+      "id": "NC3",
+      "mutation": "打掉入选表 E 行的编号单元，入选条目从 5 条降为 4 条",
+      "expected_to_fail": "five_included",
+      "detected": true,
+      "checks_that_failed": [
+        "five_included"
+      ]
+    }
+  ],
+  "controls_summary": {
+    "total": 3,
+    "detected": 3
+  },
+  "verdict": "pass"
+}
