@@ -1,0 +1,98 @@
+{
+  "challenge_id": "buct-20261126-15",
+  "checks": [
+    {
+      "id": "six_pages",
+      "description": "提纲恰好 6 页：页眉为「### 第 1 页｜…」到「### 第 6 页｜…」，少一页或多一页都与 6 页要求不符。",
+      "pass": true,
+      "observed": "6 matches (expected 6)",
+      "detail": {
+        "count": 6
+      }
+    },
+    {
+      "id": "speaker_per_page",
+      "description": "每页一句口播词：全篇恰有 6 行以「- 口播词：」开头，与 6 页一一对应；某页漏写或多写第二句即 FAIL。",
+      "pass": true,
+      "observed": "6 matches (expected 6)",
+      "detail": {
+        "count": 6
+      }
+    },
+    {
+      "id": "outline_elements",
+      "description": "提纲骨架齐全：开场问题、方法图讲法、三条结果（结果一/二/三）与结论，缺任何一个要素即 FAIL。",
+      "pass": true,
+      "observed": "6/6 required items present",
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "id": "single_controversy",
+      "description": "恰好一个争议点：以「争议点」作为第 6 页页眉标识，全篇只出现一次；出现第二处即说明提纲里有两个争议点，与「一个争议点」不符。",
+      "pass": true,
+      "observed": "1 matches (expected 1)",
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "id": "total_10min",
+      "description": "总时长合计≈10 分钟：合计行写出六页时长 1.5+2.0+1.5+1.5+1.5+2.0 与和 10.0 min，与题面 10 分钟一致；合计缺失或改数即 FAIL。",
+      "pass": true,
+      "observed": "1/1 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "fixture_declared",
+      "description": "输入笔记已显式声明为构造材料（fixture）且不是真实研究，避免把演示数据当成真实汇报材料。",
+      "pass": true,
+      "observed": "2/2 required items present",
+      "detail": {
+        "missing": []
+      }
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "negative_controls": [
+    {
+      "id": "NC1",
+      "mutation": "把第 6 页页眉改成「第六页」，提纲只剩 5 个规范页眉",
+      "expected_to_fail": "six_pages",
+      "detected": true,
+      "checks_that_failed": [
+        "six_pages"
+      ]
+    },
+    {
+      "id": "NC2",
+      "mutation": "多写一句口播词，6 页对应 7 句，与「每页一句」不符",
+      "expected_to_fail": "speaker_per_page",
+      "detected": true,
+      "checks_that_failed": [
+        "speaker_per_page"
+      ]
+    },
+    {
+      "id": "NC3",
+      "mutation": "追加第二个争议点，全篇争议点计数变成 2",
+      "expected_to_fail": "single_controversy",
+      "detected": true,
+      "checks_that_failed": [
+        "single_controversy"
+      ]
+    }
+  ],
+  "controls_summary": {
+    "total": 3,
+    "detected": 3
+  },
+  "verdict": "pass"
+}
