@@ -1,0 +1,26 @@
+pages parsed      : 3
+sections          : 6
+paragraphs        : 16
+blocks            : 31 (ids assigned)
+table             : 9x5 pages 2-3
+equations         : [1, 2]
+missing regions   : 1
+
+[1/7] sections_recovered       PASS  observed: 6/6 sections matched
+[2/7] paragraph_openers        PASS  observed: 16/16 first sentences matched
+[3/7] paragraph_count          PASS  observed: 16 paragraphs recovered, 16 expected
+[4/7] table_geometry           PASS  observed: 9x5 on pages 2-3
+[5/7] equation_numbers         PASS  observed: 2 equations found: [1, 2]
+[6/7] missing_marked           PASS  observed: 1 missing region(s) reported
+[7/7] block_id_format          PASS  observed: 31 ids, format True, unique True
+
+SUMMARY: 7 checks, 7 passed, 0 failed
+negative controls: 4/4 detected
+  missing_marked               -> detected
+  table_geometry               -> detected
+  sections_recovered           -> detected
+  block_id_format              -> detected
+wrote execution/results/structure.json
+wrote execution/results/answer.md
+wrote execution/results/checks.json
+VERDICT: PASS
