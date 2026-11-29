@@ -1,0 +1,100 @@
+{
+  "challenge_id": "buct-20261126-24",
+  "checks": [
+    {
+      "id": "revision_rows",
+      "description": "§3 修改表恰有 8 行（E1–E8），与 fixture 植入的 8 处问题一一对应；删行或多行都会被计数抓住。",
+      "pass": true,
+      "observed": "8 matches (expected 8)",
+      "detail": {
+        "count": 8
+      }
+    },
+    {
+      "id": "error_type_coverage",
+      "description": "8 行的问题类型覆盖时态、主谓一致、单复数、冠词 4 类（去重后 4 ≥ 3）；把某一类的唯一一行改成别的类型即失败。",
+      "pass": true,
+      "observed": "4/4 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "revised_clean",
+      "description": "§2 修改稿内不得残留 fixture 的 8 个错误串（检索范围限定 §2，§3 的「原句」列按题意保留错句）；命中任一错误串即失败。",
+      "pass": true,
+      "observed": "0 matches (expected 0)",
+      "detail": {
+        "count": 0
+      }
+    },
+    {
+      "id": "tense_consistency",
+      "description": "§2 的方法谓语（were prepared、was stirred、was measured）与结果谓语（showed、was 0.87）均为一般过去时，证明「方法过去时、结果过去时」的时态统一。",
+      "pass": true,
+      "observed": "5/5 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "no_present_tense",
+      "description": "§2 修改稿内不出现现在时谓语（is / are / has / have 等），与方法、结果统一用一般过去时的要求一致。",
+      "pass": true,
+      "observed": "0 matches (expected 0)",
+      "detail": {
+        "count": 0
+      }
+    },
+    {
+      "id": "fixture_labeled",
+      "description": "首段显式声明 fixture 为构造材料、非真实实验记录，防止把示例段落冒充真实实验数据。",
+      "pass": true,
+      "observed": "2/2 required items present",
+      "detail": {
+        "missing": []
+      }
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "negative_controls": [
+    {
+      "id": "NC1",
+      "mutation": "删掉 E7（ratio is 0.87 → was）整行，修改表从 8 行变 7 行",
+      "expected_to_fail": "revision_rows",
+      "detected": true,
+      "checks_that_failed": [
+        "revision_rows"
+      ]
+    },
+    {
+      "id": "NC2",
+      "mutation": "把 E3 的问题类型从「冠词」改成「时态」，4 类问题只剩 3 类中的 3 类（冠词消失）",
+      "expected_to_fail": "error_type_coverage",
+      "detected": true,
+      "checks_that_failed": [
+        "error_type_coverage"
+      ]
+    },
+    {
+      "id": "NC3",
+      "mutation": "把修改稿与 E7 改句的 was 0.87 改回 is 0.87，错误串重新出现在 §2，时态检查同时被打掉",
+      "expected_to_fail": "revised_clean",
+      "detected": true,
+      "checks_that_failed": [
+        "revised_clean",
+        "tense_consistency",
+        "no_present_tense"
+      ]
+    }
+  ],
+  "controls_summary": {
+    "total": 3,
+    "detected": 3
+  },
+  "verdict": "pass"
+}
