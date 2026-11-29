@@ -1,0 +1,20 @@
+challenge : buct-20261126-20 (参考文献｜正文引用与列表对账)
+deliverable: answer.md, 7070 chars
+
+parsed    : 20 markers, 22 entries, 4 uncited, 2 multiply cited, 3 mismatched
+
+[1/6] fixture_declared       PASS  observed: 4 次构造数据声明（需 ≥3），必备表述 4/4
+[2/6] body_and_list          PASS  observed: 正文 20 处标记 / 18 个不同编号 / 列表 22 条 / 两次引用 2 个
+[3/6] class_counts           PASS  observed: 报告 4/2/3/9（未引用/多引/错位/合计）vs 重算 4/2/3/9
+[4/6] table_rows_total       PASS  observed: 对账表 9 行（问题总数 9）；逐行一致 9/9；修正建议覆盖 9/9
+[5/6] count_consistency      PASS  observed: 22 行次数表覆盖 22/22 个编号，合计 20 次（正文 20 处）
+[6/6] mismatch_evidence      PASS  observed: 3/3 条错位给出括注作者、列表实际作者与应改编号
+
+SUMMARY: 6 checks, 6 passed, 0 failed
+negative controls: 3/3 detected
+  NC1    -> detected (count_consistency)
+  NC2    -> detected (table_rows_total)
+  NC3    -> detected (fixture_declared)
+wrote execution/results/answer.md
+wrote execution/results/checks.json
+VERDICT: PASS
