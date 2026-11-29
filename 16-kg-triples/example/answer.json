@@ -1,0 +1,170 @@
+{
+  "cid": "buct-20261126-16",
+  "input_kind": "fixture",
+  "input_note": "题面未给待抽文本；fixture 由本作品构造（钠离子电池正极材料，7 段 13 句），仅用于演示抽取流程，不代表真实文献或实验数据。",
+  "relations": [
+    "使用",
+    "属于",
+    "验证",
+    "对比"
+  ],
+  "counts": {
+    "使用": 5,
+    "属于": 2,
+    "验证": 3,
+    "对比": 2,
+    "total": 12
+  },
+  "fixture_sentences": [
+    {
+      "id": "S1",
+      "text": "本工作以层状氧化物 Na0.67Fe0.5Mn0.5O2（简称 NFM）作为正极活性材料，其结构由过渡金属氧八面体共边形成的 MO2 层与层间 Na+ 构成。"
+    },
+    {
+      "id": "S2",
+      "text": "对照样品 Na3V2(PO4)3（简称 NVP）属于聚阴离子型化合物，其三维骨架由 PO4 四面体与 VO6 八面体共角连接。"
+    },
+    {
+      "id": "S3",
+      "text": "NFM 采用溶胶-凝胶法制备：以柠檬酸为络合剂，将金属硝酸盐溶于去离子水后在 80 ℃ 搅拌 6 h 成胶，350 ℃ 预烧 4 h，再于 900 ℃ 空气气氛烧结 12 h。"
+    },
+    {
+      "id": "S4",
+      "text": "NVP 采用固相烧结法制备：以 Na2CO3、V2O5 与 NH4H2PO4 为原料，球磨 6 h 后在 Ar/H2（95:5）气氛下 750 ℃ 处理 8 h。"
+    },
+    {
+      "id": "S5",
+      "text": "NFM 与 NVP 的物相与形貌表征使用 Cu Kα 粉末 X 射线衍射（XRD，2θ = 10°–80°）与场发射扫描电镜（SEM，加速电压 5 kV）。"
+    },
+    {
+      "id": "S6",
+      "text": "NFM 的阻抗数据使用电化学工作站采集，频率范围 10 mHz–100 kHz、振幅 5 mV，所得 Nyquist 谱另以等效电路 R(QR)(QR)W 拟合。"
+    },
+    {
+      "id": "S7",
+      "text": "原位 XRD 结果显示 NFM 在 2.0–4.2 V 区间只出现固溶体相变、无新相生成，验证了其单相脱钠机制。"
+    },
+    {
+      "id": "S8",
+      "text": "恒电流间歇滴定（GITT）给出 Na+ 扩散系数 10^-11–10^-10 cm²/s，验证了 NFM 中 Na+ 输运受固溶体通道控制。"
+    },
+    {
+      "id": "S9",
+      "text": "X 射线光电子能谱（XPS）显示 Fe 2p 与 Mn 2p 结合能随脱钠可逆移动，验证了 Fe3+/Fe4+ 与 Mn3+/Mn4+ 的协同氧化还原。"
+    },
+    {
+      "id": "S10",
+      "text": "0.1C（1C = 120 mA/g）下 NFM 的首圈放电比容量为 128 mAh/g，高于 NVP 的 105 mAh/g。"
+    },
+    {
+      "id": "S11",
+      "text": "200 圈循环后 NFM 的容量保持率为 92%，而 NVP 为 85%，差异主要来自层状结构更宽的 Na+ 通道。"
+    },
+    {
+      "id": "S12",
+      "text": "电化学测试的电池装配使用 1 M NaClO4 溶于 EC/PC（体积比 1:1）的电解液、Whatman GF/D 隔膜与钠金属对电极，组装为 CR2032 半电池。"
+    },
+    {
+      "id": "S13",
+      "text": "上述结果一致表明，NFM 的高容量来自层状结构的宽 Na+ 通道，NVP 的长循环寿命来自聚阴离子骨架的结构刚性；本句为全文总结，不承担新的三元组。"
+    }
+  ],
+  "triples": [
+    {
+      "id": "T01",
+      "head": "NFM",
+      "relation": "属于",
+      "tail": "层状氧化物正极",
+      "evidence_id": "S1",
+      "sentence": "S1：本工作以层状氧化物 Na0.67Fe0.5Mn0.5O2（简称 NFM）作为正极活性材料，其结构由过渡金属氧八面体共边形成的 MO2 层与层间 Na+ 构成。"
+    },
+    {
+      "id": "T02",
+      "head": "NVP",
+      "relation": "属于",
+      "tail": "聚阴离子型化合物",
+      "evidence_id": "S2",
+      "sentence": "S2：对照样品 Na3V2(PO4)3（简称 NVP）属于聚阴离子型化合物，其三维骨架由 PO4 四面体与 VO6 八面体共角连接。"
+    },
+    {
+      "id": "T03",
+      "head": "NFM",
+      "relation": "使用",
+      "tail": "溶胶-凝胶法",
+      "evidence_id": "S3",
+      "sentence": "S3：NFM 采用溶胶-凝胶法制备：以柠檬酸为络合剂，将金属硝酸盐溶于去离子水后在 80 ℃ 搅拌 6 h 成胶，350 ℃ 预烧 4 h，再于 900 ℃ 空气气氛烧结 12 h。"
+    },
+    {
+      "id": "T04",
+      "head": "NVP",
+      "relation": "使用",
+      "tail": "固相烧结法",
+      "evidence_id": "S4",
+      "sentence": "S4：NVP 采用固相烧结法制备：以 Na2CO3、V2O5 与 NH4H2PO4 为原料，球磨 6 h 后在 Ar/H2（95:5）气氛下 750 ℃ 处理 8 h。"
+    },
+    {
+      "id": "T05",
+      "head": "NFM 与 NVP 的物相与形貌表征",
+      "relation": "使用",
+      "tail": "XRD 与 SEM",
+      "evidence_id": "S5",
+      "sentence": "S5：NFM 与 NVP 的物相与形貌表征使用 Cu Kα 粉末 X 射线衍射（XRD，2θ = 10°–80°）与场发射扫描电镜（SEM，加速电压 5 kV）。"
+    },
+    {
+      "id": "T06",
+      "head": "EIS 阻抗采集",
+      "relation": "使用",
+      "tail": "电化学工作站",
+      "evidence_id": "S6",
+      "sentence": "S6：NFM 的阻抗数据使用电化学工作站采集，频率范围 10 mHz–100 kHz、振幅 5 mV，所得 Nyquist 谱另以等效电路 R(QR)(QR)W 拟合。"
+    },
+    {
+      "id": "T07",
+      "head": "原位 XRD",
+      "relation": "验证",
+      "tail": "NFM 单相脱钠机制",
+      "evidence_id": "S7",
+      "sentence": "S7：原位 XRD 结果显示 NFM 在 2.0–4.2 V 区间只出现固溶体相变、无新相生成，验证了其单相脱钠机制。"
+    },
+    {
+      "id": "T08",
+      "head": "GITT",
+      "relation": "验证",
+      "tail": "NFM 中 Na+ 输运受固溶体通道控制",
+      "evidence_id": "S8",
+      "sentence": "S8：恒电流间歇滴定（GITT）给出 Na+ 扩散系数 10^-11–10^-10 cm²/s，验证了 NFM 中 Na+ 输运受固溶体通道控制。"
+    },
+    {
+      "id": "T09",
+      "head": "XPS",
+      "relation": "验证",
+      "tail": "Fe3+/Fe4+ 与 Mn3+/Mn4+ 协同氧化还原",
+      "evidence_id": "S9",
+      "sentence": "S9：X 射线光电子能谱（XPS）显示 Fe 2p 与 Mn 2p 结合能随脱钠可逆移动，验证了 Fe3+/Fe4+ 与 Mn3+/Mn4+ 的协同氧化还原。"
+    },
+    {
+      "id": "T10",
+      "head": "NFM 首圈放电比容量",
+      "relation": "对比",
+      "tail": "NVP 首圈放电比容量",
+      "evidence_id": "S10",
+      "sentence": "S10：0.1C（1C = 120 mA/g）下 NFM 的首圈放电比容量为 128 mAh/g，高于 NVP 的 105 mAh/g。"
+    },
+    {
+      "id": "T11",
+      "head": "NFM 循环容量保持率",
+      "relation": "对比",
+      "tail": "NVP 循环容量保持率",
+      "evidence_id": "S11",
+      "sentence": "S11：200 圈循环后 NFM 的容量保持率为 92%，而 NVP 为 85%，差异主要来自层状结构更宽的 Na+ 通道。"
+    },
+    {
+      "id": "T12",
+      "head": "CR2032 半电池装配",
+      "relation": "使用",
+      "tail": "1 M NaClO4/EC-PC 电解液",
+      "evidence_id": "S12",
+      "sentence": "S12：电化学测试的电池装配使用 1 M NaClO4 溶于 EC/PC（体积比 1:1）的电解液、Whatman GF/D 隔膜与钠金属对电极，组装为 CR2032 半电池。"
+    }
+  ]
+}
