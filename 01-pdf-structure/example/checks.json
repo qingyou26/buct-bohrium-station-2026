@@ -1,0 +1,131 @@
+{
+  "challenge_id": "buct-20261126-01",
+  "checks": [
+    {
+      "id": "sections_recovered",
+      "description": "6 section headings recovered with the right page",
+      "pass": true,
+      "observed": "6/6 sections matched",
+      "detail": [
+        {
+          "expected": "1. Introduction",
+          "found": true,
+          "page_ok": true
+        },
+        {
+          "expected": "2. Materials and Methods",
+          "found": true,
+          "page_ok": true
+        },
+        {
+          "expected": "3. Results and Discussion",
+          "found": true,
+          "page_ok": true
+        },
+        {
+          "expected": "4. Mechanism Analysis",
+          "found": true,
+          "page_ok": true
+        },
+        {
+          "expected": "5. Conclusion",
+          "found": true,
+          "page_ok": true
+        },
+        {
+          "expected": "6. Outlook",
+          "found": true,
+          "page_ok": true
+        }
+      ]
+    },
+    {
+      "id": "paragraph_openers",
+      "description": "every paragraph's first sentence is recovered verbatim",
+      "pass": true,
+      "observed": "16/16 first sentences matched",
+      "detail": {
+        "missed": []
+      }
+    },
+    {
+      "id": "paragraph_count",
+      "description": "the body has exactly as many paragraphs as the source",
+      "pass": true,
+      "observed": "16 paragraphs recovered, 16 expected",
+      "detail": {}
+    },
+    {
+      "id": "table_geometry",
+      "description": "table row/column counts and pages",
+      "pass": true,
+      "observed": "9x5 on pages 2-3",
+      "detail": {
+        "expected": {
+          "caption": "Table 1",
+          "rows": 9,
+          "cols": 5,
+          "page_start": 2,
+          "page_end": 3
+        }
+      }
+    },
+    {
+      "id": "equation_numbers",
+      "description": "both display equations numbered and located",
+      "pass": true,
+      "observed": "2 equations found: [1, 2]",
+      "detail": {}
+    },
+    {
+      "id": "missing_marked",
+      "description": "image-only region reported as missing instead of guessed",
+      "pass": true,
+      "observed": "1 missing region(s) reported",
+      "detail": {}
+    },
+    {
+      "id": "block_id_format",
+      "description": "every item carries a pXX-bYYY id, unique and page-consistent",
+      "pass": true,
+      "observed": "31 ids, format True, unique True",
+      "detail": {}
+    }
+  ],
+  "summary": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0
+  },
+  "negative_controls": [
+    {
+      "id": "missing_marked_control",
+      "expected_to_fail": "missing_marked",
+      "detected": true,
+      "observed": "0 missing region(s) reported"
+    },
+    {
+      "id": "table_geometry_control",
+      "expected_to_fail": "table_geometry",
+      "detected": true,
+      "observed": "8x5 on pages 2-3"
+    },
+    {
+      "id": "sections_recovered_control",
+      "expected_to_fail": "sections_recovered",
+      "detected": true,
+      "observed": "5/6 sections matched"
+    },
+    {
+      "id": "block_id_format_control",
+      "expected_to_fail": "block_id_format",
+      "detected": true,
+      "observed": "31 ids, format False, unique True"
+    }
+  ],
+  "controls_summary": {
+    "total": 4,
+    "detected": 4
+  },
+  "verdict": "pass"
+}
