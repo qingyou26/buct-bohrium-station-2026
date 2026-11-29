@@ -1,0 +1,58 @@
+{
+  "cid": "buct-20261126-03",
+  "title": "阅读解析｜公式与符号表复核",
+  "track": "阅读解析",
+  "skill_name": "equation-symbol-audit",
+  "skill_slug": "equation-symbol-audit.md",
+  "summary_cn": "从一篇含 12 个行间公式的理论论文中抽出全部公式、编号与所在页，并把公式里的符号整理成符号表（符号、含义、首次出现公式编号）；无法识别的符号如实标注 unidentified，不猜字形。",
+  "deliverable_label": "公式与符号表复核报告",
+  "deliverable_intro": "4 页构造样张的复核报告：12 个行间公式（编号 (1)–(12)）全部抽出，编号连续、文本逐字一致、页码正确（p1=3、p2=4、p3=3、p4=2）；符号表 30 个已识别符号（含义取自样张文末 Symbols 段，首次出现公式 1–12）+ 2 个用无 ToUnicode 的 Symbol 字体排印的符号，标注 unidentified（原始字节 0xE1、0xF2），识别率 30/32 = 93.8%。",
+  "notes": "题面要求抽出全部公式、编号、所在页，并把公式中出现的符号整理成符号表（符号/含义/首次出现位置），无法识别的符号如实标注。样张是构造的，公式用样张自己声明的 ASCII 记法；其中 2 个符号刻意用没有 ToUnicode CMap 的 Symbol 子集字体排印，提取器只能拿到字节，必须写 unidentified 而不是硬解成形似字符。",
+  "decision_note": "公式与编号按「同一基线上的右对齐 (n) + 公式 span」配对，不靠正则去猜编号；符号含义只从论文自带的 Symbols 段落取，取不到就标 unidentified，绝不外部补定义；无法识别的判据是字体资源不是正文所用字体（无 ToUnicode CMap），报告给原始字节、页码与所在公式，不给字形。",
+  "target_claims": [
+    "12 个行间公式全部抽出，编号 1–12 连续且文本逐字一致",
+    "每个公式的所在页正确（p1=3、p2=4、p3=3、p4=2）",
+    "30 个已识别符号的含义与首次出现公式编号全部正确",
+    "2 个无法识别的符号按原始字节标注 unidentified，未猜字形",
+    "统计自洽：12 公式、32 符号（30 已识别 + 2 unidentified）"
+  ],
+  "requirement_map": [
+    {"requirement": "抽出全部公式", "handling": "12/12，文本与样张逐字一致（[U1]/[U2] 为未识别字形的占位）", "evidence": "checks.json → equations_complete"},
+    {"requirement": "抽出编号", "handling": "编号取自右对齐 (n)，1–12 连续、无重复", "evidence": "checks.json → equations_complete"},
+    {"requirement": "所在页", "handling": "逐公式页码与逐页分布 p1=3、p2=4、p3=3、p4=2", "evidence": "checks.json → equation_pages"},
+    {"requirement": "符号表（符号/含义/首次出现位置）", "handling": "30 个已识别符号；含义取自文末 Symbols 段原文，首次出现按公式编号扫描", "evidence": "checks.json → symbols_complete"},
+    {"requirement": "无法识别的符号如实标注", "handling": "2 个（字节 0xE1、0xF2）标 unidentified，给页码与所在公式，不给猜测字形", "evidence": "checks.json → unidentified_marked"},
+    {"requirement": "统计", "handling": "12 公式 / 32 符号 / 30 已识别 / 2 unidentified / 识别率 93.8%，与表格逐项自洽", "evidence": "checks.json → stats_consistent"}
+  ],
+  "checks": [
+    {"id": "equations_complete", "type": "structure", "expect": "12 个公式，编号 1–12 连续，文本与参考逐字一致", "description": "公式与编号全部抽出且不改写。"},
+    {"id": "equation_pages", "type": "structure", "expect": "逐公式页码正确，分布 p1=3 p2=4 p3=3 p4=2", "description": "公式所在页正确。"},
+    {"id": "symbols_complete", "type": "structure", "expect": "30 个已识别符号的集合、含义、首次出现公式与参考一致", "description": "符号表完整且首次出现位置正确。"},
+    {"id": "unidentified_marked", "type": "structure", "expect": "恰好 2 个 unidentified，raw byte/page/公式一致，无猜测字形", "description": "无法识别的符号如实标注。"},
+    {"id": "stats_consistent", "type": "structure", "expect": "统计块 = 表格派生值：12 公式、32 符号、30 已识别、2 unidentified、无缺定义", "description": "统计与明细自洽。"}
+  ],
+  "controls": [
+    {"id": "NC1", "op": "replace", "text": "公式 (2) 里的 +", "with": "-", "expect_fail": "equations_complete", "description": "把公式 (2) 的加号改成减号，公式文本与样张不符"},
+    {"id": "NC2", "op": "replace", "text": "U1.meaning = unidentified", "with": "porosity (phi)", "expect_fail": "unidentified_marked", "description": "把未识别符号猜成 phi，违反「标注 unidentified」"},
+    {"id": "NC3", "op": "replace", "text": "mu.first_eq = 4", "with": "6", "expect_fail": "symbols_complete", "description": "把 mu 的首次出现公式改错"}
+  ],
+  "envelope": [
+    {"param": "equations", "min": 1, "max": 40, "unit": "item", "tested": true},
+    {"param": "symbols", "min": 1, "max": 200, "unit": "item", "tested": true},
+    {"param": "unidentified", "min": 0, "max": 10, "unit": "item", "tested": true},
+    {"param": "pages", "min": 1, "max": 60, "unit": "page", "tested": true}
+  ],
+  "failure_modes": [
+    {"condition": "公式跨页（编号与公式分处两页）", "symptom": "同基线配对失败，公式文本为空、编号仍在；需要跨页续行规则", "evidence_artifact": "checks_json"},
+    {"condition": "论文没有 Symbols 段", "symptom": "所有符号 status=missing_definition，符号表只剩符号与首次出现，不能补含义", "evidence_artifact": "checks_json"},
+    {"condition": "数学字体带 ToUnicode CMap", "symptom": "字节可解码，unidentified 应为 0；判据要从「字体名」改成「有无 CMap」", "evidence_artifact": "structure_json"},
+    {"condition": "双栏排版且两栏都有公式", "symptom": "同一基线出现两列公式，需先按栏切分，否则会和编号错配", "evidence_artifact": "answer_md"}
+  ],
+  "limitations": [
+    "样张为构造样本：4 页、12 个公式、ASCII 记法；真实论文的数学排版更复杂。",
+    "公式文本按文本层原样记录，未做 LaTeX/MathML 还原。",
+    "符号含义来自样张自带的 Symbol 说明段，未引入任何外部知识。",
+    "无法识别的符号只报原始字节、字体、页与公式，不猜测其字形或物理含义。"
+  ],
+  "skill_description": "Recover every display equation with its number and page from a PDF text layer, then build a symbol table (symbol, meaning, first-appearance equation) from the paper's own notation section, marking glyphs that the extractor cannot resolve as unidentified instead of guessing. Trigger on: 公式与符号表复核, 提取行间公式, 公式编号, 符号表, first appearance of a symbol, unidentified glyph, equation audit."
+}
