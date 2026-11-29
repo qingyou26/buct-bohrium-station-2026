@@ -1,0 +1,89 @@
+{
+  "challenge_id": "buct-20261126-29",
+  "checks": [
+    {
+      "id": "claim_rows",
+      "description": "第 3 节必须恰好有 5 条主张的检查小节（### 3.k Ck｜缺口类型）；少一条、重复一条或编号越界都会使计数不等于 5。",
+      "pass": true,
+      "observed": "5 matches (expected 5)",
+      "detail": {
+        "count": 5
+      }
+    },
+    {
+      "id": "claim_checks",
+      "description": "5 条补证实验各自在同一行内同时给出样本量（n=数字）与统计检验（按主张指定 Welch t / 单因素 ANOVA / 配对 t / 两因素 ANOVA）；删掉任一要素或换错检验即失败。",
+      "pass": true,
+      "observed": "5/5 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "gap_table",
+      "description": "检查表 5 行的缺口类型与处置逐条写死：C1 统计缺失、C2 图表缺失、C3 证据不足、C4 统计缺失+图表缺失、C5 证据不足；三类缺口因此各出现 2 条，且每条主张都有结论。",
+      "pass": true,
+      "observed": "5/5 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "summary_counts",
+      "description": "汇总必须与逐条检查表完全一致：三类各 2 条、合计 6 处、涉及 5 条主张且说明 C4 双计；改任一条数或主张编号即失败。",
+      "pass": true,
+      "observed": "4/4 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "fixture_declared",
+      "description": "草案必须显式声明为构造 fixture：同时出现「示例输入（fixture，构造数据）」「自建 fixture」「不是实测数据」，删掉任一标注即失败。",
+      "pass": true,
+      "observed": "3/3 required items present",
+      "detail": {
+        "missing": []
+      }
+    }
+  ],
+  "summary": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0
+  },
+  "negative_controls": [
+    {
+      "id": "NC1",
+      "mutation": "删掉 C1 补证实验里的统计检验，只剩「补实验」的空话",
+      "expected_to_fail": "claim_checks",
+      "detected": true,
+      "checks_that_failed": [
+        "claim_checks"
+      ]
+    },
+    {
+      "id": "NC2",
+      "mutation": "把 C2 的缺口类型篡改为「无缺口」，与草案缺图 3 的事实不符",
+      "expected_to_fail": "gap_table",
+      "detected": true,
+      "checks_that_failed": [
+        "gap_table"
+      ]
+    },
+    {
+      "id": "NC3",
+      "mutation": "把图表缺失从 2 条改成 3 条，使汇总与逐条检查表不一致",
+      "expected_to_fail": "summary_counts",
+      "detected": true,
+      "checks_that_failed": [
+        "summary_counts"
+      ]
+    }
+  ],
+  "controls_summary": {
+    "total": 3,
+    "detected": 3
+  },
+  "verdict": "pass"
+}
