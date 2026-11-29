@@ -1,0 +1,210 @@
+{
+  "cid": "buct-20261126-25",
+  "title": "LaTeX 排版｜公式与交叉引用修复",
+  "track": "LaTeX 排版",
+  "skill_name": "latex-crossref-repair",
+  "skill_slug": "latex-crossref-repair.md",
+  "summary_cn": "对一段含 5 个公式与 8 处交叉引用的 LaTeX 片段做静态修复：消除重复 label 与悬空引用、统一 align 对齐点，输出修复后代码与问题清单，并用 6 项可失败检查加 3 组负向对照证明标签/引用自洽。",
+  "deliverable_label": "修复后的 LaTeX 片段与问题清单",
+  "deliverable_intro": "按题面规格自造 fixture（5 个 equation/align 环境、8 处引用、三类故障），给出修复后代码：5 个 label 互不相同、8 处 \\eqref 全部指向已定义 label、align 两行各一个对齐点，并附 8 条问题清单与 8 处引用逐一对账表。未使用 LaTeX 编译器。",
+  "deliverable_actual": "5 labels / 8 refs / 8 issues / 2 align rows",
+  "notes": "题面要求修复编号重复、引用未定义、公式对齐错误三类问题并输出修复后代码与问题清单；关键点是先建 label-ref 台账再改代码：一公式一 label、引用统一 \\eqref、align 每行对齐点数一致、第二行 \\nonumber 共用编号。本机无 LaTeX 编译器，只能做静态自洽检查。",
+  "decision_note": "题面没给片段，所以先构造一个显式标注为 fixture 的坏片段（不是题面原文），把三类故障、5 个公式、8 处引用都写实；再用 label 命名空间 ch2: 把修复代码与 fixture 隔开，使机器检查只统计修复代码；6 项检查分别对应 label 数、label 唯一性、ref 数、ref 可解析、align 对齐点、问题清单条数；3 组负向对照回到原始故障（重复 label、悬空引用、拆散对齐点）验证检查不是空转。",
+  "target_claims": [
+    "修复后 5 个 label 互不相同，5 个公式编号唯一（align 第二行 \\nonumber 与第一行共用编号）",
+    "8 处公式引用全部指向已定义的 label，无悬空引用",
+    "align 两条内容行各恰好一个对齐点，列数一致",
+    "问题清单 8 条，覆盖编号重复、引用未定义、对齐错误三类故障"
+  ],
+  "requirement_map": [
+    {
+      "requirement": "修复编号重复",
+      "handling": "一公式一 label，5 个 label 名互不相同；align 第二行 \\nonumber 与第一行共用编号",
+      "evidence": "checks.json → labels_5 / labels_unique"
+    },
+    {
+      "requirement": "修复引用未定义",
+      "handling": "Re 方程补写 label，8 处引用全部改为指向已定义 label 的 \\eqref",
+      "evidence": "checks.json → refs_8 / refs_resolve"
+    },
+    {
+      "requirement": "修复公式对齐错误",
+      "handling": "align 两行各保留一个对齐点，& 统一放到 = 之前使两行等号同列，删去多余注释列",
+      "evidence": "checks.json → align_consistent"
+    },
+    {
+      "requirement": "输出修复后代码",
+      "handling": "第 2 节给出可直接放进 document 环境的完整片段",
+      "evidence": "answer_md §2"
+    },
+    {
+      "requirement": "输出问题清单",
+      "handling": "第 3 节 8 条问题清单，逐条给位置、修法、依据",
+      "evidence": "checks.json → issue_table"
+    },
+    {
+      "requirement": "8 处引用逐一对账",
+      "handling": "第 4 节 8 行对照表，列出位置、宏、目标 label、目标定义处与修复前后状态",
+      "evidence": "answer_md §4"
+    },
+    {
+      "requirement": "不得声称编译通过（本机无编译器）",
+      "handling": "只声称标签/引用自洽，限制写进第 6 节与 limitations",
+      "evidence": "answer_md §6"
+    }
+  ],
+  "checks": [
+    {
+      "id": "labels_5",
+      "type": "count_matches",
+      "pattern": "\\\\label\\{ch2:eq:[a-z-]+\\}",
+      "expected": 5,
+      "description": "修复后代码恰好 5 个 label（一公式一 label；align 两行共用一号，只标一次）。"
+    },
+    {
+      "id": "labels_unique",
+      "type": "count_matches",
+      "pattern": "\\\\label\\{ch2:eq:([a-z-]+)\\}(?:(?!\\\\label\\{ch2:eq:\\1\\})[\\s\\S])*\\\\label\\{ch2:eq:\\1\\}",
+      "expected": 0,
+      "description": "无重复 label：用反向引用匹配“同名 label 再次出现”，期望 0 次；与 labels_5 合用即 5 个 label 各出现一次。"
+    },
+    {
+      "id": "refs_8",
+      "type": "count_matches",
+      "pattern": "\\\\eqref\\{ch2:eq:[a-z-]+\\}",
+      "expected": 8,
+      "description": "修复后代码恰好 8 处公式引用，且全部用 \\eqref 写在 ch2: 命名空间内。"
+    },
+    {
+      "id": "refs_resolve",
+      "type": "regex_all",
+      "patterns": [
+        {
+          "id": "resolve_01_continuity",
+          "pattern": "\\A(?=[\\s\\S]*\\\\label\\{ch2:eq:continuity\\})[\\s\\S]*式~\\\\eqref\\{ch2:eq:continuity\\} 与式"
+        },
+        {
+          "id": "resolve_02_momentum",
+          "pattern": "\\A(?=[\\s\\S]*\\\\label\\{ch2:eq:momentum\\})[\\s\\S]*与式~\\\\eqref\\{ch2:eq:momentum\\} 构成"
+        },
+        {
+          "id": "resolve_03_reynolds",
+          "pattern": "\\A(?=[\\s\\S]*\\\\label\\{ch2:eq:reynolds\\})[\\s\\S]*见式~\\\\eqref\\{ch2:eq:reynolds\\}）惯性项"
+        },
+        {
+          "id": "resolve_04_darcy",
+          "pattern": "\\A(?=[\\s\\S]*\\\\label\\{ch2:eq:darcy\\})[\\s\\S]*式~\\\\eqref\\{ch2:eq:darcy\\} 的系数"
+        },
+        {
+          "id": "resolve_05_continuity",
+          "pattern": "\\A(?=[\\s\\S]*\\\\label\\{ch2:eq:continuity\\})[\\s\\S]*由式~\\\\eqref\\{ch2:eq:continuity\\} 的不可压缩条件"
+        },
+        {
+          "id": "resolve_06_darcy",
+          "pattern": "\\A(?=[\\s\\S]*\\\\label\\{ch2:eq:darcy\\})[\\s\\S]*式~\\\\eqref\\{ch2:eq:darcy\\} 在"
+        },
+        {
+          "id": "resolve_07_error",
+          "pattern": "\\A(?=[\\s\\S]*\\\\label\\{ch2:eq:error\\})[\\s\\S]*式~\\\\eqref\\{ch2:eq:error\\} 用于第 4 节"
+        },
+        {
+          "id": "resolve_08_momentum",
+          "pattern": "\\A(?=[\\s\\S]*\\\\label\\{ch2:eq:momentum\\})[\\s\\S]*式~\\\\eqref\\{ch2:eq:momentum\\} 的离散残差"
+        },
+        {
+          "id": "ref_targets_known",
+          "pattern": "\\A(?![\\s\\S]*\\\\eqref\\{ch2:eq:(?!(?:continuity|momentum|darcy|reynolds|error)\\}))[\\s\\S]*\\Z"
+        }
+      ],
+      "description": "8 处引用逐条写死（每处都有固定上下文锚点，并要求其目标 label 已定义），另加 1 条白名单断言：不存在指向 ch2: 命名空间外未知 target 的引用。"
+    },
+    {
+      "id": "align_consistent",
+      "type": "count_matches",
+      "pattern": "(?m)^[^\\n&]*&=[^\\n&]*$",
+      "expected": 2,
+      "description": "align 两条内容行各恰好一个对齐点：行内只允许紧贴等号的一个 &（fixture 的坏行用空格隔开且多一个 &，不会命中），计数 2 与 align 行数一致。"
+    },
+    {
+      "id": "issue_table",
+      "type": "count_matches",
+      "pattern": "(?m)^\\|\\s*I[1-8]\\s*\\|",
+      "expected": 8,
+      "description": "问题清单 8 条（≥6），每条以 | I<k> | 开头，覆盖三类故障。"
+    }
+  ],
+  "controls": [
+    {
+      "id": "NC1",
+      "op": "replace",
+      "text": "\\label{ch2:eq:error}",
+      "with": "\\label{ch2:eq:error}\\label{ch2:eq:continuity}",
+      "expect_fail": "labels_5",
+      "description": "给误差式重复贴一个 continuity label，回到“两式共用 label”的原始故障（label 数 5→6）"
+    },
+    {
+      "id": "NC2",
+      "op": "append",
+      "text": "\n\n式~\\eqref{ch2:eq:ghost} 指向一个不存在的 label。\n",
+      "expect_fail": "refs_8",
+      "description": "追加一处指向不存在 label 的引用（ref 数 8→9，同时触发白名单断言）"
+    },
+    {
+      "id": "NC3",
+      "op": "replace",
+      "text": "\\mathbf{u} &= -\\frac{\\kappa}{\\mu} \\nabla p",
+      "with": "\\mathbf{u} &\\quad= -\\frac{\\kappa}{\\mu} \\nabla p",
+      "expect_fail": "align_consistent",
+      "description": "把 align 第 1 行的对齐点与等号拆开，破坏“每行恰好一个对齐点”的一致性（计数 2→1）"
+    }
+  ],
+  "envelope": [
+    {
+      "param": "formula_count",
+      "min": 5,
+      "max": 5,
+      "unit": "formula",
+      "tested": true
+    },
+    {
+      "param": "ref_count",
+      "min": 8,
+      "max": 8,
+      "unit": "ref",
+      "tested": true
+    },
+    {
+      "param": "issue_count",
+      "min": 6,
+      "max": 8,
+      "unit": "item",
+      "tested": true
+    }
+  ],
+  "failure_modes": [
+    {
+      "condition": "片段里 align 是多列对齐（每行 2 个以上 &）",
+      "symptom": "align_consistent 的计数模式按单对齐点写死，多列排版需要改 pattern 与期望值，否则会误判。",
+      "evidence_artifact": "checks_json"
+    },
+    {
+      "condition": "label 数与公式编号数不等（例如 align 每行都 \\label）",
+      "symptom": "labels_5 期望值需按实际编号公式数调整，否则检查失败。",
+      "evidence_artifact": "checks_json"
+    },
+    {
+      "condition": "片段引用其它章的 label",
+      "symptom": "ref_targets_known 的白名单只认本节 5 个目标名，跨章引用需扩充白名单。",
+      "evidence_artifact": "checks_json"
+    }
+  ],
+  "limitations": [
+    "本机没有 LaTeX 编译器，未实际编译；“可编译”只由标签/引用自洽与 amsmath 基本命令的静态检查间接保证，不构成编译通过的证据。",
+    "题面称“编号重复”，实际机制是同一 label 被两个公式共用（multiply defined，后定义者覆盖先定义者）；公式计数器本身不会重复发号。",
+    "fixture 是按题面规格自造的样例，不是题面原文，也不代表真实论文节选；换真实片段需按同一流程重做。",
+    "片段内编号 (1)–(5) 按片段独立编号表述；整篇文档中实际编号由所在章/节的计数器决定，本文不做断言。",
+    "只覆盖 equation、align 与 \\eqref、\\ref、\\nonumber 的组合；未涉及 split、subequations、hyperref 等其他交叉引用形式。"
+  ],
+  "skill_description": "Repair a LaTeX fragment with duplicate \\label, undefined \\eqref targets and inconsistent align tabs: audit label/ref pairs, normalise label namespaces, unify equation references, and prove by static checks that every reference resolves. Trigger on: LaTeX 标签重复, 交叉引用修复, undefined reference LaTeX, align 对齐错误, repair equation labels.",
+  "skill_md": "---\nname: latex-crossref-repair\ndescription: \"Repair duplicate labels, undefined references and inconsistent align tabs in a LaTeX fragment, then prove static consistency.\"\n---\n\n# latex-crossref-repair\n\n## 何时用\n\nLaTeX 片段出现 `Label multiply defined`、`Reference ... undefined`、`Extra alignment tab`\n一类问题时：编号重复、引用悬空、align 对齐点不一致。\n\n## 步骤\n\n1. 建台账：逐条抄出所有 `\\label{...}` 与 `\\ref`/`\\eqref`，写成 label→公式、ref→label 两张表。\n2. 一公式一 label：重名的拆开；label 加章号前缀（如 `ch2:eq:`）避免跨章撞名。\n3. 补定义、去悬空：每个 `\\eqref` 的目标必须出现在某个编号环境内；`\\label` 写在 `\\end` 之前。\n4. 公式引用统一 `\\eqref`，用 `~` 与“式”相连。\n5. align 每行 & 数 = 列数 − 1；一行一编号时其余行加 `\\nonumber`。\n6. 静态自检：label 数、label 唯一性、ref 数、每条 ref 可解析、align 对齐点、问题清单条数；关键检查各配一组负向对照（重复 label、悬空引用、拆散对齐点）。\n7. 没有编译器就明说：只声称“标签/引用自洽”，不声称“编译通过”。\n\n## 调用\n\n```bash\npython3 src/reproduce.py\n```\n"
+}
