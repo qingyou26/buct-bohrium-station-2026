@@ -1,0 +1,128 @@
+{
+  "cid": "buct-20261126-18",
+  "fixture": {
+    "declared_constructed": true,
+    "note": "小图谱为本作品自行构造的演示材料（8 节点 / 10 边），不是真实文献或实验数据；光催化剂体系与全部数值为设定值。",
+    "node_count": 8,
+    "edge_count": 10,
+    "nodes": [
+      {"id": "N01", "label": "g-C3N4（石墨相氮化碳）", "type": "材料", "attrs": "石墨相，层内三-s-三嗪骨架"},
+      {"id": "N02", "label": "热缩聚法", "type": "方法", "attrs": "空气气氛、马弗炉"},
+      {"id": "N03", "label": "三聚氰胺", "type": "前驱体", "attrs": "5 g/批"},
+      {"id": "N04", "label": "550 ℃、4 h 煅烧", "type": "条件", "attrs": "升温速率 2.3 ℃/min"},
+      {"id": "N05", "label": "Pt 助催化剂", "type": "助催化剂", "attrs": "3 wt%，光沉积 30 min"},
+      {"id": "N06", "label": "三乙醇胺（TEOA）", "type": "牺牲剂", "attrs": "10 vol%"},
+      {"id": "N07", "label": "产氢速率", "type": "性能", "attrs": "1.86 mmol·g⁻¹·h⁻¹"},
+      {"id": "N08", "label": "420 nm 单色光", "type": "测试条件", "attrs": "表观量子效率 4.2%"}
+    ],
+    "edges": [
+      {"id": "E01", "head": "N01", "relation": "使用", "tail": "N02", "value": "空气气氛，马弗炉"},
+      {"id": "E02", "head": "N02", "relation": "使用", "tail": "N03", "value": "唯一前驱体，5 g/批"},
+      {"id": "E03", "head": "N02", "relation": "条件", "tail": "N04", "value": "升温 2.3 ℃/min"},
+      {"id": "E04", "head": "N01", "relation": "负载", "tail": "N05", "value": "3 wt%，光沉积 30 min"},
+      {"id": "E05", "head": "N01", "relation": "使用", "tail": "N06", "value": "10 vol%，空穴牺牲剂"},
+      {"id": "E06", "head": "N01", "relation": "性能", "tail": "N07", "value": "1.86 mmol·g⁻¹·h⁻¹，λ>420 nm"},
+      {"id": "E07", "head": "N07", "relation": "条件", "tail": "N08", "value": "表观量子效率 4.2%"},
+      {"id": "E08", "head": "N05", "relation": "增强", "tail": "N07", "value": "相对无 Pt 样品提升 4.6 倍"},
+      {"id": "E09", "head": "N06", "relation": "提升", "tail": "N07", "value": "相对无 TEOA 体系提升 1.8 倍"},
+      {"id": "E10", "head": "N04", "relation": "制约", "tail": "N07", "value": "低于 500 ℃ 缩聚不完全，速率下降约 30%"}
+    ]
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "g-C3N4 由哪种方法制备，用什么前驱体？",
+      "answer": "热缩聚法；三聚氰胺（5 g/批）",
+      "path": ["N01", "E01", "N02", "E02", "N03"],
+      "path_edges": ["E01", "E02"],
+      "path_edge_count": 2,
+      "end_node": "N03"
+    },
+    {
+      "id": "Q2",
+      "question": "热缩聚的煅烧条件是什么，该条件如何影响产氢速率？",
+      "answer": "550 ℃、4 h（升温 2.3 ℃/min）；低于 500 ℃ 缩聚不完全，速率下降约 30%",
+      "path": ["N02", "E03", "N04", "E10", "N07"],
+      "path_edges": ["E03", "E10"],
+      "path_edge_count": 2,
+      "end_node": "N07"
+    },
+    {
+      "id": "Q3",
+      "question": "g-C3N4 负载了什么助催化剂、负载量多少，使产氢速率提升多少倍？",
+      "answer": "Pt，3 wt%（光沉积 30 min）；相对无 Pt 样品提升 4.6 倍",
+      "path": ["N01", "E04", "N05", "E08", "N07"],
+      "path_edges": ["E04", "E08"],
+      "path_edge_count": 2,
+      "end_node": "N07"
+    },
+    {
+      "id": "Q4",
+      "question": "牺牲剂是什么、用量多少，使产氢速率提升多少倍？",
+      "answer": "三乙醇胺（TEOA），10 vol%；相对无 TEOA 体系提升 1.8 倍",
+      "path": ["N01", "E05", "N06", "E09", "N07"],
+      "path_edges": ["E05", "E09"],
+      "path_edge_count": 2,
+      "end_node": "N07"
+    },
+    {
+      "id": "Q5",
+      "question": "g-C3N4 的产氢速率是多少，测试条件与表观量子效率是多少？",
+      "answer": "1.86 mmol·g⁻¹·h⁻¹（λ>420 nm）；420 nm 单色光下 4.2%",
+      "path": ["N01", "E06", "N07", "E07", "N08"],
+      "path_edges": ["E06", "E07"],
+      "path_edge_count": 2,
+      "end_node": "N08"
+    },
+    {
+      "id": "Q6",
+      "question": "从「负载 3 wt% Pt」推到「420 nm 下表观量子效率」的完整链路是什么？",
+      "answer": "3 wt% Pt → 提升 4.6 倍 → 1.86 mmol·g⁻¹·h⁻¹ → 420 nm 单色光、4.2%",
+      "path": ["N01", "E04", "N05", "E08", "N07", "E07", "N08"],
+      "path_edges": ["E04", "E08", "E07"],
+      "path_edge_count": 3,
+      "end_node": "N08"
+    }
+  ],
+  "unanswerable": [
+    {
+      "id": "X1",
+      "question": "Pt 负载量提高到 5 wt% 时，产氢速率是多少？",
+      "missing_type": "缺失边",
+      "missing_id": "E11",
+      "missing_edge": {"id": "E11", "head": "N05", "relation": "性能", "tail": "N07", "value": "5 wt% 口径下的产氢速率（不存在）"},
+      "reason": "图谱只有 E04（3 wt% 负载）与 E08（相对提升 4.6 倍），没有把 Pt 负载量与产氢速率按负载量口径相连的边；N05 与 N07 之间缺 E11，5 wt% 的速率无法推出。"
+    },
+    {
+      "id": "X2",
+      "question": "g-C3N4 的比表面积是多少，比表面积与产氢速率是什么关系？",
+      "missing_type": "缺失节点",
+      "missing_id": "N09",
+      "missing_node": {"id": "N09", "label": "比表面积", "type": "结构参数"},
+      "reason": "图谱 8 个节点中没有比表面积，也没有任何边涉及比表面积或孔结构；既查不到数值也查不到关系，必须先补 N09 及其与 N07 的关系边。"
+    }
+  ],
+  "verification": [
+    {"id": "V1", "question": "Q1", "path_edge_count": 2, "endpoints_in_graph": true, "unique_answer": true, "verdict": "可答"},
+    {"id": "V2", "question": "Q2", "path_edge_count": 2, "endpoints_in_graph": true, "unique_answer": true, "verdict": "可答"},
+    {"id": "V3", "question": "Q3", "path_edge_count": 2, "endpoints_in_graph": true, "unique_answer": true, "verdict": "可答"},
+    {"id": "V4", "question": "Q4", "path_edge_count": 2, "endpoints_in_graph": true, "unique_answer": true, "verdict": "可答"},
+    {"id": "V5", "question": "Q5", "path_edge_count": 2, "endpoints_in_graph": true, "unique_answer": true, "verdict": "可答"},
+    {"id": "V6", "question": "Q6", "path_edge_count": 3, "endpoints_in_graph": true, "unique_answer": true, "verdict": "可答"}
+  ],
+  "edge_coverage": {
+    "E01": ["Q1"], "E02": ["Q1"], "E03": ["Q2"], "E10": ["Q2"],
+    "E04": ["Q3", "Q6"], "E08": ["Q3", "Q6"], "E05": ["Q4"], "E09": ["Q4"],
+    "E06": ["Q5"], "E07": ["Q5", "Q6"]
+  },
+  "counts": {
+    "nodes": 8,
+    "edges": 10,
+    "questions": 6,
+    "unanswerable": 2,
+    "verification_rows": 6,
+    "min_path_edges": 2,
+    "max_path_edges": 3,
+    "edges_covered": 10
+  }
+}
