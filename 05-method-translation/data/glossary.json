@@ -1,0 +1,55 @@
+{
+  "description": "术语表：每条给出唯一的中文译名与禁止使用的近义写法。QA 用它对译文做一致性检查。",
+  "terms": [
+    {
+      "en": "samples",
+      "zh": "样品",
+      "pos": "noun",
+      "forbidden": ["试样", "样本"]
+    },
+    {
+      "en": "lyophilized",
+      "zh": "冷冻干燥",
+      "pos": "verb (past participle)",
+      "forbidden": ["冻干", "冷冻干燥处理"]
+    },
+    {
+      "en": "redissolved",
+      "zh": "复溶",
+      "pos": "verb (past participle)",
+      "forbidden": ["溶解", "再溶解", "重新溶解"]
+    },
+    {
+      "en": "spectra",
+      "zh": "光谱",
+      "pos": "noun (plural)",
+      "forbidden": ["谱图", "图谱", "光谱图"]
+    },
+    {
+      "en": "spectrometer",
+      "zh": "谱仪",
+      "pos": "noun",
+      "forbidden": ["光谱仪", "分光计"]
+    },
+    {
+      "en": "scans",
+      "zh": "扫描",
+      "pos": "noun (plural)",
+      "forbidden": ["扫数", "采集次数"]
+    },
+    {
+      "en": "acquired",
+      "zh": "采集",
+      "pos": "verb (past participle)",
+      "forbidden": ["获取", "记录", "测得"]
+    },
+    {
+      "en": "PBS",
+      "zh": "PBS",
+      "pos": "abbreviation",
+      "forbidden": ["磷酸盐缓冲液"]
+    }
+  ],
+  "proper_nouns": ["Bruker Avance III"],
+  "units_policy": "数值与单位原样保留，不换算、不四舍五入；英文单位符号（h、M、MHz、K）保持原样，pH 作为量名保留。"
+}
