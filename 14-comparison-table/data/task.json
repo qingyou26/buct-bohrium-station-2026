@@ -1,0 +1,150 @@
+{
+  "cid": "buct-20261126-14",
+  "title": "阅读笔记｜多篇对比笔记表",
+  "track": "阅读笔记",
+  "skill_name": "multi-paper-comparison-table",
+  "skill_slug": "multi-paper-comparison-table.md",
+  "summary_cn": "读三篇同主题文献要点，输出 3 行 5 列对比表（研究对象、方法、样本量、主要结论、局限），并用一段话总结三者的共识与分歧。",
+  "deliverable_label": "三篇文献对比笔记表",
+  "deliverable_actual": "3 个数据行 × 5 列对比表；5 个列名齐全；3 个数字样本量（48 / 1260 / 126）；1 段共识与分歧总结",
+  "deliverable_reference": "3 行 5 列（研究对象/方法/样本量/主要结论/局限）+ 一段话总结三者共识与分歧，fixture 显式声明为构造材料",
+  "deliverable_intro": "三篇同主题（睡眠不足与认知功能）的 fixture 文献要点：文献 A 为 48 人实验室睡眠限制交叉试验，文献 B 为 1260 人前瞻队列，文献 C 为 126 人随机对照干预；三篇要点均按研究对象/方法/样本量/主要结论/局限五项写齐，再压成 3 行 × 5 列对比表，末段用一段话总结三者共识（睡眠不足损害持续注意、存在剂量—反应）与三处分歧（工作记忆是否受累、效应可逆性、因果强度与切点）。三篇均为自建构造材料，已在正文首行显式声明不是真实文献。",
+  "notes": "题面要求「给定三篇同主题文献要点」，但赛题没有给任何文献，所以先自建三篇明确标注为「构造材料（fixture）」的文献要点：主题统一为睡眠不足与认知功能，但方法故意分层（实验室交叉试验 / 前瞻队列 / 随机对照），这样样本量与效应量才有可比又不同。对比表必须严格 3 个数据行、5 个列名、样本量写数字；总结段必须同时出现「共识」「分歧」并各给具体依据，不能写成条目清单。",
+  "decision_note": "先把三篇 fixture 的字段对齐（研究对象、方法、样本量、主要结论、局限各一段），再压成表，保证一行一篇、五列齐全；样本量统一写成「数字 + 单位」，让「样本量均为数字」可以被正则逐行校验。总结段用「三者共识在于……；分歧则集中在三点：一是……二是……三是……」的固定句式，把两词落在同一段里，机器可查、读者也能一眼看到共识与分歧各是什么。负向对照分别打掉行数、列名、数字样本量三项检查。",
+  "target_claims": [
+    "对比表恰好 3 个数据行（文献 A/B/C 各一行），5 个列名（研究对象、方法、样本量、主要结论、局限）齐全且顺序固定",
+    "三篇样本量分别为 48 人、1260 人（有效随访 1187 人）、126 人（63/63），均为阿拉伯数字而非「数十人」这类模糊说法",
+    "总结段为一段话，同时出现「共识」与「分歧」两词，并分别给出剂量—反应等共识依据与三处分歧",
+    "三篇均为自建构造材料（fixture），正文首行显式声明不是真实文献、不是真实测量结果"
+  ],
+  "requirement_map": [
+    {
+      "requirement": "读三篇同主题文献要点（题面未提供文献）",
+      "handling": "自建文献 A/B/C 三篇 fixture，主题统一为睡眠不足与认知功能，每篇按研究对象/方法/样本量/主要结论/局限五项写齐",
+      "evidence": "checks.json → fixture_declared"
+    },
+    {
+      "requirement": "输出对比表（一行一篇）",
+      "handling": "markdown 表恰 3 个数据行，行首以「文献 A｜」「文献 B｜」「文献 C｜」标识",
+      "evidence": "checks.json → table_three_rows"
+    },
+    {
+      "requirement": "对比表含研究对象、方法、样本量、主要结论、局限五列",
+      "handling": "表头五列依次为研究对象、方法、样本量、主要结论、局限，五列齐全、顺序固定",
+      "evidence": "checks.json → table_columns"
+    },
+    {
+      "requirement": "样本量列给出数字",
+      "handling": "48 人（男女各 24）、1260 人（有效随访 1187 人）、126 人（干预 63 / 对照 63），三行样本量单元均以阿拉伯数字开头",
+      "evidence": "checks.json → numeric_sample_size"
+    },
+    {
+      "requirement": "用一段话总结三者共识与分歧",
+      "handling": "§三 一整段，先写「三者共识在于」，再写「分歧则集中在三点」，共识 1 条依据、分歧 3 条依据",
+      "evidence": "checks.json → summary_consensus_divergence"
+    },
+    {
+      "requirement": "自建材料必须显式声明为 fixture（质量要求，非题面文字）",
+      "handling": "正文首行 blockquote 写明「构造材料（fixture）」「不是真实文献，也不是真实测量结果」",
+      "evidence": "checks.json → fixture_declared"
+    }
+  ],
+  "checks": [
+    {
+      "id": "table_three_rows",
+      "type": "count_matches",
+      "pattern": "(?m)^\\| 文献 [ABC]｜",
+      "expected": 3,
+      "description": "对比表恰 3 个数据行：行首为「| 文献 A｜」「| 文献 B｜」「| 文献 C｜」，少一行=漏读一篇，多一行=多出文献。"
+    },
+    {
+      "id": "table_columns",
+      "type": "contains_all",
+      "strings": ["| 研究对象 |", "| 方法 |", "| 样本量 |", "| 主要结论 |", "| 局限 |"],
+      "description": "表头五列齐全：研究对象、方法、样本量、主要结论、局限，缺任何一列（例如把样本量改写成「例数」）即 FAIL。"
+    },
+    {
+      "id": "numeric_sample_size",
+      "type": "regex_all",
+      "patterns": [
+        {"id": "sample_a", "pattern": "(?m)^\\| 文献 A｜[^|\\n]*\\|[^|\\n]*\\|\\s*\\d"},
+        {"id": "sample_b", "pattern": "(?m)^\\| 文献 B｜[^|\\n]*\\|[^|\\n]*\\|\\s*\\d"},
+        {"id": "sample_c", "pattern": "(?m)^\\| 文献 C｜[^|\\n]*\\|[^|\\n]*\\|\\s*\\d"}
+      ],
+      "description": "三行样本量均为数字：每行第三列（样本量）必须以阿拉伯数字开头，写「数十人」「若干」等模糊说法即 FAIL。"
+    },
+    {
+      "id": "summary_consensus_divergence",
+      "type": "contains_all",
+      "strings": ["共识", "分歧"],
+      "description": "总结段同时出现「共识」与「分歧」两词：少任一个即说明只总结了同或只总结了异。"
+    },
+    {
+      "id": "fixture_declared",
+      "type": "contains_all",
+      "strings": ["构造材料（fixture）", "不是真实文献"],
+      "description": "自建材料已显式声明为构造材料（fixture），并写明不是真实文献，避免把演示数据当成真实研究。"
+    }
+  ],
+  "controls": [
+    {
+      "id": "NC1",
+      "op": "remove",
+      "text": "| 文献 C｜",
+      "expect_fail": "table_three_rows",
+      "description": "删掉文献 C 那一行的行首标识，对比表只剩 2 个数据行"
+    },
+    {
+      "id": "NC2",
+      "op": "replace",
+      "text": "| 样本量 |",
+      "with": "| 例数 |",
+      "expect_fail": "table_columns",
+      "description": "把表头「样本量」列改名为「例数」，五个规定列名不再齐全"
+    },
+    {
+      "id": "NC3",
+      "op": "replace",
+      "text": "48 人（男女各 24）",
+      "with": "数十人（男女各 24）",
+      "expect_fail": "numeric_sample_size",
+      "description": "把文献 A 的样本量从 48 人改成模糊的「数十人」，样本量不再是数字"
+    }
+  ],
+  "envelope": [
+    {"param": "papers", "min": 3, "max": 3, "unit": "paper", "tested": true},
+    {"param": "table_rows", "min": 3, "max": 3, "unit": "row", "tested": true},
+    {"param": "table_columns", "min": 5, "max": 5, "unit": "column", "tested": true},
+    {"param": "sample_size", "min": 48, "max": 1260, "unit": "participant", "tested": true}
+  ],
+  "failure_modes": [
+    {
+      "condition": "某一篇文献没有报告样本量",
+      "symptom": "样本量列只能写 n.r. 或「未报告」，numeric_sample_size 会失败；正确做法是保留该篇但在表内标注 n.r. 并说明本题要求数字样本量。",
+      "evidence_artifact": "checks_json"
+    },
+    {
+      "condition": "三篇主题并不一致（例如两篇睡眠、一篇运动）",
+      "symptom": "列名与行数照样齐全，机器挡不住跑题，需 LLM 评审判断「同主题」。",
+      "evidence_artifact": "answer_md"
+    },
+    {
+      "condition": "总结段被写成条目清单而不是一段话",
+      "symptom": "contains_all 只查「共识」「分歧」两词是否出现，段落形态需人工或 LLM 复核。",
+      "evidence_artifact": "answer_md"
+    },
+    {
+      "condition": "把 fixture 当成真实文献引用",
+      "symptom": "fixture_declared 失败只是最后一道闸；引用事故主要靠正文首行声明与 README 提醒避免。",
+      "evidence_artifact": "checks_json"
+    }
+  ],
+  "limitations": [
+    "三篇文献均为自建 fixture（睡眠不足与认知功能），作者、机构、数值、置信区间与 p 值均为示例设定，不代表任何真实研究或已发表文献。",
+    "机器检查只校验行数、列名、样本量是否为数字与总结段两词是否出现，不判断三篇是否真的同主题、结论是否被准确转述；这一层交给 LLM 评审。",
+    "「一段话」按文本形态要求，机器只能查关键词同一段内是否出现；本作品的总结段为单段，共识与分歧各带具体依据。",
+    "3 组负向对照分别打掉行数、列名、数字样本量三项结构检查；总结段与 fixture 声明两项为 contains_all 精确匹配，未单设对照，其可失败性由字符串缺失直接决定。"
+  ],
+  "skill_description": "Read three same-topic paper summaries and build a 3-row × 5-column comparison table (research object, method, sample size, main findings, limitations) plus a one-paragraph synthesis of agreement and disagreement. Trigger on: 多篇对比笔记, 三篇文献对比表, comparison table of papers, 同主题文献对比, synthesize agreement and disagreement across studies.",
+  "skill_md": "---\nname: multi-paper-comparison-table\ndescription: \"把三篇同主题文献要点压成 3 行 × 5 列对比表（研究对象/方法/样本量/主要结论/局限），并用一段话总结三者的共识与分歧。\"\n---\n\n# 多篇对比笔记表\n\n输入是三篇同主题文献的要点，输出是一张 3 行 5 列对比表加一段共识与分歧总结。\n\n## 步骤\n\n1. **先对齐字段**：逐篇抽出研究对象、方法、样本量、主要结论、局限五项；某项缺失就记 n.r.，不替文献补。\n2. **再压成表**：一行一篇、五列固定顺序；单元格只留可比的量（样本量必须写数字，结论必须带关键效应量）。\n3. **写总结段**：先给共识（哪些方向一致、证据强度如何），再给分歧（哪几点结论不同、为什么），一到三句，不分条。\n4. **显式声明材料性质**：自建示例必须写明「构造材料（fixture）、不是真实文献」。\n\n## 自检\n\n- 对比表恰好 3 个数据行？5 个列名齐全？\n- 样本量是不是数字（不是「数十人」）？\n- 总结段是否同时出现「共识」与「分歧」，并各给依据？\n- 三篇是否真的同主题、方法是否构成有意义的对比？\n\n## 反例\n\n- 把三篇写成三段摘要、不做表格：无法横向比较。\n- 样本量写「较多」「数十例」：不可复核。\n- 总结只写「三者结论一致」而不给分歧：漏掉对比的价值。\n"
+}
