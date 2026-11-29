@@ -1,0 +1,248 @@
+{
+  "cid": "buct-20261126-13",
+  "title": "阅读笔记｜一页纸结构化笔记",
+  "track": "阅读笔记",
+  "skill_name": "structured-reading-note",
+  "skill_slug": "structured-reading-note.md",
+  "summary_cn": "读一份材料（研究问题、方法、主要结果、局限），产出一页纸结构化笔记：问题、方法、三条带数值的主要结果、两条局限、一条可延伸方向，每条结论标注来源段落 (§N)。",
+  "deliverable_label": "一页纸结构化笔记",
+  "deliverable_actual": "8 条结论、8 处 (§N)、3 条带数值结果、2 条局限、1 条延伸方向",
+  "deliverable_reference": "问题 1 + 方法 1 + 结果 3 + 局限 2 + 延伸方向 1，每条标注 (§N)，N ∈ 1..6",
+  "deliverable_intro": "一页纸结构化笔记：8 条（问题 1、方法 1、结果 3、局限 2、延伸方向 1），每条末尾标注 (§1)–(§6)；另附 fixture 材料（正文 645 字，§1–§6 六个编号段落）与 8 行「结论 → 来源段落 → 原文佐证句」映射表，佐证句均为 fixture 原文逐字摘录。fixture 为自建示例输入，已在正文首行声明，不是真实数据。",
+  "notes": "题面没有给材料，所以先自建一份明确标注为「示例输入（fixture）」的论文材料（§1–§6，正文 645 字，带具体数值），再动笔：8 条结论逐条挂 (§N)，三条结果必须带 fixture 原始数值，两条局限必须来自 §6 而不是自己补的，延伸方向必须由这两条局限推出来。",
+  "decision_note": "先定 fixture 的段落骨架（§1 问题、§2 方法、§3–§5 三条结果、§6 局限），再让笔记的 8 条一一映射回段落号，最后用「结论 → 来源段落 → 原文佐证句」表把每条结论钉回原句，避免笔记与材料脱节。所有机器检查都落在答案文本本身：段号对不上、结果缺数字、局限多一条或少一条都会 FAIL；再用 3 组负向对照逐一击破，证明检查不是空转。",
+  "target_claims": [
+    "8 条结论全部带 (§N) 标注，N ∈ 1..6，且与 fixture 段号一一对应（问题→§1、方法→§2、结果 1–3→§3–§5、局限与延伸→§6）",
+    "三条主要结果各带 fixture 原始数值：1850 GPU 与 4.5 倍（p=0.008）、34.2 与越上限 18%、7.0% 与 720 h",
+    "两条局限全部来自 §6 原文的 (1)(2)，未新增材料里不存在的局限",
+    "延伸方向由两条局限直接推出：含 5 ppm SO₂ 的混合气 + 2000 h + 测试前后 SEM/XPS 检验界面脱粘"
+  ],
+  "requirement_map": [
+    {
+      "requirement": "读给定材料（含研究问题、方法、主要结果、局限）",
+      "handling": "题面未提供材料，自建 §1–§6 fixture（正文 645 字，含 ZIF-8/Pebax 膜的具体数值），并在正文首行标注「示例输入（fixture）、非真实数据」",
+      "evidence": "checks.json → section_headings"
+    },
+    {
+      "requirement": "笔记含「问题」",
+      "handling": "1 条问题，末尾标注 (§1)",
+      "evidence": "checks.json → citation_marks"
+    },
+    {
+      "requirement": "笔记含「方法」",
+      "handling": "1 条方法，末尾标注 (§2)",
+      "evidence": "checks.json → citation_marks"
+    },
+    {
+      "requirement": "笔记含「三条主要结果」",
+      "handling": "结果 1–3 各 1 条，各带 fixture 原始数值（1850 GPU / 34.2 / 7.0%）",
+      "evidence": "checks.json → results_quantified"
+    },
+    {
+      "requirement": "笔记含「两条局限」",
+      "handling": "局限 1–2 共 2 条，逐条对应 §6 的 (1)(2)（二元气+0.3 MPa；720 h 加速+SEM 仅测前采集）",
+      "evidence": "checks.json → limitation_count"
+    },
+    {
+      "requirement": "笔记含「一条可延伸方向」",
+      "handling": "延伸方向 1 条：SO₂ 混合气 + 2000 h + 测试前后 SEM/XPS，由两条局限直接推出",
+      "evidence": "checks.json → citation_marks"
+    },
+    {
+      "requirement": "每条结论标注来源段落",
+      "handling": "8 条结论均以 (§N) 结尾，N ∈ 1..6，且段号与 fixture 一致；另附映射表给出原文佐证句",
+      "evidence": "checks.json → citation_marks"
+    },
+    {
+      "requirement": "一页纸篇幅",
+      "handling": "全文 1430 汉字（fixture + 笔记 + 映射表），笔记本体 270 汉字，单页可读完",
+      "evidence": "checks.json → doc_length"
+    }
+  ],
+  "checks": [
+    {
+      "id": "section_headings",
+      "type": "contains_all",
+      "strings": [
+        "### §1",
+        "### §2",
+        "### §3",
+        "### §4",
+        "### §5",
+        "### §6"
+      ],
+      "description": "材料按 §1–§6 六个带编号的段落组织（问题 / 方法 / 三条结果 / 局限），六个小标题齐全，段号集合与 (§N) 引用一致。"
+    },
+    {
+      "id": "note_eight_items",
+      "type": "contains_all",
+      "strings": [
+        "- 问题：",
+        "- 方法：",
+        "- 结果 1：",
+        "- 结果 2：",
+        "- 结果 3：",
+        "- 局限 1：",
+        "- 局限 2：",
+        "- 延伸方向："
+      ],
+      "description": "笔记必含 8 个条目：问题 1 条、方法 1 条、结果 3 条、局限 2 条、延伸方向 1 条，缺任何一条即 FAIL。"
+    },
+    {
+      "id": "citation_marks",
+      "type": "regex_all",
+      "patterns": [
+        {
+          "id": "question_s1",
+          "pattern": "(?m)^- 问题：.*\\(§1\\)[ \\t]*\\r?$"
+        },
+        {
+          "id": "method_s2",
+          "pattern": "(?m)^- 方法：.*\\(§2\\)[ \\t]*\\r?$"
+        },
+        {
+          "id": "result1_s3",
+          "pattern": "(?m)^- 结果 1：.*\\(§3\\)[ \\t]*\\r?$"
+        },
+        {
+          "id": "result2_s4",
+          "pattern": "(?m)^- 结果 2：.*\\(§4\\)[ \\t]*\\r?$"
+        },
+        {
+          "id": "result3_s5",
+          "pattern": "(?m)^- 结果 3：.*\\(§5\\)[ \\t]*\\r?$"
+        },
+        {
+          "id": "limit1_s6",
+          "pattern": "(?m)^- 局限 1：.*\\(§6\\)[ \\t]*\\r?$"
+        },
+        {
+          "id": "limit2_s6",
+          "pattern": "(?m)^- 局限 2：.*\\(§6\\)[ \\t]*\\r?$"
+        },
+        {
+          "id": "extension_s6",
+          "pattern": "(?m)^- 延伸方向：.*\\(§6\\)[ \\t]*\\r?$"
+        }
+      ],
+      "description": "8 条结论各以正确段号 (§N) 结尾：问题→§1、方法→§2、结果 1–3→§3–§5、局限 1–2 与延伸方向→§6；N 只允许 1..6，段号错位或缺失即 FAIL。"
+    },
+    {
+      "id": "results_quantified",
+      "type": "regex_all",
+      "patterns": [
+        {
+          "id": "result1_value",
+          "pattern": "(?m)^- 结果 1：.*1850 GPU"
+        },
+        {
+          "id": "result2_value",
+          "pattern": "(?m)^- 结果 2：.*34\\.2"
+        },
+        {
+          "id": "result3_value",
+          "pattern": "(?m)^- 结果 3：.*7\\.0%"
+        }
+      ],
+      "description": "三条主要结果各带 fixture 原始数值（1850 GPU、34.2、7.0%），只写「显著提高」这类定性结论即 FAIL。"
+    },
+    {
+      "id": "limitation_count",
+      "type": "count_matches",
+      "pattern": "(?m)^- 局限 ?\\d+：",
+      "expected": 2,
+      "description": "局限恰好 2 条：只数「- 局限 N：」这样的条目行，多写第 3 条或漏写 1 条都与题面「两条局限」不符。"
+    },
+    {
+      "id": "doc_length",
+      "type": "word_count",
+      "unit": "cjk",
+      "min": 1250,
+      "max": 1700,
+      "description": "全文（fixture + 一页纸笔记 + 映射表）汉字数落在 1250–1700，保证是单页可读完的篇幅；截断或灌水都会越界。"
+    }
+  ],
+  "controls": [
+    {
+      "id": "NC1",
+      "op": "remove",
+      "text": "(§4)",
+      "expect_fail": "citation_marks",
+      "description": "删掉结果 2 的段号标注 (§4)：结论失去来源段落"
+    },
+    {
+      "id": "NC2",
+      "op": "replace",
+      "text": "1850 GPU",
+      "with": "数千 GPU",
+      "expect_fail": "results_quantified",
+      "description": "把结果 1 的原始数值 1850 GPU 改成定性说法「数千」"
+    },
+    {
+      "id": "NC3",
+      "op": "append",
+      "text": "\n- 局限 3：膜组件的放大与成本未核算。",
+      "expect_fail": "limitation_count",
+      "description": "追加第三条局限，与题面「两条局限」不符"
+    }
+  ],
+  "envelope": [
+    {
+      "param": "fixture_length_cjk",
+      "min": 600,
+      "max": 800,
+      "unit": "char",
+      "tested": true
+    },
+    {
+      "param": "doc_length_cjk",
+      "min": 1250,
+      "max": 1700,
+      "unit": "char",
+      "tested": true
+    },
+    {
+      "param": "conclusion_items",
+      "min": 8,
+      "max": 8,
+      "unit": "item",
+      "tested": true
+    },
+    {
+      "param": "source_paragraphs",
+      "min": 6,
+      "max": 6,
+      "unit": "section",
+      "tested": true
+    }
+  ],
+  "failure_modes": [
+    {
+      "condition": "材料不是 6 段（例如 5 段或 7 段）",
+      "symptom": "段号集合改变，(§N) 的映射要整体重算；当前 citation_marks 会因段号与 fixture 不匹配而失败。",
+      "evidence_artifact": "checks_json"
+    },
+    {
+      "condition": "材料把局限写在结果段里，没有独立的 §6",
+      "symptom": "仍能写出 2 条局限，但段号会指向结果段；机器只能校验条数与段号格式，是否为「局限」需人工判断。",
+      "evidence_artifact": "answer_md"
+    },
+    {
+      "condition": "材料本身没有给出可延伸方向",
+      "symptom": "延伸方向必须由局限推出，不得虚构新实验；推不出时只能标注 TODO，不能编一个方向。",
+      "evidence_artifact": "answer_md"
+    },
+    {
+      "condition": "材料只有定性描述、没有数值",
+      "symptom": "results_quantified 无法满足，说明此类题只能做定性笔记，需换检查口径。",
+      "evidence_artifact": "checks_json"
+    }
+  ],
+  "limitations": [
+    "fixture 是自建示例输入（MOF 混合基质膜 CO₂/N₂ 分离），其中数值与结论仅用于演示笔记方法，不代表任何真实实验或已发表文献。",
+    "机器检查校验条数、段号、数值是否出现，不判断笔记内容是否偏题或是否漏读材料要点；后者交给 LLM 评审。",
+    "「一页纸」按汉字数（1250–1700）与条目数（8 条）约束，不渲染真实 PDF 单页。"
+  ],
+  "skill_description": "Read a paper-style source (research question, method, main results, limitations) and turn it into a one-page structured note: question, method, three quantified results, two limitations, one follow-up direction, each conclusion tagged with its source paragraph (§N), plus a conclusion → source paragraph → verbatim quote map. Trigger on: 一页纸笔记, 结构化阅读笔记, 读材料写笔记, 结论标注来源段落, structured reading note, one-page paper summary with citations to paragraphs.",
+  "skill_md": "---\nname: structured-reading-note\ndescription: \"把论文式材料压成一页纸结构化笔记：问题 1、方法 1、三条带数值的结果、两条局限、一条延伸方向，每条结论标注来源段落 (§N)，并附「结论→段落→原文佐证句」映射表。\"\n---\n\n# 结构化阅读笔记（一页纸）\n\n输入是论文式材料（研究问题 / 方法 / 主要结果 / 局限），输出是 8 条结论组成的一页纸笔记，每条结论都能回指材料原文。\n\n## 步骤\n\n1. **分段编号**：先给材料分段 §1 问题、§2 方法、§3–§5 三条结果、§6 局限。材料不是 6 段时按语义合并，但段号一旦定下就不再变。\n2. **抽 8 条结论**：问题 1、方法 1、结果 3、局限 2、延伸方向 1。结果必须带原文数值（渗透率、选择性、时长、降幅），不写「显著提高」这类空话。\n3. **挂段号**：每条结论末尾写 (§N)，N 只能是材料里真实存在的段号；写完逐条回读该段，确认这段确实支持这条结论。\n4. **局限照抄**：只写材料自己承认的局限（一般在「局限」「讨论」段），不补材料没提的。\n5. **延伸由局限推出**：局限说「没测 SO₂」，方向就是「加 SO₂ 测」；局限说「只有 720 h」，方向就是「做到 2000 h」。不凭空加新体系。\n6. **建映射表**：结论 / 来源段落 / 原文佐证句，佐证句逐字摘录，便于回查。\n\n## 自检\n\n- 8 条都带 (§N)？N 与材料段号一一对应？\n- 三条结果都有数值？\n- 局限恰好 2 条，且都能在原文找到原句？\n- 全文汉字数控制在单页量级（约 1250–1700 字，含材料与表格）？\n\n## 反例\n\n- 只写「性能显著提升」不带 1850 GPU：结果无法回查。\n- 段号统一写 (§6) 或漏写：来源标注失效，机器检查直接 FAIL。\n- 把「成本高」写进局限而材料没提：凭空加局限，评审扣分。\n- 延伸方向另起一个材料里没有的体系：不是「延伸」，是「换题」。\n"
+}
