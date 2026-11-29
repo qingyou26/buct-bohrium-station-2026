@@ -1,0 +1,17 @@
+challenge : buct-20261126-12 (引言撰写｜审稿意见驱动的引言修补)
+deliverable: answer.md, 3137 chars (2270 CJK), 63 words
+
+[1/4] each_review_has_change       PASS  observed: 2/2 patterns matched
+[2/4] change_table_rows            PASS  observed: 2 matches (expected 2)
+[3/4] revised_intro_length         PASS  observed: 1 matches (expected 1)
+[4/4] response_locators            PASS  observed: 2 matches (expected 2)
+
+SUMMARY: 4 checks, 4 passed, 0 failed
+negative controls: 3/3 detected
+  NC1                -> detected
+  NC2                -> detected
+  NC3                -> detected
+wrote execution/results/answer.md
+wrote execution/results/answer.json
+wrote execution/results/checks.json
+VERDICT: PASS
