@@ -1,0 +1,89 @@
+{
+  "challenge_id": "buct-20261126-26",
+  "checks": [
+    {
+      "id": "booktabs_rules",
+      "description": "三线表三条线各至少 1 次且各自独占一行：顶线、栏目线、底线齐备；删掉任一条（例如把栏目线退回成逐行加线）即失败。",
+      "pass": true,
+      "observed": "3/3 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "tabular_6cols",
+      "description": "tabular 列格式恰为 6 列（l + 5 个数值列），与 fixture 的 6 列一致；写成 5 列或 7 列即失败。",
+      "pass": true,
+      "observed": "1 matches (expected 1)",
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "id": "cells_30",
+      "description": "表内列分隔符 30 个 = 6 行 × 5 个制表位；任何一行多/少一列都会让计数偏离 30，证明列数与 fixture 逐行一致而非只在列格式里对。",
+      "pass": true,
+      "observed": "30 matches (expected 30)",
+      "detail": {
+        "count": 30
+      }
+    },
+    {
+      "id": "sig_legend",
+      "description": "表注写出显著性标记说明：字母含义（不同小写字母显著 / 相同字母不显著）+ 检验方法 + p 值 + 样本量；删掉字母含义或删掉 p 值即失败。",
+      "pass": true,
+      "observed": "2/2 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "caption_units",
+      "description": "图注行自带单位（L·m^-2·h^-1）、误差棒说明、样本量与测定条件；把单位从图注里删掉即失败（图注必须能脱离正文独立读懂）。",
+      "pass": true,
+      "observed": "2/2 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    }
+  ],
+  "summary": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0
+  },
+  "negative_controls": [
+    {
+      "id": "NC1",
+      "mutation": "删掉栏目线 \\midrule，回到 Word 网格表式的“没有表头分隔线”状态（三线只剩两条）",
+      "expected_to_fail": "booktabs_rules",
+      "detected": true,
+      "checks_that_failed": [
+        "booktabs_rules"
+      ]
+    },
+    {
+      "id": "NC2",
+      "mutation": "列格式少写一个 c，变成 5 列，与 fixture 的 6 列不符",
+      "expected_to_fail": "tabular_6cols",
+      "detected": true,
+      "checks_that_failed": [
+        "tabular_6cols"
+      ]
+    },
+    {
+      "id": "NC3",
+      "mutation": "把单位从图注里删掉，图注不再自带单位",
+      "expected_to_fail": "caption_units",
+      "detected": true,
+      "checks_that_failed": [
+        "caption_units"
+      ]
+    }
+  ],
+  "controls_summary": {
+    "total": 3,
+    "detected": 3
+  },
+  "verdict": "pass"
+}
