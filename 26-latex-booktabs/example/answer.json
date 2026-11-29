@@ -1,0 +1,45 @@
+{
+  "cid": "buct-20261126-26",
+  "fixture_kind": "synthetic (statement supplies no table); demo values only, not measured data",
+  "table": {
+    "caption": "PVP 添加量对 PVDF 超滤膜性能与抗污染性的影响",
+    "label": "tab:ch3-pvp",
+    "columns": 6,
+    "header_cells": 6,
+    "data_rows": 5,
+    "tabular_colspec": "lccccc",
+    "column_separators": 30,
+    "rules": {
+      "toprule": 1,
+      "midrule": 1,
+      "bottomrule": 1,
+      "vertical": 0
+    },
+    "words_removed_rules": 12
+  },
+  "figure": {
+    "caption": "纯水通量随 PVP 添加量的变化（25 $^{\\circ}$C、0.1 MPa；单位：L·m$^{-2}$·h$^{-1}$；误差棒为 SD，$n = 3$）",
+    "label": "fig:ch3-pvp-flux",
+    "has_unit": true,
+    "has_errorbar_note": true
+  },
+  "table_note": {
+    "text": "注：数据为 mean $\\pm$ SD（$n = 3$）；同一列内不同小写字母表示差异显著（Tukey HSD，$p < 0.05$），相同字母表示差异不显著；通量与通量恢复率的测定条件为 25 $^{\\circ}$C、0.1 MPa，BSA 质量浓度为 1 g/L。",
+    "legends": [
+      "mean ± SD",
+      "n = 3",
+      "小写字母=显著性",
+      "Tukey HSD",
+      "p < 0.05",
+      "25 ℃",
+      "0.1 MPa",
+      "1 g/L"
+    ]
+  },
+  "conversion_map_rows": 11,
+  "significance_marks": 20,
+  "limitations": [
+    "no LaTeX compiler on this machine; static structure/command consistency only, no compilation claim",
+    "includegraphics path is a placeholder, the figure file does not exist in the bundle"
+  ]
+}
