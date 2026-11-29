@@ -1,0 +1,103 @@
+{
+  "challenge_id": "buct-20261126-09",
+  "checks": [
+    {
+      "id": "total_length",
+      "description": "非空白字符数不超过 300（按最严格的字符口径），且不低于 200 以保证参数未被删光。",
+      "pass": true,
+      "observed": "221 chars (allowed 200..300)",
+      "detail": {
+        "count": 221
+      }
+    },
+    {
+      "id": "key_parameters",
+      "description": "23 项关键参数（浓度/温度/时长/仪器/统计）逐项保留。",
+      "pass": true,
+      "observed": "23/23 required items present",
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "id": "key_numbers",
+      "description": "关键数值全部保留，未在压缩中被四舍五入或改写。",
+      "pass": true,
+      "observed": "19/19 numbers present",
+      "detail": {
+        "missing": [],
+        "found": [
+          "18",
+          "2",
+          "60",
+          "12",
+          "4",
+          "200",
+          "25",
+          "24",
+          "0.1",
+          "12.6",
+          "3",
+          "1",
+          "66",
+          "280",
+          "300",
+          "5",
+          "20",
+          "5",
+          "0.05",
+          "2023"
+        ]
+      }
+    },
+    {
+      "id": "no_filler",
+      "description": "冗余修饰词黑名单：压缩后不得靠填充词占字数。",
+      "pass": true,
+      "observed": "6/6 forbidden items absent",
+      "detail": {
+        "hits": []
+      }
+    }
+  ],
+  "summary": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0
+  },
+  "negative_controls": [
+    {
+      "id": "NC1",
+      "mutation": "删掉统计方法（one-way ANOVA）",
+      "expected_to_fail": "key_parameters",
+      "detected": true,
+      "checks_that_failed": [
+        "key_parameters"
+      ]
+    },
+    {
+      "id": "NC2",
+      "mutation": "删掉压力条件 0.1 MPa",
+      "expected_to_fail": "key_numbers",
+      "detected": true,
+      "checks_that_failed": [
+        "key_parameters",
+        "key_numbers"
+      ]
+    },
+    {
+      "id": "NC3",
+      "mutation": "追加一句冗余修饰",
+      "expected_to_fail": "no_filler",
+      "detected": true,
+      "checks_that_failed": [
+        "no_filler"
+      ]
+    }
+  ],
+  "controls_summary": {
+    "total": 3,
+    "detected": 3
+  },
+  "verdict": "pass"
+}
