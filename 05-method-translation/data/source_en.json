@@ -1,0 +1,22 @@
+{
+  "challenge_id": "buct-20261126-05",
+  "title": "方法段英译中并以被动语态语义对齐",
+  "source_language": "en",
+  "target_language": "zh",
+  "segments": [
+    {
+      "id": "S1",
+      "en": "Samples were lyophilized for 48 h and then redissolved in 0.1 M PBS (pH 7.4).",
+      "zh": "样品经冷冻干燥 48 h，随后复溶于 0.1 M PBS（pH 7.4）中。"
+    },
+    {
+      "id": "S2",
+      "en": "Spectra were acquired on a Bruker Avance III 600 MHz spectrometer at 298 K, with 64 scans per sample.",
+      "zh": "光谱在 Bruker Avance III 600 MHz 谱仪上于 298 K 采集，每个样品扫描 64 次。"
+    }
+  ],
+  "notes": [
+    "方法段以受事者（样品 / 光谱）为主语，英文用被动语态隐去施事；中文保留这一视角，改用受事主语句与介词结构（经 / 于 / 在……上）承接，不引入原文没有的施事。",
+    "中文保留英文的数值—单位组合（48 h、0.1 M、pH 7.4、600 MHz、298 K、64 次），不作单位换算。"
+  ]
+}
