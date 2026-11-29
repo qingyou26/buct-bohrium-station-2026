@@ -1,0 +1,120 @@
+{
+  "cid": "buct-20261126-22",
+  "title": "语言润色｜中式英语改写",
+  "track": "语言润色",
+  "skill_name": "chinglish-abstract-rewrite",
+  "skill_slug": "chinglish-abstract-rewrite.md",
+  "summary_cn": "把一段中式英语摘要改写为地道学术英语，保留原意与 5 个数字，输出改写前后对照并标注 5 处主要改动理由（5 类不同问题）。",
+  "deliverable_label": "中式英语摘要改写稿与改动对照",
+  "deliverable_actual": "142 词元改写稿 + 5 行对照（5 类问题）+ 5 个数字核对表",
+  "deliverable_reference": "题面：保留原意与数据，输出改写前后对照并标注 5 处主要改动理由",
+  "deliverable_intro": "交付一份自包含的改写报告：§1 是按题面示例主题构造并显式标注的示例输入（fixture，中式英语、156 词元、含 5 个数字），§2 是 142 词元的地道学术英语改写稿（主动语态、具体动词、无空话），§3 是 5 行改前/改后对照（空话开头、被动转主动、名词化、连接词、主谓一致 5 类问题各 1 行，理由均 ≤25 字），§4 把 5 个数字逐一对应核对，§5 列出 6 项可失败的机器检查与 3 组负向对照。",
+  "notes": "题面没有给原文，因此必须构造并显式标注 fixture，不能把示例当成真实摘要。改写的关键不是同义词替换，而是逐句判断问题类型：空话开头、被动无主语、名词化堆叠、机械连接词、时态/主谓不一致；数据必须原样搬运，不能四舍五入或补写新结论。",
+  "decision_note": "先用 5 类问题给 fixture 做诊断，再按「问题→改法→理由」写对照表，保证 5 行不是同一类；数据核对表把 3 个核心数据与 2 个条件数字分开标注，改写稿只搬运不加工。机器检查刻意做成可失败：词数用正则在 §2 标题与 §3 标题之间精确计数，数据检查只看 §2（不看 fixture 或对照表），禁止短语检查也只扫描 §2，避免 fixture 里的原句把检查「喂饱」。",
+  "target_claims": [
+    "改写稿 142 词元，落在 120–180 区间；5 行对照覆盖 5 类不同问题，理由均 ≤25 字",
+    "fixture 的 5 个数字（98.6、23.5、0.87、0.1、4）在改写稿中逐一保留，且未新增任何数值",
+    "改写稿 §2 内中式英语标志短语命中数为 0；3 组负向对照分别击败 3 项不同检查"
+  ],
+  "requirement_map": [
+    {"requirement": "把一段中式英语摘要改写为地道学术英语", "handling": "142 词元改写稿：主动语态（We prepared / measured）、具体动词（rejected / delivered / remained）、删除空话与形式主语", "evidence": "checks.json → abstract_word_range"},
+    {"requirement": "保留原意与数据", "handling": "3 个核心数据（98.6、23.5、0.87）与 2 个条件数字（0.1、4）逐一对应；fixture 的 3 条结论在改写稿中一一承接，未新增机理或对比结论", "evidence": "checks.json → abstract_data；key_numbers"},
+    {"requirement": "输出改写前后对照", "handling": "§3 表格 5 行，原句逐字摘自 §1，改句逐字摘自 §2", "evidence": "checks.json → deliverable_structure"},
+    {"requirement": "标注 5 处主要改动理由", "handling": "5 行各 1 条理由（均 ≤25 字），类型标签为 5 类互不重复的问题", "evidence": "checks.json → change_type_coverage"},
+    {"requirement": "改写稿不得残留中式英语标志短语", "handling": "with the development of / more and more / has been paid / the experiment results show / it can be seen that / very important / at home and abroad / In recent years 在 §2 内命中 0", "evidence": "checks.json → no_chinglish"},
+    {"requirement": "题目未给原文，需显式标注 fixture、不得冒充真实数据", "handling": "answer.md 首段与 §1 标题双重声明「示例输入（fixture，非真实数据）」，并说明数值为示例设定", "evidence": "checks.json → deliverable_structure"}
+  ],
+  "checks": [
+    {
+      "id": "abstract_word_range",
+      "type": "count_matches",
+      "pattern": "## 二、改写稿（地道学术英语）\\n\\n([A-Za-z0-9][A-Za-z0-9'\\-\\.]*(?:[^A-Za-z0-9]+[A-Za-z0-9][A-Za-z0-9'\\-\\.]*){119,179})\\n\\n## 三、",
+      "expected": 1,
+      "description": "§2 改写稿词元数（[A-Za-z0-9] 口径，数字算 1 个词元）落在 120–180：正则在 §2 标题与 §3 标题之间精确计数，只匹配一次才通过，删句或注水都会失配。"
+    },
+    {
+      "id": "abstract_data",
+      "type": "regex_all",
+      "patterns": [
+        {"id": "n986", "pattern": "## 二、[\\s\\S]*?98\\.6[\\s\\S]*?## 三、"},
+        {"id": "n235", "pattern": "## 二、[\\s\\S]*?23\\.5[\\s\\S]*?## 三、"},
+        {"id": "n087", "pattern": "## 二、[\\s\\S]*?0\\.87[\\s\\S]*?## 三、"}
+      ],
+      "description": "3 个核心数据 98.6、23.5、0.87 必须出现在 §2 改写稿内（检索范围限定在 §2，不看 fixture 或对照表），防止「改写时丢数据、靠原句蒙混过关」。"
+    },
+    {
+      "id": "no_chinglish",
+      "type": "count_matches",
+      "flags": 2,
+      "pattern": "## 二、[\\s\\S]*?(?:with the development of|more and more|has been paid|the experiment results show|it can be seen that|very important|at home and abroad|in recent years)[\\s\\S]*?## 三、",
+      "expected": 0,
+      "description": "§2 改写稿内不得出现 8 类中式英语标志短语（大小写不敏感）；fixture 与对照表「原句」列按题意保留原文，故检索范围限定在 §2。"
+    },
+    {
+      "id": "deliverable_structure",
+      "type": "contains_all",
+      "strings": ["示例输入（fixture，非真实数据）", "| C1 |", "| C2 |", "| C3 |", "| C4 |", "| C5 |", "改前", "改后"],
+      "description": "answer.md 首段显式声明 fixture 非真实数据，且含 C1–C5 五行与「改前 / 改后」栏；删掉声明或任一行都会被抓住。"
+    },
+    {
+      "id": "change_type_coverage",
+      "type": "regex_all",
+      "patterns": [
+        {"id": "C1", "pattern": "(?m)^\\| C1 \\| [^|\\n]+ \\| [^|\\n]+ \\| [^|\\n]{1,25} \\| 空话开头 \\|"},
+        {"id": "C2", "pattern": "(?m)^\\| C2 \\| [^|\\n]+ \\| [^|\\n]+ \\| [^|\\n]{1,25} \\| 被动转主动 \\|"},
+        {"id": "C3", "pattern": "(?m)^\\| C3 \\| [^|\\n]+ \\| [^|\\n]+ \\| [^|\\n]{1,25} \\| 名词化 \\|"},
+        {"id": "C4", "pattern": "(?m)^\\| C4 \\| [^|\\n]+ \\| [^|\\n]+ \\| [^|\\n]{1,25} \\| 连接词 \\|"},
+        {"id": "C5", "pattern": "(?m)^\\| C5 \\| [^|\\n]+ \\| [^|\\n]+ \\| [^|\\n]{1,25} \\| 主谓一致 \\|"}
+      ],
+      "description": "C1–C5 五行各带且仅带 1 个类型标签，5 类互不重复（同一行只有一个标签，5 条正则同时命中即证明 5 类齐全），且每行理由单元格 ≤25 字。"
+    },
+    {
+      "id": "key_numbers",
+      "type": "numbers_present",
+      "expected": ["98.6", "23.5", "0.87", "0.1", "4"],
+      "description": "fixture 的 5 个数字在全文一个不少：98.6（MB 截留率）、23.5（纯水通量）、0.87（通量恢复率）、0.1（压力）、4（循环次数）。"
+    }
+  ],
+  "controls": [
+    {
+      "id": "NC1",
+      "op": "remove",
+      "text": "0.87",
+      "expect_fail": "key_numbers",
+      "description": "删掉通量恢复率 0.87（fixture、改写稿、对照表与核对表中的全部出现处），5 个数字变成 4 个"
+    },
+    {
+      "id": "NC2",
+      "op": "replace",
+      "text": "Membrane fouling and the permeability–selectivity trade-off still restrict the practical use of photocatalytic membranes, which combine photocatalysis with membrane separation in a single unit. In dye-wastewater treatment, a membrane must sustain a high water flux and a high dye rejection over repeated cleaning cycles.",
+      "with": "Fouling matters.",
+      "expect_fail": "abstract_word_range",
+      "description": "把改写稿前两句替换成一句 2 词元的短句，改写稿从 142 词元掉到 99，跌破 120 下限"
+    },
+    {
+      "id": "NC3",
+      "op": "replace",
+      "text": "Membrane fouling",
+      "with": "In recent years, with the development of industry, membrane fouling",
+      "expect_fail": "no_chinglish",
+      "description": "把「In recent years, with the development of industry」塞回 §2 开头，标志短语检查命中"
+    }
+  ],
+  "envelope": [
+    {"param": "fixture_words", "min": 120, "max": 180, "unit": "word", "tested": true},
+    {"param": "rewrite_words", "min": 120, "max": 180, "unit": "word", "tested": true},
+    {"param": "numbers_preserved", "min": 5, "max": 5, "unit": "number", "tested": true},
+    {"param": "change_rows", "min": 5, "max": 5, "unit": "row", "tested": true}
+  ],
+  "failure_modes": [
+    {"condition": "原文数据超过 6 个或含单位换算", "symptom": "5 行核对表放不下，需要改成逐项数字台账；本作品的 fixture 只覆盖 5 个数字。", "evidence_artifact": "answer_md"},
+    {"condition": "原文本身没有中式英语问题", "symptom": "5 类改动凑不齐时应如实减少条数并说明，不能为了凑数去改本来正确的句子。", "evidence_artifact": "answer_md"},
+    {"condition": "改写时把 In recent years 等时间状语挪到别处保留", "symptom": "no_chinglish 只扫描 §2，挪位置仍会命中，说明检查不依赖人工目测。", "evidence_artifact": "checks_json"}
+  ],
+  "limitations": [
+    "fixture 为按题面主题构造的示例输入，不是真实论文摘要，膜材料、测试条件与数值均为示例设定。",
+    "词数按 [A-Za-z0-9] 词元口径统计（连字符词算 1 个、数字算 1 个、单位符号拆成字母词元），与 Word 的统计结果可能有 ±3 的差异。",
+    "中式英语标志短语采用 8 类固定黑名单，黑名单之外的洋腔（如 plays an important role）不在机器检查范围，需人工复核。"
+  ],
+  "skill_description": "Rewrite a Chinglish academic abstract into idiomatic English while preserving every number and conclusion, then present a 5-row before/after table with one reason per change across five distinct problem types (empty opener, passive voice, nominalization, connectors, tense/agreement). Trigger on: 中式英语改写, Chinglish to academic English, 摘要润色, 改写前后对照, polish a Chinese-English abstract."
+}
