@@ -1,0 +1,329 @@
+{
+  "cid": "buct-20261126-17",
+  "fixture": {
+    "declared_constructed": true,
+    "note": "已有图谱与新材料均为本作品自行构造的演示材料，不是真实文献或实验数据；材料体系与全部数值为设定值。",
+    "existing_graph": {
+      "node_count": 8,
+      "edge_count": 10,
+      "nodes": [
+        {
+          "id": "N01",
+          "label": "PB-Fe（Na1.5Fe[Fe(CN)6]·3H2O）",
+          "type": "材料"
+        },
+        {
+          "id": "N02",
+          "label": "共沉淀法",
+          "type": "方法"
+        },
+        {
+          "id": "N03",
+          "label": "柠檬酸钠",
+          "type": "试剂"
+        },
+        {
+          "id": "N04",
+          "label": "陈化工序",
+          "type": "工序"
+        },
+        {
+          "id": "N05",
+          "label": "XRD",
+          "type": "表征"
+        },
+        {
+          "id": "N06",
+          "label": "首圈放电比容量",
+          "type": "性能"
+        },
+        {
+          "id": "N07",
+          "label": "真空干燥工序",
+          "type": "工序"
+        },
+        {
+          "id": "N08",
+          "label": "配位水",
+          "type": "结构缺陷"
+        }
+      ],
+      "edges": [
+        {
+          "id": "E01",
+          "head": "N01",
+          "relation": "使用",
+          "tail": "N02",
+          "value": "水相、室温"
+        },
+        {
+          "id": "E02",
+          "head": "N02",
+          "relation": "使用",
+          "tail": "N03",
+          "value": "0.1 mol/L"
+        },
+        {
+          "id": "E03",
+          "head": "N02",
+          "relation": "条件",
+          "tail": "N04",
+          "value": "80 ℃、12 h"
+        },
+        {
+          "id": "E04",
+          "head": "N01",
+          "relation": "使用",
+          "tail": "N05",
+          "value": "Cu Kα、2θ 10°–80°"
+        },
+        {
+          "id": "E05",
+          "head": "N01",
+          "relation": "性能",
+          "tail": "N06",
+          "value": "145 mAh/g @ 0.1C"
+        },
+        {
+          "id": "E06",
+          "head": "N01",
+          "relation": "使用",
+          "tail": "N07",
+          "value": "120 ℃、8 h"
+        },
+        {
+          "id": "E07",
+          "head": "N07",
+          "relation": "去除",
+          "tail": "N08",
+          "value": "脱水率 92%"
+        },
+        {
+          "id": "E08",
+          "head": "N06",
+          "relation": "制约",
+          "tail": "N08",
+          "value": "容量损失 18 mAh/g"
+        },
+        {
+          "id": "E09",
+          "head": "N05",
+          "relation": "验证",
+          "tail": "N01",
+          "value": "Fm-3m 单相、无杂相"
+        },
+        {
+          "id": "E10",
+          "head": "N03",
+          "relation": "制约",
+          "tail": "N08",
+          "value": "螯合比 1:1 时配位水 <1.2 个/化学式"
+        }
+      ]
+    },
+    "material": [
+      {
+        "id": "M1",
+        "text": "本段材料描述上述体系的一次补充实验，仅作为图谱补全演示的输入，不含任何真实文献或实验数据。"
+      },
+      {
+        "id": "M2",
+        "text": "将 PB-Fe 共沉淀产物在 Ar 气氛下 350 ℃ 退火 6 h，该工序在已有图谱中没有对应节点，记为新工序「Ar 气氛退火」。"
+      },
+      {
+        "id": "M3",
+        "text": "退火后样品的配位水脱除率由 92% 提高到 96%，XRD 未见新相。"
+      },
+      {
+        "id": "M4",
+        "text": "共沉淀阶段另加入 0.02 mol/L 抗坏血酸作抗氧化添加剂，[Fe(CN)6] 空位密度下降约 40%，配位水含量随之被抑制。"
+      },
+      {
+        "id": "M5",
+        "text": "1C 倍率下 200 圈循环后容量保持率为 91%，对应新增性能节点「200 圈容量保持率」。"
+      },
+      {
+        "id": "M6",
+        "text": "配位水每降低 1 个/化学式，200 圈容量保持率提高约 4 个百分点；本次提升 9 个百分点与配位水减少一致。"
+      },
+      {
+        "id": "M7",
+        "text": "退火样品的物相仍用 Cu Kα XRD（2θ 10°–80°）确认。"
+      },
+      {
+        "id": "M8",
+        "text": "0.1C 下首圈放电比容量为 132 mAh/g。"
+      },
+      {
+        "id": "M9",
+        "text": "共沉淀所用柠檬酸钠浓度为 0.05 mol/L；柠檬酸钠的螯合作用可去除部分配位水。"
+      },
+      {
+        "id": "M10",
+        "text": "120 ℃、8 h 真空干燥是 PB-Fe 制备的前置条件，决定后续退火效果。"
+      }
+    ]
+  },
+  "relation_closed_set": [
+    "使用",
+    "条件",
+    "性能",
+    "去除",
+    "制约",
+    "验证"
+  ],
+  "new_nodes": [
+    {
+      "id": "N09",
+      "label": "Ar 气氛退火工序",
+      "type": "工序",
+      "attributes": "350 ℃、6 h、Ar 气氛",
+      "evidence_id": "M2",
+      "edges": [
+        "G01",
+        "G02",
+        "G07"
+      ]
+    },
+    {
+      "id": "N10",
+      "label": "抗坏血酸",
+      "type": "试剂",
+      "attributes": "抗氧化添加剂，0.02 mol/L",
+      "evidence_id": "M4",
+      "edges": [
+        "G03",
+        "G04"
+      ]
+    },
+    {
+      "id": "N11",
+      "label": "200 圈容量保持率",
+      "type": "性能",
+      "attributes": "1C、200 圈，91%",
+      "evidence_id": "M5",
+      "edges": [
+        "G05",
+        "G06"
+      ]
+    }
+  ],
+  "new_edges": [
+    {
+      "id": "G01",
+      "head": "N01",
+      "relation": "使用",
+      "tail": "N09",
+      "value": "350 ℃、6 h（Ar 气氛）",
+      "evidence_id": "M2"
+    },
+    {
+      "id": "G02",
+      "head": "N09",
+      "relation": "去除",
+      "tail": "N08",
+      "value": "脱水率 96%，较 E07 的 92% 提高 4 个百分点",
+      "evidence_id": "M3"
+    },
+    {
+      "id": "G03",
+      "head": "N02",
+      "relation": "使用",
+      "tail": "N10",
+      "value": "0.02 mol/L",
+      "evidence_id": "M4"
+    },
+    {
+      "id": "G04",
+      "head": "N10",
+      "relation": "制约",
+      "tail": "N08",
+      "value": "空位密度下降约 40%，配位水随之降低",
+      "evidence_id": "M4"
+    },
+    {
+      "id": "G05",
+      "head": "N01",
+      "relation": "性能",
+      "tail": "N11",
+      "value": "91% @ 1C，200 圈",
+      "evidence_id": "M5"
+    },
+    {
+      "id": "G06",
+      "head": "N11",
+      "relation": "制约",
+      "tail": "N08",
+      "value": "配位水每降 1 个/化学式，保持率提高约 4 个百分点",
+      "evidence_id": "M6"
+    },
+    {
+      "id": "G07",
+      "head": "N09",
+      "relation": "使用",
+      "tail": "N05",
+      "value": "Cu Kα、2θ 10°–80°",
+      "evidence_id": "M7"
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "F01",
+      "type": "关系冲突",
+      "graph_entry": "E06：N01 PB-Fe —使用→ N07 真空干燥工序（120 ℃、8 h）",
+      "material_entry": "M10：把同一对节点写成「120 ℃、8 h 真空干燥是 PB-Fe 的前置条件」",
+      "head": "N01",
+      "tail": "N07",
+      "graph_relation": "使用",
+      "material_relation": "条件",
+      "reason": "同头同尾而关系不同：图谱按「材料 使用 工序」记，材料按「工序 条件 材料」记；本图谱口径规定「条件」边只允许从方法或工序指向条件类节点（如 E03），材料 → 工序 一律用「使用」，且材料未给出任何条件取值，故判关系冲突并保留 E06。"
+    },
+    {
+      "id": "F02",
+      "type": "关系冲突",
+      "graph_entry": "E10：N03 柠檬酸钠 —制约→ N08 配位水（螯合比 1:1 时 <1.2 个/化学式）",
+      "material_entry": "M9：柠檬酸钠的螯合作用可「去除」部分配位水",
+      "head": "N03",
+      "tail": "N08",
+      "graph_relation": "制约",
+      "material_relation": "去除",
+      "reason": "同头同尾而关系不同：「制约」指合成阶段抑制配位水生成，「去除」指对已生成配位水的脱除，本图谱只有工序类节点（E07 真空干燥）具备「去除」语义；两者机理与作用阶段不同，不能并为一条边，故判关系冲突并保留 E10。"
+    },
+    {
+      "id": "F03",
+      "type": "数值冲突",
+      "graph_entry": "E05：N01 PB-Fe —性能→ N06 首圈放电比容量（145 mAh/g @ 0.1C）",
+      "material_entry": "M8：0.1C 下首圈放电比容量 132 mAh/g",
+      "head": "N01",
+      "relation": "性能",
+      "tail": "N06",
+      "graph_value": "145 mAh/g @ 0.1C",
+      "material_value": "132 mAh/g",
+      "reason": "同头、同关系、同尾且口径同为 0.1C 首圈，145 与 132 相差 13 mAh/g，相对偏差 9.0%，远超 ±3% 重复性容差，不是同一指标的测量波动，故判数值矛盾；保留图谱值 145，132 记入冲突。"
+    },
+    {
+      "id": "F04",
+      "type": "数值冲突",
+      "graph_entry": "E02：N02 共沉淀法 —使用→ N03 柠檬酸钠（0.1 mol/L）",
+      "material_entry": "M9：共沉淀所用柠檬酸钠浓度为 0.05 mol/L",
+      "head": "N02",
+      "relation": "使用",
+      "tail": "N03",
+      "graph_value": "0.1 mol/L",
+      "material_value": "0.05 mol/L",
+      "reason": "同头、同关系、同尾，浓度 0.1 与 0.05 mol/L 相差一倍（偏差 100%），远超 ±3% 容差；该浓度经 E10 直接决定螯合比与配位水含量，属关键工艺参数，不能作为同一条边的并列取值，故判数值矛盾并保留图谱值 0.1。"
+    }
+  ],
+  "counts": {
+    "existing_nodes": 8,
+    "existing_edges": 10,
+    "material_sentences": 10,
+    "new_nodes": 3,
+    "new_edges": 7,
+    "conflicts": 4,
+    "relation_conflicts": 2,
+    "value_conflicts": 2,
+    "graph_after_nodes": 11,
+    "graph_after_edges": 17
+  }
+}
