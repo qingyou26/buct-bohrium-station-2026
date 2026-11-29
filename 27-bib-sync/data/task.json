@@ -1,0 +1,249 @@
+{
+  "cid": "buct-20261126-27",
+  "title": "LaTeX 排版｜参考文献 bib 与正文同步",
+  "track": "LaTeX 排版",
+  "skill_name": "latex-bib-sync",
+  "skill_slug": "latex-bib-sync.md",
+  "summary_cn": "对一段含 5 处 cite 命令（6 个引用键）的正文与一个 5 条条目的 .bib 做静态对账：修 3 处引用键错误、补 2 条缺失条目，输出修正后的 bib 片段、正文同步片段、正文键→bib 键→条目映射表与 5 条问题清单，并用 6 项可失败检查加 3 组负向对照证明键可解析、键不重复、条目数一致。",
+  "deliverable_label": "修正后的 bib 片段与引用映射表",
+  "deliverable_intro": "按题面规格自造 fixture（5 处 cite 命令 / 6 个键；bib 仅 5 条且 3 条键与正文对不上、2 个键无条目），给出修正后 bib 7 条（5 + 补录 2，键统一 ch3: 前缀且互不重复）、同步后的正文 5 处 cite、6 行引用映射表（正文键→fixture 键→修正后键→条目）、5 条问题清单（P1–P3 键错误 + P4–P5 缺条目）。未使用 LaTeX 编译器，也未跑 bibtex。",
+  "deliverable_actual": "5 cites / 6 keys / 7 bib entries / 3 key fixes / 2 added entries",
+  "notes": "题面要求修正 3 处引用键错误、补 2 条缺失条目并输出修正后 bib 与引用映射表；关键点是先建引用台账再改文件：先把 5 处命令里 6 个键逐个抄出、到 bib 里查找、判成“键正确 / 键错误 / 无条目”三类，再定修复方向（以正文为准改 bib 键）、统一命名空间、补录缺条目，最后正文键同步。本机无 LaTeX 编译器也无 bibtex，只能做静态对账，不得声称编译通过。",
+  "decision_note": "题面没给正文与 bib，所以先造一套显式标注为 fixture 的材料：正文 5 处命令 6 个键、bib 只有 5 条且埋 3 处键错（年份笔误、带后缀旧键、多下划线）+ 2 个键完全无条目，恰好对上题面的 3+2；修复方向选“以正文为准、改 bib 键”，因为正文是引用意图的载体；再统一 ch3: 命名空间使“正文同步”成为必要动作，也让机器检查能用 ch3: 前缀精确统计修正后代码而不被 fixture 干扰；6 项检查分别对应 cite 数、逐条可解析、条目数、键唯一、问题清单条数、3 键修正 + 2 新增各有记录；3 组负向对照分别打掉“可解析”“条目数”“键唯一”。",
+  "target_claims": [
+    "修正后正文 5 处 cite 命令、6 个键全部命中修正后 bib 的条目（每条都有固定锚点可核）",
+    "修正后 bib 7 条 = fixture 5 条 + 补录 2 条，7 个键互不重复",
+    "3 处键错误（zhang2020、wang2020a、liu_2022）逐条记录旧键 → 新键，2 条缺失条目（chen2018、sun2023）各记录补录键",
+    "正文键 → bib 键 → 条目 6 行映射表，与问题清单的 3 + 2 严格对应"
+  ],
+  "requirement_map": [
+    {
+      "requirement": "修正 3 处引用键错误",
+      "handling": "zhang2020→ch3:zhang2021、wang2020a→ch3:wang2021、liu_2022→ch3:liu2022，只改键不动条目内容，正文同步",
+      "evidence": "checks.json → records_ok"
+    },
+    {
+      "requirement": "补 2 条缺失条目",
+      "handling": "补录 ch3:chen2018、ch3:sun2023（含 note 占位标注），fixture 5 条 → 修正后 7 条",
+      "evidence": "checks.json → bib_entries_7 / records_ok"
+    },
+    {
+      "requirement": "输出修正后的 bib 片段",
+      "handling": "第 3 节给出 7 条完整条目，键统一 ch3: 前缀且互不重复",
+      "evidence": "checks.json → bib_entries_7 / bibkey_unique"
+    },
+    {
+      "requirement": "输出引用映射表（正文键 → bib 键 → 条目）",
+      "handling": "第 5 节 6 行：引用处、正文键、fixture bib 键、修正后 bib 键、条目、结论",
+      "evidence": "answer_md §5"
+    },
+    {
+      "requirement": "正文与 bib 同步（5 处 cite 全部命中）",
+      "handling": "第 4 节给出同步后正文，5 处 cite 全部改成 ch3: 键，逐条可解析",
+      "evidence": "checks.json → cites_5 / cite_keys_resolve"
+    },
+    {
+      "requirement": "无重复 bibkey",
+      "handling": "7 条条目 7 个不同键，反向引用检查 0 次重复",
+      "evidence": "checks.json → bibkey_unique"
+    },
+    {
+      "requirement": "问题清单（3 键错误 + 2 缺条目各一条）",
+      "handling": "第 6 节 P1–P5，逐条给位置、fixture 现状、修法、依据",
+      "evidence": "checks.json → problem_rows_5 / records_ok"
+    },
+    {
+      "requirement": "不得声称编译通过（本机无编译器）",
+      "handling": "只声称键/条目静态自洽，写入第 8 节限制与 limitations（并说明未跑 bibtex）",
+      "evidence": "answer_md §8"
+    }
+  ],
+  "checks": [
+    {
+      "id": "cites_5",
+      "type": "count_matches",
+      "pattern": "\\\\cite\\{ch3:[^}]*\\}",
+      "expected": 5,
+      "description": "修正后正文恰好 5 处 cite 命令（第 3 处一条命令引两个键），且全部在 ch3: 命名空间内。"
+    },
+    {
+      "id": "cite_keys_resolve",
+      "type": "regex_all",
+      "patterns": [
+        {
+          "id": "site1_zhang2021",
+          "pattern": "\\A(?=[\\s\\S]*@article\\{ch3:zhang2021,)[\\s\\S]*三条路线~\\\\cite\\{ch3:zhang2021\\}"
+        },
+        {
+          "id": "site2_li2019",
+          "pattern": "\\A(?=[\\s\\S]*@article\\{ch3:li2019,)[\\s\\S]*应用最广的一条~\\\\cite\\{ch3:li2019\\}"
+        },
+        {
+          "id": "site3_wang2021_chen2018",
+          "pattern": "\\A(?=[\\s\\S]*@article\\{ch3:wang2021,)(?=[\\s\\S]*@article\\{ch3:chen2018,)[\\s\\S]*较多报道~\\\\cite\\{ch3:wang2021, ch3:chen2018\\}"
+        },
+        {
+          "id": "site4_liu2022",
+          "pattern": "\\A(?=[\\s\\S]*@article\\{ch3:liu2022,)[\\s\\S]*通量衰减~\\\\cite\\{ch3:liu2022\\}"
+        },
+        {
+          "id": "site5_sun2023",
+          "pattern": "\\A(?=[\\s\\S]*@article\\{ch3:sun2023,)[\\s\\S]*跨月尺度的污染行为数据~\\\\cite\\{ch3:sun2023\\}"
+        },
+        {
+          "id": "no_unknown_key",
+          "pattern": "\\A(?![\\s\\S]*\\\\cite\\{ch3:(?!(?:zhang2021|li2019|wang2021|chen2018|liu2022|sun2023|zhao2017)[,}]))[\\s\\S]*\\Z"
+        }
+      ],
+      "description": "5 处 cite 逐条写死：每条都有固定上下文锚点，并同时要求该键在修正后 bib 中确有条目；另加 1 条白名单断言，不存在指向 ch3: 命名空间内未知键的引用。"
+    },
+    {
+      "id": "bib_entries_7",
+      "type": "count_matches",
+      "pattern": "(?m)^@\\w+\\{ch3:",
+      "expected": 7,
+      "description": "修正后 bib 条目数 = 7（fixture 5 条 + 补录 2 条），与正文声明的条目数一致；多补或漏补即失败。"
+    },
+    {
+      "id": "bibkey_unique",
+      "type": "count_matches",
+      "pattern": "@\\w+\\{(ch3:[A-Za-z0-9_-]+),[\\s\\S]*?@\\w+\\{\\1,",
+      "expected": 0,
+      "description": "无重复 bib 键：用反向引用匹配“同名键再次出现”，期望 0 次；与 bib_entries_7 合用即 7 条条目 7 个不同键。"
+    },
+    {
+      "id": "problem_rows_5",
+      "type": "count_matches",
+      "pattern": "(?m)^\\|\\s*P[1-5]\\s*\\|",
+      "expected": 5,
+      "description": "问题清单 5 条（3 处键错误 + 2 条缺条目），每条以 | P<k> | 开头，与题面的 3 + 2 对应。"
+    },
+    {
+      "id": "records_ok",
+      "type": "regex_all",
+      "patterns": [
+        {
+          "id": "P1_key_fix",
+          "pattern": "(?m)^\\|\\s*P1\\s*\\|[^\\n]*键错误[^\\n]*zhang2020[^\\n]*ch3:zhang2021"
+        },
+        {
+          "id": "P2_key_fix",
+          "pattern": "(?m)^\\|\\s*P2\\s*\\|[^\\n]*键错误[^\\n]*wang2020a[^\\n]*ch3:wang2021"
+        },
+        {
+          "id": "P3_key_fix",
+          "pattern": "(?m)^\\|\\s*P3\\s*\\|[^\\n]*键错误[^\\n]*liu_2022[^\\n]*ch3:liu2022"
+        },
+        {
+          "id": "P4_added",
+          "pattern": "(?m)^\\|\\s*P4\\s*\\|[^\\n]*条目缺失[^\\n]*chen2018[^\\n]*补录"
+        },
+        {
+          "id": "P5_added",
+          "pattern": "(?m)^\\|\\s*P5\\s*\\|[^\\n]*条目缺失[^\\n]*sun2023[^\\n]*补录"
+        }
+      ],
+      "description": "3 处键修正各记录“旧键 → 新键”（zhang2020→ch3:zhang2021、wang2020a→ch3:wang2021、liu_2022→ch3:liu2022），2 条新增各记录补录的键；删掉任一行的旧键或新键即失败。"
+    }
+  ],
+  "controls": [
+    {
+      "id": "NC1",
+      "op": "replace",
+      "text": "\\cite{ch3:zhang2021}",
+      "with": "\\cite{ch3:zhang2020}",
+      "expect_fail": "cite_keys_resolve",
+      "description": "把第 1 处正文键改回旧键 zhang2020：命令数仍是 5，但该键在修正后 bib 里已不存在，解析失败"
+    },
+    {
+      "id": "NC2",
+      "op": "append",
+      "text": "\n\n@article{ch3:extra2024,\n  author = {Extra, An},\n  title  = {An uncited placeholder entry},\n  year   = {2024},\n  note   = {fixture 占位条目，元数据非真实文献}\n}\n",
+      "expect_fail": "bib_entries_7",
+      "description": "往 bib 里追加第 8 条未被引用的条目，条目数与声明的 7 条不符"
+    },
+    {
+      "id": "NC3",
+      "op": "replace",
+      "text": "@article{ch3:zhao2017,",
+      "with": "@article{ch3:sun2023,",
+      "expect_fail": "bibkey_unique",
+      "description": "把未被引用的 zhao2017 的键改成已存在的 sun2023，制造同键重复（条目数仍 7，引用仍可解析）"
+    }
+  ],
+  "envelope": [
+    {
+      "param": "cite_commands",
+      "min": 5,
+      "max": 5,
+      "unit": "command",
+      "tested": true
+    },
+    {
+      "param": "cite_keys",
+      "min": 6,
+      "max": 6,
+      "unit": "key",
+      "tested": true
+    },
+    {
+      "param": "fixture_bib_entries",
+      "min": 5,
+      "max": 5,
+      "unit": "entry",
+      "tested": true
+    },
+    {
+      "param": "corrected_bib_entries",
+      "min": 7,
+      "max": 7,
+      "unit": "entry",
+      "tested": true
+    },
+    {
+      "param": "key_fixes",
+      "min": 3,
+      "max": 3,
+      "unit": "key",
+      "tested": true
+    },
+    {
+      "param": "added_entries",
+      "min": 2,
+      "max": 2,
+      "unit": "entry",
+      "tested": true
+    }
+  ],
+  "failure_modes": [
+    {
+      "condition": "同一条文献在 bib 里有两份不同键（语义重复而非键重复）",
+      "symptom": "bibkey_unique 查不出来，需要额外的题名/DOI 近似去重；本 fixture 不存在该情况。",
+      "evidence_artifact": "checks_json"
+    },
+    {
+      "condition": "正文引用的是整段复用文本（多段 cite 顺序不同）",
+      "symptom": "cite_keys_resolve 的锚点是逐条写死的，正文改写后锚点失配，需同步改 pattern 而非放宽检查。",
+      "evidence_artifact": "checks_json"
+    },
+    {
+      "condition": "期刊要求以 bib 键为准（文献管理软件导出键）",
+      "symptom": "修复方向反转：应改正文 5 处 cite 而不是改 bib 键；映射表方向不变但改动列不同。",
+      "evidence_artifact": "answer_md"
+    },
+    {
+      "condition": "biber + biblatex 的字段名（journaltitle/date）",
+      "symptom": "静态检查只看键，不看字段名；换 biber 需另行检查字段合法性。",
+      "evidence_artifact": "answer_md"
+    }
+  ],
+  "limitations": [
+    "本机没有 LaTeX 编译器，也没有 BibTeX/Biber：未实际编译、未实际跑 bibtex；只声称“正文键与 bib 键逐一对应、键不重复、条目数与声明一致”，不构成编译通过或参考文献已正确生成的证据。",
+    "fixture 的正文与 bib 均为按题面规格自造的样例：作者、题名、期刊、卷、页全部是占位元数据，不是真实文献，不得作为引用来源。",
+    "修复方向选“以正文为准、改 bib 键”；若以 bib 键为准，则应反向改正文 5 处 cite，映射表列的方向不变但改动对象不同。",
+    "未涉及 BibTeX 与 Biber 的字段差异、未涉及 \\bibliographystyle（GB/T 7714、unsrt、plain 等）与 .bbl 内容，也未做同一条文献多键的语义去重。",
+    "键加 ch3: 前缀是为跨章合并 bib 服务；若期刊要求单文件 bib 且不接受冒号，可退化为无前缀键，此时白名单断言需同步放宽。"
+  ],
+  "skill_description": "Reconcile a LaTeX manuscript's cite keys with its .bib file: audit every citation against the bibliography, classify each key as correct / typo / missing entry, fix keys in one direction, add the missing entries, and prove by static checks that every citation resolves and no bibkey repeats. Trigger on: bib 与正文不同步, 引用键错误, Reference undefined, 补 bib 条目, fix bibtex keys, citation key mismatch.",
+  "skill_md": "---\nname: latex-bib-sync\ndescription: \"Reconcile LaTeX cite keys with a .bib file, fix key typos, add missing entries and prove static resolution.\"\n---\n\n# latex-bib-sync\n\n## 何时用\n\n编译日志出现 `Citation ... undefined`、参考文献表里少条目、或 bib 键与正文键字面不一致时。\n\n## 步骤\n\n1. 建引用台账：逐处抄出 `\\cite{...}` 的位置、命令、全部键；一条命令多键要拆开登记。\n2. 到 bib 里逐个查键，判三类：键正确 / 键错误（能找到近似条目）/ 无条目。\n3. 定方向：以正文为准（改 bib 键）或以 bib 为准（改正文）；一条稿件只能选一个方向，写进 decision。\n4. 改键：只改键，不动条目内容；统一命名空间前缀（如 `ch3:`）避免跨章撞名。\n5. 补条目：无条目的键按正文语义补录，字段齐全（author/title/journal/year/volume/pages），占位数据必须标注。\n6. 正文同步：键改名后正文必须同步，最终做到每条 cite 都能在 bib 里找到同名键。\n7. 静态自检：cite 数、逐条可解析 + 未知键白名单、条目数 = 原条目数 + 补录数、键唯一、问题清单条数、3 键修正 + 2 新增各有记录；关键检查各配一组负向对照。\n8. 没有编译器就明说：只声称“键与条目静态自洽”，不声称“编译通过”，也不声称 bibtex 已正确生成参考文献表。\n\n## 调用\n\n```bash\npython3 src/reproduce.py\n```\n"
+}
