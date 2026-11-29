@@ -1,0 +1,23 @@
+challenge : buct-20261126-05 (method-section EN->ZH, passive voice preserved)
+source    : 2 segments, 179 chars
+translation: 77 chars (CJK 29)
+
+[1/7] numbers_preserved              PASS  observed: 6/6 numeric tokens preserved
+[2/7] units_preserved                PASS  observed: 5/5 unit-numeral pairs kept verbatim
+[3/7] glossary_consistent            PASS  observed: 8/8 glossary terms applied consistently
+[4/7] passive_semantics_preserved    PASS  observed: 3/3 passive predicates carried into an agentless patient-subject construction
+[5/7] no_agent_introduced            PASS  observed: 0 explicit agents introduced
+[6/7] no_information_added           PASS  observed: 0 unsupported additions, zh/en length ratio 0.527
+[7/7] sentence_alignment_complete    PASS  observed: 2/2 source sentences aligned, 14/14 content units covered
+
+SUMMARY: 7 checks, 7 passed, 0 failed
+negative controls: 4/4 detected
+  NC1_dropped_number     -> detected (5/6 numeric tokens preserved)
+  NC2_added_detail       -> detected (1 unsupported addition(s) found: 室温)
+  NC3_wrong_term         -> detected (7/8 glossary terms applied consistently)
+  NC4_voice_flip         -> detected (2/3 passive predicates carried into an agentless patient-subject construction)
+wrote execution/results/translation.md
+wrote execution/results/translation.json
+wrote execution/results/checks.json
+wrote execution/results/alignment.csv
+VERDICT: PASS
