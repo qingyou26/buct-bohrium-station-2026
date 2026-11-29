@@ -1,0 +1,19 @@
+challenge : buct-20261126-17 (知识图谱｜图谱补全与冲突标注)
+deliverable: answer.md, 6799 chars (2698 CJK), 558 words
+
+[1/6] graph_fidelity               PASS  observed: 18/18 patterns matched
+[2/6] material_sentences           PASS  observed: 10 matches (expected 10)
+[3/6] new_edges                    PASS  observed: 7 matches (expected 7)
+[4/6] new_nodes                    PASS  observed: 3 matches (expected 3)
+[5/6] conflicts                    PASS  observed: 4 matches (expected 4)
+[6/6] conflict_reasons             PASS  observed: 4 matches (expected 4)
+
+SUMMARY: 6 checks, 6 passed, 0 failed
+negative controls: 3/3 detected
+  NC1                -> detected
+  NC2                -> detected
+  NC3                -> detected
+wrote execution/results/answer.md
+wrote execution/results/answer.json
+wrote execution/results/checks.json
+VERDICT: PASS
