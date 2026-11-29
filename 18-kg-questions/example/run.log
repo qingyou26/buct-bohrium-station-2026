@@ -1,0 +1,19 @@
+challenge : buct-20261126-18 (知识图谱｜从图谱生成可答问题集)
+deliverable: answer.md, 5796 chars (2257 CJK), 491 words
+
+[1/6] graph_nodes                  PASS  observed: 8 matches (expected 8)
+[2/6] graph_edges                  PASS  observed: 10 matches (expected 10)
+[3/6] question_rows                PASS  observed: 6 matches (expected 6)
+[4/6] path_edges                   PASS  observed: 6 matches (expected 6)
+[5/6] unanswerable                 PASS  observed: 2 matches (expected 2)
+[6/6] verification                 PASS  observed: 6 matches (expected 6)
+
+SUMMARY: 6 checks, 6 passed, 0 failed
+negative controls: 3/3 detected
+  NC1                -> detected
+  NC2                -> detected
+  NC3                -> detected
+wrote execution/results/answer.md
+wrote execution/results/answer.json
+wrote execution/results/checks.json
+VERDICT: PASS
