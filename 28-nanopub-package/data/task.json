@@ -1,0 +1,105 @@
+{
+  "cid": "buct-20261126-28",
+  "title": "纳米出版物｜声明式结果打包",
+  "track": "纳米出版物",
+  "skill_name": "nanopublication-packing",
+  "skill_slug": "nanopublication-packing.md",
+  "summary_cn": "把一条实验结果打包成声明式纳米出版物：1 条可证伪主张配 4 条可核查证据（每条指向数据行、图表编号、统计量与来源），补齐方法要点与结论强度，并用 6 项机器检查与 3 组负向对照证明打包没有空转。",
+  "deliverable_label": "纳米出版物（claim–evidence–method–confidence）",
+  "deliverable_actual": "1 条主张（单句、可证伪）+ 4 条证据（E1–E4，各含数据行/图表编号/统计量/来源）+ method 6 段关键参数 + confidence=medium（含升级/降级判据）",
+  "deliverable_reference": "claim/evidence/method/confidence 四要素齐全，且每条主张对应可核查证据",
+  "deliverable_intro": "交付物是一份声明式纳米出版物：1 条单句可证伪主张（PDA 改性使 PES 纳滤膜 BSA 截留率 92.1%→98.6%、通量 45.2→38.7 L·m⁻²·h⁻¹·bar⁻¹），4 条证据分别指向表 1/表 3 的具体数据行、图 1/图 2 编号、Welch t/ANOVA/配对 t 的统计量与统计口径，method 段给出制膜、PDA 浸涂、过滤、表征、统计五类可复现参数，confidence 按显式判据定为 medium。题面未给实验结果，故使用明确标注为「示例输入（fixture，合成实验数据）」的 fixture，其数据表、统计量与两张图均可由随包 generate_fixture.py 复算重建。",
+  "notes": "题面要求把一次实验结果打包成 claim/evidence/method/confidence 四要素纳米出版物，且每条主张对应可核查证据。题面无输入数据，按 RUNBOOK 第 5 节构造显式标注的合成 fixture：重复值人工设定（seed=20261126），所有统计量由脚本复算，不得冒充实测。写法上先定 1 句可证伪主张（两个端点：截留率增益与通量代价），再让每条证据都落到「表/行号 + 图编号 + 统计量 + 数据文件列」四要素，最后按「统计强度足够但样本与外部效度不足」把 confidence 降为 medium，并写清升级/降级条件。",
+  "decision_note": "三项设计决策：① 主张压成 1 句（只用 1 个句号），把可证伪条件写在句外，满足「主张句子数=1」且可被独立实验推翻；② 每条证据强制四要素（数据行/图编号/统计量/来源文件与列），缺一项即无法通过正则检查，避免「有结论没证据」；③ confidence 不拔高：两个端点 p 值虽达 high 的统计门槛，但 n=3、单批次、单一实验室且稳定性仅 24 h，按预设降级条件整体取 medium（整体强度=四条证据最小值），比一律写 high 更可辩护。",
+  "target_claims": [
+    "主张为单句可证伪陈述，claim/evidence/method/confidence 四要素齐全（answer.json 含 claim、evidence、method、confidence、limitations 五键）",
+    "4 条证据各自同时给出数据行、统计量与来源（缺一项即失败），且证据条数不少于 3",
+    "结论强度取 high/medium/low 之一并给出判据，本作品为 medium（整体强度取四条证据最小值）",
+    "正文关键数字与合成 fixture 一致（92.1/98.6/45.2/38.7/6.5/14.4/p=0.003 等），fixture 在正文与 answer.json 中均标注为合成数据"
+  ],
+  "requirement_map": [
+    {"requirement": "把实验结果打包成 claim、evidence、method、confidence 四要素", "handling": "answer.md 第 2 节按 2.1 Claim / 2.2 Evidence / 2.3 Method / 2.4 Confidence 四节成文；answer.json 同时给出 claim、evidence、method、confidence、limitations 五个顶层键", "evidence": "checks.json → json_keys"},
+    {"requirement": "每条主张对应可核查证据（含图表与统计）", "handling": "主张 C1 拆成截留率、通量、机制、稳定性四个子句，分别由 E1–E4 支撑；每条证据在同一行内给出数据行、图/表编号、统计量（t/df/p 或 F/df1/df2）与来源文件列", "evidence": "checks.json → evidence_provenance"},
+    {"requirement": "证据条数不少于 3 条", "handling": "Evidence 段含 E1–E4 共 4 条独立编号证据，少于 3 条或编号重复都会使计数检查失败", "evidence": "checks.json → evidence_count"},
+    {"requirement": "结论强度（confidence）取 high/medium/low 并给出判据", "handling": "结论强度写作 medium，并给出升级到 high、降级到 low 的显式条件；非法枚举（如 very high）会被正则拦下", "evidence": "checks.json → confidence_enum"},
+    {"requirement": "数字与 fixture 数据一致", "handling": "正文 12 个关键数字（92.1、98.6、45.2、38.7、6.5、14.4、0.003、0.001、0.15、12.6、0.2、24）逐项来自 generate_fixture.py 的复算结果，任一被改写即失败", "evidence": "checks.json → numbers_consistency"},
+    {"requirement": "主张是一句话、可证伪", "handling": "主张行以「> **Claim（主张）**：」开头且行内只有一个句号（句末），行外另列可证伪条件（截留率差 <2 个百分点或 p>0.05 即推翻）", "evidence": "checks.json → single_claim"}
+  ],
+  "checks": [
+    {
+      "id": "json_keys",
+      "type": "json_keys",
+      "keys": ["claim", "evidence", "method", "confidence", "limitations"],
+      "description": "结构化产物 answer.json 必须同时含 claim、evidence、method、confidence、limitations 五个顶层键；缺任一键即失败。"
+    },
+    {
+      "id": "evidence_count",
+      "type": "count_matches",
+      "pattern": "^- \\*\\*E\\d+\\*\\*｜",
+      "flags": 8,
+      "expected": 4,
+      "description": "Evidence 段必须恰好有 4 条独立编号证据（E1–E4，行首「- **E数字**｜」计数）；少于 3 条或编号重复计数不符即失败。"
+    },
+    {
+      "id": "evidence_provenance",
+      "type": "regex_all",
+      "flags": 8,
+      "patterns": [
+        {"id": "E1", "pattern": "^- \\*\\*E1\\*\\*｜类型：[^\\n]*｜数据行：[^\\n]+｜统计：[^\\n]+｜来源：[^\\n]+｜图 [^\\n]+$"},
+        {"id": "E2", "pattern": "^- \\*\\*E2\\*\\*｜类型：[^\\n]*｜数据行：[^\\n]+｜统计：[^\\n]+｜来源：[^\\n]+｜图 [^\\n]+$"},
+        {"id": "E3", "pattern": "^- \\*\\*E3\\*\\*｜类型：[^\\n]*｜数据行：[^\\n]+｜统计：[^\\n]+｜来源：[^\\n]+｜图 [^\\n]+$"},
+        {"id": "E4", "pattern": "^- \\*\\*E4\\*\\*｜类型：[^\\n]*｜数据行：[^\\n]+｜统计：[^\\n]+｜来源：[^\\n]+｜图 [^\\n]+$"}
+      ],
+      "description": "每条证据必须在同一行内按序给出「数据行 / 统计 / 来源 / 图」四要素；删掉任一要素（例如 E3 的统计量）即无法匹配。"
+    },
+    {
+      "id": "confidence_enum",
+      "type": "regex_all",
+      "flags": 8,
+      "patterns": [
+        {"id": "enum", "pattern": "^\\*\\*结论强度（confidence）\\*\\*：\\s*(high|medium|low)(?![A-Za-z])"}
+      ],
+      "description": "结论强度只能取 high、medium、low 三个枚举值；写成 very high、中等、HIGH 等均失败。"
+    },
+    {
+      "id": "numbers_consistency",
+      "type": "numbers_present",
+      "expected": ["92.1", "98.6", "45.2", "38.7", "6.5", "14.4", "0.003", "0.001", "0.15", "12.6", "0.2", "24"],
+      "description": "正文 12 个关键数字必须与 fixture 复算结果逐字一致；把 98.6 改成 96.8 之类的手改数字会被抓出。"
+    },
+    {
+      "id": "single_claim",
+      "type": "count_matches",
+      "pattern": "^> \\*\\*Claim（主张）\\*\\*：[^。]*。[^。]*$",
+      "flags": 8,
+      "expected": 1,
+      "description": "主张行必须以「> **Claim（主张）**：」开头、整行只含一个句号（即恰好一句），且只能出现 1 条主张；多写一句或拆成两句即失败。"
+    }
+  ],
+  "controls": [
+    {"id": "NC1", "op": "replace", "text": "**结论强度（confidence）**：medium", "with": "**结论强度（confidence）**：very high", "expect_fail": "confidence_enum", "description": "把 confidence 的枚举值篡改为非法值 very high"},
+    {"id": "NC2", "op": "remove", "text": "统计：mean±SD，0.4±0.1 与 3.2±0.2 at%，为 M0 的 8.0 倍，n=3，单因素 ANOVA F=135.0，df=3,8，p<0.001", "expect_fail": "evidence_provenance", "description": "删掉 E3 的统计量，使该条证据不再满足「数据行/统计/来源」三要素"},
+    {"id": "NC3", "op": "replace", "text": "98.6", "with": "96.8", "expect_fail": "numbers_consistency", "description": "把 98.6 篡改为 96.8，与 fixture 中的 98.6±1.3 不符"}
+  ],
+  "envelope": [
+    {"param": "pda_coating_time_h", "min": 0, "max": 4, "unit": "h", "tested": true},
+    {"param": "operating_pressure_MPa", "min": 0.2, "max": 0.2, "unit": "MPa", "tested": true},
+    {"param": "bsa_concentration_g_per_L", "min": 1, "max": 1, "unit": "g/L", "tested": true},
+    {"param": "replicates_n", "min": 3, "max": 3, "unit": "coupon", "tested": true},
+    {"param": "stability_duration_h", "min": 1, "max": 24, "unit": "h", "tested": true}
+  ],
+  "failure_modes": [
+    {"condition": "某条证据只有结论、没写统计量或来源", "symptom": "evidence_provenance 无法匹配该条证据，检查失败，说明「每条证据可核查」不是口号。", "evidence_artifact": "checks_json"},
+    {"condition": "正文数字被手改（如 98.6 写成 96.8）", "symptom": "numbers_consistency 报告缺少 98.6，与 fixture 复算结果不一致。", "evidence_artifact": "checks_json"},
+    {"condition": "confidence 写成 very high 等非法枚举", "symptom": "confidence_enum 正则不匹配，检查失败。", "evidence_artifact": "checks_json"},
+    {"condition": "主张被拆成两句或追加第二条主张", "symptom": "single_claim 的计数或「行内仅一个句号」约束被打破。", "evidence_artifact": "answer_md"},
+    {"condition": "把合成 fixture 当作实测数据引用", "symptom": "正文与 answer.json 均标注「示例输入（fixture，合成实验数据）」；真实使用时必须替换数据并重新评级。", "evidence_artifact": "answer_md"}
+  ],
+  "limitations": [
+    "题面未提供实验数据，全部数值为显式标注的合成 fixture（示例输入，fixture，合成实验数据），不能作为真实材料结论。",
+    "fixture 的重复值人工设定（固定 seed 仅作版本标记，非随机抽样）；统计量由 generate_fixture.py 从重复行复算，可重建但不可外推。",
+    "证据链只覆盖 1 g/L BSA、0.2 MPa、25 ℃、pH 7.4 的单一批次平板膜；n=3 且稳定性仅 24 h，故 confidence 只给 medium。",
+    "机器检查验证的是打包格式与数字一致性，不验证物理机理；XPS/接触角只作为 PDA 沉积的旁证。"
+  ],
+  "skill_description": "Package one experiment as a declarative nanopublication: a single falsifiable claim, an evidence array where every item points at a concrete data row / figure-table number / statistic / source, a reproducible method with key parameters, and a confidence level (high/medium/low) with explicit upgrade and downgrade criteria. Trigger on: 纳米出版物, nanopublication, 声明式结果打包, claim evidence method confidence, 把实验结果打包, 每条主张对应可核查证据."
+}
