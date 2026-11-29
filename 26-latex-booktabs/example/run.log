@@ -1,0 +1,18 @@
+challenge : buct-20261126-26 (LaTeX 排版｜三线表与图注规范)
+deliverable: answer.md, 7142 chars (2369 CJK), 548 words
+
+[1/5] booktabs_rules               PASS  observed: 3/3 patterns matched
+[2/5] tabular_6cols                PASS  observed: 1 matches (expected 1)
+[3/5] cells_30                     PASS  observed: 30 matches (expected 30)
+[4/5] sig_legend                   PASS  observed: 2/2 patterns matched
+[5/5] caption_units                PASS  observed: 2/2 patterns matched
+
+SUMMARY: 5 checks, 5 passed, 0 failed
+negative controls: 3/3 detected
+  NC1                -> detected
+  NC2                -> detected
+  NC3                -> detected
+wrote execution/results/answer.md
+wrote execution/results/answer.json
+wrote execution/results/checks.json
+VERDICT: PASS
