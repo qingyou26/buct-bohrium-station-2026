@@ -1,0 +1,117 @@
+{
+  "cid": "buct-20261126-08",
+  "title": "方法撰写｜可复现性清单补全",
+  "track": "方法撰写",
+  "skill_name": "reproducibility-checklist",
+  "skill_slug": "reproducibility-checklist.md",
+  "summary_cn": "把一段故意缺失试剂来源、仪器型号、软件版本、随机化与盲法、数据可用性的方法段补全为可复现清单：fixture 能确定的照实写，不能确定的标 TODO，绝不虚构。",
+  "deliverable_label": "补全后的方法段与可复现性清单",
+  "deliverable_actual": "补全段 6 处 TODO；清单 10 行（已补 4 / 待补 6）；五类要素全覆盖",
+  "deliverable_reference": "fixture 只给试剂名称与级别、仪器类别、软件名称、按体重分组与饲养条件；供应商、型号、版本、随机化与盲法、数据可用性全部以 TODO 标注",
+  "deliverable_intro": "补全后的方法段把 fixture 已有的信息（动物数量、按体重分层、链脲佐菌素与二甲双胍、剂量与周期、仪器类别、软件名、饲养条件）照实写回，对 fixture 确实没有的五类信息留 6 处显式 TODO（试剂供应商与货号、仪器型号、软件版本、随机化、盲法、数据可用性）。可复现性清单表 10 行：4 项「已补」均可回指 fixture 原文，6 项「待补」均对应 TODO；没有把任何 TODO 改写成看似合理的厂家、型号或版本号。",
+  "notes": "题面给定一份不完整的方法段，要求补全五类可复现性要素：试剂来源、仪器型号、软件版本、随机化与盲法、数据可用性；缺失信息标注 TODO 而不虚构。原题没有给方法段，所以先自建一份显式标注的 fixture——它把动物、剂量、周期、检测项目、统计检验都写全，但五类要素全部缺失。补全时只做两件事：把 fixture 里已有的信息搬到可复现的位置（试剂级别、仪器类别、软件名、分组程序），把 fixture 没有的信息写成 TODO；不猜厂家、不猜型号、不猜版本、不猜随机化方法。",
+  "decision_note": "这道题最容易犯的错是「为了好看把 TODO 填成合理值」：随手写一个 Sigma-Aldrich、Agilent 1260 或 SPSS 26.0，读者按它复现就会失败，而且无法从文献中察觉。因此把「不许编造」落成机器检查：five_elements 证明五类要素的锚点都在补全段里，todo_markers 证明缺失处恰好留下 6 个显式 TODO，no_fabricated_values 用 forbidden 黑名单挡住典型编造值（厂商名、型号编号、版本串、随机数字表、数据仓库名）。3 组负向对照分别追加编造值、删掉「数据可用性」锚点、把一个 TODO 替换成「未记录」，各打掉 no_fabricated_values、five_elements、todo_markers 三项不同检查。",
+  "target_claims": [
+    "补全段覆盖五类要素：试剂来源、仪器型号、软件版本、随机化、盲法、数据可用性",
+    "缺失信息以 6 处 TODO（…）标注，未出现任何编造的厂家、型号、版本或随机化方案",
+    "清单表 10 行：已补 4 项可回指 fixture 原文，待补 6 项均注明依据"
+  ],
+  "requirement_map": [
+    {"requirement": "补全试剂来源", "handling": "补全段列明链脲佐菌素（分析纯）、二甲双胍、SOD/MDA 试剂盒，供应商与货号留 TODO；清单第 1–2 行区分「名称级别已补」与「供应商待补」", "evidence": "checks.json → five_elements"},
+    {"requirement": "补全仪器型号", "handling": "补全段保留高效液相色谱仪与酶标仪的类别，型号与厂商留 TODO；清单第 3–4 行", "evidence": "checks.json → five_elements"},
+    {"requirement": "补全软件版本", "handling": "补全段保留 GraphPad Prism 与 SPSS 名称，版本号留 TODO；清单第 5–6 行", "evidence": "checks.json → five_elements"},
+    {"requirement": "补全随机化与盲法", "handling": "补全段保留按体重分层，随机化与盲法各留一个 TODO；清单第 7–9 行", "evidence": "checks.json → five_elements"},
+    {"requirement": "补全数据可用性", "handling": "补全段末尾写明「数据可用性：TODO（存放位置、获取方式待补）」；清单第 10 行", "evidence": "checks.json → five_elements"},
+    {"requirement": "缺失信息标注 TODO 而不虚构", "handling": "补全段恰好 6 处 TODO（…），且不含任何厂商名、型号编号、版本串或随机数字表", "evidence": "checks.json → todo_markers"},
+    {"requirement": "禁止把 TODO 写成编造值", "handling": "forbidden 黑名单挡住 Sigma-Aldrich、Merck、Agilent、1260、SPSS 26、Prism 9、v1./v2.、随机数字表、Zenodo、figshare 等典型编造值", "evidence": "checks.json → no_fabricated_values"},
+    {"requirement": "给出可复现性清单表", "handling": "清单表头为「要素/状态/依据」，10 行同时含「已补」与「待补」两种状态", "evidence": "checks.json → checklist_table"}
+  ],
+  "checks": [
+    {
+      "id": "repro_block_length",
+      "type": "count_matches",
+      "pattern": "(?s)<!-- REPRO:BEGIN -->\\n(.{400,1000}?)\\n<!-- REPRO:END -->",
+      "expected": 1,
+      "description": "补全后的方法段（不含块标记）长度落在 400–1000 字符：低于 400 说明把剂量、周期或检测项目删残，高于 1000 说明把清单内容混进了方法段。"
+    },
+    {
+      "id": "five_elements",
+      "type": "regex_all",
+      "patterns": [
+        {"id": "reagent_source", "pattern": "(?s)<!-- REPRO:BEGIN -->(?:(?!-- REPRO:END -->)[\\s\\S])*?供应商"},
+        {"id": "instrument_model", "pattern": "(?s)<!-- REPRO:BEGIN -->(?:(?!-- REPRO:END -->)[\\s\\S])*?型号"},
+        {"id": "software_version", "pattern": "(?s)<!-- REPRO:BEGIN -->(?:(?!-- REPRO:END -->)[\\s\\S])*?版本"},
+        {"id": "randomization", "pattern": "(?s)<!-- REPRO:BEGIN -->(?:(?!-- REPRO:END -->)[\\s\\S])*?随机化"},
+        {"id": "blinding", "pattern": "(?s)<!-- REPRO:BEGIN -->(?:(?!-- REPRO:END -->)[\\s\\S])*?盲法"},
+        {"id": "data_availability", "pattern": "(?s)<!-- REPRO:BEGIN -->(?:(?!-- REPRO:END -->)[\\s\\S])*?数据可用性"}
+      ],
+      "description": "五类可复现性要素在补全段中都要有落脚点：试剂来源（供应商）、仪器型号（型号）、软件版本（版本）、随机化、盲法、数据可用性，六项锚点缺一即失败。"
+    },
+    {
+      "id": "todo_markers",
+      "type": "count_matches",
+      "pattern": "TODO（",
+      "expected": 6,
+      "description": "缺失信息必须留下显式 TODO（…）标记，恰好 6 处：试剂供应商与货号、仪器型号、软件版本、随机化、盲法、数据可用性。少一处说明被静默删掉或改写，多一处说明把可补信息也推给了 TODO。"
+    },
+    {
+      "id": "no_fabricated_values",
+      "type": "forbidden",
+      "strings": ["Sigma-Aldrich", "Merck", "Thermo Fisher", "Agilent", "1260", "SPSS 26", "Prism 9", "v1.", "v2.", "双盲", "随机数字表", "Zenodo", "figshare"],
+      "description": "fixture 未给出任何厂家名、型号编号与软件版本号，因此这些典型编造值一律不得出现：出现任一项即说明 TODO 被填成了虚构值。"
+    },
+    {
+      "id": "checklist_table",
+      "type": "regex_all",
+      "patterns": [
+        {"id": "table_header", "pattern": "\\|\\s*#\\s*\\|\\s*要素\\s*\\|\\s*状态\\s*\\|\\s*依据\\s*\\|"},
+        {"id": "status_filled", "pattern": "\\|\\s*已补\\s*\\|"},
+        {"id": "status_pending", "pattern": "\\|\\s*待补\\s*\\|"}
+      ],
+      "description": "可复现性清单必须是「要素/状态/依据」三列表，且同时出现「已补」与「待补」两种状态；只给方法段不给清单，或清单缺一列都会失败。"
+    }
+  ],
+  "controls": [
+    {
+      "id": "NC1",
+      "op": "append",
+      "text": "仪器型号为 Agilent 1260，软件版本为 SPSS 26.0，试剂购自 Sigma-Aldrich。",
+      "expect_fail": "no_fabricated_values",
+      "description": "追加一句把 TODO 填成编造值的说明（Agilent 1260 / SPSS 26.0 / Sigma-Aldrich），编造值检查应命中"
+    },
+    {
+      "id": "NC2",
+      "op": "remove",
+      "text": "数据可用性",
+      "expect_fail": "five_elements",
+      "description": "删掉五类要素中的「数据可用性」锚点，五类要素检查应失败"
+    },
+    {
+      "id": "NC3",
+      "op": "replace",
+      "text": "TODO（版本号待补）",
+      "with": "见补充材料",
+      "expect_fail": "todo_markers",
+      "description": "把软件版本处的 TODO 改写成「见补充材料」，TODO 数量从 6 变 5，TODO 标记检查应失败"
+    }
+  ],
+  "envelope": [
+    {"param": "repro_block_length_chars", "min": 400, "max": 1000, "unit": "char", "tested": true},
+    {"param": "todo_markers", "min": 6, "max": 6, "unit": "marker", "tested": true},
+    {"param": "checklist_rows", "min": 10, "max": 10, "unit": "row", "tested": true},
+    {"param": "required_elements", "min": 5, "max": 5, "unit": "category", "tested": true}
+  ],
+  "failure_modes": [
+    {"condition": "为了让方法段「完整」而把 TODO 填成 Sigma-Aldrich、Agilent 1260 或 SPSS 26.0", "symptom": "no_fabricated_values 命中编造值黑名单，判失败。", "evidence_artifact": "checks_json"},
+    {"condition": "漏掉五类要素中的某一类，例如不写数据可用性", "symptom": "five_elements 的 data_availability 锚点匹配不到，判失败。", "evidence_artifact": "checks_json"},
+    {"condition": "把 TODO 静默改写成「见补充材料」「按说明书」等模糊说法", "symptom": "TODO 数量由 6 变少，todo_markers 计数不等于 6，判失败。", "evidence_artifact": "checks_json"},
+    {"condition": "只交方法段、不交三列清单表", "symptom": "checklist_table 匹配不到表头或「已补/待补」状态，判失败。", "evidence_artifact": "checks_json"}
+  ],
+  "limitations": [
+    "fixture 方法段为本作品自行构造的示例输入，动物实验与全部条件均为示例设定，不是真实研究；换用真实方法段时替换 FIXTURE 块、重写补全段与清单即可。",
+    "「能补的补」只针对 fixture 原文已有的信息（试剂名称与级别、仪器类别、软件名、按体重分层、饲养条件）；fixture 没有的供应商、型号、版本、随机化方法、盲法层级、数据存放方式一律 TODO，未作任何推断。",
+    "forbidden 黑名单列的是典型编造值，不是穷举；它证明「未出现这些常见编造」，不能数学上证明「绝无任何编造」。",
+    "repro_block_length 与 checklist_table 未单独设负向对照（对照上限为 3 组），但两者都可被改写打破：删段会跌破 400，删表头或删掉一种状态会使清单检查失败。"
+  ],
+  "skill_description": "Complete a methods paragraph into a reproducibility checklist without inventing anything: fill what the source actually states, mark reagent sources, instrument models, software versions, randomization and blinding, and data availability as TODO when absent, and report each item's status and evidence in a table. Trigger on: 可复现性清单, 方法段补全, reproducibility checklist, TODO 不虚构, 补试剂来源与仪器型号."
+}
