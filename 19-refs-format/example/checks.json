@@ -1,0 +1,98 @@
+{
+  "challenge_id": "buct-20261126-19",
+  "checks": [
+    {
+      "id": "fixture_12",
+      "description": "fixture 原始条目恰好 12 条，编号 R1–R12 各一行。",
+      "pass": true,
+      "observed": "12 matches (expected 12)",
+      "detail": {
+        "count": 12
+      }
+    },
+    {
+      "id": "normalized_9",
+      "description": "12 条输入按两组重复（3→1、2→1）去重后规范化条目为 9 条。",
+      "pass": true,
+      "observed": "9 matches (expected 9)",
+      "detail": {
+        "count": 9
+      }
+    },
+    {
+      "id": "type_and_year",
+      "description": "9 条规范化条目每条都含文献类型标识（[J]/[M]/[C]）且著录年份紧跟刊名或出版者后的逗号，顺序为“题名[类型]. 来源, 年...”。",
+      "pass": true,
+      "observed": "9 matches (expected 9)",
+      "detail": {
+        "count": 9
+      }
+    },
+    {
+      "id": "synthetic_and_dedup",
+      "description": "报告显式声明合成 fixture，并给出 2 组重复的判重依据（DOI/题名完全一致）。",
+      "pass": true,
+      "observed": "4/4 required items present",
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "id": "missing_marks",
+      "description": "缺失字段标注共 7 处：N2 缺 DOI、N4 缺卷/缺期/缺 DOI、N5 缺页码/缺 DOI、N9 缺 DOI；不把“无”写成“有”。",
+      "pass": true,
+      "observed": "7 matches (expected 7)",
+      "detail": {
+        "count": 7
+      }
+    },
+    {
+      "id": "answer_json_keys",
+      "description": "answer.json 提供 fixture、normalized、duplicates、missing、summary 五个结构化字段。",
+      "pass": true,
+      "observed": "5/5 keys present",
+      "detail": {
+        "missing": []
+      }
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "negative_controls": [
+    {
+      "id": "NC1",
+      "mutation": "删掉 N1/N8 著录中的年份，破坏 GB/T 7714 的“来源, 年, 卷(期)”顺序",
+      "expected_to_fail": "type_and_year",
+      "detected": true,
+      "checks_that_failed": [
+        "type_and_year"
+      ]
+    },
+    {
+      "id": "NC2",
+      "mutation": "把一组重复（R1/R5/R9）之外再抄成第三条 N10，规范化条数变成 10",
+      "expected_to_fail": "normalized_9",
+      "detected": true,
+      "checks_that_failed": [
+        "normalized_9"
+      ]
+    },
+    {
+      "id": "NC3",
+      "mutation": "把 N5 缺页码的条目误标成页码齐全，缺失字段从 7 处降到 6 处",
+      "expected_to_fail": "missing_marks",
+      "detected": true,
+      "checks_that_failed": [
+        "missing_marks"
+      ]
+    }
+  ],
+  "controls_summary": {
+    "total": 3,
+    "detected": 3
+  },
+  "verdict": "pass"
+}
