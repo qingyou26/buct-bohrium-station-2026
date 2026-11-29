@@ -1,0 +1,16 @@
+challenge : buct-20261126-06 (文献翻译｜术语表驱动的段落回译检查)
+deliverable: answer.md, 4419 chars (1009 CJK), 476 words
+
+[1/3] glossary_terms               PASS  observed: 6/6 required items present
+[2/3] term_lock                    PASS  observed: 3/3 forbidden items absent
+[3/3] diff_rows                    PASS  observed: 4 matches (expected 4)
+
+SUMMARY: 3 checks, 3 passed, 0 failed
+negative controls: 3/3 detected
+  NC1                -> detected
+  NC2                -> detected
+  NC3                -> detected
+wrote execution/results/answer.md
+wrote execution/results/answer.json
+wrote execution/results/checks.json
+VERDICT: PASS
