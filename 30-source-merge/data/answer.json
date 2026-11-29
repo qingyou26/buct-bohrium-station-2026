@@ -1,0 +1,183 @@
+{
+  "nanopub_id": "NP-MERGED-BUCT-20261126-30",
+  "version": "1.0",
+  "data_provenance": {
+    "fixture": true,
+    "label": "示例输入（fixture，构造数据）",
+    "source_ids": ["FX-2024-01", "FX-2024-02", "FX-2024-03"],
+    "disclaimer": "三份来源均为构造 fixture，编号不对应真实报告或文献；全部数值为人工设定，不是实测数据，不得用于材料选型、性能比较或引用。"
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "label": "构造 fixture（编号 FX-2024-01，非真实文献）",
+      "stratum": "A",
+      "conditions": {
+        "pressure_MPa": 0.2,
+        "temperature_C": 25,
+        "pH": 7.0,
+        "HA_g_per_L": 1,
+        "MXene_wt_pct": 0.5,
+        "mode": "错流"
+      },
+      "rejection_pct": 98.6,
+      "rejection_sd": 1.3,
+      "n": 3,
+      "flux_LMH_bar": 42.1,
+      "flux_sd": 1.0,
+      "raw_wording": "截留率显著提高至 98.6%"
+    },
+    {
+      "id": "S2",
+      "label": "构造 fixture（编号 FX-2024-02，非真实文献）",
+      "stratum": "B",
+      "conditions": {
+        "pressure_MPa": 0.3,
+        "temperature_C": 23,
+        "pH": 7.4,
+        "HA_g_per_L": 1,
+        "MXene_wt_pct": 0.5,
+        "mode": "死端"
+      },
+      "rejection_pct": 98.4,
+      "rejection_sd": 1.0,
+      "n": 4,
+      "flux_LMH_bar": 48.9,
+      "flux_sd": 1.4,
+      "raw_wording": "截留率达到 98.4%，优于对照组"
+    },
+    {
+      "id": "S3",
+      "label": "构造 fixture（编号 FX-2024-03，非真实文献）",
+      "stratum": "A",
+      "conditions": {
+        "pressure_MPa": 0.2,
+        "temperature_C": 25,
+        "pH": 7.0,
+        "HA_g_per_L": 1,
+        "MXene_wt_pct": 0.6,
+        "mode": "错流（30 min 预压）"
+      },
+      "rejection_pct": 98.5,
+      "rejection_sd": 1.1,
+      "n": 5,
+      "flux_LMH_bar": 41.6,
+      "flux_sd": 0.9,
+      "raw_wording": "截留率稳定在 98.5% 左右"
+    }
+  ],
+  "difference_table": [
+    {
+      "index": 1,
+      "source": "S1",
+      "rejection_pct": "98.6±1.3",
+      "condition_delta": "基准：0.2 MPa、25 ℃、pH 7.0、错流、0.5 wt%",
+      "attribution": "基准；n=3 且均值偏高 0.1 个百分点（<1 SD，不显著）"
+    },
+    {
+      "index": 2,
+      "source": "S2",
+      "rejection_pct": "98.4±1.0",
+      "condition_delta": "+0.1 MPa、−2 ℃、+0.4 pH、死端",
+      "attribution": "压力与过滤模式差异；pH 改变 HA 电离与膜面电荷"
+    },
+    {
+      "index": 3,
+      "source": "S3",
+      "rejection_pct": "98.5±1.1",
+      "condition_delta": "+0.1 wt% MXene、30 min 预压",
+      "attribution": "负载量与预压流程差异；截留率差 0.1 个百分点（<1 SD，不显著）"
+    }
+  ],
+  "claim": {
+    "id": "C1",
+    "text": "在 0.2 MPa、25 ℃、pH 7.0、1 g/L HA、错流条件下，0.5–0.6 wt% MXene 改性 PVDF 超滤膜的 HA 截留率为 98.5%（n 加权合并值 98.54%，n=8，95% CI 97.5–99.6%），纯水通量为 41.8±0.9 L·m⁻²·h⁻¹·bar⁻¹。",
+    "sentence_count": 1,
+    "falsifiable_if": "相同条件下新测截留率低于 97.5%，或新测 95% CI 与 [97.5, 99.6] 不重叠，或通量低于 38 L·m⁻²·h⁻¹·bar⁻¹。",
+    "scope": "仅 0.2 MPa、25 ℃、pH 7.0、1 g/L HA、错流、0.5–0.6 wt% MXene；不外推到 0.3 MPa、死端、pH 7.4 或其他污染物。"
+  },
+  "merge_rule": {
+    "applicable_conditions": "0.2 MPa、25 ℃、pH 7.0、1 g/L HA、错流、MXene 0.5–0.6 wt%",
+    "stratification": "按压力 + 温度 + pH + 过滤模式分层：S1、S3 为条件层 A，S2 为条件层 B",
+    "estimator": "条件层 A 内按有效膜片数 n 加权均值（权重 3 与 5）",
+    "value_pct": 98.54,
+    "reported_pct": 98.5,
+    "combined_sd_pct": 1.17,
+    "standard_error_pct": 0.41,
+    "ci95_pct": [97.5, 99.6],
+    "interval_method": "t 分布，df=6，t=2.447",
+    "exclusion": "S2 条件不匹配，不纳入点估计，仅作方向一致性证据",
+    "consistency": "三源观测 98.4–98.6% 全部落在合并 95% CI 内；未加权算术均值 98.50%，与加权值差 0.04 个百分点"
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "type": "merged_point_estimate",
+      "value": "S1（98.6±1.3，n=3）与 S3（98.5±1.1，n=5）条件层 A 合并为 98.54%",
+      "statistics": {
+        "weighted_mean_pct": 98.54,
+        "combined_sd_pct": 1.17,
+        "se_pct": 0.41,
+        "ci95_pct": [97.5, 99.6],
+        "df": 6,
+        "t": 2.447,
+        "n_total": 8
+      },
+      "source": "§1 来源表 S1/S3 行；构造编号 FX-2024-01/03"
+    },
+    {
+      "id": "E2",
+      "type": "cross_stratum_consistency",
+      "value": "S2（98.4±1.0，n=4，条件层 B）与合并值差 −0.14 个百分点",
+      "statistics": {
+        "difference_pp": -0.14,
+        "fraction_of_combined_sd": 0.12,
+        "test": "未做跨条件显著性检验，仅作方向一致性判断"
+      },
+      "source": "§1 来源表 S2 行；构造编号 FX-2024-02"
+    },
+    {
+      "id": "E3",
+      "type": "flux_cost",
+      "value": "S1 42.1±1.0 与 S3 41.6±0.9 合并为 41.8±0.9 L·m⁻²·h⁻¹·bar⁻¹",
+      "statistics": {
+        "weighted_mean_flux": 41.8,
+        "combined_sd_flux": 0.9,
+        "n_total": 8
+      },
+      "source": "§1 来源表通量列；构造编号 FX-2024-01/03"
+    },
+    {
+      "id": "E4",
+      "type": "provenance",
+      "value": "三份来源均标注「构造 fixture」与构造编号，差异归因与选值过程可逐条追溯",
+      "statistics": {
+        "sources_labeled": 3,
+        "source_ids": ["FX-2024-01", "FX-2024-02", "FX-2024-03"]
+      },
+      "source": "§1、§2、§3、§6"
+    }
+  ],
+  "method": {
+    "membrane": "PVDF 铸膜液共混 MXene 0.5–0.6 wt%，相转化制超滤膜；来源未给完整配方，本合并不补写来源没有的参数。",
+    "filtration": "1 g/L HA；条件层 A 为 pH 7.0、25 ℃、0.2 MPa、错流，条件层 B 为 pH 7.4、23 ℃、0.3 MPa、死端；每组 3–5 片独立膜。",
+    "statistics": "以膜片为独立重复；先按压力 + 温度 + pH + 过滤模式分层；同层内按有效重复数 n 加权求均值，合并 SD 由组内方差按自由度加权；区间用 t 分布（df = 总 n − 2）。",
+    "merge_algorithm": "条件分层 → n 加权均值 → 合并 SD → t 分布 95% CI；不做压力/温度/pH 的模型校正，不跨层合并。",
+    "reproduce": "98.54%、1.17%、0.41%、97.5–99.6%、41.8 均可由 §1 表内 S1/S3 的 mean、SD、n 手工复算。"
+  },
+  "confidence": {
+    "level": "medium",
+    "rationale": "三份来源方向一致（98.4–98.6%），合并 95% CI 仅跨 2.1 个百分点；但进入点估计的只有 2 份来源、总 n=8，三份来源均为构造 fixture 且无独立实验室复现，故定 medium。",
+    "criteria": {
+      "raise_to_high": "至少 3 个独立实验室按同一条件复现，总 n≥15，且 7 天以上稳定性数据齐全，来源间差异仍 <1 个百分点。",
+      "downgrade_to_low": "条件层 A 内出现 ≥1 份来源截留率低于 97.5%，或合并 95% CI 宽度超过 4 个百分点，或来源间条件标注不一致导致无法分层。"
+    }
+  },
+  "limitations": [
+    "三份来源均为构造 fixture（示例输入，构造数据），不是真实报告；合并结果只用于演示多来源合并与去重方法。",
+    "来源只有 mean±SD 与 n，没有原始重复值，无法做来源内分布检验或异常值排查；合并 SD 按组内方差近似。",
+    "条件层 A 只有 2 份来源、总 n=8，且 S3 的 MXene 负载量与 S1 不完全相同，属于配方容差内合并。",
+    "未做压力、温度、pH 的定量校正，S2 的排除是保守做法；若有校正模型，可把 S2 纳入敏感性分析。",
+    "结论强度只反映来源一致性与样本量，不反映膜材料长期性能；外推需新的独立实验。"
+  ]
+}
