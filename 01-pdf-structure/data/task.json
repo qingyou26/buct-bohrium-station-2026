@@ -1,0 +1,43 @@
+{
+  "cid": "buct-20261126-01",
+  "title": "阅读解析｜双栏 PDF 章节与表格定位",
+  "track": "阅读解析",
+  "skill_name": "twocolumn-pdf-structure",
+  "skill_slug": "twocolumn-pdf-structure.md",
+  "summary_cn": "从双栏 PDF 的文本层重建章节、段落首句、表格行列数、公式编号，并为每条内容标注页码与块号；读不出的区域标注 missing 而不猜测。",
+  "deliverable_label": "结构化解析结果",
+  "deliverable_intro": "对 3 页双栏样张的完整解析：6 个章节、16 段首句、表头+9 数据行×5 列跨页表格、2 个公式编号，全部带 pXX-bYYY 块号；1 处无文本层图像区域标注为 missing。",
+  "notes": "题面要求给出章节标题、每段首句、表格行列数、公式编号，并为每条内容标注页码与块号；读不出的部分标注 missing，不得猜测。平台未随题提供 PDF，因此用生成器造了一份结构已知的样张（paper.pdf），同时导出 ground_truth.json，解析结果逐字段与它比对。",
+  "decision_note": "先按列切分再按行归并，避免双栏同一基线的两列文字被误连成一行；表格用横线簇定区域、用单元格 x 坐标聚类定列数；无文本层的填充区域一律判 missing 并记录尺寸，不给猜测值。",
+  "target_claims": [
+    "6 个章节标题与页码全部正确",
+    "16 段首句逐字匹配",
+    "表格为表头+9 数据行×5 列，跨 p02–p03",
+    "2 个公式编号与页码正确",
+    "1 处 missing 区域被标注而非猜测"
+  ],
+  "requirement_map": [
+    {"requirement": "章节标题", "handling": "按字号与「N. 标题」模式识别，共 6 个", "evidence": "checks.json → sections_recovered 6/6"},
+    {"requirement": "每段首句", "handling": "按列切分、按行距切段后取首句", "evidence": "checks.json → paragraph_openers 16/16"},
+    {"requirement": "表格行列数", "handling": "横线簇定表区，单元格 x 聚类定列数", "evidence": "checks.json → table_geometry 9×5"},
+    {"requirement": "公式编号", "handling": "识别右对齐 (n) 并与同行公式配对", "evidence": "checks.json → equation_numbers [1,2]"},
+    {"requirement": "页码与块号", "handling": "每页按阅读顺序编号 pXX-bYYY，全表唯一且页码前缀一致", "evidence": "checks.json → block_id_format 31 个 id"},
+    {"requirement": "读不出标注 missing", "handling": "无文本层的填充区域判 missing，记录尺寸，不给猜测文本", "evidence": "checks.json → missing_marked 1 处"}
+  ],
+  "envelope": [
+    {"param": "pages", "min": 1, "max": 40, "unit": "page", "tested": true},
+    {"param": "columns", "min": 1, "max": 2, "unit": "column", "tested": true},
+    {"param": "table_rows", "min": 2, "max": 40, "unit": "row", "tested": true}
+  ],
+  "failure_modes": [
+    {"condition": "PDF 为扫描件、无文本层", "symptom": "整页无 span，只剩 missing 记录；需要 OCR 才能真正抽取。", "evidence_artifact": "checks_json"},
+    {"condition": "页面使用非 WinAnsi 编码或嵌入子集字体", "symptom": "提取出的字符串可能乱码；需要解析 ToUnicode CMap。", "evidence_artifact": "structure_json"},
+    {"condition": "表格无横线（仅空白分隔）", "symptom": "无法用横线簇定表区，会退化为普通段落。", "evidence_artifact": "answer_md"}
+  ],
+  "limitations": [
+    "解析器面向有文本层的 PDF；扫描件只能报告 missing，不能 OCR。",
+    "样张由仓库内 tools/make_fixture.py 生成，结构与 ground_truth.json 一一对应；真实论文的版式噪声更大。",
+    "块号是本解析器定义的阅读顺序编号，不同工具编号可能不同。"
+  ],
+  "skill_description": "Recover section headings, paragraph openers, table geometry and equation numbers from a two-column PDF text layer, with page/block ids and explicit missing markers for regions that carry no text. Trigger on: 双栏 PDF 解析, 提取章节标题, 表格行列数, 公式编号, page block id, parse a two-column paper."
+}
