@@ -1,0 +1,89 @@
+{
+  "challenge_id": "buct-20261126-07",
+  "checks": [
+    {
+      "id": "methods_block_length",
+      "description": "Methods 段（含 3 个小节标题，不含块标记）长度落在 360–820 字符：低于 360 说明三部分被删残，高于 820 说明把结果或讨论写进了方法段。",
+      "pass": true,
+      "observed": "1 matches (expected 1)",
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "id": "methods_three_parts_ethics",
+      "description": "方法段必须同时具备实验设计、统计方法、伦理声明三部分，且伦理部分不是空标题：须出现「伦理委员会」与「知情同意」。",
+      "pass": true,
+      "observed": "5/5 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "methods_three_groups",
+      "description": "结果描述里的 3 组对照必须在方法段的实验设计中以组名出现：安慰剂组、低剂量组、高剂量组，缺一组即失败。",
+      "pass": true,
+      "observed": "3/3 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "methods_statistics",
+      "description": "统计方法必须写全：样本量 120、第一种检验（单因素方差分析 + Tukey HSD）、第二种检验（χ²）、显著性水平 P<0.05，五项缺一即失败。",
+      "pass": true,
+      "observed": "5/5 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "methods_no_result_numbers",
+      "description": "作用域受限的 forbidden：fixture 的 4 个结果数字 18.4%、11.2%、9.2%、P<0.001 在 METHODS 块内命中数必须为 0；fixture 区与核对表里的同名数字不计入。",
+      "pass": true,
+      "observed": "0 matches (expected 0)",
+      "detail": {
+        "count": 0
+      }
+    }
+  ],
+  "summary": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0
+  },
+  "negative_controls": [
+    {
+      "id": "NC1",
+      "mutation": "删掉「安慰剂组」，方法段只剩两组对照，三组对照检查应失败",
+      "expected_to_fail": "methods_three_groups",
+      "detected": true,
+      "checks_that_failed": [
+        "methods_three_groups"
+      ]
+    },
+    {
+      "id": "NC2",
+      "mutation": "把一个结果数字 18.4% 塞回方法段，结果数字检查应命中",
+      "expected_to_fail": "methods_no_result_numbers",
+      "detected": true,
+      "checks_that_failed": [
+        "methods_no_result_numbers"
+      ]
+    },
+    {
+      "id": "NC3",
+      "mutation": "删掉「伦理委员会」，伦理声明只剩空标题，三部分检查应失败",
+      "expected_to_fail": "methods_three_parts_ethics",
+      "detected": true,
+      "checks_that_failed": [
+        "methods_three_parts_ethics"
+      ]
+    }
+  ],
+  "controls_summary": {
+    "total": 3,
+    "detected": 3
+  },
+  "verdict": "pass"
+}
