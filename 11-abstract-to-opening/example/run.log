@@ -1,0 +1,18 @@
+challenge : buct-20261126-11 (引言撰写｜把摘要改写成开篇段)
+deliverable: answer.md, 2653 chars (795 CJK), 230 words
+
+[1/5] opening_length               PASS  observed: 1 matches (expected 1)
+[2/5] opening_no_result_numbers    PASS  observed: 0 matches (expected 0)
+[3/5] work_lead_in                 PASS  observed: 1/1 patterns matched
+[4/5] background_elements          PASS  observed: 3/3 patterns matched
+[5/5] single_paragraph             PASS  observed: 1 matches (expected 1)
+
+SUMMARY: 5 checks, 5 passed, 0 failed
+negative controls: 3/3 detected
+  NC1                -> detected
+  NC2                -> detected
+  NC3                -> detected
+wrote execution/results/answer.md
+wrote execution/results/answer.json
+wrote execution/results/checks.json
+VERDICT: PASS
