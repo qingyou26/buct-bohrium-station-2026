@@ -1,0 +1,98 @@
+{
+  "challenge_id": "buct-20261126-27",
+  "checks": [
+    {
+      "id": "cites_5",
+      "description": "修正后正文恰好 5 处 cite 命令（第 3 处一条命令引两个键），且全部在 ch3: 命名空间内。",
+      "pass": true,
+      "observed": "5 matches (expected 5)",
+      "detail": {
+        "count": 5
+      }
+    },
+    {
+      "id": "cite_keys_resolve",
+      "description": "5 处 cite 逐条写死：每条都有固定上下文锚点，并同时要求该键在修正后 bib 中确有条目；另加 1 条白名单断言，不存在指向 ch3: 命名空间内未知键的引用。",
+      "pass": true,
+      "observed": "6/6 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "bib_entries_7",
+      "description": "修正后 bib 条目数 = 7（fixture 5 条 + 补录 2 条），与正文声明的条目数一致；多补或漏补即失败。",
+      "pass": true,
+      "observed": "7 matches (expected 7)",
+      "detail": {
+        "count": 7
+      }
+    },
+    {
+      "id": "bibkey_unique",
+      "description": "无重复 bib 键：用反向引用匹配“同名键再次出现”，期望 0 次；与 bib_entries_7 合用即 7 条条目 7 个不同键。",
+      "pass": true,
+      "observed": "0 matches (expected 0)",
+      "detail": {
+        "count": 0
+      }
+    },
+    {
+      "id": "problem_rows_5",
+      "description": "问题清单 5 条（3 处键错误 + 2 条缺条目），每条以 | P<k> | 开头，与题面的 3 + 2 对应。",
+      "pass": true,
+      "observed": "5 matches (expected 5)",
+      "detail": {
+        "count": 5
+      }
+    },
+    {
+      "id": "records_ok",
+      "description": "3 处键修正各记录“旧键 → 新键”（zhang2020→ch3:zhang2021、wang2020a→ch3:wang2021、liu_2022→ch3:liu2022），2 条新增各记录补录的键；删掉任一行的旧键或新键即失败。",
+      "pass": true,
+      "observed": "5/5 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "negative_controls": [
+    {
+      "id": "NC1",
+      "mutation": "把第 1 处正文键改回旧键 zhang2020：命令数仍是 5，但该键在修正后 bib 里已不存在，解析失败",
+      "expected_to_fail": "cite_keys_resolve",
+      "detected": true,
+      "checks_that_failed": [
+        "cite_keys_resolve"
+      ]
+    },
+    {
+      "id": "NC2",
+      "mutation": "往 bib 里追加第 8 条未被引用的条目，条目数与声明的 7 条不符",
+      "expected_to_fail": "bib_entries_7",
+      "detected": true,
+      "checks_that_failed": [
+        "bib_entries_7"
+      ]
+    },
+    {
+      "id": "NC3",
+      "mutation": "把未被引用的 zhao2017 的键改成已存在的 sun2023，制造同键重复（条目数仍 7，引用仍可解析）",
+      "expected_to_fail": "bibkey_unique",
+      "detected": true,
+      "checks_that_failed": [
+        "bibkey_unique"
+      ]
+    }
+  ],
+  "controls_summary": {
+    "total": 3,
+    "detected": 3
+  },
+  "verdict": "pass"
+}
