@@ -1,0 +1,89 @@
+{
+  "challenge_id": "buct-20261126-11",
+  "checks": [
+    {
+      "id": "opening_length",
+      "description": "开篇段正文落在 180–260 字符（含标点、不含块标记与换行）：当前 226 字符、其中汉字 208，含标点与只数汉字两种口径都在区间内；少一个字的改动都可能跌出区间，多写则超上限。",
+      "pass": true,
+      "observed": "1 matches (expected 1)",
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "id": "opening_no_result_numbers",
+      "description": "开篇段内不得出现任何阿拉伯数字：fixture 的 4 组结果数值（72.4/38.6、46.2、96.5、61.3/89.7）一个都不出现。检查只作用于 OPENING 块，摘要原文与对照表里的数字不在统计范围内。",
+      "pass": true,
+      "observed": "0 matches (expected 0)",
+      "detail": {
+        "count": 0
+      }
+    },
+    {
+      "id": "work_lead_in",
+      "description": "末句必须是引出本文工作的句子：以「本文/本研究/本工作」作主语，句子在段末以句号收束，其后只允许换行与块结束标记。把引出句挪到段中或删掉主语都会失败。",
+      "pass": true,
+      "observed": "1/1 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "background_elements",
+      "description": "开篇段须含 3 个背景要素且都在正文内：领域背景（纳滤膜）、具体问题（膜面吸附沉积）、已有做法的不足（亲水性与选择性难以协同）。",
+      "pass": true,
+      "observed": "3/3 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "single_paragraph",
+      "description": "正文只有一段：全文仅一行以汉字开头（标题以 #、表格以竖线、引用以 >、英文摘要以字母开头），正文被拆成两行即失败。",
+      "pass": true,
+      "observed": "1 matches (expected 1)",
+      "detail": {
+        "count": 1
+      }
+    }
+  ],
+  "summary": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0
+  },
+  "negative_controls": [
+    {
+      "id": "NC1",
+      "mutation": "删掉「已有做法」整句的前半段，正文只剩 179 字符，跌破 180 下限",
+      "expected_to_fail": "opening_length",
+      "detected": true,
+      "checks_that_failed": [
+        "opening_length"
+      ]
+    },
+    {
+      "id": "NC2",
+      "mutation": "把一条结果数值（0.6 MPa、89.7%）塞回正文，数字检查应命中",
+      "expected_to_fail": "opening_no_result_numbers",
+      "detected": true,
+      "checks_that_failed": [
+        "opening_no_result_numbers"
+      ]
+    },
+    {
+      "id": "NC3",
+      "mutation": "删掉末句的「本文」主语，变成普通陈述，引出句检查应失败",
+      "expected_to_fail": "work_lead_in",
+      "detected": true,
+      "checks_that_failed": [
+        "work_lead_in"
+      ]
+    }
+  ],
+  "controls_summary": {
+    "total": 3,
+    "detected": 3
+  },
+  "verdict": "pass"
+}
