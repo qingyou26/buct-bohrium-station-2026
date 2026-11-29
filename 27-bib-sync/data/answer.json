@@ -1,0 +1,97 @@
+{
+  "cid": "buct-20261126-27",
+  "fixture_kind": "synthetic (statement supplies no manuscript/bib); placeholder metadata, not real publications",
+  "counts": {
+    "cite_commands": 5,
+    "cite_keys": 6,
+    "fixture_bib_entries": 5,
+    "corrected_bib_entries": 7,
+    "key_fixes": 3,
+    "added_entries": 2,
+    "uncited_entries_kept": 1,
+    "problem_rows": 5,
+    "mapping_rows": 6
+  },
+  "key_fixes": [
+    {
+      "site": "第 1 段（三条路线）",
+      "old": "zhang2020",
+      "new": "ch3:zhang2021",
+      "kind": "年份笔误，键与条目 year 矛盾"
+    },
+    {
+      "site": "第 2 段（较多报道）",
+      "old": "wang2020a",
+      "new": "ch3:wang2021",
+      "kind": "带字母后缀的旧键"
+    },
+    {
+      "site": "第 3 段（通量衰减）",
+      "old": "liu_2022",
+      "new": "ch3:liu2022",
+      "kind": "多一个下划线"
+    }
+  ],
+  "added_entries": [
+    {
+      "key": "ch3:chen2018",
+      "site": "第 2 段（较多报道）",
+      "topic": "PVDF 超滤膜污染与化学清洗"
+    },
+    {
+      "key": "ch3:sun2023",
+      "site": "第 3 段（跨月尺度）",
+      "topic": "跨月尺度的污染行为"
+    }
+  ],
+  "uncited_keys": [
+    "ch3:zhao2017"
+  ],
+  "cite_sites": [
+    {
+      "id": "c1",
+      "anchor": "三条路线",
+      "keys": [
+        "ch3:zhang2021"
+      ],
+      "fixture_status": "key_error"
+    },
+    {
+      "id": "c2",
+      "anchor": "应用最广的一条",
+      "keys": [
+        "ch3:li2019"
+      ],
+      "fixture_status": "ok"
+    },
+    {
+      "id": "c3",
+      "anchor": "较多报道",
+      "keys": [
+        "ch3:wang2021",
+        "ch3:chen2018"
+      ],
+      "fixture_status": "key_error+missing"
+    },
+    {
+      "id": "c4",
+      "anchor": "通量衰减",
+      "keys": [
+        "ch3:liu2022"
+      ],
+      "fixture_status": "key_error"
+    },
+    {
+      "id": "c5",
+      "anchor": "跨月尺度的污染行为数据",
+      "keys": [
+        "ch3:sun2023"
+      ],
+      "fixture_status": "missing"
+    }
+  ],
+  "limitations": [
+    "no LaTeX compiler and no BibTeX/Biber on this machine; static key/entry consistency only, no compilation claim",
+    "all bib metadata is placeholder fixture data, not real publications"
+  ]
+}
