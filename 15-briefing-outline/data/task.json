@@ -1,0 +1,170 @@
+{
+  "cid": "buct-20261126-15",
+  "title": "阅读笔记｜从笔记生成汇报提纲",
+  "track": "阅读笔记",
+  "skill_name": "note-to-talk-outline",
+  "skill_slug": "note-to-talk-outline.md",
+  "summary_cn": "把一份阅读笔记转成 10 分钟组会汇报提纲：开场问题、方法图讲法、三条结果、一个争议点、结论；全提纲 6 页，每页给标题、要点、一句口播词和时长，合计约 10 分钟。",
+  "deliverable_label": "10 分钟组会汇报提纲（6 页）",
+  "deliverable_actual": "6 页提纲；每页标题/要点/口播词/时长齐全；3 条结果各占一页；1 个争议点与结论同页；六页时长 1.5+2.0+1.5+1.5+1.5+2.0=10.0 min",
+  "deliverable_reference": "6 页（开场问题、方法图讲法、结果一/二/三、争议点与结论）+ 每页一句口播词 + 时长合计 10 分钟",
+  "deliverable_intro": "一份自建 fixture 阅读笔记（16:8 限时进食 vs 每日热量限制的 12 周 RCT，84 人）转成的 6 页组会汇报提纲：第 1 页开场问题、第 2 页方法图讲法（按流程—随机与盲法—依从性—统计四步讲）、第 3–5 页三条结果、第 6 页争议点与结论；每页都写明标题、要点、一句口播词与时长，六页时长 1.5+2.0+1.5+1.5+1.5+2.0 = 10.0 min。fixture 已在正文首行声明为构造材料，不是真实研究。",
+  "notes": "题面只给「把一份阅读笔记转成 10 分钟提纲」，没给笔记，所以先自建一份标注为「构造材料（fixture）」的阅读笔记（问题/方法/三条结果/未决问题/局限），再转提纲。提纲必须恰好 6 页：三条结果各占一页（第 3–5 页），争议点与结论合并到第 6 页；每页都要有「口播词：」一行且只有一句，六页时长相加必须等于 10.0 min。注意全篇「争议点」只出现一次（第 6 页页眉），多写一处就等于出现了第二个争议点。",
+  "decision_note": "先定 10 分钟的时长分配（1.5 / 2.0 / 1.5 / 1.5 / 1.5 / 2.0），再按分配决定页数——三条结果各一页，开场与方法图各一页，争议点与结论合并到最后一页，正好 6 页；每页写死「标题 / 要点 / 口播词 / 时长」四件套，口播词只写一句、可直接照读。机器检查只认页眉、口播词行、三个结果页、争议点唯一性与合计行，因此页眉格式与合计行都写成固定句式；负向对照分别打掉页数、口播词行、争议点唯一性三项检查。",
+  "target_claims": [
+    "提纲恰好 6 页，页眉为「第 1 页｜…」到「第 6 页｜…」，每页都含标题、要点、口播词、时长四件套",
+    "每页一句口播词（全篇 6 行「- 口播词：」），可直接照读，不是要点复述",
+    "三条结果各占一页（第 3–5 页），争议点与结论合并到第 6 页且「争议点」全篇只出现一次",
+    "六页时长 1.5+2.0+1.5+1.5+1.5+2.0 = 10.0 min，与题面 10 分钟相符"
+  ],
+  "requirement_map": [
+    {
+      "requirement": "把一份阅读笔记转成汇报提纲（题面未提供笔记）",
+      "handling": "自建 fixture 阅读笔记（§1 问题、§2 方法与样本、§3 三条结果、§4 未决问题、§5 局限），再按 §1–§5 转成提纲；首节声明为构造材料",
+      "evidence": "checks.json → fixture_declared"
+    },
+    {
+      "requirement": "提纲 6 页",
+      "handling": "页眉固定为「### 第 N 页｜功能」，N=1..6，共 6 页；页数与 10 分钟拆分一一对应",
+      "evidence": "checks.json → six_pages"
+    },
+    {
+      "requirement": "开场问题",
+      "handling": "第 1 页「开场问题」：把研究缺口压成一个可回答的问题（热量对齐后 TRE 是否仍占优）",
+      "evidence": "checks.json → outline_elements"
+    },
+    {
+      "requirement": "方法图讲法",
+      "handling": "第 2 页「方法图讲法」：先流程、再随机与盲法、再依从性测量、最后统计与主结局，给出讲图顺序",
+      "evidence": "checks.json → outline_elements"
+    },
+    {
+      "requirement": "三条结果",
+      "handling": "第 3–5 页分别为「结果一/结果二/结果三」，数值逐字取自 fixture §3（−0.9 kg、−0.7 个百分点、p=0.41/0.52/0.36）",
+      "evidence": "checks.json → outline_elements"
+    },
+    {
+      "requirement": "一个争议点",
+      "handling": "第 6 页页眉「争议点与结论」，全篇「争议点」只出现一次；页内给出两种对立解释而非两个争议点",
+      "evidence": "checks.json → single_controversy"
+    },
+    {
+      "requirement": "结论",
+      "handling": "第 6 页给三条结论：TRE 不优于 CR（−0.9 kg、p=0.14）、体脂率小幅优势未达临床意义、汇报口径「可行但不神奇」",
+      "evidence": "checks.json → outline_elements"
+    },
+    {
+      "requirement": "每页给一句口播词",
+      "handling": "六页各一行「- 口播词：…」，每行一句话、可直接照读，不重复要点列表",
+      "evidence": "checks.json → speaker_per_page"
+    },
+    {
+      "requirement": "总时长合计约 10 分钟",
+      "handling": "六页时长 1.5+2.0+1.5+1.5+1.5+2.0 = 10.0 min，合计行把加数与和写全",
+      "evidence": "checks.json → total_10min"
+    }
+  ],
+  "checks": [
+    {
+      "id": "six_pages",
+      "type": "count_matches",
+      "pattern": "(?m)^### 第 [1-6] 页｜",
+      "expected": 6,
+      "description": "提纲恰好 6 页：页眉为「### 第 1 页｜…」到「### 第 6 页｜…」，少一页或多一页都与 6 页要求不符。"
+    },
+    {
+      "id": "speaker_per_page",
+      "type": "count_matches",
+      "pattern": "(?m)^- 口播词：",
+      "expected": 6,
+      "description": "每页一句口播词：全篇恰有 6 行以「- 口播词：」开头，与 6 页一一对应；某页漏写或多写第二句即 FAIL。"
+    },
+    {
+      "id": "outline_elements",
+      "type": "contains_all",
+      "strings": ["开场问题", "方法图讲法", "结果一", "结果二", "结果三", "结论"],
+      "description": "提纲骨架齐全：开场问题、方法图讲法、三条结果（结果一/二/三）与结论，缺任何一个要素即 FAIL。"
+    },
+    {
+      "id": "single_controversy",
+      "type": "count_matches",
+      "pattern": "争议点",
+      "expected": 1,
+      "description": "恰好一个争议点：以「争议点」作为第 6 页页眉标识，全篇只出现一次；出现第二处即说明提纲里有两个争议点，与「一个争议点」不符。"
+    },
+    {
+      "id": "total_10min",
+      "type": "regex_all",
+      "patterns": [
+        {"id": "sum_line", "pattern": "(?m)^- 合计时长：1\\.5 \\+ 2\\.0 \\+ 1\\.5 \\+ 1\\.5 \\+ 1\\.5 \\+ 2\\.0 = 10\\.0 min"}
+      ],
+      "description": "总时长合计≈10 分钟：合计行写出六页时长 1.5+2.0+1.5+1.5+1.5+2.0 与和 10.0 min，与题面 10 分钟一致；合计缺失或改数即 FAIL。"
+    },
+    {
+      "id": "fixture_declared",
+      "type": "contains_all",
+      "strings": ["构造材料（fixture）", "不是真实研究"],
+      "description": "输入笔记已显式声明为构造材料（fixture）且不是真实研究，避免把演示数据当成真实汇报材料。"
+    }
+  ],
+  "controls": [
+    {
+      "id": "NC1",
+      "op": "replace",
+      "text": "### 第 6 页｜",
+      "with": "### 第六页｜",
+      "expect_fail": "six_pages",
+      "description": "把第 6 页页眉改成「第六页」，提纲只剩 5 个规范页眉"
+    },
+    {
+      "id": "NC2",
+      "op": "append",
+      "text": "\n- 口播词：这一句是多余的口播词。",
+      "expect_fail": "speaker_per_page",
+      "description": "多写一句口播词，6 页对应 7 句，与「每页一句」不符"
+    },
+    {
+      "id": "NC3",
+      "op": "append",
+      "text": "\n- 争议点补充：样本量偏小，结论需谨慎。",
+      "expect_fail": "single_controversy",
+      "description": "追加第二个争议点，全篇争议点计数变成 2"
+    }
+  ],
+  "envelope": [
+    {"param": "pages", "min": 6, "max": 6, "unit": "page", "tested": true},
+    {"param": "minutes", "min": 10, "max": 10, "unit": "min", "tested": true},
+    {"param": "result_pages", "min": 3, "max": 3, "unit": "page", "tested": true},
+    {"param": "controversy", "min": 1, "max": 1, "unit": "item", "tested": true}
+  ],
+  "failure_modes": [
+    {
+      "condition": "三条结果被合并到一页",
+      "symptom": "总页数降到 4–5 页，six_pages 失败；三条结果本应各占一页，压缩会挤掉每条结果的口播词。",
+      "evidence_artifact": "checks_json"
+    },
+    {
+      "condition": "争议点与结论各占一页",
+      "symptom": "页数变成 7 页，与 6 页要求不符；10 分钟内每页只剩约 1.4 分钟，方法图讲法讲不完。",
+      "evidence_artifact": "checks_json"
+    },
+    {
+      "condition": "口播词写成要点复述",
+      "symptom": "行数检查照样通过，但口播词与要点重复，汇报会变成念 PPT；这一层只能由 LLM 评审判断。",
+      "evidence_artifact": "answer_md"
+    },
+    {
+      "condition": "合计行与页内时长不一致",
+      "symptom": "total_10min 只看合计行的加数与和；若改了页内时长却不同步合计行，机器查不出，需人工核对 §三 时长表。",
+      "evidence_artifact": "checks_json"
+    }
+  ],
+  "limitations": [
+    "fixture 阅读笔记为自建构造材料（16:8 限时进食 RCT），研究编号、数值与 p 值均为演示设定，不代表任何真实研究或已发表文献。",
+    "机器检查校验页数、口播词行数、骨架要素、争议点唯一性与合计行，不判断口播词是否真的「一句话」、是否适合口头表达；后者交给 LLM 评审。",
+    "「约 10 分钟」按六页时长之和 10.0 min 计，未按实际语速逐页计时；口播词长度按 1 分钟余量估算。",
+    "3 组负向对照分别打掉页数、口播词行数、争议点唯一性三项检查；三条结果的骨架与合计行两项为 contains_all / 固定句式匹配，未单设对照。"
+  ],
+  "skill_description": "Turn a reading note into a 10-minute group-meeting talk outline: opening question, how to narrate the method figure, three result pages, one controversy, and conclusion, six pages in total, each with a title, bullets, one spoken line, and a duration that sums to about 10 minutes. Trigger on: 从笔记生成汇报提纲, 组会汇报提纲, 10 分钟汇报, note to talk outline, 方法图讲法, 三条结果一个争议点.",
+  "skill_md": "---\nname: note-to-talk-outline\ndescription: \"把阅读笔记转成 10 分钟组会汇报提纲：开场问题、方法图讲法、三条结果、一个争议点、结论，6 页且每页一句口播词、时长合计约 10 分钟。\"\n---\n\n# 从阅读笔记到汇报提纲\n\n输入是一份阅读笔记，输出是 6 页、合计约 10 分钟的组会汇报提纲。\n\n## 步骤\n\n1. **先分时长**：把 10 分钟拆成 1.5 / 2.0 / 1.5 / 1.5 / 1.5 / 2.0，方法图讲法给足 2 分钟，收束页 2 分钟。\n2. **再定页**：开场问题 1 页、方法图讲法 1 页、三条结果各 1 页、争议点与结论合并 1 页，正好 6 页。\n3. **每页四件套**：标题（一句问句或判断）、要点（2–4 条，带笔记里的原始数值）、口播词（一句话、可照读）、时长。\n4. **方法图讲法写顺序**：先流程框、再随机与盲法、再依从性怎么测、最后统计与主结局，让听众跟着箭头走。\n5. **争议点只留一个**：把两种对立解释摆出来，而不是罗列多个争议；结论给可执行口径。\n\n## 自检\n\n- 是否 6 页？每页是否都有标题、要点、口播词、时长？\n- 三条结果是否各占一页、数值是否与笔记一致？\n- 争议点是否只有一个？结论是否回应了开场问题？\n- 六页时长相加是否约等于 10 分钟？\n\n## 反例\n\n- 把笔记原样贴成 12 页：10 分钟讲不完，等于没提纲。\n- 口播词写成要点复述：听众听到的是目录，不是讲述。\n- 结尾列四个争议点：组会时间不够，听众记不住。\n"
+}
