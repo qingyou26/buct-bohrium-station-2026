@@ -1,0 +1,81 @@
+{
+  "challenge_id": "buct-20261126-12",
+  "checks": [
+    {
+      "id": "each_review_has_change",
+      "description": "两条意见各有一个独立回应小节，且小节内确实给出「改动内容：」；缺任一条的回应或只写「已修改」而不给改动内容，都会失败。",
+      "pass": true,
+      "observed": "2/2 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "change_table_rows",
+      "description": "修改前后对照表恰好 2 行数据：意见 1 一行、意见 2 一行；只写一条意见、合并成一行或补第 3 行都会失败。",
+      "pass": true,
+      "observed": "2 matches (expected 2)",
+      "detail": {
+        "count": 2
+      }
+    },
+    {
+      "id": "revised_intro_length",
+      "description": "改后引言字数：只统计 REVISED 块内正文，落在 520–620 字符（含标点、含换行；当前 556 字符，其中汉字 475）。删掉一整句会跌破下限，灌水会超出上限。",
+      "pass": true,
+      "observed": "1 matches (expected 1)",
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "id": "response_locators",
+      "description": "每条回应都带定位：恰好 2 条「- 改动位置：」，每条回应都能指到修改稿的具体段/句；只给笼统的「已按意见修改」不算。",
+      "pass": true,
+      "observed": "2 matches (expected 2)",
+      "detail": {
+        "count": 2
+      }
+    }
+  ],
+  "summary": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0
+  },
+  "negative_controls": [
+    {
+      "id": "NC1",
+      "mutation": "删掉意见 1 的整个回应小节（标题+回应+改动位置+改动内容）",
+      "expected_to_fail": "each_review_has_change",
+      "detected": true,
+      "checks_that_failed": [
+        "each_review_has_change",
+        "response_locators"
+      ]
+    },
+    {
+      "id": "NC2",
+      "mutation": "删掉对照表中意见 2 的整行，表只剩 1 行",
+      "expected_to_fail": "change_table_rows",
+      "detected": true,
+      "checks_that_failed": [
+        "change_table_rows"
+      ]
+    },
+    {
+      "id": "NC3",
+      "mutation": "删掉修改稿中「三条路线的共同局限……」整句，字数跌破 520 下限",
+      "expected_to_fail": "revised_intro_length",
+      "detected": true,
+      "checks_that_failed": [
+        "revised_intro_length"
+      ]
+    }
+  ],
+  "controls_summary": {
+    "total": 3,
+    "detected": 3
+  },
+  "verdict": "pass"
+}
