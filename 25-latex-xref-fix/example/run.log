@@ -1,0 +1,19 @@
+challenge : buct-20261126-25 (LaTeX 排版｜公式与交叉引用修复)
+deliverable: answer.md, 6493 chars (1756 CJK), 623 words
+
+[1/6] labels_5                     PASS  observed: 5 matches (expected 5)
+[2/6] labels_unique                PASS  observed: 0 matches (expected 0)
+[3/6] refs_8                       PASS  observed: 8 matches (expected 8)
+[4/6] refs_resolve                 PASS  observed: 9/9 patterns matched
+[5/6] align_consistent             PASS  observed: 2 matches (expected 2)
+[6/6] issue_table                  PASS  observed: 8 matches (expected 8)
+
+SUMMARY: 6 checks, 6 passed, 0 failed
+negative controls: 3/3 detected
+  NC1                -> detected
+  NC2                -> detected
+  NC3                -> detected
+wrote execution/results/answer.md
+wrote execution/results/answer.json
+wrote execution/results/checks.json
+VERDICT: PASS
