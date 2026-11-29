@@ -1,0 +1,98 @@
+{
+  "challenge_id": "buct-20261126-30",
+  "checks": [
+    {
+      "id": "sources_three",
+      "description": "三份来源逐行标注「构造 fixture」、构造编号、截留率与重复数；同时要求正文声明为「示例输入（fixture，构造数据）」。任一来源缺标注或数值/重复数被改即失败。",
+      "pass": true,
+      "observed": "4/4 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "single_claim",
+      "description": "合并后只能有 1 条主张，且必须是单句：行首固定、整行只有一个句号；追加第二条主张或在句内再断句即失败。",
+      "pass": true,
+      "observed": "1 matches (expected 1)",
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "id": "diff_rows",
+      "description": "数值差异表必须恰好 3 行（| 1 | S1 |、| 2 | S2 |、| 3 | S3 |）；少一行、重复或改成两行都失败。",
+      "pass": true,
+      "observed": "3 matches (expected 3)",
+      "detail": {
+        "count": 3
+      }
+    },
+    {
+      "id": "selection_rule",
+      "description": "选值规则必须写清适用条件（0.2 MPa、25 ℃、pH 7.0、1 g/L、错流）、n 加权方法与 98.54%、报告值 98.5% 与 95% CI 97.5–99.6%、以及 S2 的排除规则；只写「取平均值」而不给条件即失败。",
+      "pass": true,
+      "observed": "5/5 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "confidence_enum",
+      "description": "结论强度只能取 high、medium、low 三个枚举值；写成 very high、中等、HIGH 等均失败。",
+      "pass": true,
+      "observed": "1/1 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "json_keys",
+      "description": "结构化产物 answer.json 必须同时含 claim、evidence、method、confidence、sources 五个顶层键，与 answer.md 的四要素及三份来源对应。",
+      "pass": true,
+      "observed": "5/5 keys present",
+      "detail": {
+        "missing": []
+      }
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "negative_controls": [
+    {
+      "id": "NC1",
+      "mutation": "把 S2 的来源性质从构造 fixture 篡改为「已发表实测数据」",
+      "expected_to_fail": "sources_three",
+      "detected": true,
+      "checks_that_failed": [
+        "sources_three"
+      ]
+    },
+    {
+      "id": "NC2",
+      "mutation": "删掉数值差异表第 2 行，三行变两行",
+      "expected_to_fail": "diff_rows",
+      "detected": true,
+      "checks_that_failed": [
+        "diff_rows"
+      ]
+    },
+    {
+      "id": "NC3",
+      "mutation": "把 confidence 的枚举值篡改为非法值 very high",
+      "expected_to_fail": "confidence_enum",
+      "detected": true,
+      "checks_that_failed": [
+        "confidence_enum"
+      ]
+    }
+  ],
+  "controls_summary": {
+    "total": 3,
+    "detected": 3
+  },
+  "verdict": "pass"
+}
