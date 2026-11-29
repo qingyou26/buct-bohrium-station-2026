@@ -1,0 +1,1 @@
+将 18 wt% PES 与 2 wt% PVP 溶于 NMP，60 ℃ 搅拌 12 h 后脱泡 4 h，以 200 μm 刮刀在 25 ℃ 水浴中相化成膜，浸泡 24 h。通量用错流装置在 0.1 MPa 下测定（膜面积 12.6 cm²，测 3 次）；截留率用 1 g/L BSA（66 kDa）于 280 nm 测定；形貌用 Zeiss Gemini 300 电镜（5 kV）观察；接触角用 OCA 20 测 5 点。数据以 mean±SD 表示，行 one-way ANOVA 与 Tukey 检验，p<0.05 为显著（Origin 2023）。
