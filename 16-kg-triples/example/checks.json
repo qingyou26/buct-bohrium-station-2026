@@ -1,0 +1,98 @@
+{
+  "challenge_id": "buct-20261126-16",
+  "checks": [
+    {
+      "id": "answer_json_keys",
+      "description": "answer.json 顶层必须同时含 triples（结构化三元组数组）、relations（四类闭集）、counts、fixture_sentences、cid；缺任一项即机器不可读。",
+      "pass": true,
+      "observed": "5/5 keys present",
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "id": "triple_rows",
+      "description": "三元组表恰有 12 行（验收带 8–16 条，实测 12）：少于 12 说明漏抽，多于 12 说明注水造边；行以 T01–T12 编号开头。",
+      "pass": true,
+      "observed": "12 matches (expected 12)",
+      "detail": {
+        "count": 12
+      }
+    },
+    {
+      "id": "relation_domain",
+      "description": "12 行的关系列全部取自 使用/属于/验证/对比 四类闭集；任一行的关系被改成第五类（如「影响」）计数即从 12 下降。",
+      "pass": true,
+      "observed": "12 matches (expected 12)",
+      "detail": {
+        "count": 12
+      }
+    },
+    {
+      "id": "relation_coverage",
+      "description": "四类关系各至少 1 条：某一类被并掉（例如两条「对比」边都改成「使用」）时该类的模式不再匹配。",
+      "pass": true,
+      "observed": "4/4 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "evidence_ids",
+      "description": "每条三元组的证据编号必须是 fixture 里真实存在的 S1–S13 之一，且「证据原句」列以同一编号开头（编号与原句一致，不是随手写的 S99）。",
+      "pass": true,
+      "observed": "12 matches (expected 12)",
+      "detail": {
+        "count": 12
+      }
+    },
+    {
+      "id": "stats_table",
+      "description": "关系统计表四类各一行且条数与三元组表一致（使用 5、属于 2、验证 3、对比 2、合计 12，分母 12）；任一数字被改动即失配。",
+      "pass": true,
+      "observed": "5/5 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "negative_controls": [
+    {
+      "id": "NC1",
+      "mutation": "把 T06 的证据句编号改成 fixture 里不存在的 S99",
+      "expected_to_fail": "evidence_ids",
+      "detected": true,
+      "checks_that_failed": [
+        "evidence_ids"
+      ]
+    },
+    {
+      "id": "NC2",
+      "mutation": "把 T09 的关系改成第五类「影响」（非法关系）",
+      "expected_to_fail": "relation_domain",
+      "detected": true,
+      "checks_that_failed": [
+        "relation_domain"
+      ]
+    },
+    {
+      "id": "NC3",
+      "mutation": "把两条「对比」边都并成「使用」，四类覆盖缺一类",
+      "expected_to_fail": "relation_coverage",
+      "detected": true,
+      "checks_that_failed": [
+        "relation_coverage"
+      ]
+    }
+  ],
+  "controls_summary": {
+    "total": 3,
+    "detected": 3
+  },
+  "verdict": "pass"
+}
