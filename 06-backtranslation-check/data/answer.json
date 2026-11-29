@@ -1,0 +1,22 @@
+{
+  "cid": "buct-20261126-06",
+  "fixture": true,
+  "fixture_note": "本摘要为自建合成文本（fixture），非真实论文、非真实实验数据；数值仅用于流程演示。",
+  "source_en": "We evaluate a compact Transformer for Chinese word-segmentation tagging. The model uses 4 attention heads over token embeddings of dimension 128, and each token is projected into a 128-dimensional space; attention is computed with scaled dot products. We benchmark the model on 3 public benchmarks and obtain 92.4 F1, 1.8 points above the strongest baseline. Attention maps show that the model concentrates on the preceding token in 71% of cases. Under the benchmark protocol, results vary by 0.3 F1 across 5 random seeds.",
+  "glossary": [
+    {"en": "attention", "zh": "注意力", "occurrences_in_fixture": 3, "forbidden_variants": ["注意力权重"]},
+    {"en": "token", "zh": "词元", "occurrences_in_fixture": 3, "forbidden_variants": ["令牌"]},
+    {"en": "benchmark", "zh": "基准", "occurrences_in_fixture": 3, "forbidden_variants": ["基准测试"]}
+  ],
+  "first_pass_zh": "我们评估一个用于中文分词标注的紧凑 Transformer。模型在 128 维词元嵌入上使用 4 个注意力头，每个词元被投影到 128 维空间，注意力按缩放点积计算。我们在 3 个公开基准上评测该模型，得到 92.4 F1，比最强基线提升 1.8 个点。注意力图显示，模型在 71% 的情况下集中于前一个词元。按基准协议，结果在 5 个随机种子间波动 0.3 F1。",
+  "back_translation_en": "We evaluate a compact Transformer for Chinese word segmentation tagging. The model uses 4 attention heads on 128-dimensional token embeddings, each token is projected into a 128-dimensional space, and attention is computed by scaled dot products. We benchmark the model on 3 public benchmarks and obtain 92.4 F1, improving by 1.8 points over the strongest baseline. The attention map shows that the model concentrates on the previous token in 71% of cases. Under the benchmark protocol, results fluctuate by 0.3 F1 among 5 random seeds.",
+  "differences": [
+    {"id": "D1", "source": "Attention maps show", "first_pass": "注意力图显示", "back": "The attention map shows", "type": "单复数丢失", "impact": "原文为复数，指多张注意力图；回译成单数把多图证据缩成单张", "fix": "各注意力图显示"},
+    {"id": "D2", "source": "1.8 points above the strongest baseline", "first_pass": "比最强基线提升 1.8 个点", "back": "improving by 1.8 points over the strongest baseline", "type": "静态比较→动态改进", "impact": "above 只陈述相对位置；提升/improving 暗示改进过程或因果，且未标明是 F1 点", "fix": "比最强基线高 1.8 个 F1 点"},
+    {"id": "D3", "source": "results vary by 0.3 F1 across 5 random seeds", "first_pass": "结果在 5 个随机种子间波动 0.3 F1", "back": "results fluctuate by 0.3 F1 among 5 random seeds", "type": "统计含义漂移", "impact": "vary by 指变化幅度；波动常被读作标准差或方差；across→among 把集合关系变成两两比较", "fix": "在 5 个随机种子下 F1 相差 0.3"},
+    {"id": "D4", "source": "Chinese word-segmentation tagging", "first_pass": "中文分词标注", "back": "Chinese word segmentation tagging", "type": "复合定语关系丢失", "impact": "原文是分词任务的标注；并列结构可读成两项任务，任务范围被扩大", "fix": "用于中文分词任务的标注"}
+  ],
+  "final_translation_zh": "我们评估一个紧凑 Transformer，用于中文分词任务的标注。模型在 128 维词元嵌入上使用 4 个注意力头，每个词元被投影到 128 维空间，注意力按缩放点积计算。我们在 3 个公开基准上评测该模型，得到 92.4 F1，比最强基线高 1.8 个 F1 点。各注意力图显示，模型在 71% 的情况下集中于前一个词元。按基准协议，在 5 个随机种子下 F1 相差 0.3。",
+  "final_back_translation_en": "We evaluate a compact Transformer for tagging on the Chinese word segmentation task. The model uses 4 attention heads over 128-dimensional token embeddings, each token is projected into a 128-dimensional space, and attention is computed with scaled dot products. We benchmark the model on 3 public benchmarks and obtain 92.4 F1, 1.8 F1 points above the strongest baseline. The attention maps show that the model concentrates on the preceding token in 71% of cases. Under the benchmark protocol, F1 differs by 0.3 across 5 random seeds.",
+  "differences_total": 4
+}
