@@ -1,0 +1,107 @@
+{
+  "cid": "buct-20261126-29",
+  "title": "纳米出版物｜证据链缺口标注",
+  "track": "纳米出版物",
+  "skill_name": "evidence-gap-audit",
+  "skill_slug": "evidence-gap-audit.md",
+  "summary_cn": "逐条审查一份构造 fixture 纳米出版物草案的 5 条主张，按「数据行—统计检验—图表编号」三要素标出证据不足、统计缺失、图表缺失三类缺口，并为每条主张给出含样本量、对照与统计检验的最小补证实验。",
+  "deliverable_label": "证据链缺口审查报告（纳米出版物）",
+  "deliverable_actual": "5 条主张逐条审查（C1–C5）+ 三类缺口 2/2/2 共 6 处 + 每条一段最小补证实验（n、对照、统计检验）+ 逐条检查表与汇总",
+  "deliverable_reference": "草案 + 逐条检查表（主张/现有证据/缺口类型/处置/补证实验）+ 汇总计数一致",
+  "deliverable_intro": "交付物是一份纳米出版物草案的证据链缺口审查报告：自建草案含 5 条主张（C1–C5），按「可核查数据行、统计检验、图表编号」三要素逐条检查，标出证据不足（C3、C5）、统计缺失（C1、C4）、图表缺失（C2、C4）共 6 处缺口，C4 同时命中两类；每条主张都给出最小补证实验，写明样本量（如 n=6、n=15 点）、同期对照与统计检验（Welch t、单因素/两因素 ANOVA、配对 t），并给出判定阈值。草案在正文显式标注为「示例输入（fixture，构造数据）」。",
+  "notes": "题面要求逐条检查证据链、标出三类缺口并给最小补证实验。写法上先用判定口径把「证据不足/统计缺失/图表缺失」定义清楚，再让 5 条主张分别命中不同缺口（C4 同时命中两类，用来检验汇总的去重口径）；每条补证实验必须同时出现样本量、对照与统计检验，缺一项即判失败；汇总条数与逐条检查表由机器检查交叉锁定，改一处就会与另一处对不上。",
+  "decision_note": "三项设计决策：① 缺口不是「凭感觉打标签」，而是按固定判定顺序（数据行→统计→图表）逐项过，C4 因此被诚实地记为两类缺口，汇总用 6 处/5 条主张解释多计数；② 每条补证实验强制三要素（n=数字、同期对照、统计：检验名），把「补个实验」这种空话挡在检查之外；③ fixture 在标题、声明与正文里反复标注为构造数据，且草案中的图表缺口是刻意构造的，避免把 fixture 当真实论文引用。",
+  "target_claims": [
+    "5 条主张（C1–C5）逐条有处置结论，无遗漏",
+    "三类缺口各 2 条、合计 6 处，C4 同时缺统计与图表，汇总与逐条一致",
+    "5 条补证实验均写明样本量、同期对照与统计检验",
+    "草案显式标注为「示例输入（fixture，构造数据）」，不冒充实测"
+  ],
+  "requirement_map": [
+    {"requirement": "给定一份纳米出版物草案", "handling": "第 1 节给出构造草案：体系与方法 + 5 条主张原文，声明为 fixture，不是实测数据", "evidence": "answer_md §1；checks.json → fixture_declared"},
+    {"requirement": "逐条检查证据链", "handling": "第 3 节 3.1–3.5 逐条检查，每条列主张原文、现有证据、缺口判定；第 4 节给 5 行检查表", "evidence": "checks.json → claim_rows、claim_checks"},
+    {"requirement": "标出证据不足、统计缺失、图表缺失的主张", "handling": "C3/C5 证据不足，C1/C4 统计缺失，C2/C4 图表缺失；缺口类型逐条写死在检查表第 3 列", "evidence": "checks.json → gap_table"},
+    {"requirement": "给出补证所需的最小实验", "handling": "每条主张一段「最小补证实验（Ck）」，写明样本量、同期对照、统计检验与判定阈值", "evidence": "checks.json → claim_checks"},
+    {"requirement": "汇总与逐条一致", "handling": "第 5 节按三类各 2 条汇总（C4 双计），合计 6 处/5 条主张，与第 4 节逐行一致", "evidence": "checks.json → summary_counts"},
+    {"requirement": "fixture 显式声明为构造数据", "handling": "标题与声明均写「示例输入（fixture，构造数据）」「自建 fixture」「不是实测数据」", "evidence": "checks.json → fixture_declared"}
+  ],
+  "checks": [
+    {
+      "id": "claim_rows",
+      "type": "count_matches",
+      "pattern": "^### 3\\.[1-5] C[1-5]｜",
+      "flags": 8,
+      "expected": 5,
+      "description": "第 3 节必须恰好有 5 条主张的检查小节（### 3.k Ck｜缺口类型）；少一条、重复一条或编号越界都会使计数不等于 5。"
+    },
+    {
+      "id": "claim_checks",
+      "type": "regex_all",
+      "flags": 8,
+      "patterns": [
+        {"id": "remedy_C1", "pattern": "^- 最小补证实验（C1）：[^\\n]*n=\\d+[^\\n]*统计：Welch[^\\n]*$"},
+        {"id": "remedy_C2", "pattern": "^- 最小补证实验（C2）：[^\\n]*n=\\d+[^\\n]*统计：单因素 ANOVA[^\\n]*$"},
+        {"id": "remedy_C3", "pattern": "^- 最小补证实验（C3）：[^\\n]*n=\\d+[^\\n]*统计：配对 t[^\\n]*$"},
+        {"id": "remedy_C4", "pattern": "^- 最小补证实验（C4）：[^\\n]*n=\\d+[^\\n]*统计：Welch[^\\n]*$"},
+        {"id": "remedy_C5", "pattern": "^- 最小补证实验（C5）：[^\\n]*n=\\d+[^\\n]*统计：两因素 ANOVA[^\\n]*$"}
+      ],
+      "description": "5 条补证实验各自在同一行内同时给出样本量（n=数字）与统计检验（按主张指定 Welch t / 单因素 ANOVA / 配对 t / 两因素 ANOVA）；删掉任一要素或换错检验即失败。"
+    },
+    {
+      "id": "gap_table",
+      "type": "regex_all",
+      "flags": 8,
+      "patterns": [
+        {"id": "C1", "pattern": "^\\| C1 \\| [^|\\n]+ \\| 统计缺失 \\| 处置：保留（补证后） \\|"},
+        {"id": "C2", "pattern": "^\\| C2 \\| [^|\\n]+ \\| 图表缺失 \\| 处置：保留（补证后） \\|"},
+        {"id": "C3", "pattern": "^\\| C3 \\| [^|\\n]+ \\| 证据不足 \\| 处置：降级（补证后） \\|"},
+        {"id": "C4", "pattern": "^\\| C4 \\| [^|\\n]+ \\| 统计缺失 \\+ 图表缺失 \\| 处置：降级（补证后） \\|"},
+        {"id": "C5", "pattern": "^\\| C5 \\| [^|\\n]+ \\| 证据不足 \\| 处置：降级（补证后） \\|"}
+      ],
+      "description": "检查表 5 行的缺口类型与处置逐条写死：C1 统计缺失、C2 图表缺失、C3 证据不足、C4 统计缺失+图表缺失、C5 证据不足；三类缺口因此各出现 2 条，且每条主张都有结论。"
+    },
+    {
+      "id": "summary_counts",
+      "type": "regex_all",
+      "flags": 8,
+      "patterns": [
+        {"id": "evidence_lack", "pattern": "^- 证据不足：2 条（C3、C5）$"},
+        {"id": "stats_missing", "pattern": "^- 统计缺失：2 条（C1、C4）$"},
+        {"id": "figure_missing", "pattern": "^- 图表缺失：2 条（C2、C4）$"},
+        {"id": "total", "pattern": "^- 缺口标注合计：6 处（2 \\+ 2 \\+ 2），涉及 5 条主张（C4 同时缺统计与图表）$"}
+      ],
+      "description": "汇总必须与逐条检查表完全一致：三类各 2 条、合计 6 处、涉及 5 条主张且说明 C4 双计；改任一条数或主张编号即失败。"
+    },
+    {
+      "id": "fixture_declared",
+      "type": "contains_all",
+      "strings": ["示例输入（fixture，构造数据）", "自建 fixture", "不是实测数据"],
+      "description": "草案必须显式声明为构造 fixture：同时出现「示例输入（fixture，构造数据）」「自建 fixture」「不是实测数据」，删掉任一标注即失败。"
+    }
+  ],
+  "controls": [
+    {"id": "NC1", "op": "remove", "text": "统计：Welch 双尾 t 检验（α=0.05），报告均值差与 95% CI；判定阈值 p<0.05 且均值差 ≥20%", "expect_fail": "claim_checks", "description": "删掉 C1 补证实验里的统计检验，只剩「补实验」的空话"},
+    {"id": "NC2", "op": "replace", "text": "| C2 | 表 1「ha_rejection」列 + Welch t=5.87，df=3.6，p=0.004 | 图表缺失 | 处置：保留（补证后） |", "with": "| C2 | 表 1「ha_rejection」列 + Welch t=5.87，df=3.6，p=0.004 | 无缺口 | 处置：保留（补证后） |", "expect_fail": "gap_table", "description": "把 C2 的缺口类型篡改为「无缺口」，与草案缺图 3 的事实不符"},
+    {"id": "NC3", "op": "replace", "text": "- 图表缺失：2 条（C2、C4）", "with": "- 图表缺失：3 条（C2、C4、C5）", "expect_fail": "summary_counts", "description": "把图表缺失从 2 条改成 3 条，使汇总与逐条检查表不一致"}
+  ],
+  "envelope": [
+    {"param": "claims_checked", "min": 5, "max": 5, "unit": "claim", "tested": true},
+    {"param": "gap_categories", "min": 3, "max": 3, "unit": "category", "tested": true},
+    {"param": "remedies_with_n_control_test", "min": 5, "max": 5, "unit": "item", "tested": true},
+    {"param": "gap_tags_total", "min": 6, "max": 6, "unit": "tag", "tested": true}
+  ],
+  "failure_modes": [
+    {"condition": "某条主张只写「证据不足」而没有处置结论", "symptom": "gap_table 对应行不匹配，检查失败；说明逐条结论不是靠段落叙述，而是逐行锁定。", "evidence_artifact": "checks_json"},
+    {"condition": "补证实验只写「补做实验」而不写样本量或统计检验", "symptom": "claim_checks 对应 pattern 不匹配（缺 n= 或统计：），检查失败。", "evidence_artifact": "checks_json"},
+    {"condition": "汇总条数被手改（如图表缺失 2→3）", "symptom": "summary_counts 与逐条表不一致，检查失败。", "evidence_artifact": "checks_json"},
+    {"condition": "把构造 fixture 当作真实草案引用", "symptom": "fixture_declared 缺少任一标注即失败；正文与声明均写明「不是实测数据」。", "evidence_artifact": "answer_md"},
+    {"condition": "一条主张同时缺两类要素（如 C4）", "symptom": "在检查表中记为「统计缺失 + 图表缺失」，汇总按缺口处数计 6 处、按主张计 5 条，两个口径都写清楚。", "evidence_artifact": "answer_md"}
+  ],
+  "limitations": [
+    "审查对象为自建 fixture 草案，全部配方与数值为构造数据，不是真实投稿，审查结论只对该草案成立。",
+    "判定口径只覆盖证据链三要素（数据行、统计、图表），不评估统计功效、偏倚风险与机制解释是否成立。",
+    "最小补证实验只给设计与判定阈值，未实际执行；真实补证后需按新数据重新评级。",
+    "样本量按各组 n=4–6 的筛选级口径给出（α=0.05、功效 0.8 时可检出约 1.6–2 个 SD 的组间差），实施前仍应做功效计算。"
+  ],
+  "skill_description": "Audit a nanopublication draft claim by claim against a three-part evidence chain (checkable data row, statistical test, figure number), label each claim as insufficient-evidence / missing-statistics / missing-figure, and specify the minimal follow-up experiment with sample size, control and statistical test. Trigger on: 证据链缺口, 纳米出版物审查, 证据不足 统计缺失 图表缺失, audit nanopublication evidence, 补证实验设计."
+}
