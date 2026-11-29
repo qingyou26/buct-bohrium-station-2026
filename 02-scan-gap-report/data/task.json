@@ -1,0 +1,57 @@
+{
+  "cid": "buct-20261126-02",
+  "title": "阅读解析｜扫描件正文抽取与缺口报告",
+  "track": "阅读解析",
+  "skill_name": "scan-coverage-gap-report",
+  "skill_slug": "scan-coverage-gap-report.md",
+  "summary_cn": "从一份混合扫描件（部分页无文本层、存在 1.4° 倾斜与页眉页码干扰）中抽取可读正文，并输出 coverage 报告：找到多少、缺多少、缺在哪一页、用了哪条降级路径；无 OCR 时如实报缺口，不猜测。",
+  "deliverable_label": "扫描件覆盖报告",
+  "deliverable_intro": "3 页构造样张（p1–p2 为纯图像层、p3 为文本层，整页 1.4° 倾斜 + 页眉/页码）的覆盖报告：8 项目标块中找到 4 项（§3、§4、§5、参考文献，首句逐字匹配），缺失 4 项（标题、摘要、§1、§2，分别缺在 p01 与 p02），覆盖率 50.0%；降级路径为 degraded_no_ocr_honest_gap_report（OCR 探测 0/7 可用，缺失项不填任何猜测文本）。",
+  "notes": "题面给的是扫描版论文（无文本层、倾斜、页眉干扰），要求抽取标题、摘要、5 个章节正文、参考文献并给出 coverage 报告。本机没有任何 OCR 引擎（tesseract/ocrmypdf/pytesseract/easyocr/paddleocr/pdftotext 全部探测为空），所以「降级」只能是如实报缺口：能读的文本层逐字抽出，读不到的按页登记为缺失，绝不按上下文补写。",
+  "decision_note": "先用 pdftext 逐页取 span，图像页天然为 0 个 span，这就是缺口信号；再按基线归行、按字号与行距切块，用页面清单（随扫描作业下发的输入，只含块标识）对齐目标块；缺口页码取自清单而不是从像素反推。降级路径写成可复核的探测结果 + 被否决路径 + 升级路径三段，避免「降级」变成一句空话。",
+  "target_claims": [
+    "8 项目标块中找到 4 项、缺失 4 项，覆盖率 50.0%",
+    "缺失块分别位于 p01（2 项）与 p02（2 项），精确到页",
+    "p3 的 4 个可读块首句与样张原文逐字一致",
+    "降级路径为 degraded_no_ocr_honest_gap_report，缺失项无任何猜测文本"
+  ],
+  "requirement_map": [
+    {"requirement": "抽取标题、摘要、5 个章节正文、参考文献", "handling": "8 项目标块逐块对齐：p3 的 4 块由文本层重建，p1–p2 的 4 块登记为缺失", "evidence": "checks.json → coverage_counts"},
+    {"requirement": "报告「找到多少」", "handling": "4 项（sec3、sec4、sec5、refs）", "evidence": "checks.json → coverage_counts"},
+    {"requirement": "报告「缺多少」", "handling": "4 项（title、abstract、sec1、sec2），且 found+missing=8 自洽", "evidence": "checks.json → coverage_counts"},
+    {"requirement": "报告「缺在哪一页」", "handling": "p01 缺 2 项、p02 缺 2 项、p03 缺 0 项，逐块页码与参考一致", "evidence": "checks.json → missing_pages"},
+    {"requirement": "说明使用了哪条降级路径", "handling": "degraded_no_ocr_honest_gap_report：OCR 探测 0/7 可用，只报缺口不填文本", "evidence": "checks.json → degraded_route"},
+    {"requirement": "处理倾斜与页眉干扰", "handling": "1.4° 倾斜从内容流首个 cm 读出并记录；页眉与页码按页边带+模式剔除 2 条", "evidence": "checks.json → noise_filtered"},
+    {"requirement": "不得猜测读不出的内容", "handling": "可读块首句逐字匹配 4/4，缺失块 recovered_text 全为 null", "evidence": "checks.json → found_verbatim"}
+  ],
+  "checks": [
+    {"id": "coverage_counts", "type": "structure", "expect": "total_expected=8, found=4, missing=4, coverage=0.5，且标量与逐块清单自洽", "description": "覆盖率计数自洽且与参考一致。"},
+    {"id": "missing_pages", "type": "structure", "expect": "逐页缺失 p01=2 p02=2 p03=0，且每个缺失块的页码正确", "description": "缺口精确到页。"},
+    {"id": "found_verbatim", "type": "structure", "expect": "4/4 可读块的首句/首条与样张原文逐字（前缀）匹配", "description": "可读内容是真抽取，不是改写或复述。"},
+    {"id": "noise_filtered", "type": "structure", "expect": "页眉 + 页码恰好 2 条噪声被剔除，0 条混入正文块", "description": "页眉干扰被识别为噪声而非正文。"},
+    {"id": "degraded_route", "type": "structure", "expect": "OCR 探测全空、路径=degraded_no_ocr_honest_gap_report、缺失项 recovered_text 全为 null", "description": "降级路径诚实且可复核。"}
+  ],
+  "controls": [
+    {"id": "NC1", "op": "replace", "text": "found_count/missing_count/coverage", "with": "8/0/1.0", "expect_fail": "coverage_counts", "description": "把覆盖率报告改成 8/8、100%，计数与逐块清单不再自洽"},
+    {"id": "NC2", "op": "replace", "text": "sec2 缺失页码 2", "with": "3", "expect_fail": "missing_pages", "description": "把 sec2 的缺口从 p02 记到 p03，缺口总数不变但逐页分布错误"},
+    {"id": "NC3", "op": "append", "text": "title.recovered_text", "with": "Polyethersulfone ultrafiltration membranes modified with polydopamine", "expect_fail": "degraded_route", "description": "给无文本层的标题填上猜测文本，而不是报告缺口"}
+  ],
+  "envelope": [
+    {"param": "pages", "min": 1, "max": 40, "unit": "page", "tested": true},
+    {"param": "image_only_pages", "min": 0, "max": 40, "unit": "page", "tested": true},
+    {"param": "skew_deg", "min": 0, "max": 5, "unit": "degree", "tested": true},
+    {"param": "noise_lines_per_page", "min": 0, "max": 4, "unit": "line", "tested": true}
+  ],
+  "failure_modes": [
+    {"condition": "整本都是无文本层的扫描件", "symptom": "found=0、missing=全部，覆盖率 0%，报告仍可用，但交付物不再包含任何正文", "evidence_artifact": "checks_json"},
+    {"condition": "正文排进上下 45 pt 页边带", "symptom": "首末行被噪声规则误删，块首句匹配失败（found_verbatim 报错）", "evidence_artifact": "answer_md"},
+    {"condition": "PDF 用嵌入子集字体且无 ToUnicode", "symptom": "span 文本按 cp1252 解码出现乱码，需解析 CMap；本轮未处理", "evidence_artifact": "structure_json"}
+  ],
+  "limitations": [
+    "本机无 OCR，图像页只能报缺口；报告不给出任何缺失块的文字。",
+    "缺失页的页码来自随扫描作业下发的页面清单（输入），不是从像素内容反推的。",
+    "样张为构造样本（1.4° 倾斜 + 页眉页码 + 2 页纯图像），真实扫描件的噪声更多，去斜与 OCR 仍未实现。",
+    "块号 pXX-bYYY 是本解析器定义的页内阅读顺序编号。"
+  ],
+  "skill_description": "Extract what a scanned PDF's text layer actually carries, then report coverage honestly: how many target blocks were found, how many are missing, on which page, and which degradation path (no-OCR gap report vs OCR) was used - never guessing text for image-only pages. Trigger on: 扫描件正文抽取, coverage 报告, 缺口报告, 降级路径, scanned PDF without text layer, OCR fallback."
+}
