@@ -1,0 +1,71 @@
+{
+  "challenge_id": "buct-20261126-06",
+  "checks": [
+    {
+      "id": "glossary_terms",
+      "description": "3 个术语译名与 3 个 fixture 数值在交付文本中在位；术语被整体替换或数值被改写即失败。",
+      "pass": true,
+      "observed": "6/6 required items present",
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "id": "term_lock",
+      "description": "每个术语各 1 条同义改写（共 3 条）不得出现：术语必须使用术语表唯一译名，不能同义替换。",
+      "pass": true,
+      "observed": "3/3 forbidden items absent",
+      "detail": {
+        "hits": []
+      }
+    },
+    {
+      "id": "diff_rows",
+      "description": "差异表按 D1–D4 逐行编号，行数须 ≥3；删行或把差异写成一段话即失败。",
+      "pass": true,
+      "observed": "4 matches (expected 4)",
+      "detail": {
+        "count": 4
+      }
+    }
+  ],
+  "summary": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0
+  },
+  "negative_controls": [
+    {
+      "id": "NC1",
+      "mutation": "把「注意力」整体替换为近义名词，术语不在位",
+      "expected_to_fail": "glossary_terms",
+      "detected": true,
+      "checks_that_failed": [
+        "glossary_terms"
+      ]
+    },
+    {
+      "id": "NC2",
+      "mutation": "把一处「词元」替换为同义写法，绕过术语表",
+      "expected_to_fail": "term_lock",
+      "detected": true,
+      "checks_that_failed": [
+        "term_lock"
+      ]
+    },
+    {
+      "id": "NC3",
+      "mutation": "删去差异表 D4 行，制造「回译差异未被列出」",
+      "expected_to_fail": "diff_rows",
+      "detected": true,
+      "checks_that_failed": [
+        "diff_rows"
+      ]
+    }
+  ],
+  "controls_summary": {
+    "total": 3,
+    "detected": 3
+  },
+  "verdict": "pass"
+}
