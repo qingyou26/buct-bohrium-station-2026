@@ -1,0 +1,119 @@
+{
+  "sections": [
+    {
+      "title": "1. Introduction",
+      "page": 1
+    },
+    {
+      "title": "2. Materials and Methods",
+      "page": 1
+    },
+    {
+      "title": "3. Results and Discussion",
+      "page": 1
+    },
+    {
+      "title": "4. Mechanism Analysis",
+      "page": 2
+    },
+    {
+      "title": "5. Conclusion",
+      "page": 3
+    },
+    {
+      "title": "6. Outlook",
+      "page": 3
+    }
+  ],
+  "paragraphs": [
+    {
+      "page": 1,
+      "first_sentence": "Ultrafiltration membranes are widely used in water treatment, food processing and biopharmaceutical separation."
+    },
+    {
+      "page": 1,
+      "first_sentence": "Surface modification is the standard route to control fouling."
+    },
+    {
+      "page": 1,
+      "first_sentence": "PES membranes with a nominal molecular weight cut-off of 50 kDa were used as received."
+    },
+    {
+      "page": 1,
+      "first_sentence": "The pure water flux was measured in a cross-flow cell at 0.1 MPa and 25 deg C."
+    },
+    {
+      "page": 1,
+      "first_sentence": "Rejection was measured with a 1 g L-1 bovine serum albumin solution at pH 7.4 and the concentration was read at 280 nm."
+    },
+    {
+      "page": 1,
+      "first_sentence": "Static water contact angles were measured with 2 uL droplets and five points were averaged for each sample."
+    },
+    {
+      "page": 1,
+      "first_sentence": "Table 1 summarises the permeability and rejection of the whole series."
+    },
+    {
+      "page": 1,
+      "first_sentence": "The pure water flux follows the opposite trend."
+    },
+    {
+      "page": 2,
+      "first_sentence": "Rejection rises from 92.1% to 98.6% over the same interval and then plateaus."
+    },
+    {
+      "page": 2,
+      "first_sentence": "Fouling resistance was quantified by the flux recovery ratio after three cycles."
+    },
+    {
+      "page": 2,
+      "first_sentence": "The deposition proceeds through the oxidation of dopamine to quinone, followed by intramolecular cyclisation and oxidative polymerisation."
+    },
+    {
+      "page": 2,
+      "first_sentence": "The permeability loss has two contributions."
+    },
+    {
+      "page": 2,
+      "first_sentence": "The rejection of the modified membrane can be described by the same sieving model once the effective pore radius is replaced by the radius of the coated pore."
+    },
+    {
+      "page": 2,
+      "first_sentence": "The calculated radius decreases from 4.2 nm for the pristine membrane to 3.1 nm after 12 h."
+    },
+    {
+      "page": 3,
+      "first_sentence": "Polydopamine deposition for 6 h gives the best compromise between permeability and selectivity for the PES membranes studied here."
+    },
+    {
+      "page": 3,
+      "first_sentence": "Two questions remain open."
+    }
+  ],
+  "equations": [
+    {
+      "number": 1,
+      "page": 1,
+      "text": "J = V / (A * t * dP)"
+    },
+    {
+      "number": 2,
+      "page": 2,
+      "text": "R = (1 - Cp / Cf) * 100%"
+    }
+  ],
+  "table": {
+    "caption": "Table 1",
+    "rows": 9,
+    "cols": 5,
+    "page_start": 2,
+    "page_end": 3
+  },
+  "missing": [
+    {
+      "page": 2,
+      "reason": "image-only region with no text layer"
+    }
+  ]
+}
