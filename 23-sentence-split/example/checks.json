@@ -1,0 +1,89 @@
+{
+  "challenge_id": "buct-20261126-23",
+  "checks": [
+    {
+      "id": "original_clauses",
+      "description": "§1 fixture 原句内同时出现 which（定语从句）、because（原因）、when（时间）、so that（结果）四个从句标记，达到「≥4」的下限；少任何一个都不算 4 个从句。",
+      "pass": true,
+      "observed": "4/4 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "split_sentence_count",
+      "description": "§2 拆分稿恰为 3–4 个编号短句（正则要求「## 二、」与「## 三、」之间是 3 或 4 个「N. 句子」行，整段只匹配一次），本稿取 4 句；合并成 1 句或拆成 5 句都会失配。",
+      "pass": true,
+      "observed": "1 matches (expected 1)",
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "id": "connector_variety",
+      "description": "§2 拆分稿内出现 because（原因）、However（转折）、Consequently（结果）三类逻辑连接词，达到「≥3 种」；检索范围限定在 §2，不靠 fixture 或说明表凑数。",
+      "pass": true,
+      "observed": "3/3 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "split_reasons",
+      "description": "§3 说明表 S1–S4 四行齐全，每行都填有「拆分位置 / 拆分理由 / 所用连接词 / 逻辑关系」四项内容；删掉任一行或留空任一格都会失败，保证 4 处拆分各有理由。",
+      "pass": true,
+      "observed": "4/4 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "fixture_labeled",
+      "description": "首段与 §1 双重声明 fixture 为构造材料、非真实论文原文，防止把示例句冒充真实文献数据。",
+      "pass": true,
+      "observed": "2/2 required items present",
+      "detail": {
+        "missing": []
+      }
+    }
+  ],
+  "summary": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0
+  },
+  "negative_controls": [
+    {
+      "id": "NC1",
+      "mutation": "把 §1 的 which 定语从句改成同位语（widely used），从句标记从 4 个减到 3 个",
+      "expected_to_fail": "original_clauses",
+      "detected": true,
+      "checks_that_failed": [
+        "original_clauses"
+      ]
+    },
+    {
+      "id": "NC2",
+      "mutation": "把 §2 的 4 个编号短句合并成 1 个编号条目，句数从 4 掉到 1，越过 3–4 区间",
+      "expected_to_fail": "split_sentence_count",
+      "detected": true,
+      "checks_that_failed": [
+        "split_sentence_count"
+      ]
+    },
+    {
+      "id": "NC3",
+      "mutation": "删去 §2 第 2 句的转折连接词 However，连接词只剩 because 与 Consequently 两类",
+      "expected_to_fail": "connector_variety",
+      "detected": true,
+      "checks_that_failed": [
+        "connector_variety"
+      ]
+    }
+  ],
+  "controls_summary": {
+    "total": 3,
+    "detected": 3
+  },
+  "verdict": "pass"
+}
