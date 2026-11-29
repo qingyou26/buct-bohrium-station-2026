@@ -1,0 +1,199 @@
+{
+  "cid": "buct-20261126-04",
+  "source_en": "We report a 12-week randomized trial of 240 participants receiving 5 mg/day of compound X. The primary endpoint, LDL-C reduction, reached 18.4% versus 6.1% in placebo (p<0.001). Adverse events occurred in 9.2% of the treatment arm.",
+  "translation_zh": "本文报告一项为期 12 周的随机试验，240 例受试者接受 5 mg/day 的化合物 X。主要终点 LDL-C 降幅达到 18.4%，安慰剂组为 6.1%（p<0.001）。治疗组不良事件发生率为 9.2%。",
+  "glossary": [
+    {
+      "id": "T1",
+      "en": "randomized trial",
+      "zh": "随机试验",
+      "forbidden_variants": [
+        "随机化试验"
+      ]
+    },
+    {
+      "id": "T2",
+      "en": "participants",
+      "zh": "受试者",
+      "forbidden_variants": [
+        "参与者",
+        "受试对象"
+      ]
+    },
+    {
+      "id": "T3",
+      "en": "compound X",
+      "zh": "化合物 X",
+      "forbidden_variants": [
+        "药物 X"
+      ]
+    },
+    {
+      "id": "T4",
+      "en": "primary endpoint",
+      "zh": "主要终点",
+      "forbidden_variants": [
+        "主要观察指标",
+        "首要终点"
+      ]
+    },
+    {
+      "id": "T5",
+      "en": "LDL-C reduction",
+      "zh": "LDL-C 降幅",
+      "forbidden_variants": [
+        "低密度脂蛋白"
+      ]
+    },
+    {
+      "id": "T6",
+      "en": "placebo",
+      "zh": "安慰剂组",
+      "forbidden_variants": [
+        "安慰剂对照"
+      ]
+    },
+    {
+      "id": "T7",
+      "en": "treatment arm",
+      "zh": "治疗组",
+      "forbidden_variants": [
+        "治疗臂"
+      ]
+    },
+    {
+      "id": "T8",
+      "en": "adverse events",
+      "zh": "不良事件",
+      "forbidden_variants": [
+        "副作用",
+        "不良反应"
+      ]
+    }
+  ],
+  "forbidden_additions": [
+    "显著降低心血管事件",
+    "延长生存期"
+  ],
+  "numbers": [
+    {
+      "id": "N1",
+      "source": "12-week",
+      "target": "12 周",
+      "value": "12",
+      "unit": "周",
+      "converted": false,
+      "rounded": false
+    },
+    {
+      "id": "N2",
+      "source": "240 participants",
+      "target": "240 例",
+      "value": "240",
+      "unit": "例",
+      "converted": false,
+      "rounded": false
+    },
+    {
+      "id": "N3",
+      "source": "5 mg/day",
+      "target": "5 mg/day",
+      "value": "5",
+      "unit": "mg/day",
+      "converted": false,
+      "rounded": false
+    },
+    {
+      "id": "N4",
+      "source": "18.4%",
+      "target": "18.4%",
+      "value": "18.4",
+      "unit": "%",
+      "converted": false,
+      "rounded": false
+    },
+    {
+      "id": "N5",
+      "source": "6.1%",
+      "target": "6.1%",
+      "value": "6.1",
+      "unit": "%",
+      "converted": false,
+      "rounded": false
+    },
+    {
+      "id": "N6",
+      "source": "p<0.001",
+      "target": "p<0.001",
+      "value": "0.001",
+      "unit": "p<",
+      "converted": false,
+      "rounded": false
+    },
+    {
+      "id": "N7",
+      "source": "9.2%",
+      "target": "9.2%",
+      "value": "9.2",
+      "unit": "%",
+      "converted": false,
+      "rounded": false
+    }
+  ],
+  "information_units": [
+    {
+      "id": "I1",
+      "unit": "研究设计",
+      "kept": true
+    },
+    {
+      "id": "I2",
+      "unit": "时长",
+      "kept": true
+    },
+    {
+      "id": "I3",
+      "unit": "样本量",
+      "kept": true
+    },
+    {
+      "id": "I4",
+      "unit": "干预与剂量",
+      "kept": true
+    },
+    {
+      "id": "I5",
+      "unit": "主要终点",
+      "kept": true
+    },
+    {
+      "id": "I6",
+      "unit": "治疗组结果",
+      "kept": true
+    },
+    {
+      "id": "I7",
+      "unit": "对照组结果",
+      "kept": true
+    },
+    {
+      "id": "I8",
+      "unit": "统计显著性",
+      "kept": true
+    },
+    {
+      "id": "I9",
+      "unit": "安全性",
+      "kept": true
+    }
+  ],
+  "sentence_alignment": {
+    "source_sentences": 3,
+    "translated_sentences": 3
+  },
+  "policy": {
+    "no_conversion": true,
+    "no_rounding": true,
+    "no_information_added": true
+  }
+}
