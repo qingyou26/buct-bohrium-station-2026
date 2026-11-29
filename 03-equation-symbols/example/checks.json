@@ -1,0 +1,86 @@
+{
+  "challenge_id": "buct-20261126-03",
+  "checks": [
+    {
+      "id": "equations_complete",
+      "description": "12 个行间公式全部抽出，编号 1–12 连续无重，公式文本与样张逐字一致",
+      "pass": true,
+      "observed": "12/12 编号匹配，12/12 文本逐字一致",
+      "detail": {
+        "text_mismatch": []
+      }
+    },
+    {
+      "id": "equation_pages",
+      "description": "每个公式的所在页正确，逐页分布为 p1=3、p2=4、p3=3、p4=2",
+      "pass": true,
+      "observed": "12/12 页正确；分布 p1=3 p2=4 p3=3 p4=2",
+      "detail": {
+        "page_mismatch": []
+      }
+    },
+    {
+      "id": "symbols_complete",
+      "description": "已识别符号集合、含义与首次出现公式编号与参考一致（含义取自样张符号说明，不硬编码）",
+      "pass": true,
+      "observed": "30/30 符号在表中，0 个含义或首次出现编号不符",
+      "detail": {
+        "missing": [],
+        "wrong": []
+      }
+    },
+    {
+      "id": "unidentified_marked",
+      "description": "无法识别的 2 个符号按 raw byte + 页码 + 所在公式标注 unidentified，未猜成任何字形",
+      "pass": true,
+      "observed": "2 个 unidentified；字节/页码/公式 一致；已猜字形 0 个",
+      "detail": {}
+    },
+    {
+      "id": "stats_consistent",
+      "description": "统计块与公式/符号表逐项自洽：12 个公式、32 个符号、30 已识别、2 unidentified，无缺定义",
+      "pass": true,
+      "observed": "公式 12、符号 32、已识别 30、unidentified 2、缺定义 0、编号连续 True",
+      "detail": {}
+    }
+  ],
+  "summary": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0
+  },
+  "negative_controls": [
+    {
+      "id": "NC1",
+      "expected_to_fail": "equations_complete",
+      "detected": true,
+      "observed": "12/12 编号匹配，11/12 文本逐字一致",
+      "mutation": "把公式 (2) 里的加号改成减号（公式文本与样张不符）",
+      "also_failed": [],
+      "predicted_fail_id": "nc1_corrupt_formula"
+    },
+    {
+      "id": "NC2",
+      "expected_to_fail": "unidentified_marked",
+      "detected": true,
+      "observed": "2 个 unidentified；字节/页码/公式 一致；已猜字形 1 个",
+      "mutation": "把未识别符号「猜」成 phi（题面要求标注 unidentified）",
+      "also_failed": [],
+      "predicted_fail_id": "nc2_guess_glyph"
+    },
+    {
+      "id": "NC3",
+      "expected_to_fail": "symbols_complete",
+      "detected": true,
+      "observed": "30/30 符号在表中，1 个含义或首次出现编号不符",
+      "mutation": "把 mu 的首次出现公式从 (4) 改成 (6)（首次出现位置错误）",
+      "also_failed": [],
+      "predicted_fail_id": "nc3_wrong_first_appearance"
+    }
+  ],
+  "controls_summary": {
+    "total": 3,
+    "detected": 3
+  },
+  "verdict": "pass"
+}
