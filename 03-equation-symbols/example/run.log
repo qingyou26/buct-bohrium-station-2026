@@ -1,0 +1,20 @@
+pages parsed      : 4
+equations         : 12 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+pages per eq      : {'1': 3, '2': 4, '3': 3, '4': 2}
+symbols           : 32 total, 30 identified, 2 unidentified
+unidentified      : ['U1@eq5/p2/0xe1', 'U2@eq11/p4/0xf2']
+missing defs      : []
+
+[1/5] equations_complete   PASS  observed: 12/12 编号匹配，12/12 文本逐字一致
+[2/5] equation_pages       PASS  observed: 12/12 页正确；分布 p1=3 p2=4 p3=3 p4=2
+[3/5] symbols_complete     PASS  observed: 30/30 符号在表中，0 个含义或首次出现编号不符
+[4/5] unidentified_marked  PASS  observed: 2 个 unidentified；字节/页码/公式 一致；已猜字形 0 个
+[5/5] stats_consistent     PASS  observed: 公式 12、符号 32、已识别 30、unidentified 2、缺定义 0、编号连续 True
+
+SUMMARY: 5 checks, 5 passed, 0 failed
+negative controls: 3/3 detected
+  NC1                      -> equations_complete   detected
+  NC2                      -> unidentified_marked  detected
+  NC3                      -> symbols_complete     detected
+wrote execution/results/{structure.json,checks.json,answer.md}
+VERDICT: PASS
