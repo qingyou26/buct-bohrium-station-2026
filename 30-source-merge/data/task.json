@@ -1,0 +1,114 @@
+{
+  "cid": "buct-20261126-30",
+  "title": "纳米出版物｜多来源合并与去重",
+  "track": "纳米出版物",
+  "skill_name": "multi-source-merge",
+  "skill_slug": "multi-source-merge.md",
+  "summary_cn": "把三份构造 fixture 来源的同一结论（MXene 改性 PVDF 超滤膜的 HA 截留率 98.6%/98.4%/98.5%）按条件分层、n 加权与区间估计合并成一条纳米出版物，给出选值规则、数值差异表、措辞归一与来源标注。",
+  "deliverable_label": "多来源合并纳米出版物（claim–evidence–method–confidence）",
+  "deliverable_actual": "3 份来源逐条标注 + 3 行数值差异表 + 选值规则（条件分层、n 加权 98.54%→98.5%、95% CI 97.5–99.6%）+ 1 条合并 claim + E1–E4 证据 + method + confidence=medium",
+  "deliverable_reference": "三份来源可追溯；合并为单条 claim；数值差异逐行归因；选值规则写清适用条件与排除规则；confidence 取 high/medium/low",
+  "deliverable_intro": "交付物是一份多来源合并纳米出版物：三份同结论来源（S1 98.6±1.3%、S2 98.4±1.0%、S3 98.5±1.1%）全部标注为构造 fixture 并给出构造编号；先按「压力+温度+pH+过滤模式」分层，同层 S1/S3 按有效重复数 n 加权得 98.54%，报 98.5%（n=8，95% CI 97.5–99.6%）；S2 因 0.3 MPa、pH 7.4、死端不纳入点估计，仅作方向一致性证据。差异原因、措辞归一（删去无检验支撑的「显著/优于/稳定」）与来源追溯均逐条落地，结论强度按判据定为 medium。",
+  "notes": "题面要求把三份来源合并成一条纳米出版物，处理数值差异与措辞差异并标注来源。写法上先分层再合并：条件不同的来源不硬并，条件相同的来源按有效重复数加权，点估计之外必须给区间；三份来源必须逐条标注来源性质（本包全部为构造 fixture）与构造编号；措辞差异不能靠改数解决，只保留数据支撑的最弱表述；confidence 用枚举并写升级/降级判据。",
+  "decision_note": "三项设计决策：① 不取「最好看」的 98.6%，也不做三源简单平均，而是先按条件分层、只在条件层 A 内按 n 加权，得到 98.54% 并报 98.5%，把「取哪个值」变成可复算的规则；② S2 条件不匹配（0.3 MPa、23 ℃、pH 7.4、死端），明确排除出点估计但保留为方向一致性证据，避免把条件差异误当结论冲突；③ 措辞统一降级：三份来源的「显著提高/达到/稳定在」都缺检验或时间序列支撑，合并后只写区间与合并值，并在 §4 逐条给出归一理由。",
+  "target_claims": [
+    "三份来源 S1–S3 均被标注为构造 fixture 并给出构造编号",
+    "合并后只有 1 条单句 claim，claim/evidence/method/confidence 四要素齐全",
+    "数值差异表恰好 3 行，逐行给出条件差异与差异归因",
+    "选值规则写明适用条件、分层、n 加权、取值与排除规则，confidence 取 medium（枚举合法）"
+  ],
+  "requirement_map": [
+    {"requirement": "把三份来源的同一结论合并成一条纳米出版物", "handling": "第 5 节给出唯一一条合并 claim（1 句），配 E1–E4 证据、method 与 confidence；answer.json 同步结构化", "evidence": "checks.json → single_claim、json_keys"},
+    {"requirement": "标注来源", "handling": "第 1 节来源表逐行标注 S1/S2/S3 的「构造 fixture」性质与构造编号 FX-2024-01/02/03", "evidence": "checks.json → sources_three"},
+    {"requirement": "处理数值差异", "handling": "第 2 节 3 行数值差异表，逐行给条件差异与归因；第 3 节给选值规则与一致性判断", "evidence": "checks.json → diff_rows"},
+    {"requirement": "处理措辞差异", "handling": "第 4 节措辞归一表，删去无检验支撑的「显著/优于/稳定」，合并主张只用中性陈述", "evidence": "answer_md §4"},
+    {"requirement": "选值规则（取哪个值/区间/加权）", "handling": "条件分层 → 同层 n 加权均值 98.54% → 报 98.5%、95% CI 97.5–99.6%；S2 排除规则写死", "evidence": "checks.json → selection_rule"},
+    {"requirement": "结论强度枚举合法", "handling": "confidence 写作 medium，并给出升级到 high、降级到 low 的显式判据", "evidence": "checks.json → confidence_enum"}
+  ],
+  "checks": [
+    {
+      "id": "sources_three",
+      "type": "regex_all",
+      "flags": 8,
+      "patterns": [
+        {"id": "declaration", "pattern": "^> \\*\\*数据性质声明（必读）\\*\\*：.*示例输入（fixture，构造数据）"},
+        {"id": "S1", "pattern": "^\\| S1 \\| 构造 fixture（编号 FX-2024-01，非真实文献） \\|[^\\n]*98\\.6[^\\n]*n=3[^\\n]*\\|$"},
+        {"id": "S2", "pattern": "^\\| S2 \\| 构造 fixture（编号 FX-2024-02，非真实文献） \\|[^\\n]*98\\.4[^\\n]*n=4[^\\n]*\\|$"},
+        {"id": "S3", "pattern": "^\\| S3 \\| 构造 fixture（编号 FX-2024-03，非真实文献） \\|[^\\n]*98\\.5[^\\n]*n=5[^\\n]*\\|$"}
+      ],
+      "description": "三份来源逐行标注「构造 fixture」、构造编号、截留率与重复数；同时要求正文声明为「示例输入（fixture，构造数据）」。任一来源缺标注或数值/重复数被改即失败。"
+    },
+    {
+      "id": "single_claim",
+      "type": "count_matches",
+      "pattern": "^> \\*\\*Claim（合并主张）\\*\\*：[^。\\n]*。[^。\\n]*$",
+      "flags": 8,
+      "expected": 1,
+      "description": "合并后只能有 1 条主张，且必须是单句：行首固定、整行只有一个句号；追加第二条主张或在句内再断句即失败。"
+    },
+    {
+      "id": "diff_rows",
+      "type": "count_matches",
+      "pattern": "^\\| [123] \\| S[123] \\|",
+      "flags": 8,
+      "expected": 3,
+      "description": "数值差异表必须恰好 3 行（| 1 | S1 |、| 2 | S2 |、| 3 | S3 |）；少一行、重复或改成两行都失败。"
+    },
+    {
+      "id": "selection_rule",
+      "type": "regex_all",
+      "flags": 8,
+      "patterns": [
+        {"id": "heading", "pattern": "^## 3\\. 选值规则（含适用条件）$"},
+        {"id": "conditions", "pattern": "^- 适用条件：[^\\n]*0\\.2 MPa[^\\n]*25 ℃[^\\n]*pH 7\\.0[^\\n]*1 g/L[^\\n]*错流[^\\n]*$"},
+        {"id": "weighting", "pattern": "^- 选值方法：[^\\n]*n 加权[^\\n]*98\\.54[^\\n]*$"},
+        {"id": "value", "pattern": "^- 取值：[^\\n]*98\\.5[^\\n]*97\\.5–99\\.6[^\\n]*$"},
+        {"id": "exclusion", "pattern": "^- 排除规则：[^\\n]*S2[^\\n]*条件不匹配[^\\n]*$"}
+      ],
+      "description": "选值规则必须写清适用条件（0.2 MPa、25 ℃、pH 7.0、1 g/L、错流）、n 加权方法与 98.54%、报告值 98.5% 与 95% CI 97.5–99.6%、以及 S2 的排除规则；只写「取平均值」而不给条件即失败。"
+    },
+    {
+      "id": "confidence_enum",
+      "type": "regex_all",
+      "flags": 8,
+      "patterns": [
+        {"id": "enum", "pattern": "^\\*\\*结论强度（confidence）\\*\\*：\\s*(high|medium|low)(?![A-Za-z])"}
+      ],
+      "description": "结论强度只能取 high、medium、low 三个枚举值；写成 very high、中等、HIGH 等均失败。"
+    },
+    {
+      "id": "json_keys",
+      "type": "json_keys",
+      "keys": ["claim", "evidence", "method", "confidence", "sources"],
+      "description": "结构化产物 answer.json 必须同时含 claim、evidence、method、confidence、sources 五个顶层键，与 answer.md 的四要素及三份来源对应。"
+    }
+  ],
+  "controls": [
+    {"id": "NC1", "op": "replace", "text": "构造 fixture（编号 FX-2024-02，非真实文献）", "with": "已发表实测数据（编号 FX-2024-02）", "expect_fail": "sources_three", "description": "把 S2 的来源性质从构造 fixture 篡改为「已发表实测数据」"},
+    {"id": "NC2", "op": "remove", "text": "| 2 | S2 | 98.4±1.0% | +0.1 MPa、−2 ℃、+0.4 pH、死端 | 压力与过滤模式差异：0.3 MPa 提高通量（48.9 vs 42.1），死端浓差极化更强；pH 7.4 改变 HA 电离与膜面电荷 |", "expect_fail": "diff_rows", "description": "删掉数值差异表第 2 行，三行变两行"},
+    {"id": "NC3", "op": "replace", "text": "**结论强度（confidence）**：medium", "with": "**结论强度（confidence）**：very high", "expect_fail": "confidence_enum", "description": "把 confidence 的枚举值篡改为非法值 very high"}
+  ],
+  "envelope": [
+    {"param": "sources_merged", "min": 3, "max": 3, "unit": "source", "tested": true},
+    {"param": "merged_claims", "min": 1, "max": 1, "unit": "claim", "tested": true},
+    {"param": "difference_table_rows", "min": 3, "max": 3, "unit": "row", "tested": true},
+    {"param": "confidence_levels", "min": 3, "max": 3, "unit": "enum", "tested": true},
+    {"param": "strata", "min": 2, "max": 2, "unit": "stratum", "tested": true}
+  ],
+  "failure_modes": [
+    {"condition": "某份来源没有标注来源性质或构造编号", "symptom": "sources_three 对应 pattern 不匹配，检查失败；说明「三份来源均被标注」是逐行锁定的。", "evidence_artifact": "checks_json"},
+    {"condition": "把三份来源写成三条主张", "symptom": "single_claim 计数不为 1 或行内出现多个句号，检查失败。", "evidence_artifact": "checks_json"},
+    {"condition": "数值差异表漏行或把 S2 并进条件层 A", "symptom": "diff_rows 计数不为 3；selection_rule 的排除规则也会与正文矛盾。", "evidence_artifact": "checks_json"},
+    {"condition": "选值规则只写「取平均值」不写适用条件", "symptom": "selection_rule 的 conditions 或 weighting 不匹配，检查失败。", "evidence_artifact": "checks_json"},
+    {"condition": "confidence 写成 very high 等非法枚举", "symptom": "confidence_enum 正则不匹配，检查失败。", "evidence_artifact": "checks_json"},
+    {"condition": "把构造 fixture 当作真实来源引用", "symptom": "正文与来源表均标注「构造 fixture」；真实使用时必须替换来源并重新评级。", "evidence_artifact": "answer_md"}
+  ],
+  "limitations": [
+    "三份来源均为自建 fixture（示例输入，构造数据），不是真实报告；来源编号 FX-2024-01/02/03 为构造编号。",
+    "来源只有 mean±SD 与 n，没有原始重复值，合并 SD 按组内方差近似，无法做来源内分布检验。",
+    "条件层 A 只有 2 份来源、总 n=8，S3 的 MXene 负载量与 S1 不完全相同，属配方容差内合并。",
+    "未做压力/温度/pH 的定量校正，S2 的排除是保守做法；有校正模型时可纳入敏感性分析。",
+    "机器检查验证的是来源标注、单条 claim、差异表行数、选值规则与枚举合法性，不验证数值背后的物理机理。"
+  ],
+  "skill_description": "Merge several sources that report the same conclusion into one nanopublication: label every source, stratify by experimental conditions, choose a value by explicit rule (weighted mean / interval / exclusion), tabulate numeric differences with attribution, normalize wording to what the data supports, and set confidence to high/medium/low with criteria. Trigger on: 多来源合并, 去重, merge nanopublications, 数值差异, 选值规则, combine sources one claim."
+}
