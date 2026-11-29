@@ -1,0 +1,408 @@
+{
+  "challenge": "buct-20261126-03",
+  "source": "data/paper.pdf",
+  "pages": 4,
+  "equations": [
+    {
+      "number": 1,
+      "page": 1,
+      "y": 410.61,
+      "x": 126.0,
+      "text": "J = Lp (dP - sigma dPi)",
+      "unidentified": []
+    },
+    {
+      "number": 2,
+      "page": 1,
+      "y": 395.01,
+      "x": 126.0,
+      "text": "Js = Ps dc + (1 - sigma) J cm",
+      "unidentified": []
+    },
+    {
+      "number": 3,
+      "page": 1,
+      "y": 379.41,
+      "x": 126.0,
+      "text": "R = 1 - cp / cf",
+      "unidentified": []
+    },
+    {
+      "number": 4,
+      "page": 2,
+      "y": 645.14,
+      "x": 126.0,
+      "text": "Lp = rp^2 / (8 mu delta)",
+      "unidentified": []
+    },
+    {
+      "number": 5,
+      "page": 2,
+      "y": 629.54,
+      "x": 126.0,
+      "text": "delta = delta0 (1 - [U1])",
+      "unidentified": [
+        "[U1]"
+      ]
+    },
+    {
+      "number": 6,
+      "page": 2,
+      "y": 569.14,
+      "x": 126.0,
+      "text": "mu = mu0 exp(Ea / (Rg T))",
+      "unidentified": []
+    },
+    {
+      "number": 7,
+      "page": 2,
+      "y": 553.54,
+      "x": 126.0,
+      "text": "dPi = i Rg T dc",
+      "unidentified": []
+    },
+    {
+      "number": 8,
+      "page": 3,
+      "y": 654.74,
+      "x": 126.0,
+      "text": "Pe = J delta / D",
+      "unidentified": []
+    },
+    {
+      "number": 9,
+      "page": 3,
+      "y": 639.14,
+      "x": 126.0,
+      "text": "Re = rho u dh / mu",
+      "unidentified": []
+    },
+    {
+      "number": 10,
+      "page": 3,
+      "y": 623.54,
+      "x": 126.0,
+      "text": "Sc = mu / (rho D)",
+      "unidentified": []
+    },
+    {
+      "number": 11,
+      "page": 4,
+      "y": 654.74,
+      "x": 126.0,
+      "text": "Sh = [U2] Re^0.8 Sc^0.33",
+      "unidentified": [
+        "[U2]"
+      ]
+    },
+    {
+      "number": 12,
+      "page": 4,
+      "y": 639.14,
+      "x": 126.0,
+      "text": "k = Sh D / dh",
+      "unidentified": []
+    }
+  ],
+  "equation_pages": {
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 2,
+    "5": 2,
+    "6": 2,
+    "7": 2,
+    "8": 3,
+    "9": 3,
+    "10": 3,
+    "11": 4,
+    "12": 4
+  },
+  "page_distribution": {
+    "1": 3,
+    "2": 4,
+    "3": 3,
+    "4": 2
+  },
+  "symbols": [
+    {
+      "symbol": "J",
+      "meaning": "permeate flux (L m-2 h-1)",
+      "status": "identified",
+      "first_eq": 1,
+      "first_page": 1
+    },
+    {
+      "symbol": "Lp",
+      "meaning": "hydraulic permeability (L m-2 h-1 bar-1)",
+      "status": "identified",
+      "first_eq": 1,
+      "first_page": 1
+    },
+    {
+      "symbol": "dP",
+      "meaning": "transmembrane pressure (bar)",
+      "status": "identified",
+      "first_eq": 1,
+      "first_page": 1
+    },
+    {
+      "symbol": "dPi",
+      "meaning": "osmotic pressure difference (bar)",
+      "status": "identified",
+      "first_eq": 1,
+      "first_page": 1
+    },
+    {
+      "symbol": "sigma",
+      "meaning": "reflection coefficient (-)",
+      "status": "identified",
+      "first_eq": 1,
+      "first_page": 1
+    },
+    {
+      "symbol": "Js",
+      "meaning": "solute flux (mol m-2 s-1)",
+      "status": "identified",
+      "first_eq": 2,
+      "first_page": 1
+    },
+    {
+      "symbol": "Ps",
+      "meaning": "solute permeability (m s-1)",
+      "status": "identified",
+      "first_eq": 2,
+      "first_page": 1
+    },
+    {
+      "symbol": "cm",
+      "meaning": "mean solute concentration in the pore (mol m-3)",
+      "status": "identified",
+      "first_eq": 2,
+      "first_page": 1
+    },
+    {
+      "symbol": "dc",
+      "meaning": "concentration difference (mol m-3)",
+      "status": "identified",
+      "first_eq": 2,
+      "first_page": 1
+    },
+    {
+      "symbol": "R",
+      "meaning": "observed rejection (-)",
+      "status": "identified",
+      "first_eq": 3,
+      "first_page": 1
+    },
+    {
+      "symbol": "cf",
+      "meaning": "feed concentration (mol m-3)",
+      "status": "identified",
+      "first_eq": 3,
+      "first_page": 1
+    },
+    {
+      "symbol": "cp",
+      "meaning": "permeate concentration (mol m-3)",
+      "status": "identified",
+      "first_eq": 3,
+      "first_page": 1
+    },
+    {
+      "symbol": "delta",
+      "meaning": "effective selective-layer thickness (m)",
+      "status": "identified",
+      "first_eq": 4,
+      "first_page": 2
+    },
+    {
+      "symbol": "mu",
+      "meaning": "dynamic viscosity (Pa s)",
+      "status": "identified",
+      "first_eq": 4,
+      "first_page": 2
+    },
+    {
+      "symbol": "rp",
+      "meaning": "mean pore radius (m)",
+      "status": "identified",
+      "first_eq": 4,
+      "first_page": 2
+    },
+    {
+      "symbol": "delta0",
+      "meaning": "reference thickness at zero compression (m)",
+      "status": "identified",
+      "first_eq": 5,
+      "first_page": 2
+    },
+    {
+      "symbol": "Ea",
+      "meaning": "activation energy for viscous flow (J mol-1)",
+      "status": "identified",
+      "first_eq": 6,
+      "first_page": 2
+    },
+    {
+      "symbol": "Rg",
+      "meaning": "universal gas constant (J mol-1 K-1)",
+      "status": "identified",
+      "first_eq": 6,
+      "first_page": 2
+    },
+    {
+      "symbol": "T",
+      "meaning": "absolute temperature (K)",
+      "status": "identified",
+      "first_eq": 6,
+      "first_page": 2
+    },
+    {
+      "symbol": "mu0",
+      "meaning": "viscosity at the reference temperature (Pa s)",
+      "status": "identified",
+      "first_eq": 6,
+      "first_page": 2
+    },
+    {
+      "symbol": "i",
+      "meaning": "van 't Hoff factor (-)",
+      "status": "identified",
+      "first_eq": 7,
+      "first_page": 2
+    },
+    {
+      "symbol": "D",
+      "meaning": "diffusivity (m2 s-1)",
+      "status": "identified",
+      "first_eq": 8,
+      "first_page": 3
+    },
+    {
+      "symbol": "Pe",
+      "meaning": "Peclet number (-)",
+      "status": "identified",
+      "first_eq": 8,
+      "first_page": 3
+    },
+    {
+      "symbol": "Re",
+      "meaning": "Reynolds number (-)",
+      "status": "identified",
+      "first_eq": 9,
+      "first_page": 3
+    },
+    {
+      "symbol": "dh",
+      "meaning": "hydraulic diameter (m)",
+      "status": "identified",
+      "first_eq": 9,
+      "first_page": 3
+    },
+    {
+      "symbol": "rho",
+      "meaning": "density (kg m-3)",
+      "status": "identified",
+      "first_eq": 9,
+      "first_page": 3
+    },
+    {
+      "symbol": "u",
+      "meaning": "cross-flow velocity (m s-1)",
+      "status": "identified",
+      "first_eq": 9,
+      "first_page": 3
+    },
+    {
+      "symbol": "Sc",
+      "meaning": "Schmidt number (-)",
+      "status": "identified",
+      "first_eq": 10,
+      "first_page": 3
+    },
+    {
+      "symbol": "Sh",
+      "meaning": "Sherwood number (-)",
+      "status": "identified",
+      "first_eq": 11,
+      "first_page": 4
+    },
+    {
+      "symbol": "k",
+      "meaning": "mass transfer coefficient (m s-1)",
+      "status": "identified",
+      "first_eq": 12,
+      "first_page": 4
+    }
+  ],
+  "definitions_found": {
+    "D": "diffusivity (m2 s-1)",
+    "Ea": "activation energy for viscous flow (J mol-1)",
+    "J": "permeate flux (L m-2 h-1)",
+    "Js": "solute flux (mol m-2 s-1)",
+    "Lp": "hydraulic permeability (L m-2 h-1 bar-1)",
+    "Pe": "Peclet number (-)",
+    "Ps": "solute permeability (m s-1)",
+    "R": "observed rejection (-)",
+    "Re": "Reynolds number (-)",
+    "Rg": "universal gas constant (J mol-1 K-1)",
+    "Sc": "Schmidt number (-)",
+    "Sh": "Sherwood number (-)",
+    "T": "absolute temperature (K)",
+    "cf": "feed concentration (mol m-3)",
+    "cm": "mean solute concentration in the pore (mol m-3)",
+    "cp": "permeate concentration (mol m-3)",
+    "dP": "transmembrane pressure (bar)",
+    "dPi": "osmotic pressure difference (bar)",
+    "dc": "concentration difference (mol m-3)",
+    "delta": "effective selective-layer thickness (m)",
+    "delta0": "reference thickness at zero compression (m)",
+    "dh": "hydraulic diameter (m)",
+    "i": "van 't Hoff factor (-)",
+    "k": "mass transfer coefficient (m s-1)",
+    "mu": "dynamic viscosity (Pa s)",
+    "mu0": "viscosity at the reference temperature (Pa s)",
+    "rho": "density (kg m-3)",
+    "rp": "mean pore radius (m)",
+    "sigma": "reflection coefficient (-)",
+    "u": "cross-flow velocity (m s-1)"
+  },
+  "unidentified": [
+    {
+      "tag": "U1",
+      "raw_hex": "e1",
+      "page": 2,
+      "x": 221.95,
+      "y": 629.54,
+      "size": 9.5,
+      "font": "F2",
+      "decoded_guess": "á",
+      "status": "unidentified",
+      "meaning": "unidentified",
+      "first_eq": 5
+    },
+    {
+      "tag": "U2",
+      "raw_hex": "f2",
+      "page": 4,
+      "x": 149.99,
+      "y": 654.74,
+      "size": 9.5,
+      "font": "F2",
+      "decoded_guess": "ò",
+      "status": "unidentified",
+      "meaning": "unidentified",
+      "first_eq": 11
+    }
+  ],
+  "stats": {
+    "equations": 12,
+    "symbols_total": 32,
+    "identified": 30,
+    "unidentified": 2,
+    "identified_ratio": 0.9375,
+    "numbers_contiguous": true,
+    "missing_definitions": []
+  }
+}
