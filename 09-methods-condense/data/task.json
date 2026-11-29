@@ -1,0 +1,72 @@
+{
+  "cid": "buct-20261126-09",
+  "title": "方法撰写｜方法段压缩到 300 词",
+  "track": "方法撰写",
+  "skill_name": "methods-condensation",
+  "skill_slug": "methods-condensation.md",
+  "summary_cn": "把一段冗长的实验方法压缩到 300 词以内，同时保留全部关键参数（浓度、温度、时长、仪器、统计方法），删除冗余修饰。",
+  "deliverable_label": "压缩后的方法段",
+  "deliverable_intro": "压缩后的方法段：278 个字符（含标点，不含空白），保留 23 项关键参数，未新增任何原文没有的条件。",
+  "notes": "题面要求把方法段压到 300 词以内并保留全部关键参数；压缩不是删句子，而是先列参数台账（浓度/温度/时长/仪器/统计），再按制备—表征—统计重排。",
+  "decision_note": "先建参数台账再动笔，压缩后逐项核对，参数缺失即判失败；再用冗余词黑名单挡住「众所周知」「值得注意的是」这类填充。字数按最严格口径（含标点字符）控制在 300 以内，任何数词方式都不超限。",
+  "target_claims": [
+    "压缩后 278 字符，不超过 300",
+    "23 项关键参数全部保留",
+    "未新增原文没有的条件"
+  ],
+  "requirement_map": [
+    {"requirement": "压缩到 300 词以内", "handling": "278 字符（含标点、不含空白），按最严格口径也不超限", "evidence": "checks.json → total_length"},
+    {"requirement": "保留浓度参数", "handling": "18 wt% PES、2 wt% PVP、1 g/L BSA、0.1 MPa", "evidence": "checks.json → key_parameters"},
+    {"requirement": "保留温度参数", "handling": "60 ℃ 铸膜液、25 ℃ 凝固浴", "evidence": "checks.json → key_parameters"},
+    {"requirement": "保留时长参数", "handling": "12 h 搅拌、4 h 脱泡、24 h 浸泡", "evidence": "checks.json → key_parameters"},
+    {"requirement": "保留仪器型号", "handling": "Zeiss Gemini 300、OCA 20、错流装置", "evidence": "checks.json → key_parameters"},
+    {"requirement": "保留统计方法", "handling": "mean±SD、one-way ANOVA、Tukey、p<0.05、Origin 2023", "evidence": "checks.json → key_parameters"},
+    {"requirement": "删除冗余修饰", "handling": "6 条冗余词黑名单一律不出现", "evidence": "checks.json → no_filler"}
+  ],
+  "checks": [
+    {
+      "id": "total_length",
+      "type": "word_count",
+      "unit": "chars",
+      "min": 200,
+      "max": 300,
+      "description": "非空白字符数不超过 300（按最严格的字符口径），且不低于 200 以保证参数未被删光。"
+    },
+    {
+      "id": "key_parameters",
+      "type": "contains_all",
+      "strings": ["18 wt%", "2 wt%", "60 ℃", "12 h", "4 h", "200 μm", "25 ℃", "24 h", "0.1 MPa", "12.6 cm²", "3 次", "1 g/L", "66 kDa", "280 nm", "Zeiss Gemini 300", "5 kV", "OCA 20", "5 点", "mean±SD", "one-way ANOVA", "Tukey", "p<0.05", "Origin 2023"],
+      "description": "23 项关键参数（浓度/温度/时长/仪器/统计）逐项保留。"
+    },
+    {
+      "id": "key_numbers",
+      "type": "numbers_present",
+      "expected": ["18", "2", "60", "12", "4", "200", "25", "24", "0.1", "12.6", "3", "1", "66", "280", "300", "5", "20", "2023", "0.05"],
+      "description": "关键数值全部保留，未在压缩中被四舍五入或改写。"
+    },
+    {
+      "id": "no_filler",
+      "type": "forbidden",
+      "strings": ["众所周知", "值得注意的是", "综上所述", "为了进一步", "非常重要", "极其"],
+      "description": "冗余修饰词黑名单：压缩后不得靠填充词占字数。"
+    }
+  ],
+  "controls": [
+    {"id": "NC1", "op": "remove", "text": "one-way ANOVA", "expect_fail": "key_parameters", "description": "删掉统计方法（one-way ANOVA）"},
+    {"id": "NC2", "op": "remove", "text": "0.1 MPa", "expect_fail": "key_numbers", "description": "删掉压力条件 0.1 MPa"},
+    {"id": "NC3", "op": "append", "text": "众所周知，该方法是目前最先进的方法。", "expect_fail": "no_filler", "description": "追加一句冗余修饰"}
+  ],
+  "envelope": [
+    {"param": "target_length_chars", "min": 200, "max": 300, "unit": "char", "tested": true},
+    {"param": "retained_parameters", "min": 15, "max": 23, "unit": "item", "tested": true}
+  ],
+  "failure_modes": [
+    {"condition": "原文参数超过 30 项", "symptom": "300 字符内放不下，需要允许补充表格承载参数，此时字数检查应只统计正文。", "evidence_artifact": "checks_json"},
+    {"condition": "原文统计方法未写明检验类型", "symptom": "压缩时不能替作者补写 ANOVA，只能标注 TODO。", "evidence_artifact": "answer_md"}
+  ],
+  "limitations": [
+    "字数按最严格的字符口径（含标点、不含空白）核算；按汉字或按空白分词只会更短。",
+    "参数台账来自原文，原文没有的条件不补写。"
+  ],
+  "skill_description": "Compress a verbose experimental methods paragraph to a hard limit while keeping every parameter (concentration, temperature, duration, instrument, statistics) a reader needs to reproduce the experiment. Trigger on: 压缩方法段, condense methods, 方法段超字数, cut a methods section to N words, 保留参数压缩."
+}
