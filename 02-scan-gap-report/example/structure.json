@@ -1,0 +1,276 @@
+{
+  "challenge": "buct-20261126-02",
+  "source": "data/paper.pdf",
+  "pages": [
+    {
+      "page": 1,
+      "height": 792.0,
+      "has_text": false,
+      "spans": 0,
+      "noise_lines": 0,
+      "blocks": 0,
+      "expected": 2,
+      "transform_angle_deg": 1.398,
+      "found": 0,
+      "missing": 2,
+      "missing_ids": [
+        "title",
+        "abstract"
+      ]
+    },
+    {
+      "page": 2,
+      "height": 792.0,
+      "has_text": false,
+      "spans": 0,
+      "noise_lines": 0,
+      "blocks": 0,
+      "expected": 2,
+      "transform_angle_deg": 1.398,
+      "found": 0,
+      "missing": 2,
+      "missing_ids": [
+        "sec1",
+        "sec2"
+      ]
+    },
+    {
+      "page": 3,
+      "height": 792.0,
+      "has_text": true,
+      "spans": 23,
+      "noise_lines": 2,
+      "blocks": 8,
+      "expected": 4,
+      "transform_angle_deg": 1.398,
+      "found": 4,
+      "missing": 0,
+      "missing_ids": []
+    }
+  ],
+  "blocks": [
+    {
+      "id": "p03-b001",
+      "page": 3,
+      "kind": "section_heading",
+      "size": 11.5,
+      "y": 708.0,
+      "text": "3. Transport through the selective layer"
+    },
+    {
+      "id": "p03-b002",
+      "page": 3,
+      "kind": "body",
+      "size": 9.5,
+      "y": 689.54,
+      "text": "The selective layer controls both the flux and the rejection of the membrane. Solute transport is described by a solution-diffusion model in which the local flu"
+    },
+    {
+      "id": "p03-b003",
+      "page": 3,
+      "kind": "section_heading",
+      "size": 11.5,
+      "y": 627.54,
+      "text": "4. Concentration polarisation and mass transfer"
+    },
+    {
+      "id": "p03-b004",
+      "page": 3,
+      "kind": "body",
+      "size": 9.5,
+      "y": 609.07,
+      "text": "Concentration polarisation raises the solute concentration at the membrane surface above the bulk value. The boundary layer thickness is set by the balance betw"
+    },
+    {
+      "id": "p03-b005",
+      "page": 3,
+      "kind": "section_heading",
+      "size": 11.5,
+      "y": 547.07,
+      "text": "5. Conclusions"
+    },
+    {
+      "id": "p03-b006",
+      "page": 3,
+      "kind": "body",
+      "size": 9.5,
+      "y": 528.61,
+      "text": "Polydopamine deposition for 6 h gives the best compromise between permeability and selectivity for the membranes studied here. The contact angle falls to 42.8 d"
+    },
+    {
+      "id": "p03-b007",
+      "page": 3,
+      "kind": "refs_heading",
+      "size": 11.5,
+      "y": 483.81,
+      "text": "References"
+    },
+    {
+      "id": "p03-b008",
+      "page": 3,
+      "kind": "reference_body",
+      "size": 8.5,
+      "y": 469.77,
+      "text": "1. Chen Y., Wang L., Zhang H. Polydopamine-coated polyethersulfone membranes. J. Membr. Sci. Eng. 44 (2026) 137-149. 2. Lee H., Dellatore S. M., Miller W. M. Mu"
+    }
+  ],
+  "found": [
+    {
+      "id": "sec3",
+      "page": 3,
+      "block_id": "p03-b002",
+      "opening": "The selective layer controls both the flux and the rejection of the membrane. Solute transport is described by a solutio",
+      "text": "The selective layer controls both the flux and the rejection of the membrane. Solute transport is described by a solution-diffusion model in which the local flux is proportional to the concentration gradient across the layer. At high pressure the convective term dominates and the rejection approaches a plateau. The measured rejection of the 66 kDa protein rises from 92.1% for the pristine membrane to 98.6% after 6 h of deposition, which is consistent with a pore radius that shrinks from 4.2 nm to 3.1 nm.",
+      "heading": "3. Transport through the selective layer",
+      "chars": 509
+    },
+    {
+      "id": "sec4",
+      "page": 3,
+      "block_id": "p03-b004",
+      "opening": "Concentration polarisation raises the solute concentration at the membrane surface above the bulk value. The boundary la",
+      "text": "Concentration polarisation raises the solute concentration at the membrane surface above the bulk value. The boundary layer thickness is set by the balance between convective delivery and back diffusion. A Sherwood correlation of the form Sh = 0.023 Re^0.8 Sc^0.33 reproduces the measured mass transfer coefficient within 8% over the Reynolds range 400 to 2400. The corrected wall concentration lowers the apparent rejection by less than one percentage point in all runs.",
+      "heading": "4. Concentration polarisation and mass transfer",
+      "chars": 471
+    },
+    {
+      "id": "sec5",
+      "page": 3,
+      "block_id": "p03-b006",
+      "opening": "Polydopamine deposition for 6 h gives the best compromise between permeability and selectivity for the membranes studied",
+      "text": "Polydopamine deposition for 6 h gives the best compromise between permeability and selectivity for the membranes studied here. The contact angle falls to 42.8 deg and the flux recovery ratio after three cycles reaches 88.5%. Long-term chlorine stability was not tested and remains open.",
+      "heading": "5. Conclusions",
+      "chars": 286
+    },
+    {
+      "id": "refs",
+      "page": 3,
+      "block_id": "p03-b008",
+      "opening": "1. Chen Y., Wang L., Zhang H. Polydopamine-coated polyethersulfone membranes. J. Membr. Sci. Eng. 44 (2026) 137-149. 2. ",
+      "text": "1. Chen Y., Wang L., Zhang H. Polydopamine-coated polyethersulfone membranes. J. Membr. Sci. Eng. 44 (2026) 137-149. 2. Lee H., Dellatore S. M., Miller W. M. Mussel-inspired surface chemistry for multifunctional coatings. Science 318 (2007) 426-430. 3. Mulder M. Basic Principles of Membrane Technology. Kluwer, Dordrecht, 1996.",
+      "heading": "References",
+      "chars": 328
+    }
+  ],
+  "missing": [
+    {
+      "id": "title",
+      "label": "标题",
+      "page": 1,
+      "reason": "该页为纯图像层、无文本层，提取器取不到任何 span",
+      "recovered_text": null,
+      "degraded": "no_ocr"
+    },
+    {
+      "id": "abstract",
+      "label": "摘要",
+      "page": 1,
+      "reason": "该页为纯图像层、无文本层，提取器取不到任何 span",
+      "recovered_text": null,
+      "degraded": "no_ocr"
+    },
+    {
+      "id": "sec1",
+      "label": "第 1 章正文",
+      "page": 2,
+      "reason": "该页为纯图像层、无文本层，提取器取不到任何 span",
+      "recovered_text": null,
+      "degraded": "no_ocr"
+    },
+    {
+      "id": "sec2",
+      "label": "第 2 章正文",
+      "page": 2,
+      "reason": "该页为纯图像层、无文本层，提取器取不到任何 span",
+      "recovered_text": null,
+      "degraded": "no_ocr"
+    }
+  ],
+  "noise": [
+    {
+      "page": 3,
+      "text": "Journal of Membrane Science and Engineering  Vol. 44, No. 3 (2026) 137-149",
+      "y": 758.0
+    },
+    {
+      "page": 3,
+      "text": "- 137 -",
+      "y": 34.0
+    }
+  ],
+  "route": "degraded_no_ocr_honest_gap_report",
+  "ocr": {
+    "checked": [
+      {
+        "name": "tesseract",
+        "kind": "binary",
+        "present": false
+      },
+      {
+        "name": "ocrmypdf",
+        "kind": "binary",
+        "present": false
+      },
+      {
+        "name": "pdftotext",
+        "kind": "binary",
+        "present": false
+      },
+      {
+        "name": "pytesseract",
+        "kind": "module",
+        "present": false
+      },
+      {
+        "name": "easyocr",
+        "kind": "module",
+        "present": false
+      },
+      {
+        "name": "paddleocr",
+        "kind": "module",
+        "present": false
+      },
+      {
+        "name": "fitz",
+        "kind": "module",
+        "present": false
+      }
+    ],
+    "available": false,
+    "available_engines": []
+  },
+  "skew_deg": 1.398,
+  "rejected_alternatives": [
+    {
+      "path": "context_infilling",
+      "why": "会凭空补出正文，与题面「不得猜测」直接冲突"
+    },
+    {
+      "path": "skip_image_pages",
+      "why": "把无文本层页当作空页跳过，会把缺口从报告里抹掉"
+    },
+    {
+      "path": "fill_from_page_map",
+      "why": "页面清单只有块标识，没有正文；用它填文本等于伪造"
+    }
+  ],
+  "upgrade_path": [
+    "安装 tesseract-ocr 并带 chi_sim+eng 语言包",
+    "p1-p2 以 300 dpi 灰度重采样，按页面 CM 记录的 1.4° 反向去斜",
+    "OCR 后与 p3 文本层合并，重跑同一 parse() 管线，覆盖率应升到 8/8",
+    "OCR 结果仍需人工校对（页眉、页码、连字符断词）"
+  ],
+  "total_expected": 8,
+  "found_count": 4,
+  "missing_count": 4,
+  "coverage": 0.5,
+  "text_pages": [
+    3
+  ],
+  "image_only_pages": [
+    1,
+    2
+  ],
+  "ocr_probe_ok": true
+}
