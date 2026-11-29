@@ -1,0 +1,163 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Symbol /Encoding /SymbolEncoding >>
+endobj
+3 0 obj
+<< /Length 2935 >>
+stream
+BT /F1 15.00 Tf 1 0 0 1 54.00 722.00 Tm (Transport Theory of Stagnant-Layer Polarisation in Ultrafiltration) Tj ET
+BT /F1 8.50 Tf 1 0 0 1 54.00 702.00 Tm (L. Wang, Y. Chen, H. Zhang   |   School of Materials Science, Beijing University of Chemical Technology) Tj ET
+0.80 w 54.00 696.00 m 558.00 696.00 l S
+BT /F1 11.50 Tf 1 0 0 1 54.00 676.00 Tm (Abstract) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 54.00 655.54 Tm (A one-dimensional transport model is developed for the stagnant layer that forms above an ultrafiltration) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 54.00 643.94 Tm (membrane. The model couples the Kedem-Katchalsky relations to a boundary-layer mass balance and closes) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 54.00 632.34 Tm (the system with a Sherwood correlation. Formula notation in this paper is written in plain ASCII so that) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 54.00 620.74 Tm (the text layer stays unambiguous: sigma is the reflection coefficient, dP the transmembrane pressure and) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 54.00 609.14 Tm (dPi the osmotic pressure difference. All symbols are listed in the Symbols section on the last page.) Tj ET
+BT /F1 11.50 Tf 1 0 0 1 54.00 587.54 Tm (1. Introduction) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 54.00 567.07 Tm (The flux of a membrane is limited by the layer of concentrated solute that builds up on its high-pressure) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 54.00 555.47 Tm (side. The thickness of that layer is set by the balance between convective delivery and back diffusion,) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 54.00 543.87 Tm (and it changes both the driving force and the observed rejection.) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 54.00 527.27 Tm (Earlier treatments either neglected the osmotic term or assumed a constant layer thickness. Both) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 54.00 515.67 Tm (assumptions fail when the cross-flow velocity is low and the feed is concentrated. The model below keeps) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 54.00 504.07 Tm (the osmotic term and lets the thickness respond to the local pressure.) Tj ET
+BT /F1 11.50 Tf 1 0 0 1 54.00 487.47 Tm (2. Theory) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 54.00 467.01 Tm (The membrane is treated as a thin selective layer with uniform properties. The volumetric flux and the) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 54.00 455.41 Tm (solute flux follow the Kedem-Katchalsky relations, and the observed rejection is formed from the permeate) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 54.00 443.81 Tm (and feed concentrations.) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 54.00 430.21 Tm (The three relations below define the fluxes and the rejection.) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 126.00 410.61 Tm (J = Lp \(dP - sigma dPi\)) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 534.00 410.61 Tm (\(1\)) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 126.00 395.01 Tm (Js = Ps dc + \(1 - sigma\) J cm) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 534.00 395.01 Tm (\(2\)) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 126.00 379.41 Tm (R = 1 - cp / cf) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 534.00 379.41 Tm (\(3\)) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 11 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 1559 >>
+stream
+BT /F1 11.50 Tf 1 0 0 1 54.00 718.00 Tm (2.1 Transport coefficients) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 54.00 697.54 Tm (The hydraulic permeability of a layer of uniform pores follows from the Hagen-Poiseuille relation. The) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 54.00 685.94 Tm (layer compresses with pressure, so its thickness is written relative to the uncompressed reference value;) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 54.00 674.34 Tm (the factor that describes the porosity is printed from the Symbol font and is not known to the text) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 54.00 662.74 Tm (extractor.) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 126.00 645.14 Tm (Lp = rp^2 / \(8 mu delta\)) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 534.00 645.14 Tm (\(4\)) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 126.00 629.54 Tm (delta = delta0 \(1 -) Tj ET
+BT /F2 9.50 Tf 1 0 0 1 221.95 629.54 Tm (\341) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 226.75 629.54 Tm (\)) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 534.00 629.54 Tm (\(5\)) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 54.00 609.94 Tm (The viscosity of the permeate is temperature dependent and follows an Arrhenius form. The osmotic) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 54.00 598.34 Tm (pressure difference across the layer is written with the van 't Hoff relation, which closes the driving) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 54.00 586.74 Tm (force of the flux equation.) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 126.00 569.14 Tm (mu = mu0 exp\(Ea / \(Rg T\)\)) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 534.00 569.14 Tm (\(6\)) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 126.00 553.54 Tm (dPi = i Rg T dc) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 534.00 553.54 Tm (\(7\)) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 11 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 1093 >>
+stream
+BT /F1 11.50 Tf 1 0 0 1 54.00 718.00 Tm (3. Dimensionless groups) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 54.00 697.54 Tm (Three dimensionless groups control the layer. The Peclet number compares convection to diffusion across) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 54.00 685.94 Tm (the layer, the Reynolds number fixes the flow regime in the channel, and the Schmidt number is a property) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 54.00 674.34 Tm (of the permeate.) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 126.00 654.74 Tm (Pe = J delta / D) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 534.00 654.74 Tm (\(8\)) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 126.00 639.14 Tm (Re = rho u dh / mu) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 534.00 639.14 Tm (\(9\)) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 126.00 623.54 Tm (Sc = mu / \(rho D\)) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 534.00 623.54 Tm (\(10\)) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 54.00 605.94 Tm (The groups are formed from the same symbols as the flux equations, so no new quantity is introduced on) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 54.00 594.34 Tm (this page. Their numerical values for the present channel are reported in the worked example.) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 11 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 3380 >>
+stream
+BT /F1 11.50 Tf 1 0 0 1 54.00 718.00 Tm (4. Mass transfer coefficient) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 54.00 697.54 Tm (The mass transfer coefficient follows from the Sherwood number and the hydraulic diameter. One factor in) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 54.00 685.94 Tm (the correlation is printed from the Symbol font as well; it is a fitted constant and the extractor cannot) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 54.00 674.34 Tm (resolve its glyph, so it is reported as unidentified rather than guessed.) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 126.00 654.74 Tm (Sh =) Tj ET
+BT /F2 9.50 Tf 1 0 0 1 149.99 654.74 Tm (\362) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 159.58 654.74 Tm (Re^0.8 Sc^0.33) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 534.00 654.74 Tm (\(11\)) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 126.00 639.14 Tm (k = Sh D / dh) Tj ET
+BT /F1 9.50 Tf 1 0 0 1 534.00 639.14 Tm (\(12\)) Tj ET
+BT /F1 11.50 Tf 1 0 0 1 54.00 617.54 Tm (Symbols) Tj ET
+BT /F1 8.50 Tf 1 0 0 1 54.00 597.07 Tm (D: diffusivity \(m2 s-1\)) Tj ET
+BT /F1 8.50 Tf 1 0 0 1 54.00 586.69 Tm (Ea: activation energy for viscous flow \(J mol-1\)) Tj ET
+BT /F1 8.50 Tf 1 0 0 1 54.00 576.32 Tm (J: permeate flux \(L m-2 h-1\)) Tj ET
+BT /F1 8.50 Tf 1 0 0 1 54.00 565.94 Tm (Js: solute flux \(mol m-2 s-1\)) Tj ET
+BT /F1 8.50 Tf 1 0 0 1 54.00 555.56 Tm (Lp: hydraulic permeability \(L m-2 h-1 bar-1\)) Tj ET
+BT /F1 8.50 Tf 1 0 0 1 54.00 545.18 Tm (Pe: Peclet number \(-\)) Tj ET
+BT /F1 8.50 Tf 1 0 0 1 54.00 534.80 Tm (Ps: solute permeability \(m s-1\)) Tj ET
+BT /F1 8.50 Tf 1 0 0 1 54.00 524.42 Tm (R: observed rejection \(-\)) Tj ET
+BT /F1 8.50 Tf 1 0 0 1 54.00 514.04 Tm (Re: Reynolds number \(-\)) Tj ET
+BT /F1 8.50 Tf 1 0 0 1 54.00 503.66 Tm (Rg: universal gas constant \(J mol-1 K-1\)) Tj ET
+BT /F1 8.50 Tf 1 0 0 1 54.00 493.28 Tm (Sc: Schmidt number \(-\)) Tj ET
+BT /F1 8.50 Tf 1 0 0 1 54.00 482.91 Tm (Sh: Sherwood number \(-\)) Tj ET
+BT /F1 8.50 Tf 1 0 0 1 54.00 472.53 Tm (T: absolute temperature \(K\)) Tj ET
+BT /F1 8.50 Tf 1 0 0 1 54.00 462.15 Tm (cf: feed concentration \(mol m-3\)) Tj ET
+BT /F1 8.50 Tf 1 0 0 1 54.00 451.77 Tm (cm: mean solute concentration in the pore \(mol m-3\)) Tj ET
+BT /F1 8.50 Tf 1 0 0 1 54.00 441.39 Tm (cp: permeate concentration \(mol m-3\)) Tj ET
+BT /F1 8.50 Tf 1 0 0 1 54.00 431.01 Tm (dP: transmembrane pressure \(bar\)) Tj ET
+BT /F1 8.50 Tf 1 0 0 1 54.00 420.63 Tm (dPi: osmotic pressure difference \(bar\)) Tj ET
+BT /F1 8.50 Tf 1 0 0 1 54.00 410.25 Tm (dc: concentration difference \(mol m-3\)) Tj ET
+BT /F1 8.50 Tf 1 0 0 1 54.00 399.87 Tm (delta: effective selective-layer thickness \(m\)) Tj ET
+BT /F1 8.50 Tf 1 0 0 1 54.00 389.49 Tm (delta0: reference thickness at zero compression \(m\)) Tj ET
+BT /F1 8.50 Tf 1 0 0 1 54.00 379.12 Tm (dh: hydraulic diameter \(m\)) Tj ET
+BT /F1 8.50 Tf 1 0 0 1 54.00 368.74 Tm (i: van 't Hoff factor \(-\)) Tj ET
+BT /F1 8.50 Tf 1 0 0 1 54.00 358.36 Tm (k: mass transfer coefficient \(m s-1\)) Tj ET
+BT /F1 8.50 Tf 1 0 0 1 54.00 347.98 Tm (mu: dynamic viscosity \(Pa s\)) Tj ET
+BT /F1 8.50 Tf 1 0 0 1 54.00 337.60 Tm (mu0: viscosity at the reference temperature \(Pa s\)) Tj ET
+BT /F1 8.50 Tf 1 0 0 1 54.00 327.22 Tm (rho: density \(kg m-3\)) Tj ET
+BT /F1 8.50 Tf 1 0 0 1 54.00 316.84 Tm (rp: mean pore radius \(m\)) Tj ET
+BT /F1 8.50 Tf 1 0 0 1 54.00 306.46 Tm (sigma: reflection coefficient \(-\)) Tj ET
+BT /F1 8.50 Tf 1 0 0 1 54.00 296.08 Tm (u: cross-flow velocity \(m s-1\)) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 11 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Type /Pages /Count 4 /Kids [4 0 R 6 0 R 8 0 R 10 0 R] >>
+endobj
+12 0 obj
+<< /Type /Catalog /Pages 11 0 R >>
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000009 00000 n 
+0000000106 00000 n 
+0000000199 00000 n 
+0000003186 00000 n 
+0000003323 00000 n 
+0000004934 00000 n 
+0000005071 00000 n 
+0000006216 00000 n 
+0000006353 00000 n 
+0000009785 00000 n 
+0000009923 00000 n 
+0000010000 00000 n 
+trailer
+<< /Size 13 /Root 12 0 R >>
+startxref
+10051
+%%EOF
