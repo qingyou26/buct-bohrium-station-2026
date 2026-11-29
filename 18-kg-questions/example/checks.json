@@ -1,0 +1,98 @@
+{
+  "challenge_id": "buct-20261126-18",
+  "checks": [
+    {
+      "id": "graph_nodes",
+      "description": "节点表恰有 8 行（N01–N08），每行以「| N编号 |」独立成行；题面要求的 8 节点被复述，删一行或多一行即失配。",
+      "pass": true,
+      "observed": "8 matches (expected 8)",
+      "detail": {
+        "count": 8
+      }
+    },
+    {
+      "id": "graph_edges",
+      "description": "边表恰有 10 行（E01–E10），每行以「| E编号 |」独立成行；边被少列或重复列都让计数偏离 10。",
+      "pass": true,
+      "observed": "10 matches (expected 10)",
+      "detail": {
+        "count": 10
+      }
+    },
+    {
+      "id": "question_rows",
+      "description": "问题表恰有 6 行（Q1–Q6）；少于 6 为题量不足，多于 6 为超量（题面要求 6 个）。",
+      "pass": true,
+      "observed": "6 matches (expected 6)",
+      "detail": {
+        "count": 6
+      }
+    },
+    {
+      "id": "path_edges",
+      "description": "6 个问题每题都必须有一条含至少一段「节点 —边→ 节点」的路径（路径边数 ≥1）；把某题路径改成单个节点（0 条边）时该行不再匹配，计数从 6 下降。",
+      "pass": true,
+      "observed": "6 matches (expected 6)",
+      "detail": {
+        "count": 6
+      }
+    },
+    {
+      "id": "unanswerable",
+      "description": "2 个不可答问题各要写清缺失类型（缺失边 / 缺失节点）与缺失项编号，且编号必须是图谱中确实不存在的 E11、E12 或 N09；把缺失项改成图谱里已有的编号（如 E10）即失配。",
+      "pass": true,
+      "observed": "2 matches (expected 2)",
+      "detail": {
+        "count": 2
+      }
+    },
+    {
+      "id": "verification",
+      "description": "逐题可答性核验表 6 行（V1–V6），每行的「路径边数」必须是 ≥1 的整数、结论必须是「可答」；把某行的路径边数改成 0 或结论改成「不可答」，计数即下降。",
+      "pass": true,
+      "observed": "6 matches (expected 6)",
+      "detail": {
+        "count": 6
+      }
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "negative_controls": [
+    {
+      "id": "NC1",
+      "mutation": "删掉 Q5 路径里的边 E06，该题路径退化成 0 条边的单跳，路径边数不再 ≥1",
+      "expected_to_fail": "path_edges",
+      "detected": true,
+      "checks_that_failed": [
+        "path_edges"
+      ]
+    },
+    {
+      "id": "NC2",
+      "mutation": "把 X1 的缺失边编号 E11 改成图谱里已存在的 E10，缺失项不再是真正的图谱缺口",
+      "expected_to_fail": "unanswerable",
+      "detected": true,
+      "checks_that_failed": [
+        "unanswerable"
+      ]
+    },
+    {
+      "id": "NC3",
+      "mutation": "把 V3 的路径边数从 2 改成 0，逐题核验出现「边数 0」的不合格行",
+      "expected_to_fail": "verification",
+      "detected": true,
+      "checks_that_failed": [
+        "verification"
+      ]
+    }
+  ],
+  "controls_summary": {
+    "total": 3,
+    "detected": 3
+  },
+  "verdict": "pass"
+}
