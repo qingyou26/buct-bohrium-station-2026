@@ -1,0 +1,111 @@
+{
+  "cid": "buct-20261126-11",
+  "title": "引言撰写｜把摘要改写成开篇段",
+  "track": "引言撰写",
+  "skill_name": "abstract-to-intro-rewrite",
+  "skill_slug": "abstract-to-intro-rewrite.md",
+  "summary_cn": "把给定的英文摘要改写成论文开篇第一段：删去全部结果数值、保留问题动机，末句自然引出本文工作。",
+  "deliverable_label": "开篇段正文",
+  "deliverable_actual": "226 字符 / 208 汉字 / 单段 / 0 个结果数字",
+  "deliverable_reference": "由 fixture 摘要改写：删去 4 组结果数值，保留「疏水→吸附→通量衰减」的问题动机，末句以「本文」引出研究内容。",
+  "deliverable_intro": "开篇段正文 226 字符（208 汉字）、单段，按「领域背景→具体问题→已有做法的不足→本文工作」四句展开；fixture 中的 4 组结果数值（接触角、纯水通量、截留率、通量恢复率）全部删去，末句以「本文」引出研究对象、技术路线、考察范围与克制的预期贡献。",
+  "notes": "题面要求把摘要改写成论文开篇第一段：去掉结果细节、保留问题动机、末句引出本文工作。原题没有给摘要，所以先构造一份显式标注的 fixture（英文，180 词，含 4 组结果数值），再改写。改写时逐条核对：4 组数值一个都不进正文；保留的因果链是「表面疏水→蛋白质/多糖吸附沉积→通量衰减、清洗频繁」；已有做法的不足落在「接枝层易脱落、共混改性牺牲截留率、亲水性与选择性难以协同」；末句用「本文以…为对象，通过…，考察…，以期为…提供参考」收束，不用「首次」「突破」等夸大词。",
+  "decision_note": "本题的检查必须区分「摘要原文/对照表」与「交付正文」：fixture 摘要按要求必须含 3–4 个结果数字，若对整篇 answer.md 做 forbidden 数字检查，交付物永远无法通过，检查就失去意义。因此用 HTML 注释把正文圈成 OPENING 块，数字与字数两项检查都在块内用 count_matches 完成（数字期望 0 次命中，长度按 180–260 字符匹配）；3 组负向对照分别打掉字数、数字、引出句三项不同检查，证明检查不是空转。",
+  "target_claims": [
+    "开篇段 226 字符（208 汉字）、单段，落在 180–260 区间",
+    "开篇段不含任何阿拉伯数字，fixture 的 4 组结果数值全部未进入正文",
+    "末句以「本文」引出研究工作，且是段落最后一句",
+    "开篇段含领域背景、具体问题、已有做法不足 3 个要素"
+  ],
+  "requirement_map": [
+    {"requirement": "把摘要改写成论文开篇第一段", "handling": "正文以 OPENING 块给出，单段 226 字符，四句分别是背景、问题、不足、本文工作", "evidence": "checks.json → single_paragraph"},
+    {"requirement": "去掉结果细节", "handling": "fixture 的 4 组结果数值（72.4°→38.6°、46.2 L·m⁻²·h⁻¹、96.5%、61.3%→89.7%）全部删去，正文中阿拉伯数字命中 0 次", "evidence": "checks.json → opening_no_result_numbers"},
+    {"requirement": "保留问题动机", "handling": "保留「表面疏水→蛋白质/多糖吸附沉积→通量衰减、清洗频繁」的因果链，以及「亲水性与选择性难以协同」这一不足", "evidence": "checks.json → background_elements"},
+    {"requirement": "末句引出本文工作", "handling": "末句为「本文以聚醚砜纳滤膜为对象，通过表面引发聚合构建两性离子接枝层，考察接枝条件对膜表面性质、分离性能与抗污染行为的影响，以期为长寿命纳滤膜设计提供参考。」", "evidence": "checks.json → work_lead_in"},
+    {"requirement": "开篇段 180–260 字", "handling": "226 字符（含标点，不含空白与标记行），其中汉字 208，两种口径都在区间内", "evidence": "checks.json → opening_length"},
+    {"requirement": "必含 3 个背景要素", "handling": "领域背景「纳滤膜」、具体问题「膜面吸附」、已有做法不足「亲水性与选择性」，三个要素都在正文内", "evidence": "checks.json → background_elements"},
+    {"requirement": "段落数 = 1", "handling": "全文只有正文这一行以汉字开头（标题以 #、表格以竖线、引用以 >、英文摘要以字母开头），正文未被拆段", "evidence": "checks.json → single_paragraph"}
+  ],
+  "checks": [
+    {
+      "id": "opening_length",
+      "type": "count_matches",
+      "pattern": "(?s)<!-- OPENING:BEGIN -->\\n(.{180,260}?)\\n<!-- OPENING:END -->",
+      "expected": 1,
+      "description": "开篇段正文落在 180–260 字符（含标点、不含块标记与换行）：当前 226 字符、其中汉字 208，含标点与只数汉字两种口径都在区间内；少一个字的改动都可能跌出区间，多写则超上限。"
+    },
+    {
+      "id": "opening_no_result_numbers",
+      "type": "count_matches",
+      "pattern": "(?s)<!-- OPENING:BEGIN -->(?:(?!-- OPENING:END -->)[\\s\\S])*?[0-9]",
+      "expected": 0,
+      "description": "开篇段内不得出现任何阿拉伯数字：fixture 的 4 组结果数值（72.4/38.6、46.2、96.5、61.3/89.7）一个都不出现。检查只作用于 OPENING 块，摘要原文与对照表里的数字不在统计范围内。"
+    },
+    {
+      "id": "work_lead_in",
+      "type": "regex_all",
+      "patterns": [
+        {"id": "lead_in_in_final_sentence", "pattern": "(?s)(?:本文|本研究|本工作)[^。]*。\\s*<!-- OPENING:END -->"}
+      ],
+      "description": "末句必须是引出本文工作的句子：以「本文/本研究/本工作」作主语，句子在段末以句号收束，其后只允许换行与块结束标记。把引出句挪到段中或删掉主语都会失败。"
+    },
+    {
+      "id": "background_elements",
+      "type": "regex_all",
+      "patterns": [
+        {"id": "domain_context", "pattern": "(?s)<!-- OPENING:BEGIN -->(?:(?!-- OPENING:END -->)[\\s\\S])*?纳滤膜"},
+        {"id": "specific_problem", "pattern": "(?s)<!-- OPENING:BEGIN -->(?:(?!-- OPENING:END -->)[\\s\\S])*?膜面吸附"},
+        {"id": "gap_of_prior_work", "pattern": "(?s)<!-- OPENING:BEGIN -->(?:(?!-- OPENING:END -->)[\\s\\S])*?亲水性与选择性"}
+      ],
+      "description": "开篇段须含 3 个背景要素且都在正文内：领域背景（纳滤膜）、具体问题（膜面吸附沉积）、已有做法的不足（亲水性与选择性难以协同）。"
+    },
+    {
+      "id": "single_paragraph",
+      "type": "count_matches",
+      "pattern": "(?m)^[\\u4e00-\\u9fff]",
+      "expected": 1,
+      "description": "正文只有一段：全文仅一行以汉字开头（标题以 #、表格以竖线、引用以 >、英文摘要以字母开头），正文被拆成两行即失败。"
+    }
+  ],
+  "controls": [
+    {
+      "id": "NC1",
+      "op": "remove",
+      "text": "研究者发展了表面接枝、共混改性与层层自组装等亲水化策略，但接枝层易脱落，共混改性常牺牲截留率，",
+      "expect_fail": "opening_length",
+      "description": "删掉「已有做法」整句的前半段，正文只剩 179 字符，跌破 180 下限"
+    },
+    {
+      "id": "NC2",
+      "op": "replace",
+      "text": "本文以聚醚砜纳滤膜为对象",
+      "with": "该膜在 0.6 MPa 下通量恢复率达 89.7%，本文以聚醚砜纳滤膜为对象",
+      "expect_fail": "opening_no_result_numbers",
+      "description": "把一条结果数值（0.6 MPa、89.7%）塞回正文，数字检查应命中"
+    },
+    {
+      "id": "NC3",
+      "op": "replace",
+      "text": "本文以聚醚砜纳滤膜为对象，通过",
+      "with": "聚醚砜纳滤膜经",
+      "expect_fail": "work_lead_in",
+      "description": "删掉末句的「本文」主语，变成普通陈述，引出句检查应失败"
+    }
+  ],
+  "envelope": [
+    {"param": "opening_length_chars", "min": 180, "max": 260, "unit": "char", "tested": true},
+    {"param": "fixture_words", "min": 150, "max": 200, "unit": "word", "tested": true},
+    {"param": "result_values_removed", "min": 4, "max": 4, "unit": "group", "tested": true}
+  ],
+  "failure_modes": [
+    {"condition": "fixture 摘要只给 1–2 个结果数字", "symptom": "对照表的「删去」列撑不起来，改写退化成同义复述；应至少构造 3 组结果数值。", "evidence_artifact": "answer_md"},
+    {"condition": "把摘要逐句翻译成中文而不重排", "symptom": "数值虽删，但缺少「已有做法的不足」一层，background_elements 的 gap 要素缺失；句序仍是摘要的结果导向。", "evidence_artifact": "checks_json"},
+    {"condition": "字数压到 180 以下或超过 260", "symptom": "opening_length 在块内匹配不到 180–260 字符，判失败。", "evidence_artifact": "checks_json"}
+  ],
+  "limitations": [
+    "fixture 摘要为本作品自行构造的示例输入，数值均为虚构，不代表任何真实实验；换用真实摘要时替换 FIXTURE 块并同步重写对照表即可。",
+    "字数为含标点字符口径（226），汉字口径 208，两者都在 180–260 内；若期刊按英文词计，折算会更短。",
+    "段落数与背景要素两项检查未单独设负向对照（对照上限为 3 组），但两者都可被改写打破：拆段会使 single_paragraph 计到 2 行，删掉「亲水性与选择性」会使 background_elements 匹配失败。"
+  ],
+  "skill_description": "Rewrite a paper abstract into the opening paragraph of an introduction: delete every quantitative result, keep the problem motivation (domain context, specific problem, gap of prior work), and end with a restrained statement of what this work does. Trigger on: 摘要改写成引言, 摘要改开篇段, turn an abstract into an introduction paragraph, 写引言第一段, drop result details from an abstract."
+}
