@@ -1,0 +1,195 @@
+{
+  "challenge_id": "buct-20261126-22",
+  "checks": [
+    {
+      "id": "abstract_word_range",
+      "description": "§2 改写稿词元数（[A-Za-z0-9] 口径，数字算 1 个词元）落在 120–180：正则在 §2 标题与 §3 标题之间精确计数，只匹配一次才通过，删句或注水都会失配。",
+      "pass": true,
+      "observed": "1 matches (expected 1)",
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "id": "abstract_data",
+      "description": "3 个核心数据 98.6、23.5、0.87 必须出现在 §2 改写稿内（检索范围限定在 §2，不看 fixture 或对照表），防止「改写时丢数据、靠原句蒙混过关」。",
+      "pass": true,
+      "observed": "3/3 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "no_chinglish",
+      "description": "§2 改写稿内不得出现 8 类中式英语标志短语（大小写不敏感）；fixture 与对照表「原句」列按题意保留原文，故检索范围限定在 §2。",
+      "pass": true,
+      "observed": "0 matches (expected 0)",
+      "detail": {
+        "count": 0
+      }
+    },
+    {
+      "id": "deliverable_structure",
+      "description": "answer.md 首段显式声明 fixture 非真实数据，且含 C1–C5 五行与「改前 / 改后」栏；删掉声明或任一行都会被抓住。",
+      "pass": true,
+      "observed": "8/8 required items present",
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "id": "change_type_coverage",
+      "description": "C1–C5 五行各带且仅带 1 个类型标签，5 类互不重复（同一行只有一个标签，5 条正则同时命中即证明 5 类齐全），且每行理由单元格 ≤25 字。",
+      "pass": true,
+      "observed": "5/5 patterns matched",
+      "detail": {
+        "unmatched": []
+      }
+    },
+    {
+      "id": "key_numbers",
+      "description": "fixture 的 5 个数字在全文一个不少：98.6（MB 截留率）、23.5（纯水通量）、0.87（通量恢复率）、0.1（压力）、4（循环次数）。",
+      "pass": true,
+      "observed": "5/5 numbers present",
+      "detail": {
+        "missing": [],
+        "found": [
+          "20261126",
+          "22",
+          "1",
+          "2",
+          "1",
+          "2",
+          "3",
+          "4",
+          "98.6",
+          "23.5",
+          "0.1",
+          "4",
+          "0.87",
+          "2",
+          "3",
+          "4",
+          "0.1",
+          "98.6",
+          "23.5",
+          "4",
+          "0.87",
+          "5",
+          "5",
+          "5",
+          "1",
+          "2",
+          "25",
+          "25",
+          "1",
+          "2",
+          "2",
+          "3",
+          "4",
+          "2",
+          "3",
+          "4",
+          "3",
+          "0.87",
+          "4",
+          "5",
+          "1",
+          "5",
+          "3",
+          "98.6",
+          "23.5",
+          "0.87",
+          "2",
+          "0.1",
+          "4",
+          "98.6",
+          "98.6",
+          "98.6",
+          "23.5",
+          "23.5",
+          "23.5",
+          "0.87",
+          "4",
+          "4",
+          "0.87",
+          "4",
+          "0.87",
+          "0.1",
+          "0.1",
+          "0.1",
+          "4",
+          "4",
+          "4",
+          "3",
+          "0.87",
+          "0.87",
+          "2",
+          "120",
+          "180",
+          "142",
+          "156",
+          "98.6",
+          "23.5",
+          "0.87",
+          "2",
+          "1",
+          "2",
+          "1",
+          "2",
+          "1",
+          "5",
+          "1",
+          "5",
+          "25",
+          "5",
+          "1",
+          "0.87",
+          "2",
+          "3",
+          "2"
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "negative_controls": [
+    {
+      "id": "NC1",
+      "mutation": "删掉通量恢复率 0.87（fixture、改写稿、对照表与核对表中的全部出现处），5 个数字变成 4 个",
+      "expected_to_fail": "key_numbers",
+      "detected": true,
+      "checks_that_failed": [
+        "abstract_data",
+        "key_numbers"
+      ]
+    },
+    {
+      "id": "NC2",
+      "mutation": "把改写稿前两句替换成一句 2 词元的短句，改写稿从 142 词元掉到 99，跌破 120 下限",
+      "expected_to_fail": "abstract_word_range",
+      "detected": true,
+      "checks_that_failed": [
+        "abstract_word_range"
+      ]
+    },
+    {
+      "id": "NC3",
+      "mutation": "把「In recent years, with the development of industry」塞回 §2 开头，标志短语检查命中",
+      "expected_to_fail": "no_chinglish",
+      "detected": true,
+      "checks_that_failed": [
+        "no_chinglish"
+      ]
+    }
+  ],
+  "controls_summary": {
+    "total": 3,
+    "detected": 3
+  },
+  "verdict": "pass"
+}
