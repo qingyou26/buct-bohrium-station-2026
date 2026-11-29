@@ -1,0 +1,145 @@
+{
+  "challenge_id": "buct-20261126-20",
+  "checks": [
+    {
+      "id": "fixture_declared",
+      "description": "构造数据声明齐全：“（fixture，构造数据，非真实文献）”至少出现 3 次，且含“输入性质声明”“非真实文献”“不代表任何真实文献”，DOI 使用 10.5555 示例前缀。",
+      "pass": true,
+      "observed": "4 次构造数据声明（需 ≥3），必备表述 4/4",
+      "detail": {
+        "decl_count": 4,
+        "missing": []
+      }
+    },
+    {
+      "id": "body_and_list",
+      "description": "解析正文得 20 处 [k] 标记、18 个不同编号（[3]、[8] 各 2 次），解析列表得 22 条且编号 1–22 连续，所有被引编号都能在列表中找到。",
+      "pass": true,
+      "observed": "正文 20 处标记 / 18 个不同编号 / 列表 22 条 / 两次引用 2 个",
+      "detail": {
+        "markers_20": true,
+        "distinct_18": true,
+        "sum_20": true,
+        "in_range": true,
+        "entries_22": true,
+        "ids_1_22": true,
+        "cited_all_listed": true,
+        "claim_parsed": true,
+        "missing_entry_ids": []
+      }
+    },
+    {
+      "id": "class_counts",
+      "description": "从正文与列表重算三类问题，与报告写明的 4 / 2 / 3 / 合计 9 逐项相等，且三类各至少 1 条。",
+      "pass": true,
+      "observed": "报告 4/2/3/9（未引用/多引/错位/合计）vs 重算 4/2/3/9",
+      "detail": {
+        "stated": {
+          "uncited": 4,
+          "multi": 2,
+          "mismatch": 3,
+          "total": 9
+        },
+        "computed": {
+          "uncited": 4,
+          "multi": 2,
+          "mismatch": 3,
+          "total": 9
+        },
+        "uncited_ids": [
+          15,
+          17,
+          20,
+          22
+        ],
+        "multi_ids": [
+          3,
+          8
+        ],
+        "mismatch_ids": [
+          5,
+          19,
+          12
+        ]
+      }
+    },
+    {
+      "id": "table_rows_total",
+      "description": "对账表 P01–P09 共 9 行，等于三类问题之和；每行的类型与次数与重算一致，9 条问题在修正建议章节均有处理（提到对应编号）。",
+      "pass": true,
+      "observed": "对账表 9 行（问题总数 9）；逐行一致 9/9；修正建议覆盖 9/9",
+      "detail": {
+        "rows": 9,
+        "total": 9,
+        "bad": [],
+        "advice_missing": [],
+        "ids_ok": true
+      }
+    },
+    {
+      "id": "count_consistency",
+      "description": "22 行编号次数表覆盖 [1]–[22] 每个编号，逐号次数与正文重算值一致，合计等于 20 处标记。",
+      "pass": true,
+      "observed": "22 行次数表覆盖 22/22 个编号，合计 20 次（正文 20 处）",
+      "detail": {
+        "rows": 22,
+        "missing_ids": [],
+        "bad": [],
+        "sum": 20
+      }
+    },
+    {
+      "id": "mismatch_evidence",
+      "description": "3 条编号错位逐条给出正文括注作者/年份、列表实际条目作者/年份，并给出按括注反查到的正确编号（[5]→[11]、[12]→[18]、[19]→[9]）。",
+      "pass": true,
+      "observed": "3/3 条错位给出括注作者、列表实际作者与应改编号",
+      "detail": {
+        "ok_rows": [
+          "[5]→[11]",
+          "[19]→[9]",
+          "[12]→[18]"
+        ],
+        "bad_rows": []
+      }
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "negative_controls": [
+    {
+      "id": "NC1",
+      "mutation": "把次数表里 [3] 的 2 次改成 1 次，逐号统计与正文重算不符",
+      "expected_to_fail": "count_consistency",
+      "detected": true,
+      "checks_that_failed": [
+        "count_consistency"
+      ]
+    },
+    {
+      "id": "NC2",
+      "mutation": "删掉对账表 P06 一行，行数 8 少于问题总数 9",
+      "expected_to_fail": "table_rows_total",
+      "detected": true,
+      "checks_that_failed": [
+        "table_rows_total"
+      ]
+    },
+    {
+      "id": "NC3",
+      "mutation": "删掉全部构造数据声明，fixture 被当成真实数据",
+      "expected_to_fail": "fixture_declared",
+      "detected": true,
+      "checks_that_failed": [
+        "fixture_declared"
+      ]
+    }
+  ],
+  "controls_summary": {
+    "total": 3,
+    "detected": 3
+  },
+  "verdict": "pass"
+}
