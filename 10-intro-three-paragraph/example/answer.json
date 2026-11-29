@@ -1,0 +1,74 @@
+{
+  "deliverable": "三段式引言（领域背景 / 已有工作与缺口 / 本文贡献）",
+  "topic": "金属离子与人工甜味剂的配位作用",
+  "paragraphs": [
+    {
+      "index": 1,
+      "role": "领域背景",
+      "point": "人工甜味剂是含多个配位原子的多齿配体，可与 Na⁺、K⁺、Ca²⁺、Mg²⁺、Cu²⁺、Zn²⁺ 等形成螯合物，配位形态影响甜味感知、食品稳定性、分析回收率与环境迁移。"
+    },
+    {
+      "index": 2,
+      "role": "已有工作与缺口",
+      "point": "大环金属识别（Pedersen 1967、Cram 1974、Lehn 1978）、稳定常数汇编（Martell & Smith 1974）与甜味剂环境示踪（Buerge et al. 2009）三条脉络未交汇，甜味剂—金属体系的稳定常数与形态分布缺系统数据。"
+    },
+    {
+      "index": 3,
+      "role": "本文贡献",
+      "point": "把甜味剂作为多齿配体，给出三条可检验贡献：热力学数据表、pH/离子强度/竞争条件下的形态图、配位形态与甜味及分析响应的关联；并说明与已有工作的差异。"
+    }
+  ],
+  "citations": [
+    {
+      "index": 1,
+      "author": "Pedersen",
+      "year": 1967,
+      "point": "冠醚与碱金属、碱土金属盐的络合与尺寸选择性",
+      "why_representative": "大环配体—金属识别研究的起点，1987 年诺贝尔化学奖相关工作之一"
+    },
+    {
+      "index": 2,
+      "author": "Cram",
+      "year": 1974,
+      "point": "主客体化学，预组织受体对金属离子与铵离子的选择性包合",
+      "why_representative": "把配位识别推进到受体分子设计，1987 年诺贝尔化学奖相关工作之一"
+    },
+    {
+      "index": 3,
+      "author": "Lehn",
+      "year": 1978,
+      "point": "三维穴醚对金属离子的高选择性束缚与超分子化学视角",
+      "why_representative": "配位化学向超分子层次扩展的标志性工作，1987 年诺贝尔化学奖相关工作之一"
+    },
+    {
+      "index": 4,
+      "author": "Martell & Smith",
+      "year": 1974,
+      "point": "系统临界汇编金属—配体稳定常数",
+      "why_representative": "配位热力学的标准数据来源，其后延续为 NIST 稳定性常数数据库（SRD 46）"
+    },
+    {
+      "index": 5,
+      "author": "Buerge et al.",
+      "year": 2009,
+      "point": "安赛蜜等人工甜味剂在水环境中普遍检出，可作生活污水标记物",
+      "why_representative": "人工甜味剂环境化学的高被引代表作，支撑「甜味剂被当作惰性示踪剂」的判断"
+    }
+  ],
+  "gap_sentence": "研究缺口在于：现有工作尚未回答「人工甜味剂在真实食品与环境条件下以何种配位形态存在，这种形态又如何反过来改变其甜味感知与环境迁移」。",
+  "gap_annotation": {
+    "location": "第二段末句",
+    "type": "知识缺口 + 方法缺口",
+    "why_not_empty": "缺口由两类工作的方法预设推出：示踪剂假设要求甜味剂不参与反应，配体筛选又默认配体是常规螯合剂；只有同时放弃两个预设，缺口才成立。"
+  },
+  "no_result_numbers_in_intro": true,
+  "authenticity": "引用的 5 篇均为公认代表性工作，作者+年份为公开信息，未虚构标题与页码。",
+  "metrics": {
+    "paragraphs": 3,
+    "citations": 5,
+    "citations_with_year": 5,
+    "intro_chars": 1095,
+    "intro_cjk": 881
+  },
+  "format_note": "引用只写作者+年份+要点，不写标题、期刊与页码；HTML 注释块标记不属于正文。"
+}
