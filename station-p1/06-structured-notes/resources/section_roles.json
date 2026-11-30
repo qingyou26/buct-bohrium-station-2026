@@ -1,0 +1,89 @@
+{
+  "version": "1.0",
+  "purpose": "Map every heading found by segment_paper.py to a stable role name, so notes align with the paper's own structure and can be compared across papers. Patterns are case-insensitive regular expressions tested with re.match() against the heading title after leading numbering is stripped.",
+  "body_roles": ["introduction", "related_work", "method", "results", "discussion", "limitations", "conclusion"],
+  "roles": [
+    {
+      "role": "abstract",
+      "zh": "摘要",
+      "patterns": ["^abstract$", "^abstract\\b", "^summary$", "^摘要$", "^摘\\s*要"]
+    },
+    {
+      "role": "introduction",
+      "zh": "引言",
+      "patterns": ["^introduction\\b", "^引言", "^前言", "^背景", "^研究背景"]
+    },
+    {
+      "role": "related_work",
+      "zh": "相关工作",
+      "patterns": ["^related work\\b", "^background\\b", "^literature review\\b", "^相关工作", "^研究现状", "^文献综述"]
+    },
+    {
+      "role": "theory",
+      "zh": "理论/模型",
+      "patterns": ["^theory\\b", "^model\\b", "^model description\\b", "^理论", "^模型"]
+    },
+    {
+      "role": "method",
+      "zh": "方法",
+      "patterns": ["^materials? and methods?\\b", "^method(s)?\\b", "^methodology\\b", "^materials?\\b", "^experimental( section| setup| design| procedures?)?\\b", "^study design\\b", "^data and methods?\\b", "^protocol\\b", "^statistic(al|s)?\\b", "^data analysis\\b", "^数据与方法", "^材料与方法", "^材料", "^方法", "^实验(方法|设计|部分|流程)?", "^统计", "^流程", "^研究设计"]
+    },
+    {
+      "role": "results",
+      "zh": "结果",
+      "patterns": ["^results?\\b", "^results? and discussion\\b", "^结果", "^结果与分析", "^结果与讨论", "^实验结果"]
+    },
+    {
+      "role": "discussion",
+      "zh": "讨论",
+      "patterns": ["^discussion\\b", "^general discussion\\b", "^讨论"]
+    },
+    {
+      "role": "limitations",
+      "zh": "局限",
+      "patterns": ["^limitations?\\b", "^limitations? of (this|the) study\\b", "^局限", "^局限性", "^研究不足", "^不足"]
+    },
+    {
+      "role": "conclusion",
+      "zh": "结论",
+      "patterns": ["^conclusions?\\b", "^concluding remarks\\b", "^conclusions? and (outlook|perspectives?)\\b", "^结论", "^小结", "^总结", "^结论与展望"]
+    },
+    {
+      "role": "references",
+      "zh": "参考文献",
+      "patterns": ["^references\\b", "^bibliography\\b", "^works cited\\b", "^参考文献"]
+    },
+    {
+      "role": "acknowledgments",
+      "zh": "致谢",
+      "patterns": ["^acknowledg", "^致谢"]
+    },
+    {
+      "role": "funding",
+      "zh": "基金",
+      "patterns": ["^funding\\b", "^基金"]
+    },
+    {
+      "role": "data_availability",
+      "zh": "数据可用性",
+      "patterns": ["^data availability\\b", "^availability of data\\b", "^数据可用性", "^数据获取"]
+    },
+    {
+      "role": "appendix",
+      "zh": "附录",
+      "patterns": ["^appendix\\b", "^appendices\\b", "^supplementary( material| information| data)?\\b", "^附录", "^补充材料"]
+    }
+  ],
+  "heading_keywords": [
+    "abstract", "introduction", "background", "related work", "methods", "method", "materials and methods",
+    "methodology", "results", "discussion", "conclusions", "conclusion", "limitations", "references",
+    "bibliography", "acknowledgments", "acknowledgements", "appendix", "supplementary", "funding",
+    "data availability", "摘要", "引言", "前言", "背景", "相关工作", "方法", "材料与方法", "结果",
+    "讨论", "结论", "局限", "参考文献", "致谢", "附录", "补充材料"
+  ],
+  "notes": [
+    "Roles are hints, not truth: a paper may use 'Results and Discussion' (matches results first) or no headings at all.",
+    "When no role matches, the heading still becomes a section with role 'unclassified'; notes must still follow it.",
+    "Coverage requirement used by notes_qc.py: every body_role that exists in the detected outline needs a section note or an explicit gap."
+  ]
+}
