@@ -3,6 +3,16 @@ name: reference-style-reconciler
 description: "Reconcile a manuscript's citations with its reference list and render the list in a target style (GB/T 7714-2015 or APA 7): parse messy .bib/.ris/.json/.txt entries into typed fields, detect duplicates by DOI and normalised title, flag missing volume/issue/pages/DOI without inventing them, and check every citation marker in the text against the list. Trigger on: 参考文献著录, 参考文献格式统一, GB/T 7714, APA 7, citation reconciliation, 正文引用对账, 查重去重, bib 解析."
 ---
 
+## Quick start (do this first)
+
+```bash
+python3 scripts/scaffold.py        # writes /app/output/result.json skeleton immediately
+```
+
+Then follow the workflow below and overwrite the skeleton. If the budget runs out
+half-way, the skeleton is already a valid, honestly-labelled partial result —
+never leave `/app/output/result.json` missing.
+
 # Reference list reconciliation and style rendering
 
 A reference list fails in four ways that a spell-check never catches: the same
@@ -10,6 +20,42 @@ paper appears twice under two spellings, the in-text marker `[7]` points at a
 different entry after reordering, a required field is quietly invented, and the
 rendered string follows "a style" that is nobody's actual style. This skill turns
 the list into typed records, then reconciles those records against the text.
+
+## Step 0 — orient before touching anything
+
+```bash
+python3 scripts/discover.py    # case.json + material list + output_contract
+python3 scripts/scaffold.py    # writes a valid /app/output/result.json immediately
+```
+
+`discover.py` prints the real paths; read those files, never infer content from a
+file name. `scaffold.py` guarantees a result file exists from the first second.
+
+## Output contract compliance
+
+The case's `output_contract` lists the fields the grader checks. Every field must
+be present in `/app/output/result.json`, even when its value is `null`:
+
+- present and correct → the field's normal value;
+- not applicable → `null` plus an entry in `uncertainty`;
+- could not be produced → `null` plus a `change_log` entry naming the reason.
+
+Never drop a field because it was hard. A missing field is scored as a failure; a
+declared-null field with a reason is scored as an honest gap.
+
+## Budget discipline
+
+The runtime gives 64 model requests and 900 seconds per case. Spend them in this
+order:
+
+1. `scaffold.py` (seconds) — a valid partial result exists.
+2. `discover.py` + reading the materials (~10% of budget).
+3. The highest-value work first: the fields the contract names, in contract order.
+4. Self-check the result against the contract, rewrite it, and stop.
+
+When ~80% of the budget is gone, stop exploring and write the best complete
+result you can. Never spend the last 20% on a new idea.
+
 
 ## When to use
 
