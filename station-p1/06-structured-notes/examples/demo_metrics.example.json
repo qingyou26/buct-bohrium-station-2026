@@ -1,0 +1,106 @@
+{
+ "index": {
+  "paragraphs": 23,
+  "sections": 16,
+  "source": "C:\\Users\\lenovo\\Documents\\buct\\station-p1\\06-structured-notes\\examples\\demo_index.json"
+ },
+ "labels": [
+  "flat summary",
+  "structured-notes"
+ ],
+ "skill": {
+  "sections_detected": 11,
+  "sections_noted": 11,
+  "section_coverage": "11/11 = 100%",
+  "section_coverage_raw": [
+   11,
+   11
+  ],
+  "fields_required": 6,
+  "fields_filled": 6,
+  "field_coverage": "6/6 = 100%",
+  "field_coverage_raw": [
+   6,
+   6
+  ],
+  "notes_total": 11,
+  "notes_anchored": 11,
+  "anchors_total": 20,
+  "anchors_verified": 20,
+  "anchor_verification": "20/20 = 100%",
+  "anchor_verification_raw": [
+   20,
+   20
+  ],
+  "numbers_checked": 54,
+  "numbers_verified": 54,
+  "number_fidelity": "54/54 = 100%",
+  "number_fidelity_raw": [
+   54,
+   54
+  ],
+  "gaps_labeled": 3,
+  "gaps_by_code": {
+   "not_extractable": 1,
+   "not_reported": 2
+  },
+  "knowledge_items": 4,
+  "knowledge_items_anchored": 4,
+  "_index": {
+   "paragraphs": 23,
+   "sections": 16,
+   "source": "C:\\Users\\lenovo\\Documents\\buct\\station-p1\\06-structured-notes\\examples\\demo_index.json"
+  },
+  "_result": {
+   "path": "C:\\Users\\lenovo\\Documents\\buct\\station-p1\\06-structured-notes\\examples\\demo_result.example.json",
+   "status": "partial",
+   "sources": 20
+  }
+ },
+ "baseline": {
+  "sections_detected": 11,
+  "sections_noted": 1,
+  "section_coverage": "1/11 = 9%",
+  "section_coverage_raw": [
+   1,
+   11
+  ],
+  "fields_required": 6,
+  "fields_filled": 0,
+  "field_coverage": "0/6 = 0%",
+  "field_coverage_raw": [
+   0,
+   6
+  ],
+  "notes_total": 1,
+  "notes_anchored": 0,
+  "anchors_total": 0,
+  "anchors_verified": 0,
+  "anchor_verification": "-",
+  "anchor_verification_raw": [
+   0,
+   0
+  ],
+  "numbers_checked": 4,
+  "numbers_verified": 0,
+  "number_fidelity": "0/4 = 0%",
+  "number_fidelity_raw": [
+   0,
+   4
+  ],
+  "gaps_labeled": 0,
+  "gaps_by_code": {},
+  "knowledge_items": 0,
+  "knowledge_items_anchored": 0,
+  "_index": {
+   "paragraphs": 23,
+   "sections": 16,
+   "source": "C:\\Users\\lenovo\\Documents\\buct\\station-p1\\06-structured-notes\\examples\\demo_index.json"
+  },
+  "_result": {
+   "path": "C:\\Users\\lenovo\\Documents\\buct\\station-p1\\06-structured-notes\\examples\\demo_flat_baseline.example.json",
+   "status": "ok",
+   "sources": 0
+  }
+ }
+}
