@@ -1,0 +1,1063 @@
+{
+ "tool": "build_evidence_index.py",
+ "version": "1.0",
+ "root": "examples\\input\\materials",
+ "materials": [
+  {
+   "path": "examples\\input\\materials\\notes.md",
+   "ext": ".md",
+   "bytes": 578,
+   "lines": 11,
+   "encoding": "utf-8-sig",
+   "sha256_12": "2c4035c7e8ee",
+   "note": ""
+  },
+  {
+   "path": "examples\\input\\materials\\results_table.csv",
+   "ext": ".csv",
+   "bytes": 386,
+   "lines": 13,
+   "encoding": "utf-8-sig",
+   "sha256_12": "d5dc11439982",
+   "note": ""
+  },
+  {
+   "path": "examples\\input\\materials\\run_log.txt",
+   "ext": ".txt",
+   "bytes": 635,
+   "lines": 13,
+   "encoding": "utf-8-sig",
+   "sha256_12": "9d6c0b79052e",
+   "note": ""
+  }
+ ],
+ "number_set": [
+  "0.3",
+  "0.4",
+  "0.5",
+  "0.6",
+  "0.7",
+  "0.8",
+  "1",
+  "1.26",
+  "11.8",
+  "12",
+  "12.1",
+  "18.4",
+  "18.6",
+  "18.9",
+  "19.4",
+  "19.6",
+  "19.9",
+  "2",
+  "2.2",
+  "20240117",
+  "22.9",
+  "23.1",
+  "23.4",
+  "25",
+  "3",
+  "3.11",
+  "37",
+  "40",
+  "41",
+  "43",
+  "44"
+ ],
+ "numbers": [
+  {
+   "raw": "1",
+   "canon": "1",
+   "path": "examples\\input\\materials\\notes.md",
+   "line": 3,
+   "snippet": "表 1 各条件酶活（示例造数，非真实数据）",
+   "unit": ""
+  },
+  {
+   "raw": "3",
+   "canon": "3",
+   "path": "examples\\input\\materials\\notes.md",
+   "line": 5,
+   "snippet": "- 每个条件 3 次独立重复，同一批次、同一块板。",
+   "unit": ""
+  },
+  {
+   "raw": "25",
+   "canon": "25",
+   "path": "examples\\input\\materials\\notes.md",
+   "line": 7,
+   "snippet": "- 温度只测了 25 °C 与 37 °C 两个点。",
+   "unit": "°C"
+  },
+  {
+   "raw": "37",
+   "canon": "37",
+   "path": "examples\\input\\materials\\notes.md",
+   "line": 7,
+   "snippet": "- 温度只测了 25 °C 与 37 °C 两个点。",
+   "unit": "°C"
+  },
+  {
+   "raw": "25",
+   "canon": "25",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 2,
+   "row": 1,
+   "column": "temperature_C",
+   "snippet": "25"
+  },
+  {
+   "raw": "1",
+   "canon": "1",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 2,
+   "row": 1,
+   "column": "replicate",
+   "snippet": "1"
+  },
+  {
+   "raw": "11.8",
+   "canon": "11.8",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 2,
+   "row": 1,
+   "column": "activity_umol_min_mg",
+   "snippet": "11.8"
+  },
+  {
+   "raw": "0.4",
+   "canon": "0.4",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 2,
+   "row": 1,
+   "column": "noise_sd",
+   "snippet": "0.4"
+  },
+  {
+   "raw": "25",
+   "canon": "25",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 3,
+   "row": 2,
+   "column": "temperature_C",
+   "snippet": "25"
+  },
+  {
+   "raw": "2",
+   "canon": "2",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 3,
+   "row": 2,
+   "column": "replicate",
+   "snippet": "2"
+  },
+  {
+   "raw": "12.1",
+   "canon": "12.1",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 3,
+   "row": 2,
+   "column": "activity_umol_min_mg",
+   "snippet": "12.1"
+  },
+  {
+   "raw": "0.5",
+   "canon": "0.5",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 3,
+   "row": 2,
+   "column": "noise_sd",
+   "snippet": "0.5"
+  },
+  {
+   "raw": "25",
+   "canon": "25",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 4,
+   "row": 3,
+   "column": "temperature_C",
+   "snippet": "25"
+  },
+  {
+   "raw": "3",
+   "canon": "3",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 4,
+   "row": 3,
+   "column": "replicate",
+   "snippet": "3"
+  },
+  {
+   "raw": "12.0",
+   "canon": "12",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 4,
+   "row": 3,
+   "column": "activity_umol_min_mg",
+   "snippet": "12.0"
+  },
+  {
+   "raw": "0.4",
+   "canon": "0.4",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 4,
+   "row": 3,
+   "column": "noise_sd",
+   "snippet": "0.4"
+  },
+  {
+   "raw": "25",
+   "canon": "25",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 5,
+   "row": 4,
+   "column": "temperature_C",
+   "snippet": "25"
+  },
+  {
+   "raw": "1",
+   "canon": "1",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 5,
+   "row": 4,
+   "column": "replicate",
+   "snippet": "1"
+  },
+  {
+   "raw": "18.6",
+   "canon": "18.6",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 5,
+   "row": 4,
+   "column": "activity_umol_min_mg",
+   "snippet": "18.6"
+  },
+  {
+   "raw": "0.6",
+   "canon": "0.6",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 5,
+   "row": 4,
+   "column": "noise_sd",
+   "snippet": "0.6"
+  },
+  {
+   "raw": "25",
+   "canon": "25",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 6,
+   "row": 5,
+   "column": "temperature_C",
+   "snippet": "25"
+  },
+  {
+   "raw": "2",
+   "canon": "2",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 6,
+   "row": 5,
+   "column": "replicate",
+   "snippet": "2"
+  },
+  {
+   "raw": "18.9",
+   "canon": "18.9",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 6,
+   "row": 5,
+   "column": "activity_umol_min_mg",
+   "snippet": "18.9"
+  },
+  {
+   "raw": "0.5",
+   "canon": "0.5",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 6,
+   "row": 5,
+   "column": "noise_sd",
+   "snippet": "0.5"
+  },
+  {
+   "raw": "25",
+   "canon": "25",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 7,
+   "row": 6,
+   "column": "temperature_C",
+   "snippet": "25"
+  },
+  {
+   "raw": "3",
+   "canon": "3",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 7,
+   "row": 6,
+   "column": "replicate",
+   "snippet": "3"
+  },
+  {
+   "raw": "18.4",
+   "canon": "18.4",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 7,
+   "row": 6,
+   "column": "activity_umol_min_mg",
+   "snippet": "18.4"
+  },
+  {
+   "raw": "0.7",
+   "canon": "0.7",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 7,
+   "row": 6,
+   "column": "noise_sd",
+   "snippet": "0.7"
+  },
+  {
+   "raw": "37",
+   "canon": "37",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 8,
+   "row": 7,
+   "column": "temperature_C",
+   "snippet": "37"
+  },
+  {
+   "raw": "1",
+   "canon": "1",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 8,
+   "row": 7,
+   "column": "replicate",
+   "snippet": "1"
+  },
+  {
+   "raw": "19.4",
+   "canon": "19.4",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 8,
+   "row": 7,
+   "column": "activity_umol_min_mg",
+   "snippet": "19.4"
+  },
+  {
+   "raw": "0.7",
+   "canon": "0.7",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 8,
+   "row": 7,
+   "column": "noise_sd",
+   "snippet": "0.7"
+  },
+  {
+   "raw": "37",
+   "canon": "37",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 9,
+   "row": 8,
+   "column": "temperature_C",
+   "snippet": "37"
+  },
+  {
+   "raw": "2",
+   "canon": "2",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 9,
+   "row": 8,
+   "column": "replicate",
+   "snippet": "2"
+  },
+  {
+   "raw": "19.9",
+   "canon": "19.9",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 9,
+   "row": 8,
+   "column": "activity_umol_min_mg",
+   "snippet": "19.9"
+  },
+  {
+   "raw": "0.6",
+   "canon": "0.6",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 9,
+   "row": 8,
+   "column": "noise_sd",
+   "snippet": "0.6"
+  },
+  {
+   "raw": "37",
+   "canon": "37",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 10,
+   "row": 9,
+   "column": "temperature_C",
+   "snippet": "37"
+  },
+  {
+   "raw": "3",
+   "canon": "3",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 10,
+   "row": 9,
+   "column": "replicate",
+   "snippet": "3"
+  },
+  {
+   "raw": "19.6",
+   "canon": "19.6",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 10,
+   "row": 9,
+   "column": "activity_umol_min_mg",
+   "snippet": "19.6"
+  },
+  {
+   "raw": "0.5",
+   "canon": "0.5",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 10,
+   "row": 9,
+   "column": "noise_sd",
+   "snippet": "0.5"
+  },
+  {
+   "raw": "37",
+   "canon": "37",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 11,
+   "row": 10,
+   "column": "temperature_C",
+   "snippet": "37"
+  },
+  {
+   "raw": "1",
+   "canon": "1",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 11,
+   "row": 10,
+   "column": "replicate",
+   "snippet": "1"
+  },
+  {
+   "raw": "22.9",
+   "canon": "22.9",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 11,
+   "row": 10,
+   "column": "activity_umol_min_mg",
+   "snippet": "22.9"
+  },
+  {
+   "raw": "0.8",
+   "canon": "0.8",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 11,
+   "row": 10,
+   "column": "noise_sd",
+   "snippet": "0.8"
+  },
+  {
+   "raw": "37",
+   "canon": "37",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 12,
+   "row": 11,
+   "column": "temperature_C",
+   "snippet": "37"
+  },
+  {
+   "raw": "2",
+   "canon": "2",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 12,
+   "row": 11,
+   "column": "replicate",
+   "snippet": "2"
+  },
+  {
+   "raw": "23.4",
+   "canon": "23.4",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 12,
+   "row": 11,
+   "column": "activity_umol_min_mg",
+   "snippet": "23.4"
+  },
+  {
+   "raw": "0.7",
+   "canon": "0.7",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 12,
+   "row": 11,
+   "column": "noise_sd",
+   "snippet": "0.7"
+  },
+  {
+   "raw": "37",
+   "canon": "37",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 13,
+   "row": 12,
+   "column": "temperature_C",
+   "snippet": "37"
+  },
+  {
+   "raw": "3",
+   "canon": "3",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 13,
+   "row": 12,
+   "column": "replicate",
+   "snippet": "3"
+  },
+  {
+   "raw": "23.1",
+   "canon": "23.1",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 13,
+   "row": 12,
+   "column": "activity_umol_min_mg",
+   "snippet": "23.1"
+  },
+  {
+   "raw": "0.6",
+   "canon": "0.6",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 13,
+   "row": 12,
+   "column": "noise_sd",
+   "snippet": "0.6"
+  },
+  {
+   "raw": "25",
+   "canon": "25",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 2,
+   "snippet": "D1,control,25,1,11.8,0.4",
+   "unit": ""
+  },
+  {
+   "raw": "1",
+   "canon": "1",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 2,
+   "snippet": "D1,control,25,1,11.8,0.4",
+   "unit": ""
+  },
+  {
+   "raw": "11.8",
+   "canon": "11.8",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 2,
+   "snippet": "D1,control,25,1,11.8,0.4",
+   "unit": ""
+  },
+  {
+   "raw": "0.4",
+   "canon": "0.4",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 2,
+   "snippet": "D1,control,25,1,11.8,0.4",
+   "unit": ""
+  },
+  {
+   "raw": "25",
+   "canon": "25",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 3,
+   "snippet": "D2,control,25,2,12.1,0.5",
+   "unit": ""
+  },
+  {
+   "raw": "2",
+   "canon": "2",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 3,
+   "snippet": "D2,control,25,2,12.1,0.5",
+   "unit": ""
+  },
+  {
+   "raw": "12.1",
+   "canon": "12.1",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 3,
+   "snippet": "D2,control,25,2,12.1,0.5",
+   "unit": ""
+  },
+  {
+   "raw": "0.5",
+   "canon": "0.5",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 3,
+   "snippet": "D2,control,25,2,12.1,0.5",
+   "unit": ""
+  },
+  {
+   "raw": "25",
+   "canon": "25",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 4,
+   "snippet": "D3,control,25,3,12.0,0.4",
+   "unit": ""
+  },
+  {
+   "raw": "3",
+   "canon": "3",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 4,
+   "snippet": "D3,control,25,3,12.0,0.4",
+   "unit": ""
+  },
+  {
+   "raw": "12.0",
+   "canon": "12",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 4,
+   "snippet": "D3,control,25,3,12.0,0.4",
+   "unit": ""
+  },
+  {
+   "raw": "0.4",
+   "canon": "0.4",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 4,
+   "snippet": "D3,control,25,3,12.0,0.4",
+   "unit": ""
+  },
+  {
+   "raw": "25",
+   "canon": "25",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 5,
+   "snippet": "D4,treatment,25,1,18.6,0.6",
+   "unit": ""
+  },
+  {
+   "raw": "1",
+   "canon": "1",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 5,
+   "snippet": "D4,treatment,25,1,18.6,0.6",
+   "unit": ""
+  },
+  {
+   "raw": "18.6",
+   "canon": "18.6",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 5,
+   "snippet": "D4,treatment,25,1,18.6,0.6",
+   "unit": ""
+  },
+  {
+   "raw": "0.6",
+   "canon": "0.6",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 5,
+   "snippet": "D4,treatment,25,1,18.6,0.6",
+   "unit": ""
+  },
+  {
+   "raw": "25",
+   "canon": "25",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 6,
+   "snippet": "D5,treatment,25,2,18.9,0.5",
+   "unit": ""
+  },
+  {
+   "raw": "2",
+   "canon": "2",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 6,
+   "snippet": "D5,treatment,25,2,18.9,0.5",
+   "unit": ""
+  },
+  {
+   "raw": "18.9",
+   "canon": "18.9",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 6,
+   "snippet": "D5,treatment,25,2,18.9,0.5",
+   "unit": ""
+  },
+  {
+   "raw": "0.5",
+   "canon": "0.5",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 6,
+   "snippet": "D5,treatment,25,2,18.9,0.5",
+   "unit": ""
+  },
+  {
+   "raw": "25",
+   "canon": "25",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 7,
+   "snippet": "D6,treatment,25,3,18.4,0.7",
+   "unit": ""
+  },
+  {
+   "raw": "3",
+   "canon": "3",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 7,
+   "snippet": "D6,treatment,25,3,18.4,0.7",
+   "unit": ""
+  },
+  {
+   "raw": "18.4",
+   "canon": "18.4",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 7,
+   "snippet": "D6,treatment,25,3,18.4,0.7",
+   "unit": ""
+  },
+  {
+   "raw": "0.7",
+   "canon": "0.7",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 7,
+   "snippet": "D6,treatment,25,3,18.4,0.7",
+   "unit": ""
+  },
+  {
+   "raw": "37",
+   "canon": "37",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 8,
+   "snippet": "D7,control,37,1,19.4,0.7",
+   "unit": ""
+  },
+  {
+   "raw": "1",
+   "canon": "1",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 8,
+   "snippet": "D7,control,37,1,19.4,0.7",
+   "unit": ""
+  },
+  {
+   "raw": "19.4",
+   "canon": "19.4",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 8,
+   "snippet": "D7,control,37,1,19.4,0.7",
+   "unit": ""
+  },
+  {
+   "raw": "0.7",
+   "canon": "0.7",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 8,
+   "snippet": "D7,control,37,1,19.4,0.7",
+   "unit": ""
+  },
+  {
+   "raw": "37",
+   "canon": "37",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 9,
+   "snippet": "D8,control,37,2,19.9,0.6",
+   "unit": ""
+  },
+  {
+   "raw": "2",
+   "canon": "2",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 9,
+   "snippet": "D8,control,37,2,19.9,0.6",
+   "unit": ""
+  },
+  {
+   "raw": "19.9",
+   "canon": "19.9",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 9,
+   "snippet": "D8,control,37,2,19.9,0.6",
+   "unit": ""
+  },
+  {
+   "raw": "0.6",
+   "canon": "0.6",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 9,
+   "snippet": "D8,control,37,2,19.9,0.6",
+   "unit": ""
+  },
+  {
+   "raw": "37",
+   "canon": "37",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 10,
+   "snippet": "D9,control,37,3,19.6,0.5",
+   "unit": ""
+  },
+  {
+   "raw": "3",
+   "canon": "3",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 10,
+   "snippet": "D9,control,37,3,19.6,0.5",
+   "unit": ""
+  },
+  {
+   "raw": "19.6",
+   "canon": "19.6",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 10,
+   "snippet": "D9,control,37,3,19.6,0.5",
+   "unit": ""
+  },
+  {
+   "raw": "0.5",
+   "canon": "0.5",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 10,
+   "snippet": "D9,control,37,3,19.6,0.5",
+   "unit": ""
+  },
+  {
+   "raw": "37",
+   "canon": "37",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 11,
+   "snippet": "D10,treatment,37,1,22.9,0.8",
+   "unit": ""
+  },
+  {
+   "raw": "1",
+   "canon": "1",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 11,
+   "snippet": "D10,treatment,37,1,22.9,0.8",
+   "unit": ""
+  },
+  {
+   "raw": "22.9",
+   "canon": "22.9",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 11,
+   "snippet": "D10,treatment,37,1,22.9,0.8",
+   "unit": ""
+  },
+  {
+   "raw": "0.8",
+   "canon": "0.8",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 11,
+   "snippet": "D10,treatment,37,1,22.9,0.8",
+   "unit": ""
+  },
+  {
+   "raw": "37",
+   "canon": "37",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 12,
+   "snippet": "D11,treatment,37,2,23.4,0.7",
+   "unit": ""
+  },
+  {
+   "raw": "2",
+   "canon": "2",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 12,
+   "snippet": "D11,treatment,37,2,23.4,0.7",
+   "unit": ""
+  },
+  {
+   "raw": "23.4",
+   "canon": "23.4",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 12,
+   "snippet": "D11,treatment,37,2,23.4,0.7",
+   "unit": ""
+  },
+  {
+   "raw": "0.7",
+   "canon": "0.7",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 12,
+   "snippet": "D11,treatment,37,2,23.4,0.7",
+   "unit": ""
+  },
+  {
+   "raw": "37",
+   "canon": "37",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 13,
+   "snippet": "D12,treatment,37,3,23.1,0.6",
+   "unit": ""
+  },
+  {
+   "raw": "3",
+   "canon": "3",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 13,
+   "snippet": "D12,treatment,37,3,23.1,0.6",
+   "unit": ""
+  },
+  {
+   "raw": "23.1",
+   "canon": "23.1",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 13,
+   "snippet": "D12,treatment,37,3,23.1,0.6",
+   "unit": ""
+  },
+  {
+   "raw": "0.6",
+   "canon": "0.6",
+   "path": "examples\\input\\materials\\results_table.csv",
+   "line": 13,
+   "snippet": "D12,treatment,37,3,23.1,0.6",
+   "unit": ""
+  },
+  {
+   "raw": "3.11",
+   "canon": "3.11",
+   "path": "examples\\input\\materials\\run_log.txt",
+   "line": 2,
+   "snippet": "python 3.11.9 | numpy 1.26.4 | pandas 2.2.2 | assay-kit 0.3.1",
+   "unit": ""
+  },
+  {
+   "raw": "1.26",
+   "canon": "1.26",
+   "path": "examples\\input\\materials\\run_log.txt",
+   "line": 2,
+   "snippet": "python 3.11.9 | numpy 1.26.4 | pandas 2.2.2 | assay-kit 0.3.1",
+   "unit": ""
+  },
+  {
+   "raw": "2.2",
+   "canon": "2.2",
+   "path": "examples\\input\\materials\\run_log.txt",
+   "line": 2,
+   "snippet": "python 3.11.9 | numpy 1.26.4 | pandas 2.2.2 | assay-kit 0.3.1",
+   "unit": ""
+  },
+  {
+   "raw": "0.3",
+   "canon": "0.3",
+   "path": "examples\\input\\materials\\run_log.txt",
+   "line": 2,
+   "snippet": "python 3.11.9 | numpy 1.26.4 | pandas 2.2.2 | assay-kit 0.3.1",
+   "unit": ""
+  },
+  {
+   "raw": "20240117",
+   "canon": "20240117",
+   "path": "examples\\input\\materials\\run_log.txt",
+   "line": 4,
+   "snippet": "seed = 20240117",
+   "unit": ""
+  },
+  {
+   "raw": "3",
+   "canon": "3",
+   "path": "examples\\input\\materials\\run_log.txt",
+   "line": 6,
+   "snippet": "cmd: python run_assay.py --config configs/demo.yaml --repeats 3",
+   "unit": ""
+  },
+  {
+   "raw": "02",
+   "canon": "2",
+   "path": "examples\\input\\materials\\run_log.txt",
+   "line": 7,
+   "snippet": "plate: P-02 (同一块板, 同批次)",
+   "unit": ""
+  },
+  {
+   "raw": "25",
+   "canon": "25",
+   "path": "examples\\input\\materials\\run_log.txt",
+   "line": 8,
+   "snippet": "D1..D3 control 25 C finished, elapsed 41 s",
+   "unit": ""
+  },
+  {
+   "raw": "41",
+   "canon": "41",
+   "path": "examples\\input\\materials\\run_log.txt",
+   "line": 8,
+   "snippet": "D1..D3 control 25 C finished, elapsed 41 s",
+   "unit": "s"
+  },
+  {
+   "raw": "25",
+   "canon": "25",
+   "path": "examples\\input\\materials\\run_log.txt",
+   "line": 9,
+   "snippet": "D4..D6 treatment 25 C finished, elapsed 43 s",
+   "unit": ""
+  },
+  {
+   "raw": "43",
+   "canon": "43",
+   "path": "examples\\input\\materials\\run_log.txt",
+   "line": 9,
+   "snippet": "D4..D6 treatment 25 C finished, elapsed 43 s",
+   "unit": "s"
+  },
+  {
+   "raw": "0.4",
+   "canon": "0.4",
+   "path": "examples\\input\\materials\\run_log.txt",
+   "line": 10,
+   "snippet": "warn: plate reader calibration drift 0.4 percent before D7",
+   "unit": ""
+  },
+  {
+   "raw": "37",
+   "canon": "37",
+   "path": "examples\\input\\materials\\run_log.txt",
+   "line": 11,
+   "snippet": "D7..D9 control 37 C finished, elapsed 40 s",
+   "unit": ""
+  },
+  {
+   "raw": "40",
+   "canon": "40",
+   "path": "examples\\input\\materials\\run_log.txt",
+   "line": 11,
+   "snippet": "D7..D9 control 37 C finished, elapsed 40 s",
+   "unit": "s"
+  },
+  {
+   "raw": "37",
+   "canon": "37",
+   "path": "examples\\input\\materials\\run_log.txt",
+   "line": 12,
+   "snippet": "D10..D12 treatment 37 C finished, elapsed 44 s",
+   "unit": ""
+  },
+  {
+   "raw": "44",
+   "canon": "44",
+   "path": "examples\\input\\materials\\run_log.txt",
+   "line": 12,
+   "snippet": "D10..D12 treatment 37 C finished, elapsed 44 s",
+   "unit": "s"
+  }
+ ],
+ "figures_tables": [
+  {
+   "label": "Table 1",
+   "kind": "table",
+   "path": "examples\\input\\materials\\notes.md",
+   "line": 3,
+   "caption": "各条件酶活（示例造数，非真实数据）"
+  }
+ ],
+ "stats_hits": [
+  {
+   "kind": "n_replicates",
+   "path": "examples\\input\\materials\\notes.md",
+   "line": 5,
+   "snippet": "- 每个条件 3 次独立重复，同一批次、同一块板。"
+  }
+ ],
+ "warnings": []
+}
