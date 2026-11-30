@@ -1,0 +1,28 @@
+{
+  "_comment": "示例，非评分案例（illustrative example, NOT a scored case）。这份文件演示 run_case.py 的输入契约，不是平台正式 case.json。",
+  "case_id": "example-001",
+  "title": "示例：把已有稿件修到静态自洽 + 三线表规范",
+  "language": "zh-en",
+  "materials": [
+    {"kind": "latex_project", "path": "bad-article"}
+  ],
+  "main_tex": "main.tex",
+  "requirements": [
+    "交叉引用与文献键必须闭合",
+    "表格使用 booktabs 三线表",
+    "不得改动正文事实与数值"
+  ],
+  "output_contract": [
+    "case_id",
+    "status",
+    "main_result",
+    "findings",
+    "groups",
+    "build",
+    "verification",
+    "sources",
+    "uncertainty",
+    "change_log",
+    "qc"
+  ]
+}
