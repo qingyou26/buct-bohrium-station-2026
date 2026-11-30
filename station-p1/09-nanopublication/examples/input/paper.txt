@@ -1,0 +1,30 @@
+=== SYNTHETIC DEMO TEXT - written only to illustrate this skill's format.
+=== It is NOT a real publication, NOT a real study, and must not be cited.
+=== All names, values and the reference entry below are placeholders.
+
+Abstract
+We examined whether a synthetic test compound alters body weight in mice. Male C57BL/6 mice received the test compound (n = 12) or vehicle (n = 12) by oral gavage for 8 weeks. Body weight was higher in the treated group than in the vehicle group (41.2 g vs 36.8 g, p = 0.004). Food intake did not differ between groups. Liver weight was increased (Table 2). Plasma glucose was reduced in treated mice.
+
+1 Introduction
+Nanopublication-style extraction requires atomic claims with traceable evidence. This paragraph exists only to show how a long sentence becomes several assertions, and it makes no scientific claim that should be cited.
+
+2 Methods
+Mice were housed at 22 °C on a 12 h light cycle. The test compound was dissolved in saline and given by oral gavage at a single dose. The dose was chosen from a pilot experiment.
+
+
+
+3 Results
+3.1 Body weight
+At week 8, body weight was 41.2 g in the treated group and 36.8 g in the vehicle group (p = 0.004, two-tailed t-test). Food intake did not differ between groups (3.1 g/day vs 3.0 g/day, p = 0.62). Plasma glucose was lower in the treated group (7.8 mmol/L vs 9.1 mmol/L, p = 0.03).
+
+3.2 Liver
+Liver weight was increased in the treated group (Table 2).
+
+4 Discussion
+These findings suggest that the test compound increases body weight in mice through a mechanism that remains unknown. Reduced energy expenditure may mediate the effect, although energy expenditure was not measured in the present study.
+
+5 Limitations
+Energy expenditure was not measured. The study used a single dose and a single mouse strain, and no female animals were included.
+
+References
+1. Placeholder R. A synthetic reference entry used only for layout demonstration. Demo Journal. 2020;1:1-2.
