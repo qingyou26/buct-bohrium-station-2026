@@ -1,0 +1,426 @@
+{
+  "_example_notice": "【示例，非评分案例】本文件由 examples/work/draft_fixed.json 加元数据生成，段落、结果清单与数字全部来自 examples/input 的造数材料，只用于演示 result.json 的字段形状与「结论-证据」映射方式。不是任何正式案例的结果，也不能当作答案提交。",
+  "case_id": "demo-rd-001",
+  "status": "partial",
+  "section": {
+    "kind": "results_discussion",
+    "heading": "结果与讨论（示例定稿）",
+    "paragraphs": [
+      {
+        "para_id": "RD-01",
+        "role": "results_finding",
+        "text": "在 25 °C 下，对照组酶活为 12.0 µmol min⁻¹ mg⁻¹（SD 0.4），处理组为 18.6 µmol min⁻¹ mg⁻¹（SD 0.6），两组均为同批次同板的三次独立重复（表 1）。",
+        "slots": {
+          "finding": "25 °C 下对照组与处理组的酶活差异",
+          "evidence": [
+            "R1",
+            "R2"
+          ],
+          "quantity": "12.0 ± 0.4 vs 18.6 ± 0.6 µmol min⁻¹ mg⁻¹"
+        },
+        "claims": [
+          {
+            "claim_id": "C1",
+            "text": "在 25 °C 下，对照组酶活为 12.0 µmol min⁻¹ mg⁻¹（SD 0.4），处理组为 18.6 µmol min⁻¹ mg⁻¹（SD 0.6），两组均为同批次同板的三次独立重复（表 1）。",
+            "strength": "descriptive",
+            "support": "direct",
+            "evidence": [
+              "R1",
+              "R2"
+            ]
+          }
+        ]
+      },
+      {
+        "para_id": "RD-02",
+        "role": "results_comparison",
+        "text": "处理组高于对照组约 55.0%（表 1），比较在相同批次、相同底物浓度和相同读板程序下进行。",
+        "slots": {
+          "compared_object": "同批次同板的 25 °C 对照（D1-D3）",
+          "metric": "activity_umol_min_mg 均值，相对变化",
+          "condition_parity": "同批次、同板、同底物浓度、同读板程序，重复次数相同"
+        },
+        "claims": [
+          {
+            "claim_id": "C2",
+            "text": "处理组高于对照组约 55.0%（表 1），比较在相同批次、相同底物浓度和相同读板程序下进行。",
+            "strength": "comparative",
+            "support": "direct",
+            "evidence": [
+              "R2"
+            ]
+          }
+        ]
+      },
+      {
+        "para_id": "RD-03",
+        "role": "discussion_interpretation",
+        "text": "在相同批次下，处理组与对照组的差距超出日志记录的读板漂移量级，这与「降解被抑制」的初步判断相符，但本研究只测了活性一个终点，不能排除底物浓度或浊度变化的影响。",
+        "slots": {
+          "claim": "该差异量级与「降解被抑制」的初步判断相符",
+          "evidence": [
+            "R2"
+          ],
+          "hedge": "只测了活性一个终点，不能排除底物浓度或浊度变化"
+        },
+        "claims": [
+          {
+            "claim_id": "C3",
+            "text": "在相同批次下，处理组与对照组的差距超出日志记录的读板漂移量级，这与「降解被抑制」的初步判断相符，但本研究只测了活性一个终点，不能排除底物浓度或浊度变化的影响。",
+            "strength": "comparative",
+            "support": "direct",
+            "evidence": [
+              "R2"
+            ]
+          }
+        ]
+      },
+      {
+        "para_id": "RD-04",
+        "role": "discussion_mechanism",
+        "text": "活性升高的另一种可能是处理改变了样品浊度而非酶本身，若如此，活性读数也会同向升高；现有材料无法区分酶量与浊度这两种解释。",
+        "slots": {
+          "claim": "浊度变化可以同样解释读数升高",
+          "evidence": [
+            "R1",
+            "R2"
+          ],
+          "alternative_explanation": "浊度变化与酶量变化无法区分；需要 OD600 读数或蛋白定量才能判别"
+        },
+        "claims": [
+          {
+            "claim_id": "C4",
+            "text": "活性升高的另一种可能是处理改变了样品浊度而非酶本身，若如此，活性读数也会同向升高；现有材料无法区分酶量与浊度这两种解释。",
+            "strength": "associational",
+            "support": "direct",
+            "evidence": [
+              "R1",
+              "R2"
+            ]
+          }
+        ]
+      },
+      {
+        "para_id": "RD-05",
+        "role": "discussion_limitation",
+        "text": "当底物浓度超出本实验所用范围，或温度不在所测的两个温度点时，上述差距的量级可能改变；因此结论仅适用于同批次、同底物浓度、同读板程序的这两个温度条件。",
+        "slots": {
+          "failure_scenario": "当底物浓度超出本实验所用范围，或温度不在所测的两个温度点时，上述差距的量级可能改变",
+          "boundary": "同批次、同底物浓度、同读板程序，仅两个温度点"
+        },
+        "claims": [
+          {
+            "claim_id": "C5",
+            "text": "当底物浓度超出本实验所用范围，或温度不在所测的两个温度点时，上述差距的量级可能改变；因此结论仅适用于同批次、同底物浓度、同读板程序的这两个温度条件。",
+            "strength": "descriptive",
+            "support": "partial",
+            "gap_id": "G1",
+            "evidence": [
+              "R1",
+              "R3"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "result_inventory": [
+    {
+      "result_id": "R1",
+      "what": "25 °C 对照组酶活，3 次独立重复",
+      "type": "replicated_measurement",
+      "locator": {
+        "file": "materials/results_table.csv",
+        "rows": "D1-D3",
+        "table": "Table 1",
+        "column": "activity_umol_min_mg"
+      },
+      "values": [
+        "11.8",
+        "12.1",
+        "12.0",
+        "n=3",
+        "SD 0.4",
+        "25 °C"
+      ]
+    },
+    {
+      "result_id": "R2",
+      "what": "25 °C 处理组酶活，同批次同板，3 次重复",
+      "type": "controlled_comparison",
+      "locator": {
+        "file": "materials/results_table.csv",
+        "rows": "D4-D6",
+        "table": "Table 1",
+        "column": "activity_umol_min_mg"
+      },
+      "values": [
+        "18.6",
+        "18.9",
+        "18.4",
+        "n=3",
+        "SD 0.6",
+        "25 °C"
+      ]
+    },
+    {
+      "result_id": "R3",
+      "what": "37 °C 对照组酶活，3 次独立重复",
+      "type": "replicated_measurement",
+      "locator": {
+        "file": "materials/results_table.csv",
+        "rows": "D7-D9",
+        "table": "Table 1",
+        "column": "activity_umol_min_mg"
+      },
+      "values": [
+        "19.4",
+        "19.9",
+        "19.6",
+        "n=3",
+        "37 °C"
+      ]
+    },
+    {
+      "result_id": "R4",
+      "what": "37 °C 处理组酶活，3 次重复",
+      "type": "controlled_comparison",
+      "locator": {
+        "file": "materials/results_table.csv",
+        "rows": "D10-D12",
+        "table": "Table 1",
+        "column": "activity_umol_min_mg"
+      },
+      "values": [
+        "22.9",
+        "23.4",
+        "23.1",
+        "n=3",
+        "37 °C"
+      ]
+    }
+  ],
+  "derived_numbers": [
+    {
+      "value": "55.0",
+      "from": [
+        "R1",
+        "R2"
+      ],
+      "formula": "(18.6 - 12.0) / 12.0 * 100",
+      "why": "材料只给原始量值；讨论需要量级，换算过程写在 formula 里可复算，不使用材料外数据"
+    }
+  ],
+  "claim_evidence_map": [
+    {
+      "claim_id": "C1",
+      "paragraph": "RD-01",
+      "strength": "descriptive",
+      "evidence": [
+        "R1",
+        "R2"
+      ],
+      "support": "direct",
+      "evidence_ceiling": "comparative"
+    },
+    {
+      "claim_id": "C2",
+      "paragraph": "RD-02",
+      "strength": "comparative",
+      "evidence": [
+        "R2"
+      ],
+      "support": "direct",
+      "evidence_ceiling": "comparative"
+    },
+    {
+      "claim_id": "C3",
+      "paragraph": "RD-03",
+      "strength": "comparative",
+      "evidence": [
+        "R2"
+      ],
+      "support": "direct",
+      "evidence_ceiling": "comparative"
+    },
+    {
+      "claim_id": "C4",
+      "paragraph": "RD-04",
+      "strength": "associational",
+      "evidence": [
+        "R1",
+        "R2"
+      ],
+      "support": "direct",
+      "evidence_ceiling": "comparative"
+    },
+    {
+      "claim_id": "C5",
+      "paragraph": "RD-05",
+      "strength": "descriptive",
+      "evidence": [
+        "R1",
+        "R3"
+      ],
+      "support": "partial",
+      "gap_id": "G1",
+      "evidence_ceiling": "associational"
+    }
+  ],
+  "numeric_ledger": [
+    {
+      "value": "25",
+      "where": "RD-01",
+      "source": "R1.values[5] = \"25 °C\"",
+      "status": "anchored"
+    },
+    {
+      "value": "12.0",
+      "where": "RD-01",
+      "source": "R1.values[2]",
+      "status": "anchored"
+    },
+    {
+      "value": "18.6",
+      "where": "RD-01",
+      "source": "R2.values[0]",
+      "status": "anchored"
+    },
+    {
+      "value": "55.0",
+      "where": "RD-02",
+      "source": "derived_numbers[0] = (18.6-12.0)/12.0*100",
+      "status": "derived_declared"
+    },
+    {
+      "value": "37.2",
+      "where": "（已删除，原 RD-03）",
+      "source": "材料中不存在",
+      "status": "removed"
+    }
+  ],
+  "overclaim_report": {
+    "tool": "scripts/claim_audit.py",
+    "version": "1.0",
+    "draft_blocking": 7,
+    "draft_blocking_codes": [
+      "generic_limitation",
+      "novel_number",
+      "stat_word_without_stat",
+      "strength_exceeds_evidence",
+      "word_unsupported"
+    ],
+    "actions": [
+      {
+        "claim_id": "C3",
+        "action": "downgrade",
+        "from": "causal",
+        "to": "comparative",
+        "note": "删除『证明/导致/通路』，改为『与初步判断相符』并列出替代解释"
+      },
+      {
+        "claim_id": "C2",
+        "action": "downgrade_wording",
+        "from": "差异显著",
+        "to": "高于对照组约 55.0%",
+        "note": "材料未做统计检验，不能写显著"
+      },
+      {
+        "claim_id": "C4",
+        "action": "remove_number",
+        "value": "37.2",
+        "note": "材料中不存在且无换算说明"
+      }
+    ],
+    "final": {
+      "blocking": 0,
+      "warnings": 0,
+      "infos": 1,
+      "report": "examples/output/audit_report_fixed.json"
+    }
+  },
+  "gaps": [
+    {
+      "gap_id": "G1",
+      "claim_id": "C5",
+      "what": "适用范围阈值未记录：底物浓度设定值与线性范围不在材料中",
+      "why_it_matters": "限制段能写的边界只能到「本实验所用范围」，无法给出具体阈值",
+      "material_needed": "作者确认底物浓度设定与线性范围",
+      "owner": "author",
+      "blocking": false,
+      "fallback_wording": "结论仅适用于同批次、同底物浓度、同读板程序的这两个温度条件"
+    }
+  ],
+  "sources": [
+    {
+      "claim_id": "C1",
+      "locator": {
+        "file": "materials/results_table.csv",
+        "rows": "D1-D6"
+      },
+      "quote": "D1,control,25,1,11.8,0.4 … D4,treatment,25,1,18.6,0.6"
+    },
+    {
+      "claim_id": "C2",
+      "locator": {
+        "file": "materials/run_log.txt",
+        "line": 7
+      },
+      "quote": "plate: P-02 (同一块板, 同批次)"
+    }
+  ],
+  "uncertainty": [
+    {
+      "id": "U1",
+      "reason": "未做统计检验，只能写数值差异，不能写显著性",
+      "needs": "补检验或保持现状并在正文声明"
+    },
+    {
+      "id": "U2",
+      "reason": "作者判断『抑制降解通路』无任何通路实验支持",
+      "needs": "作者确认是否为待验证假设"
+    }
+  ],
+  "change_log": [
+    {
+      "action": "evidence_index_built",
+      "detail": "3 份材料，116 个数字，1 个表标题",
+      "at": "step 2"
+    },
+    {
+      "action": "inventory_frozen",
+      "detail": "R1-R4 取自 results_table.csv 的 D1-D12，带 rows/table/column 定位",
+      "at": "step 3"
+    },
+    {
+      "action": "claims_registered",
+      "detail": "5 条 claim，逐句登记 strength/evidence/support",
+      "at": "step 4"
+    },
+    {
+      "action": "overclaim_downgraded",
+      "detail": "C3 causal→comparative；删除『证明/导致/通路』；C2 删除『显著』",
+      "at": "step 5"
+    },
+    {
+      "action": "novel_number_removed",
+      "detail": "37.2 无出处，删除；55.0 改为声明 formula 的换算值",
+      "at": "step 5"
+    },
+    {
+      "action": "limitation_rewritten",
+      "detail": "套话改为具体失效场景与适用边界",
+      "at": "step 5"
+    },
+    {
+      "action": "gap_registered",
+      "detail": "G1 底物浓度阈值待作者确认（blocking=false）",
+      "at": "step 6"
+    },
+    {
+      "action": "audit",
+      "detail": "0 阻塞 / 0 警告 / 1 提示（换算值已声明）",
+      "at": "step 6"
+    }
+  ]
+}
