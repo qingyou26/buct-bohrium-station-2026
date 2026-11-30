@@ -1,0 +1,302 @@
+{
+  "case_id": "demo-notes-001",
+  "status": "partial",
+  "paper": {
+    "title": "Stability of a model enzyme (DEMO-1) in three buffer formulations over 12 weeks at 4 °C",
+    "authors": "",
+    "year": "",
+    "venue": "DEMO — synthetic text, not a real publication",
+    "doi": "",
+    "language": "mixed",
+    "material_type": "markdown",
+    "text_layer": true,
+    "page_count": 8,
+    "parse_notes": "合成示例文本；含显式页标记与每页重复页脚，页脚被自动剔除；Table 1 只有题注，表体不在文本中。"
+  },
+  "outline": [
+    {"order": 1, "section": "S1", "title": "DEMO PAPER — synthetic text written only to exercise this skill's scripts", "role": "front_matter", "page": 1, "pid_start": "P0001"},
+    {"order": 2, "section": "S2", "title": "Stability of a model enzyme (DEMO-1) in three buffer formulations over 12 weeks at 4 °C", "role": "front_matter", "page": 1, "pid_start": null},
+    {"order": 3, "section": "S3", "title": "Abstract", "role": "abstract", "page": 1, "pid_start": "P0002"},
+    {"order": 4, "section": "1", "title": "Introduction", "role": "introduction", "page": 2, "pid_start": "P0003"},
+    {"order": 5, "section": "2", "title": "Materials and methods", "role": "method", "page": 3, "pid_start": null},
+    {"order": 6, "section": "2.1", "title": "Materials", "role": "method", "page": 3, "pid_start": "P0006"},
+    {"order": 7, "section": "2.2", "title": "Stability protocol", "role": "method", "page": 3, "pid_start": "P0007"},
+    {"order": 8, "section": "2.3", "title": "Activity and aggregation assays", "role": "method", "page": 3, "pid_start": "P0009"},
+    {"order": 9, "section": "2.4", "title": "Statistics", "role": "method", "page": 3, "pid_start": "P0010"},
+    {"order": 10, "section": "3", "title": "Results", "role": "results", "page": 4, "pid_start": null},
+    {"order": 11, "section": "3.1", "title": "Activity retention", "role": "results", "page": 4, "pid_start": "P0011"},
+    {"order": 12, "section": "3.2", "title": "Aggregation", "role": "results", "page": 5, "pid_start": "P0014"},
+    {"order": 13, "section": "4", "title": "Discussion", "role": "discussion", "page": 6, "pid_start": "P0017"},
+    {"order": 14, "section": "5", "title": "Limitations", "role": "limitations", "page": 7, "pid_start": "P0020"},
+    {"order": 15, "section": "6", "title": "Conclusion", "role": "conclusion", "page": 8, "pid_start": "P0021"},
+    {"order": 16, "section": "S4", "title": "References", "role": "references", "page": 8, "pid_start": "P0022"}
+  ],
+  "paper_card": {
+    "research_question": {
+      "text": "三种缓冲液配方中，哪一种在冷藏条件下最能保持 DEMO-1 活性并抑制聚集？",
+      "status": "reported",
+      "anchors": ["P0002", "P0003"]
+    },
+    "data": {
+      "text": "三种配方（A、B、C）；DEMO-1 为单一批次自制酶；每组 24 支低吸附管，按时点各取一支。",
+      "status": "reported",
+      "anchors": ["P0006", "P0007", "P0008"]
+    },
+    "method": {
+      "text": "4 °C 避光保存 12 周，第 0、4、8、12 周取样；活性用比色底物法测三次技术重复；聚集用体积排阻色谱测高分子量峰占比；只做描述统计，未做假设检验。",
+      "status": "reported",
+      "anchors": ["P0007", "P0009", "P0010"]
+    },
+    "key_findings": {
+      "text": [
+        "第 12 周活性保持：B 84%、A 61%、C 45%。",
+        "第 12 周聚集：B 3.1%、A 7.8%、C 11.4%，排序与活性保持相反。",
+        "第 4 周 C 已降至 72%，而 A 仍为 94%，C 的下降更早出现。"
+      ],
+      "status": "reported",
+      "anchors": ["P0011", "P0014", "P0013"]
+    },
+    "limitations": {
+      "text": "单一 DEMO-1 批次；只测三个配方且同时改变多个变量；只测 4 °C；技术重复不是独立生物学重复；活性测定在室温进行。",
+      "status": "reported",
+      "anchors": ["P0020"]
+    },
+    "conclusion": {
+      "text": "在测试条件内缓冲液 B 保持活性最好、聚集最少；但盐浓度与 pH 混杂，结论只识别配方而非机制，不能外推到其他酶或更高温度。",
+      "status": "reported",
+      "anchors": ["P0021"]
+    },
+    "open_questions": {
+      "text": "盐浓度与 pH 的作用无法分离，需要能分别改变二者的后续设计。",
+      "status": "reported",
+      "anchors": ["P0018"]
+    }
+  },
+  "section_notes": [
+    {
+      "section": "S3",
+      "title": "Abstract",
+      "role": "abstract",
+      "anchors": ["P0002"],
+      "fields": {
+        "purpose": {"text": "用一段话给出配方比较的结论，作为全文入口。", "status": "reported", "anchors": ["P0002"]},
+        "findings": {"text": "第 12 周活性 B 84%、A 61%、C 45%；B 聚集最低（3.1%）。", "status": "reported", "anchors": ["P0002"]},
+        "claim": {"text": "作者据此认为 B 最适用，并声明未测 8 °C 以上储存与冻融循环。", "status": "reported", "anchors": ["P0002"]}
+      }
+    },
+    {
+      "section": "1",
+      "title": "Introduction",
+      "role": "introduction",
+      "anchors": ["P0003", "P0005"],
+      "fields": {
+        "purpose": {"text": "说明缓冲液选择是实验室可控制的少数变量之一。", "status": "reported", "anchors": ["P0003"]},
+        "approach": {"text": "以月度取样沿同一时间轴比较活性保持与聚集两种失效模式。", "status": "reported", "anchors": ["P0005"]},
+        "link": {"text": "指出既有比较多为单时点，因此本文改用时间序列；这点直接决定方法章的设计。", "status": "reported", "anchors": ["P0004", "P0005"]}
+      }
+    },
+    {
+      "section": "2.1",
+      "title": "Materials",
+      "role": "method",
+      "anchors": ["P0006"],
+      "fields": {
+        "purpose": {"text": "交代材料来源与试剂级别。", "status": "reported", "anchors": ["P0006"]},
+        "approach": {"text": "DEMO-1 自制且未进一步纯化；盐为分析纯；配液用超纯水。", "status": "reported", "anchors": ["P0006"]}
+      }
+    },
+    {
+      "section": "2.2",
+      "title": "Stability protocol",
+      "role": "method",
+      "anchors": ["P0007", "P0008"],
+      "fields": {
+        "purpose": {"text": "给出保存条件与取样时点。", "status": "reported", "anchors": ["P0007"]},
+        "approach": {"text": "每组 24 支低吸附管，4 °C 避光；第 0、4、8、12 周各取一支即时测定；三配方同日同批配制。", "status": "reported", "anchors": ["P0007", "P0008"]},
+        "caveat": {"text": "配方之间同时改变了盐浓度与 pH（磷酸盐对柠檬酸盐），这是后文混杂的前提。", "status": "reported", "anchors": ["P0008"]}
+      }
+    },
+    {
+      "section": "2.3",
+      "title": "Activity and aggregation assays",
+      "role": "method",
+      "anchors": ["P0009"],
+      "fields": {
+        "purpose": {"text": "定义活性与聚集的测量方式与报告口径。", "status": "reported", "anchors": ["P0009"]},
+        "approach": {"text": "活性用比色底物法、三次技术重复，报告为同配方第 0 周值的百分比；聚集用体积排阻色谱，报告为高分子量峰占总蛋白的百分比。", "status": "reported", "anchors": ["P0009"]}
+      }
+    },
+    {
+      "section": "2.4",
+      "title": "Statistics",
+      "role": "method",
+      "anchors": ["P0010"],
+      "fields": {
+        "purpose": {"text": "说明统计处理及其边界。", "status": "reported", "anchors": ["P0010"]},
+        "approach": {"text": "取三次技术重复均值；未做正式假设检验，只描述差异。", "status": "reported", "anchors": ["P0010"]},
+        "caveat": {"text": "既然没有检验，文中的“差异”不等于统计显著性。", "status": "reported", "anchors": ["P0010"]}
+      }
+    },
+    {
+      "section": "3.1",
+      "title": "Activity retention",
+      "role": "results",
+      "anchors": ["P0011", "P0012", "P0013"],
+      "fields": {
+        "purpose": {"text": "给出各配方活性随时间的变化。", "status": "reported", "anchors": ["P0011"]},
+        "findings": {"text": "B 全程高于 80%，第 12 周 84%；A 第 12 周 61%，损失主要在第 4 到第 8 周；C 第 12 周 45%，是唯一低于 50% 的配方。", "status": "reported", "anchors": ["P0011"]},
+        "link": {"text": "图 1 是同一组数据的时间序列；下一节转向聚集。", "status": "reported", "anchors": ["P0012", "P0013"]}
+      }
+    },
+    {
+      "section": "3.2",
+      "title": "Aggregation",
+      "role": "results",
+      "anchors": ["P0014", "P0015", "P0016"],
+      "fields": {
+        "purpose": {"text": "报告聚集并给出与活性保持相反的排序。", "status": "reported", "anchors": ["P0014"]},
+        "findings": {"text": "第 12 周聚集 B 3.1%、A 7.8%、C 11.4%；三个配方按聚集与按活性保持的排序相反。", "status": "reported", "anchors": ["P0014"]},
+        "caveat": {"text": "聚集只在终点测量，中间时点缺失，曲线形状未知。", "status": "reported", "anchors": ["P0016"]}
+      }
+    },
+    {
+      "section": "4",
+      "title": "Discussion",
+      "role": "discussion",
+      "anchors": ["P0017", "P0018", "P0019"],
+      "fields": {
+        "purpose": {"text": "解释差异，并给出一个替代解释。", "status": "reported", "anchors": ["P0017"]},
+        "findings": {"text": "结果与离子强度保护作用一致；但 pH 差异同样能解释，而设计把盐与 pH 一起改变，无法分离两者。", "status": "reported", "anchors": ["P0017", "P0018"]},
+        "claim": {"text": "作者推测损失集中在第 4 到第 8 周提示非恒速衰减，但时点太少无法拟合动力学。", "status": "reported", "anchors": ["P0019"]}
+      }
+    },
+    {
+      "section": "5",
+      "title": "Limitations",
+      "role": "limitations",
+      "anchors": ["P0020"],
+      "fields": {
+        "purpose": {"text": "列出自认的限制。", "status": "reported", "anchors": ["P0020"]},
+        "caveat": {"text": "单批次；配方多变量混杂；只测 4 °C；技术重复非独立生物学重复；活性在室温测定。", "status": "reported", "anchors": ["P0020"]}
+      }
+    },
+    {
+      "section": "6",
+      "title": "Conclusion",
+      "role": "conclusion",
+      "anchors": ["P0021"],
+      "fields": {
+        "purpose": {"text": "给出条件范围内的结论与不可外推的边界。", "status": "reported", "anchors": ["P0021"]},
+        "claim": {"text": "在测试条件内 B 最优；盐与 pH 混杂，结果只识别配方而非机制。", "status": "reported", "anchors": ["P0021"]}
+      }
+    }
+  ],
+  "knowledge_items": [
+    {
+      "item_id": "K1",
+      "type": "term",
+      "term": "DEMO-1",
+      "definition": "本文研究的模型酶；自制、未进一步纯化。",
+      "synonyms": [],
+      "anchors": ["P0006"]
+    },
+    {
+      "item_id": "K2",
+      "type": "metric",
+      "term": "activity retention（活性保持率）",
+      "definition": "以同配方第 0 周活性为基准报告的相对百分比。",
+      "synonyms": ["activity retention", "活性保持"],
+      "unit": "% of week 0",
+      "anchors": ["P0009"]
+    },
+    {
+      "item_id": "K3",
+      "type": "tool",
+      "term": "size-exclusion chromatography（体积排阻色谱）",
+      "definition": "用于测定高分子量峰占总蛋白比例的聚集测量方法。",
+      "synonyms": ["SEC"],
+      "anchors": ["P0009"]
+    },
+    {
+      "item_id": "K4",
+      "type": "variable",
+      "term": "buffer B（配方 B）",
+      "definition": "20 mM 磷酸盐加 150 mM 氯化钠，pH 7.0；与配方 A 的差别在盐，与配方 C 的差别在盐与 pH。",
+      "synonyms": ["buffer B"],
+      "anchors": ["P0008"]
+    }
+  ],
+  "gaps": [
+    {
+      "gap_id": "G1",
+      "scope": "section:3.2",
+      "code": "not_extractable",
+      "detail": "Table 1 只有题注可读，表体（各配方聚集百分比的单元格）不在文本层中；本笔记只用正文给出的聚集数值。",
+      "anchors": ["P0015"]
+    },
+    {
+      "gap_id": "G2",
+      "scope": "paper_card:novelty",
+      "code": "not_reported",
+      "detail": "正文没有相对前人工作的新颖性表述，因此不在卡片里补写“首次”等说法。",
+      "anchors": []
+    },
+    {
+      "gap_id": "G3",
+      "scope": "paper",
+      "code": "not_reported",
+      "detail": "未报告样本量计算或把握度分析，方法章只说明每次取一支、三次技术重复。",
+      "anchors": ["P0007"]
+    }
+  ],
+  "quality": {
+    "sections_detected": 11,
+    "sections_noted": 11,
+    "notes_total": 11,
+    "anchors_total": 20,
+    "anchors_verified": 20,
+    "gaps_labeled": 3,
+    "knowledge_items": 4
+  },
+  "sources": [
+    {"pid": "P0002", "page": 1, "section": "S3", "quote": "Activity retention at week 12 was 61% in buffer A, 84% in buffer B and 45% in buffer C."},
+    {"pid": "P0003", "page": 2, "section": "1", "quote": "the choice of buffer is one of the few variables a laboratory can control"},
+    {"pid": "P0004", "page": 2, "section": "1", "quote": "usually report activity at a single time point, which makes it impossible"},
+    {"pid": "P0005", "page": 2, "section": "1", "quote": "followed three formulations over twelve weeks with monthly sampling"},
+    {"pid": "P0006", "page": 3, "section": "2.1", "quote": "DEMO-1 was produced in-house and used without further purification."},
+    {"pid": "P0007", "page": 3, "section": "2.2", "quote": "Each formulation was aliquoted into 24 low-binding tubes and stored at 4 °C in the dark."},
+    {"pid": "P0008", "page": 3, "section": "2.2", "quote": "buffer B contained 20 mM phosphate plus 150 mM sodium chloride at pH 7.0"},
+    {"pid": "P0009", "page": 3, "section": "2.3", "quote": "Aggregation was measured by size-exclusion chromatography"},
+    {"pid": "P0010", "page": 3, "section": "2.4", "quote": "No formal hypothesis test was applied; differences are described rather than tested."},
+    {"pid": "P0011", "page": 4, "section": "3.1", "quote": "Activity in buffer B remained above 80% at every time point, ending at 84% at week 12."},
+    {"pid": "P0012", "page": 4, "section": "3.1", "quote": "Figure 1. Activity retention of DEMO-1 over 12 weeks in buffers A, B and C."},
+    {"pid": "P0013", "page": 4, "section": "3.1", "quote": "at which point activity was 72%, whereas buffer A was still at 94% at week 4"},
+    {"pid": "P0014", "page": 5, "section": "3.2", "quote": "Aggregation at week 12 was 3.1% in buffer B, 7.8% in buffer A and 11.4% in buffer C."},
+    {"pid": "P0015", "page": 5, "section": "3.2", "quote": "Table 1. Aggregate content at week 12 as a percentage of total protein, by formulation."},
+    {"pid": "P0016", "page": 5, "section": "3.2", "quote": "We did not measure aggregation at intermediate time points"},
+    {"pid": "P0017", "page": 6, "section": "4", "quote": "consistent with a protective effect of ionic strength on DEMO-1"},
+    {"pid": "P0018", "page": 6, "section": "4", "quote": "The present design cannot separate these two factors because salt concentration and pH were varied together."},
+    {"pid": "P0019", "page": 6, "section": "4", "quote": "the study has too few time points to fit a kinetic model"},
+    {"pid": "P0020", "page": 7, "section": "5", "quote": "All measurements come from a single DEMO-1 batch, so batch-to-batch variability is not represented."},
+    {"pid": "P0021", "page": 8, "section": "6", "quote": "Because salt and pH were confounded, the result identifies a formulation rather than a mechanism"}
+  ],
+  "uncertainty": [
+    {
+      "scope": "section:3.2",
+      "reason": "Table 1 的表体没有进入文本层，只能读到题注，表格单元格中的数值未经核对。",
+      "needs": "人工打开第 5 页核对表体，或对该页做 OCR 后重跑"
+    },
+    {
+      "scope": "paper",
+      "reason": "材料是合成示例文本，没有作者、年份与期刊信息；paper 块留空而不补造。",
+      "needs": "换成真实论文后从首页或 DOI 页面补齐"
+    }
+  ],
+  "change_log": [
+    {"action": "read_case", "detail": "读取 demo_case.json 与 demo_paper.md，确认为 markdown、8 页、含显式页标记", "at": "step 1"},
+    {"action": "segmented", "detail": "章节切分得 16 节、23 段落；每页重复页脚 1 种被剔除，警告见 index.json", "at": "step 2"},
+    {"action": "notes_filled", "detail": "论文卡片 7 个字段、11 节笔记、4 条知识点，全部带锚点", "at": "step 3"},
+    {"action": "gap_labeled", "detail": "3 条缺口：表体不可提取、novelty 未报告、样本量未报告", "at": "step 4"},
+    {"action": "qc_run", "detail": "notes_qc.py 运行通过；章节覆盖、锚点逐字校验、数值溯源见 qc.json 与 metrics", "at": "step 5"}
+  ]
+}
