@@ -1,0 +1,61 @@
+{
+  "segments": 6,
+  "edited_segments": 5,
+  "keep_only_segments": 1,
+  "mean_changed_ratio": 0.2674,
+  "median_changed_ratio_en": 0.3125,
+  "median_changed_ratio_zh": null,
+  "over_rewrite": [],
+  "edits_by_type": {
+    "CONS": 1,
+    "GRA": 1,
+    "KEEP": 2,
+    "NOM": 2,
+    "PAS": 2,
+    "VAG": 3
+  },
+  "segments_detail": [
+    {
+      "segment_id": "p001-s01",
+      "changed_ratio": 0.0,
+      "lang": "en",
+      "over_rewrite": false,
+      "edits": 1
+    },
+    {
+      "segment_id": "p001-s02",
+      "changed_ratio": 0.36,
+      "lang": "en",
+      "over_rewrite": false,
+      "edits": 2
+    },
+    {
+      "segment_id": "p001-s03",
+      "changed_ratio": 0.3125,
+      "lang": "en",
+      "over_rewrite": false,
+      "edits": 1
+    },
+    {
+      "segment_id": "p001-s04",
+      "changed_ratio": 0.0213,
+      "lang": "en",
+      "over_rewrite": false,
+      "edits": 2
+    },
+    {
+      "segment_id": "p001-s05",
+      "changed_ratio": 0.619,
+      "lang": "en",
+      "over_rewrite": false,
+      "edits": 2
+    },
+    {
+      "segment_id": "p001-s06",
+      "changed_ratio": 0.2917,
+      "lang": "en",
+      "over_rewrite": false,
+      "edits": 3
+    }
+  ]
+}
