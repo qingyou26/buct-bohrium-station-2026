@@ -1,0 +1,4 @@
+config,accuracy,f1,train_time_s
+Ours,0.912,0.887,412
+Baseline-A,0.864,0.831,388
+Baseline-B,0.879,0.851,905
