@@ -1,0 +1,42 @@
+{
+  "version": "1.0.0",
+  "min_sentence_chars": 12,
+  "claim_verbs_zh": [
+    "表明", "显示", "证明", "证实", "发现", "指出", "报道", "认为", "提出",
+    "揭示", "提示", "支持", "预示", "说明", "检测到", "观察到"
+  ],
+  "claim_verbs_en": [
+    "show", "shows", "showed", "shown", "demonstrate", "demonstrates", "demonstrated",
+    "suggest", "suggests", "suggested", "indicate", "indicates", "indicated",
+    "report", "reports", "reported", "found", "reveal", "reveals", "revealed",
+    "propose", "proposes", "proposed", "confirm", "confirms", "confirmed",
+    "support", "supports", "supported", "observe", "observed"
+  ],
+  "novelty_cues": ["首次", "首个", "新方法", "新策略", "novel", "first", "unprecedented"],
+  "stat_patterns": [
+    "\\d+(?:\\.\\d+)?\\s*%",
+    "\\bp\\s*[<=>]\\s*0?\\.\\d+",
+    "\\bn\\s*=\\s*\\d+",
+    "±",
+    "\\d+(?:\\.\\d+)?\\s*倍",
+    "显著"
+  ],
+  "stopwords_zh": [
+    "的", "了", "和", "与", "在", "是", "为", "对", "中", "上", "下", "及", "或",
+    "等", "这", "那", "其", "有", "被", "将", "把", "从", "到", "由", "而", "也",
+    "都", "可", "能", "会", "要", "一个", "我们", "本文", "该", "此", "并", "但"
+  ],
+  "stopwords_en": [
+    "the", "a", "an", "of", "and", "in", "on", "for", "with", "to", "by", "from",
+    "as", "at", "is", "are", "was", "were", "this", "that", "these", "those", "we",
+    "our", "it", "its", "be", "been", "not", "no", "can", "may", "study", "paper",
+    "results", "result", "using", "based", "between", "among", "which", "have",
+    "has", "had", "also", "more", "than", "such", "however", "therefore", "their"
+  ],
+  "alignment": {
+    "min_sentence_tokens": 5,
+    "strong_shared_terms": 2,
+    "weak_shared_terms": 0,
+    "note": "对齐分数只用题名/关键词/摘要与引用句的实词重合度，是『是否值得人工复核』的信号，不是论断正确性的证明。跨语言（中文句子引英文文献）不做自动判定。"
+  }
+}
