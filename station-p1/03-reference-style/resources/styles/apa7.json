@@ -1,0 +1,83 @@
+{
+  "id": "apa7",
+  "version": "7",
+  "aliases": ["apa", "apa7", "apa 7", "著者-出版年", "author-year", "author_year"],
+  "label": "APA 第 7 版（著者-出版年制）",
+  "citation_system": "author-year",
+  "sort": "alphabetical",
+  "list_prefix": "",
+  "page_dash": "–",
+  "missing_marker": "〔missing:{field}〕",
+  "author": {
+    "max_listed": 20,
+    "ellipsis_after": 19,
+    "family_case": "asis",
+    "given_style": "initials_dot",
+    "and_symbol": "&",
+    "separator": ", "
+  },
+  "template_syntax": "主题名用 {field} 占位；[? ... ?] 表示可选片段，仅当片段内至少一个字段非空时才输出，全部为空则整段丢弃。可选片段可嵌套。",
+  "types": {
+    "journal": {
+      "tag": "J",
+      "required": ["authors", "title", "container", "year"],
+      "recommended": ["volume", "issue", "pages", "doi"],
+      "pattern": "{authors} ({year}). {title}. {container}{? , {volume}({issue})?}{? , {pages}?}{? . https://doi.org/{doi}?}."
+    },
+    "book": {
+      "tag": "M",
+      "required": ["authors", "title", "publisher", "year"],
+      "recommended": ["edition", "doi"],
+      "pattern": "{authors} ({year}). {title}{? ({edition})?}{? . {publisher}?}{? . https://doi.org/{doi}?}."
+    },
+    "chapter": {
+      "tag": "M",
+      "required": ["authors", "title", "container", "year"],
+      "recommended": ["editors", "pages", "publisher", "doi"],
+      "pattern": "{authors} ({year}). {title}.{? In {editors} (Eds.), ?}{container}{? (pp. {pages})?}{? . {publisher}?}{? . https://doi.org/{doi}?}."
+    },
+    "conference": {
+      "tag": "C",
+      "required": ["authors", "title", "container", "year"],
+      "recommended": ["editors", "pages", "publisher", "doi"],
+      "pattern": "{authors} ({year}). {title}.{? In {editors} (Eds.), ?}{container}{? (pp. {pages})?}{? . {publisher}?}{? . https://doi.org/{doi}?}."
+    },
+    "thesis": {
+      "tag": "D",
+      "required": ["authors", "title", "year"],
+      "recommended": ["publisher", "doi"],
+      "pattern": "{authors} ({year}). {title} [{type_label}{? , {publisher}?}].{? . https://doi.org/{doi}?}"
+    },
+    "report": {
+      "tag": "R",
+      "required": ["authors", "title", "year"],
+      "recommended": ["number", "publisher"],
+      "pattern": "{authors} ({year}). {title}{? (Report No. {number})?}{? . {publisher}?}."
+    },
+    "web": {
+      "tag": "EB/OL",
+      "required": ["authors", "title", "url"],
+      "recommended": ["year", "container"],
+      "pattern": "{authors} ({year}). {title}{? . {container}?}. {url}"
+    },
+    "preprint": {
+      "tag": "EB/OL",
+      "required": ["authors", "title", "year"],
+      "recommended": ["url", "doi", "container"],
+      "pattern": "{authors} ({year}). {title} [Preprint]. {container}{? . {url}?}{? . https://doi.org/{doi}?}"
+    },
+    "misc": {
+      "tag": "Z",
+      "required": ["authors", "title", "year"],
+      "recommended": ["publisher"],
+      "pattern": "{authors} ({year}). {title}{? . {publisher}?}."
+    }
+  },
+  "notes": [
+    "APA 第 7 版：文末按作者姓氏字母序排列，不编号；正文用 (Smith, 2020) / (Smith & Jones, 2020) / (Smith et al., 2020)。",
+    "1–20 位作者全列；超过 20 位列前 19 位、省略号、再列最后一位。",
+    "期刊名与卷号在 APA 中应为斜体，纯文本输出无法表达斜体，脚本只输出正确字符串，斜体需在 Word/LaTeX 中设置。",
+    "DOI 输出为 https://doi.org/ 链接形式。",
+    "脚本不改变题名大小写：APA 要求句首大写，但改写题名属于内容改动，只在 missing_fields/uncertainty 中提示人工确认。"
+  ]
+}
