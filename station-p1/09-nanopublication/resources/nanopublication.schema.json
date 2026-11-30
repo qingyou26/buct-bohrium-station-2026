@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/station-p1/nanopublication.schema.json",
+  "title": "Station P1 / Nanopublication result",
+  "description": "断言-证据-来源-可信度四元组的最小结果结构。字段定义见 resources/field-dictionary.md；脚本校验见 scripts/validate_nanopub.py。schema 只约束形态，是否锚回原文由校验脚本判定。",
+  "type": "object",
+  "required": ["case_id", "status", "source_metadata", "nanopublications", "qc", "uncertainty", "change_log"],
+  "properties": {
+    "case_id": {"type": "string", "minLength": 1, "description": "原样取自 /input/case.json 的 case_id"},
+    "status": {"enum": ["ok", "partial", "unreadable", "refused"]},
+    "status_reason": {"type": "string", "description": "非 ok 时必填：具体原因，不写“失败”两字了事"},
+    "source_metadata": {"$ref": "#/$defs/source_metadata"},
+    "nanopublications": {"type": "array", "minItems": 0, "items": {"$ref": "#/$defs/nanopublication"}},
+    "qc": {"$ref": "#/$defs/qc"},
+    "uncertainty": {"type": "array", "items": {"$ref": "#/$defs/uncertainty"}},
+    "change_log": {"type": "array", "items": {"$ref": "#/$defs/change"}}
+  },
+  "$defs": {
+    "source_metadata": {
+      "type": "object",
+      "required": ["source_id", "title", "authors", "year", "material_path", "access", "missing_fields"],
+      "properties": {
+        "source_id": {"type": "string", "minLength": 1},
+        "title": {"type": ["string", "null"]},
+        "authors": {"type": "array", "items": {"type": "string"}},
+        "year": {"type": ["integer", "null"], "minimum": 1400, "maximum": 2200},
+        "venue": {"type": ["string", "null"]},
+        "doi": {"type": ["string", "null"]},
+        "pmid": {"type": ["string", "null"]},
+        "arxiv_id": {"type": ["string", "null"]},
+        "version": {"type": ["string", "null"], "description": "如 publisher-pdf / preprint-v2 / 本地文件 sha256 前 12 位"},
+        "material_path": {"type": "string"},
+        "material_sha256": {"type": ["string", "null"]},
+        "study_design": {
+          "enum": ["meta_analysis", "rct", "controlled_experiment", "cohort", "case_control", "cross_sectional", "in_vivo_animal", "in_vitro", "computational", "case_report", "review", "qualitative", "unknown"]
+        },
+        "access": {
+          "type": "object",
+          "required": ["retrieved_from", "access_date"],
+          "properties": {
+            "retrieved_from": {"type": "string"},
+            "access_date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+            "text_layer": {"enum": ["yes", "no", "partial", "unknown"]},
+            "pages": {"type": ["integer", "null"]},
+            "license": {"type": ["string", "null"]}
+          }
+        },
+        "missing_fields": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "凡取不到值的元数据字段都必须列在这里；未列出但为 null 视为不诚实上报"
+        }
+      }
+    },
+    "nanopublication": {
+      "type": "object",
+      "required": ["np_id", "assertion", "evidence", "credibility", "provenance"],
+      "properties": {
+        "np_id": {"type": "string", "pattern": "^urn:nanopub:"},
+        "assertion": {"$ref": "#/$defs/assertion"},
+        "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+        "credibility": {"$ref": "#/$defs/credibility"},
+        "gaps": {"type": "array", "items": {"$ref": "#/$defs/gap"}},
+        "provenance": {"$ref": "#/$defs/provenance"}
+      }
+    },
+    "assertion": {
+      "type": "object",
+      "required": ["assertion_id", "text", "subject", "predicate", "object", "polarity", "claim_type", "falsification_test", "atomicity"],
+      "properties": {
+        "assertion_id": {"type": "string", "minLength": 1},
+        "text": {"type": "string", "minLength": 12, "maxLength": 380, "description": "单一、可判真假的陈述句；保留群体/剂量/时间/比较条件"},
+        "subject": {"$ref": "#/$defs/entity"},
+        "predicate": {
+          "type": "object",
+          "required": ["id"],
+          "properties": {
+            "id": {"type": "string", "description": "必须存在于 resources/assertion-vocabulary.json 的 predicates[].id"},
+            "label": {"type": ["string", "null"]},
+            "iri": {"type": ["string", "null"]}
+          }
+        },
+        "object": {"$ref": "#/$defs/entity"},
+        "qualifiers": {
+          "type": "object",
+          "description": "限定条件：population / comparator / duration / dose / condition / n / method / detection_level 等，键名自由但值必须是字符串或数值",
+          "additionalProperties": {"type": ["string", "number", "integer", "boolean", "null"]}
+        },
+        "polarity": {"enum": ["positive", "negative", "mixed"]},
+        "claim_type": {"enum": ["causal", "associational", "comparative", "descriptive", "methodological", "hypothesis", "attribution"]},
+        "falsification_test": {"type": "string", "minLength": 20, "description": "怎样做会使该断言被证伪；空话不算"},
+        "atomicity": {
+          "type": "object",
+          "required": ["single_claim", "clauses"],
+          "properties": {
+            "single_claim": {"type": "boolean"},
+            "clauses": {"type": "integer", "minimum": 1},
+            "split_from": {"type": ["string", "null"], "description": "拆分来源 block_id，便于回溯原句"}
+          }
+        }
+      }
+    },
+    "entity": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "type": {"type": ["string", "null"]},
+        "entity_id": {"type": ["string", "null"], "description": "仅当原文/数据库给出稳定标识符时填写，不得自造"}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["evidence_id", "role", "snippet", "locator", "minimal_sufficient"],
+      "properties": {
+        "evidence_id": {"type": "string"},
+        "role": {"enum": ["direct", "indirect", "contextual", "contradicting"]},
+        "snippet": {"type": "string", "minLength": 16, "maxLength": 600, "description": "逐字引文，必须能在原文中定位到"},
+        "locator": {
+          "type": "object",
+          "properties": {
+            "doc": {"type": "string", "description": "多文档时文件名；缺省用唯一主文档"},
+            "page": {"type": ["integer", "null"], "minimum": 1},
+            "section": {"type": ["string", "null"]},
+            "block_id": {"type": ["string", "null"]},
+            "paragraph": {"type": ["integer", "null"], "minimum": 1},
+            "sentence": {"type": ["integer", "null"], "minimum": 1},
+            "char_start": {"type": ["integer", "null"], "minimum": 0},
+            "char_end": {"type": ["integer", "null"], "minimum": 0},
+            "figure": {"type": ["string", "null"]},
+            "table": {"type": ["string", "null"]}
+          }
+        },
+        "minimal_sufficient": {"type": "boolean"},
+        "supports": {"type": ["string", "null"], "description": "该片段支撑断言的哪一部分（主语/关系/数值/限定）"},
+        "note": {"type": ["string", "null"]}
+      }
+    },
+    "credibility": {
+      "type": "object",
+      "required": ["grade", "score", "basis", "rationale"],
+      "properties": {
+        "grade": {"enum": ["A", "B", "C", "D"]},
+        "score": {"type": "number", "minimum": 0, "maximum": 1},
+        "basis": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "rationale": {"type": "string", "minLength": 10},
+        "limitations": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "gap": {
+      "type": "object",
+      "required": ["field", "status", "detail"],
+      "properties": {
+        "field": {"type": "string"},
+        "status": {"enum": ["not_reported", "no_evidence", "conflicting", "ambiguous", "needs_human", "truncated", "out_of_scope"]},
+        "detail": {"type": "string"},
+        "needs": {"type": "string", "description": "人工接管位置：查哪张表/哪一节/补什么数据"}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["source_id", "extracted_by", "method"],
+      "properties": {
+        "source_id": {"type": "string"},
+        "extracted_by": {"type": "string"},
+        "method": {"type": "string"},
+        "extracted_at": {"type": ["string", "null"]},
+        "review_status": {"enum": ["machine_draft", "human_checked", "disputed"]}
+      }
+    },
+    "qc": {
+      "type": "object",
+      "properties": {
+        "assertions_total": {"type": "integer", "minimum": 0},
+        "atomic_rate": {"type": ["string", "null"]},
+        "anchored_rate": {"type": ["string", "null"]},
+        "source_completeness": {"type": ["string", "null"]},
+        "number_traceability": {"type": ["string", "null"]},
+        "gaps_declared": {"type": "integer", "minimum": 0},
+        "validator": {"type": ["string", "null"]},
+        "failures": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "uncertainty": {
+      "type": "object",
+      "required": ["where", "reason"],
+      "properties": {
+        "where": {"type": "string"},
+        "reason": {"type": "string"},
+        "needs": {"type": ["string", "null"]}
+      }
+    },
+    "change": {
+      "type": "object",
+      "required": ["action", "at"],
+      "properties": {
+        "action": {"type": "string"},
+        "detail": {"type": ["string", "null"]},
+        "at": {"type": "string"}
+      }
+    }
+  }
+}
