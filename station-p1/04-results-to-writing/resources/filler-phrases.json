@@ -1,0 +1,80 @@
+{
+  "_doc": "Empty-sentence detectors for the research background. Each hit is a blocking error in check_writing.py gate G1 (立得住). Patterns are Python regex, case-insensitive. Extend the list for your field, but keep the rule: a sentence that would still be true after swapping in any other paper is a filler sentence.",
+  "phrases": [
+    {
+      "pattern": "has (?:attracted|received|drawn|gained) (?:extensive|increasing|growing|considerable|much|a lot of) attention",
+      "why": "说“受到广泛关注”但没有说谁在关注、卡在哪一步",
+      "fix": "换成具体问题：哪个场景下哪个指标不达标，受什么约束"
+    },
+    {
+      "pattern": "plays? an important role",
+      "why": "重要性断言，无证据",
+      "fix": "换成该因素影响什么量、影响多大（需有证据）"
+    },
+    {
+      "pattern": "is of (?:great|significant|considerable|vital) (?:importance|significance)",
+      "why": "同上，空转",
+      "fix": "删掉或改成可检验的机制陈述"
+    },
+    {
+      "pattern": "with the (?:rapid|fast|continuous) (?:development|advancement|growth) of",
+      "why": "时间背景套话，不指向未解决问题",
+      "fix": "直接给约束：数据规模、精度要求、成本上限"
+    },
+    {
+      "pattern": "has become a (?:hot|research|popular) (?:topic|spot|area)",
+      "why": "热度不等于问题",
+      "fix": "写清现有方法的失效条件"
+    },
+    {
+      "pattern": "more and more (?:researchers|works|studies)",
+      "why": "数量模糊且不可核",
+      "fix": "给具名工作与年份，或删除"
+    },
+    {
+      "pattern": "it is well[- ]known that",
+      "why": "以常识代替引用",
+      "fix": "补引用，或标为作者判断"
+    },
+    {
+      "pattern": "in recent years,? [^.]{0,60}(?:widely|extensively) (?:used|studied|applied)",
+      "why": "泛化铺垫",
+      "fix": "指到具体任务与具体局限"
+    },
+    {
+      "pattern": "近年来[^。]{0,24}(?:受到|引起|得到)[^。]{0,12}(?:广泛)?关注",
+      "why": "空转铺垫",
+      "fix": "换成具体问题与技术约束"
+    },
+    {
+      "pattern": "具有(?:重要|重大|深远)的?(?:理论|现实|应用|研究)?意义",
+      "why": "重要性断言，无证据",
+      "fix": "删掉或改成可检验陈述"
+    },
+    {
+      "pattern": "发挥了?(?:重要|关键)作用",
+      "why": "空转",
+      "fix": "说明作用于哪个量、方向与幅度"
+    },
+    {
+      "pattern": "随着[^。]{0,24}(?:的)?(?:快速|迅猛|不断)?发展",
+      "why": "时间背景套话",
+      "fix": "直接给约束与未解决点"
+    },
+    {
+      "pattern": "已成为[^。]{0,16}(?:热点|热门|主流)",
+      "why": "热度不等于问题",
+      "fix": "写清现有方法在什么条件下失效"
+    },
+    {
+      "pattern": "越来越多的(?:研究者|工作|研究)",
+      "why": "数量模糊且不可核",
+      "fix": "给具名工作与年份"
+    },
+    {
+      "pattern": "众所周知",
+      "why": "以常识代替引用",
+      "fix": "补引用，或标为作者判断"
+    }
+  ]
+}
