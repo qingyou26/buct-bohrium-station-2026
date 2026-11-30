@@ -1,0 +1,84 @@
+{
+  "id": "gbt7714-2015",
+  "version": "2015",
+  "aliases": ["gb/t 7714", "gbt7714", "gbt", "7714", "gb7714", "顺序编码制", "numeric"],
+  "label": "GB/T 7714—2015 顺序编码制",
+  "citation_system": "numeric",
+  "sort": "first_appearance",
+  "list_prefix": "[{n}] ",
+  "page_dash": "-",
+  "missing_marker": "〔缺:{field}〕",
+  "author": {
+    "max_listed": 3,
+    "family_case": "upper",
+    "given_style": "initials_no_dot",
+    "et_al_zh": "等",
+    "et_al_en": "et al.",
+    "separator": ", ",
+    "editor_suffix": ""
+  },
+  "template_syntax": "主题名用 {field} 占位；[? ... ?] 表示可选片段，仅当片段内至少一个字段非空时才输出，全部为空则整段丢弃。可选片段可嵌套。",
+  "types": {
+    "journal": {
+      "tag": "J",
+      "required": ["authors", "title", "container", "year"],
+      "recommended": ["volume", "issue", "pages", "doi"],
+      "pattern": "{authors}. {title}[{type_tag}]. {container}, {year}{? , {volume}({issue})?}{? : {pages}?}{? . DOI: {doi}?}."
+    },
+    "book": {
+      "tag": "M",
+      "required": ["authors", "title", "publisher", "year"],
+      "recommended": ["place", "edition", "pages", "doi"],
+      "pattern": "{authors}. {title}[{type_tag}].{? {edition}.?}{? {place}:?} {publisher}, {year}{? : {pages}?}{? . DOI: {doi}?}."
+    },
+    "chapter": {
+      "tag": "M",
+      "required": ["authors", "title", "container", "publisher", "year"],
+      "recommended": ["editors", "place", "pages", "doi"],
+      "pattern": "{authors}. {title}[{type_tag}]//{editors}. {container}.{? {place}:?} {publisher}, {year}{? : {pages}?}{? . DOI: {doi}?}."
+    },
+    "conference": {
+      "tag": "C",
+      "required": ["authors", "title", "container", "year"],
+      "recommended": ["editors", "place", "publisher", "pages", "doi"],
+      "pattern": "{authors}. {title}[{type_tag}]//{editors}. {container}.{? {place}:?} {publisher}, {year}{? : {pages}?}{? . DOI: {doi}?}."
+    },
+    "thesis": {
+      "tag": "D",
+      "required": ["authors", "title", "publisher", "year"],
+      "recommended": ["place", "doi"],
+      "pattern": "{authors}. {title}[{type_tag}].{? {place}:?} {publisher}, {year}{? . DOI: {doi}?}."
+    },
+    "report": {
+      "tag": "R",
+      "required": ["authors", "title", "publisher", "year"],
+      "recommended": ["number", "place"],
+      "pattern": "{authors}. {title}[{type_tag}].{? {place}:?} {publisher}, {year}{? : {number}?}."
+    },
+    "web": {
+      "tag": "EB/OL",
+      "required": ["authors", "title", "url"],
+      "recommended": ["year", "access_date"],
+      "pattern": "{authors}. {title}[{type_tag}].{? ({year})?}{? [{access_date}]?}. {url}."
+    },
+    "preprint": {
+      "tag": "EB/OL",
+      "required": ["authors", "title"],
+      "recommended": ["year", "url", "doi"],
+      "pattern": "{authors}. {title}[{type_tag}].{? ({year})?}. {url}{? . DOI: {doi}?}."
+    },
+    "misc": {
+      "tag": "Z",
+      "required": ["authors", "title"],
+      "recommended": ["year", "publisher", "doi"],
+      "pattern": "{authors}. {title}[{type_tag}].{? {place}:?} {publisher}, {year}."
+    }
+  },
+  "notes": [
+    "GB/T 7714—2015 顺序编码制：文末条目按正文首次引用顺序编号，正文用方括号上标或行内方括号。",
+    "责任者超过 3 人时只列前 3 人，中文加“, 等”，英文加“, et al.”。",
+    "英文姓名采用「姓全大写 + 名首字母无点」形式（如 SMITH J A），这是常见排版实践；如目标期刊另有规定，改 author 字段即可，无需改代码。",
+    "文献类型标识由 types[type].tag 决定：期刊 J、专著 M、论文集 C、学位论文 D、报告 R、电子资源 EB/OL。",
+    "DOI 输出为 “DOI: 10.xxxx/yyy.”，不把 DOI 改写成 https://doi.org/ URL（GB/T 常见做法）。"
+  ]
+}
