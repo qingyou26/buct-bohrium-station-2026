@@ -1,0 +1,311 @@
+{
+  "case_id": "example-synthetic-intro",
+  "generator": "check_writing.py v1.0",
+  "status": "pass",
+  "verdict": {
+    "errors": 0,
+    "warnings": 0,
+    "headline": "draft is traceable: every number, citation, gap and contribution resolves"
+  },
+  "inputs": {
+    "draft": "examples/input/draft.clean.md",
+    "ledger": "examples/input/ledger.json",
+    "evidence": "examples/output/evidence_index.json",
+    "refs": "examples/input/refs.bib",
+    "rules": "C:\\Users\\lenovo\\Documents\\buct\\station-p1\\04-results-to-writing\\scripts\\..\\resources\\evidence-rules.json"
+  },
+  "gates": {
+    "G1_background_grounded": {
+      "label": "立得住",
+      "status": "pass",
+      "detail": {
+        "background_blocks": 3,
+        "filler_phrases": 0,
+        "background_numbers": "0/0 traceable"
+      },
+      "fix": "把泛化铺垫换成本文要解决的具体问题与约束；背景里出现的每个数字同样要绑证据"
+    },
+    "G2_related_grouped": {
+      "label": "分得清",
+      "status": "pass",
+      "detail": {
+        "groups": 2,
+        "groups_with_>=2_works": 2,
+        "works_cited": "4/4"
+      },
+      "fix": "至少两组、每组至少两篇；同一维度上比较问题设定/方法路线/数据与评价，并写明各自局限"
+    },
+    "G3_gap_supported": {
+      "label": "说得实",
+      "status": "pass",
+      "detail": {
+        "gap_claims": 2,
+        "sufficiently_supported": 2,
+        "min_support": 2
+      },
+      "fix": "空白必须由已引工作的共同限制或冲突结论推出，并指向具体贡献条目"
+    },
+    "G4_contributions_aligned": {
+      "label": "对得上",
+      "status": "pass",
+      "detail": {
+        "contributions": 2,
+        "backed": 2,
+        "unwritten": 0,
+        "unproven_values": 0
+      },
+      "fix": "每条贡献都要能走到一个具体数值和一个图表/工件；走不到就降级为作者判断或删掉"
+    }
+  },
+  "metrics": {
+    "blocks": 14,
+    "claims_in_ledger": 11,
+    "claims_written": 11,
+    "numeric_blocks": 3,
+    "numeric_blocks_with_provenance": 3,
+    "number_provenance_rate": "3/3 (100.0%)",
+    "value_tokens": 10,
+    "value_tokens_traceable": 10,
+    "value_token_provenance_rate": "10/10 (100.0%)",
+    "citations_in_draft": 10,
+    "contributions": 2,
+    "contribution_backing_rate": "2/2 (100.0%)",
+    "gap_claims": 2,
+    "gap_support_rate": "2/2 (100.0%)",
+    "groups": 2,
+    "group_work_citation_rate": "4/4 (100.0%)",
+    "references": 4,
+    "evidence_items": 32,
+    "evidence_used": 8,
+    "evidence_utilization": "8/32 (25.0%)"
+  },
+  "sections": {
+    "background": {
+      "blocks": 3,
+      "claims": 2,
+      "value_tokens": 0,
+      "value_tokens_ok": 0
+    },
+    "related": {
+      "blocks": 5,
+      "claims": 2,
+      "value_tokens": 0,
+      "value_tokens_ok": 0
+    },
+    "gap": {
+      "blocks": 2,
+      "claims": 2,
+      "value_tokens": 0,
+      "value_tokens_ok": 0
+    },
+    "contributions": {
+      "blocks": 4,
+      "claims": 4,
+      "value_tokens": 10,
+      "value_tokens_ok": 10
+    }
+  },
+  "contributions": [
+    {
+      "contribution_id": "C-01",
+      "claims": [
+        "K-05",
+        "K-06"
+      ],
+      "evidence_ids": [
+        "E-0005",
+        "E-0001",
+        "E-0013",
+        "E-0025",
+        "E-0029"
+      ],
+      "artifacts": [
+        "data:metrics",
+        "data:notes",
+        "tab:3"
+      ],
+      "metrics": [
+        "accuracy",
+        "split"
+      ],
+      "values": [
+        "0.864 ",
+        "0.912 ",
+        "500 ",
+        "0.851 ",
+        "0.883 "
+      ],
+      "unproven_values": [],
+      "written": true,
+      "status": "backed"
+    },
+    {
+      "contribution_id": "C-02",
+      "claims": [
+        "K-07"
+      ],
+      "evidence_ids": [
+        "E-0001",
+        "E-0004",
+        "E-0012"
+      ],
+      "artifacts": [
+        "data:metrics"
+      ],
+      "metrics": [
+        "accuracy",
+        "train_time_s"
+      ],
+      "values": [
+        "0.912 ",
+        "412 s",
+        "905 s"
+      ],
+      "unproven_values": [],
+      "written": true,
+      "status": "backed"
+    }
+  ],
+  "groups": [
+    {
+      "group_id": "G1",
+      "dimension": "method route: fixed-budget retrieval",
+      "works": [
+        "smith2019",
+        "lee2021"
+      ]
+    },
+    {
+      "group_id": "G2",
+      "dimension": "method route: second-pass reranking",
+      "works": [
+        "chen2020",
+        "park2022"
+      ]
+    }
+  ],
+  "number_trace": [
+    {
+      "line": 26,
+      "section": "contributions",
+      "token": "0.864",
+      "unit": "",
+      "claim": "C-01",
+      "evidence": "E-0005",
+      "reason": "exact"
+    },
+    {
+      "line": 26,
+      "section": "contributions",
+      "token": "0.912",
+      "unit": "",
+      "claim": "C-01",
+      "evidence": "E-0001",
+      "reason": "exact"
+    },
+    {
+      "line": 26,
+      "section": "contributions",
+      "token": "500",
+      "unit": "",
+      "claim": "C-01",
+      "evidence": "E-0013",
+      "reason": "exact"
+    },
+    {
+      "line": 26,
+      "section": "contributions",
+      "token": "0.851",
+      "unit": "",
+      "claim": "C-01",
+      "evidence": "E-0025",
+      "reason": "exact"
+    },
+    {
+      "line": 26,
+      "section": "contributions",
+      "token": "0.883",
+      "unit": "",
+      "claim": "C-01",
+      "evidence": "E-0029",
+      "reason": "exact"
+    },
+    {
+      "line": 28,
+      "section": "contributions",
+      "token": "0.912",
+      "unit": "",
+      "claim": "C-02",
+      "evidence": "E-0001",
+      "reason": "exact"
+    },
+    {
+      "line": 28,
+      "section": "contributions",
+      "token": "412",
+      "unit": "s",
+      "claim": "C-02",
+      "evidence": "E-0004",
+      "reason": "exact"
+    },
+    {
+      "line": 28,
+      "section": "contributions",
+      "token": "905",
+      "unit": "s",
+      "claim": "C-02",
+      "evidence": "E-0012",
+      "reason": "exact"
+    },
+    {
+      "line": 30,
+      "section": "contributions",
+      "token": "0.851",
+      "unit": "",
+      "claim": "K-09,K-08",
+      "evidence": "E-0025",
+      "reason": "exact"
+    },
+    {
+      "line": 30,
+      "section": "contributions",
+      "token": "0.912",
+      "unit": "",
+      "claim": "K-09,K-08",
+      "evidence": "E-0001",
+      "reason": "exact"
+    }
+  ],
+  "references": {
+    "total": 4,
+    "uncited": [],
+    "missing_metadata": []
+  },
+  "unused_evidence": [
+    "E-0002",
+    "E-0003",
+    "E-0006",
+    "E-0007",
+    "E-0008",
+    "E-0009",
+    "E-0010",
+    "E-0011",
+    "E-0014",
+    "E-0015",
+    "E-0016",
+    "E-0018",
+    "E-0019",
+    "E-0020",
+    "E-0021",
+    "E-0022",
+    "E-0023",
+    "E-0024",
+    "E-0026",
+    "E-0027",
+    "E-0028",
+    "E-0030",
+    "E-0031",
+    "E-0032"
+  ],
+  "open_items": []
+}
