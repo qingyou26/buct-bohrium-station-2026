@@ -1,0 +1,667 @@
+{
+  "_note": "示例输出（非评分案例）：由 paper.txt 这段合成文本抽取，仅用于说明接口与字段。score/grade 由 resources/evidence-strength.json 的规则复算得出。",
+  "case_id": "demo-nanopub-001",
+  "status": "ok",
+  "status_reason": null,
+  "source_metadata": {
+    "source_id": "src-demo-001",
+    "title": "Synthetic demo text for the nanopublication skill (not a real publication)",
+    "authors": [
+      "Demo Author A",
+      "Demo Author B"
+    ],
+    "year": 2026,
+    "venue": null,
+    "doi": null,
+    "pmid": null,
+    "arxiv_id": null,
+    "version": "example-v1 (synthetic)",
+    "material_path": "examples/input/paper.txt",
+    "material_sha256": "3998f9ae1925c0cbd414f1e0808796003797944fcb0eb763d4492f1123445794",
+    "study_design": "in_vivo_animal",
+    "access": {
+      "retrieved_from": "local example file shipped with this skill",
+      "access_date": "2026-11-30",
+      "text_layer": "yes",
+      "pages": 2,
+      "license": "CC-BY-4.0 for this synthetic example text; it is not a real paper license"
+    },
+    "missing_fields": [
+      "venue",
+      "doi",
+      "pmid"
+    ]
+  },
+  "nanopublications": [
+    {
+      "np_id": "urn:nanopub:demo-nanopub-001:a001",
+      "assertion": {
+        "assertion_id": "a001",
+        "text": "In male C57BL/6 mice, 8 weeks of oral test compound increased body weight relative to vehicle (41.2 g vs 36.8 g).",
+        "subject": {
+          "name": "oral test compound",
+          "type": "intervention",
+          "entity_id": null
+        },
+        "predicate": {
+          "id": "increases",
+          "label": "increases",
+          "iri": "https://w3id.org/station-p1/rel/increases"
+        },
+        "object": {
+          "name": "body weight",
+          "type": "measurable_quantity",
+          "entity_id": null
+        },
+        "qualifiers": {
+          "population": "male C57BL/6 mice",
+          "comparator": "vehicle",
+          "duration": "8 weeks",
+          "route": "oral gavage",
+          "unit": "g"
+        },
+        "polarity": "positive",
+        "claim_type": "causal",
+        "falsification_test": "Repeat the 8-week comparison with a vehicle group; if body weight does not differ between groups, the assertion is false.",
+        "atomicity": {
+          "single_claim": true,
+          "clauses": 1,
+          "split_from": "p002-b003"
+        }
+      },
+      "evidence": [
+        {
+          "evidence_id": "e001",
+          "role": "direct",
+          "snippet": "At week 8, body weight was 41.2 g in the treated group and 36.8 g in the vehicle group (p = 0.004, two-tailed t-test).",
+          "locator": {
+            "doc": "paper.txt",
+            "page": 2,
+            "section": "3.1 Body weight",
+            "block_id": "p002-b003",
+            "paragraph": 3,
+            "sentence": 1,
+            "char_start": 1079,
+            "char_end": 1197
+          },
+          "minimal_sufficient": true,
+          "supports": "relation + value + statistical test",
+          "note": null
+        }
+      ],
+      "credibility": {
+        "grade": "B",
+        "score": 0.77,
+        "basis": [
+          "direct_evidence",
+          "controlled_comparison",
+          "quantitative_result",
+          "statistical_test_reported",
+          "single_source",
+          "no_effect_size"
+        ],
+        "rationale": "有 vehicle 对照与带单位数值、给出 p 值，但仅动物实验、单一来源、未报效应量或置信区间，故为 B。",
+        "limitations": [
+          "单一剂量",
+          "单一品系",
+          "未报效应量"
+        ]
+      },
+      "gaps": [
+        {
+          "field": "credibility.effect_size",
+          "status": "not_reported",
+          "detail": "只给了 p 值与组均值，未给效应量或 95% CI。",
+          "needs": "查原文补充材料是否报告 CI；没有则在 limitations 保留该缺口。"
+        }
+      ],
+      "provenance": {
+        "source_id": "src-demo-001",
+        "extracted_by": "skill:nanopub-assertion-evidence@0.1.0",
+        "method": "sentence split + predicate mapping + verbatim anchoring",
+        "extracted_at": "2026-11-30T00:00:00Z",
+        "review_status": "machine_draft"
+      }
+    },
+    {
+      "np_id": "urn:nanopub:demo-nanopub-001:a002",
+      "assertion": {
+        "assertion_id": "a002",
+        "text": "Oral test compound did not change food intake in male C57BL/6 mice.",
+        "subject": {
+          "name": "oral test compound",
+          "type": "intervention",
+          "entity_id": null
+        },
+        "predicate": {
+          "id": "no_difference",
+          "label": "no difference",
+          "iri": "https://w3id.org/station-p1/rel/no-difference"
+        },
+        "object": {
+          "name": "food intake",
+          "type": "measurable_quantity",
+          "entity_id": null
+        },
+        "qualifiers": {
+          "population": "male C57BL/6 mice",
+          "comparator": "vehicle",
+          "unit": "g/day",
+          "n": 12
+        },
+        "polarity": "negative",
+        "claim_type": "comparative",
+        "falsification_test": "Repeat the comparison with adequate statistical power; if food intake differs significantly between groups, the assertion is false.",
+        "atomicity": {
+          "single_claim": true,
+          "clauses": 1,
+          "split_from": "p002-b003"
+        }
+      },
+      "evidence": [
+        {
+          "evidence_id": "e001",
+          "role": "direct",
+          "snippet": "Food intake did not differ between groups (3.1 g/day vs 3.0 g/day, p = 0.62).",
+          "locator": {
+            "doc": "paper.txt",
+            "page": 2,
+            "section": "3.1 Body weight",
+            "block_id": "p002-b003",
+            "paragraph": 3,
+            "sentence": 2,
+            "char_start": 1198,
+            "char_end": 1275
+          },
+          "minimal_sufficient": true,
+          "supports": "relation (no effect) + value",
+          "note": null
+        }
+      ],
+      "credibility": {
+        "grade": "C",
+        "score": 0.67,
+        "basis": [
+          "direct_evidence",
+          "controlled_comparison",
+          "quantitative_result",
+          "statistical_test_reported",
+          "underpowered_negative",
+          "single_source",
+          "no_effect_size"
+        ],
+        "rationale": "阴性结果有对照与数值，但 p=0.62 且未报功效/样本量计算，不能当作“无效应”的强证据，降为 C。",
+        "limitations": [
+          "阴性结果未报功效",
+          "n 较小"
+        ]
+      },
+      "gaps": [
+        {
+          "field": "statistical_power",
+          "status": "not_reported",
+          "detail": "未给功效分析或最小可检测效应，阴性结论的把握度未知。",
+          "needs": "查 Methods 或补充材料中的 sample size / power 说明。"
+        }
+      ],
+      "provenance": {
+        "source_id": "src-demo-001",
+        "extracted_by": "skill:nanopub-assertion-evidence@0.1.0",
+        "method": "sentence split + predicate mapping + verbatim anchoring",
+        "extracted_at": "2026-11-30T00:00:00Z",
+        "review_status": "machine_draft"
+      }
+    },
+    {
+      "np_id": "urn:nanopub:demo-nanopub-001:a003",
+      "assertion": {
+        "assertion_id": "a003",
+        "text": "Oral test compound reduced plasma glucose in male C57BL/6 mice.",
+        "subject": {
+          "name": "oral test compound",
+          "type": "intervention",
+          "entity_id": null
+        },
+        "predicate": {
+          "id": "decreases",
+          "label": "decreases",
+          "iri": "https://w3id.org/station-p1/rel/decreases"
+        },
+        "object": {
+          "name": "plasma glucose",
+          "type": "measurable_quantity",
+          "entity_id": null
+        },
+        "qualifiers": {
+          "population": "male C57BL/6 mice",
+          "comparator": "vehicle",
+          "unit": "mmol/L",
+          "duration": "8 weeks"
+        },
+        "polarity": "positive",
+        "claim_type": "causal",
+        "falsification_test": "Repeat the comparison; if plasma glucose does not differ between groups, the assertion is false.",
+        "atomicity": {
+          "single_claim": true,
+          "clauses": 1,
+          "split_from": "p002-b003"
+        }
+      },
+      "evidence": [
+        {
+          "evidence_id": "e001",
+          "role": "direct",
+          "snippet": "Plasma glucose was lower in the treated group (7.8 mmol/L vs 9.1 mmol/L, p = 0.03).",
+          "locator": {
+            "doc": "paper.txt",
+            "page": 2,
+            "section": "3.1 Body weight",
+            "block_id": "p002-b003",
+            "paragraph": 3,
+            "sentence": 3,
+            "char_start": 1276,
+            "char_end": 1359
+          },
+          "minimal_sufficient": true,
+          "supports": "relation + value + statistical test",
+          "note": null
+        }
+      ],
+      "credibility": {
+        "grade": "B",
+        "score": 0.77,
+        "basis": [
+          "direct_evidence",
+          "controlled_comparison",
+          "quantitative_result",
+          "statistical_test_reported",
+          "single_source",
+          "no_effect_size"
+        ],
+        "rationale": "有对照、带单位数值与 p 值；仍受单一来源、未报效应量限制，B。",
+        "limitations": [
+          "未报效应量或 CI"
+        ]
+      },
+      "gaps": [],
+      "provenance": {
+        "source_id": "src-demo-001",
+        "extracted_by": "skill:nanopub-assertion-evidence@0.1.0",
+        "method": "sentence split + predicate mapping + verbatim anchoring",
+        "extracted_at": "2026-11-30T00:00:00Z",
+        "review_status": "machine_draft"
+      }
+    },
+    {
+      "np_id": "urn:nanopub:demo-nanopub-001:a004",
+      "assertion": {
+        "assertion_id": "a004",
+        "text": "Liver weight was higher in test-compound-treated mice than in vehicle-treated mice.",
+        "subject": {
+          "name": "test-compound-treated mice",
+          "type": "population",
+          "entity_id": null
+        },
+        "predicate": {
+          "id": "is_more_than",
+          "label": "is higher than",
+          "iri": "https://w3id.org/station-p1/rel/is-more-than"
+        },
+        "object": {
+          "name": "vehicle-treated mice",
+          "type": "population",
+          "entity_id": null
+        },
+        "qualifiers": {
+          "population": "male C57BL/6 mice",
+          "measured_quantity": "liver weight",
+          "table": "Table 2"
+        },
+        "polarity": "positive",
+        "claim_type": "comparative",
+        "falsification_test": "Read Table 2 and repeat the weighing; if liver weight does not differ between groups, the assertion is false.",
+        "atomicity": {
+          "single_claim": true,
+          "clauses": 1,
+          "split_from": "p002-b005"
+        }
+      },
+      "evidence": [
+        {
+          "evidence_id": "e001",
+          "role": "indirect",
+          "snippet": "Liver weight was increased in the treated group (Table 2).",
+          "locator": {
+            "doc": "paper.txt",
+            "page": 2,
+            "table": "Table 2",
+            "section": "3.2 Liver",
+            "block_id": "p002-b005",
+            "paragraph": 5,
+            "sentence": 1,
+            "char_start": 1370,
+            "char_end": 1428
+          },
+          "minimal_sufficient": true,
+          "supports": "relation only; value lives in the table",
+          "note": "正文只给方向与表号，数值未在正文出现，因此不写数值型断言。"
+        }
+      ],
+      "credibility": {
+        "grade": "C",
+        "score": 0.5,
+        "basis": [
+          "indirect_inference",
+          "table_only",
+          "single_source",
+          "no_quantitative_value"
+        ],
+        "rationale": "方向由正文给出、数值只在表格，且未读表，属需一步推理的间接证据，C。",
+        "limitations": [
+          "数值未读取",
+          "无统计检验"
+        ]
+      },
+      "gaps": [
+        {
+          "field": "object.value",
+          "status": "not_reported",
+          "detail": "正文只写 increased (Table 2)，未给肝重数值与单位。",
+          "needs": "读 Table 2 后补 object.value 与统计量；补不上则保持无值。"
+        }
+      ],
+      "provenance": {
+        "source_id": "src-demo-001",
+        "extracted_by": "skill:nanopub-assertion-evidence@0.1.0",
+        "method": "sentence split + predicate mapping + verbatim anchoring",
+        "extracted_at": "2026-11-30T00:00:00Z",
+        "review_status": "machine_draft"
+      }
+    },
+    {
+      "np_id": "urn:nanopub:demo-nanopub-001:a005",
+      "assertion": {
+        "assertion_id": "a005",
+        "text": "Reduced energy expenditure mediates the effect of test compound on body weight in mice.",
+        "subject": {
+          "name": "reduced energy expenditure",
+          "type": "mechanism",
+          "entity_id": null
+        },
+        "predicate": {
+          "id": "mediates",
+          "label": "mediates",
+          "iri": "https://w3id.org/station-p1/rel/mediates"
+        },
+        "object": {
+          "name": "effect of test compound on body weight",
+          "type": "effect",
+          "entity_id": null
+        },
+        "qualifiers": {
+          "population": "male C57BL/6 mice",
+          "section": "Discussion"
+        },
+        "polarity": "positive",
+        "claim_type": "hypothesis",
+        "falsification_test": "Measure energy expenditure and run a mediation analysis; if energy expenditure is unchanged and no mediation is found, the assertion is false.",
+        "atomicity": {
+          "single_claim": true,
+          "clauses": 1,
+          "split_from": "p002-b007"
+        }
+      },
+      "evidence": [
+        {
+          "evidence_id": "e001",
+          "role": "contextual",
+          "snippet": "Reduced energy expenditure may mediate the effect, although energy expenditure was not measured in the present study.",
+          "locator": {
+            "doc": "paper.txt",
+            "page": 2,
+            "section": "4 Discussion",
+            "block_id": "p002-b007",
+            "paragraph": 7,
+            "sentence": 2,
+            "char_start": 1560,
+            "char_end": 1677
+          },
+          "minimal_sufficient": true,
+          "supports": "author hypothesis, explicitly unmeasured",
+          "note": "原文自己声明未测量，因此只能作为 hypothesis，不能升级为 causal。"
+        }
+      ],
+      "credibility": {
+        "grade": "D",
+        "score": 0.4,
+        "basis": [
+          "author_hypothesis",
+          "indirect_inference",
+          "single_source",
+          "hedged_wording"
+        ],
+        "rationale": "作者在讨论段提出且原文明确未测量，仅有推测性措辞，无可核对结果，D。",
+        "limitations": [
+          "中介变量未测量",
+          "无中介分析"
+        ]
+      },
+      "gaps": [
+        {
+          "field": "evidence.direct",
+          "status": "no_evidence",
+          "detail": "Discussion 写 energy expenditure 未测量，机制链条没有直接证据。",
+          "needs": "补能量消耗测定或引用他人测量结果；否则该断言只能保留为假设。"
+        }
+      ],
+      "provenance": {
+        "source_id": "src-demo-001",
+        "extracted_by": "skill:nanopub-assertion-evidence@0.1.0",
+        "method": "sentence split + predicate mapping + verbatim anchoring",
+        "extracted_at": "2026-11-30T00:00:00Z",
+        "review_status": "machine_draft"
+      }
+    },
+    {
+      "np_id": "urn:nanopub:demo-nanopub-001:a006",
+      "assertion": {
+        "assertion_id": "a006",
+        "text": "Mice were housed at 22 °C.",
+        "subject": {
+          "name": "mice",
+          "type": "population",
+          "entity_id": null
+        },
+        "predicate": {
+          "id": "has_value",
+          "label": "had housing temperature",
+          "iri": "https://w3id.org/station-p1/rel/has-value"
+        },
+        "object": {
+          "name": "housing temperature",
+          "type": "quantity",
+          "entity_id": null
+        },
+        "qualifiers": {
+          "population": "male C57BL/6 mice",
+          "unit": "°C",
+          "section": "Methods"
+        },
+        "polarity": "positive",
+        "claim_type": "descriptive",
+        "falsification_test": "Check the recorded housing set point; if it is not 22 °C, the assertion is false.",
+        "atomicity": {
+          "single_claim": true,
+          "clauses": 1,
+          "split_from": "p001-b007"
+        }
+      },
+      "evidence": [
+        {
+          "evidence_id": "e001",
+          "role": "direct",
+          "snippet": "Mice were housed at 22 °C on a 12 h light cycle.",
+          "locator": {
+            "doc": "paper.txt",
+            "page": 1,
+            "section": "2 Methods",
+            "block_id": "p001-b007",
+            "paragraph": 7,
+            "sentence": 1,
+            "char_start": 874,
+            "char_end": 922
+          },
+          "minimal_sufficient": true,
+          "supports": "value (temperature)",
+          "note": null
+        }
+      ],
+      "credibility": {
+        "grade": "B",
+        "score": 0.8,
+        "basis": [
+          "direct_evidence",
+          "method_described",
+          "single_source"
+        ],
+        "rationale": "方法段直接给出带单位数值，可直接复核；属单篇方法描述，B。",
+        "limitations": [
+          "仅方法描述"
+        ]
+      },
+      "gaps": [],
+      "provenance": {
+        "source_id": "src-demo-001",
+        "extracted_by": "skill:nanopub-assertion-evidence@0.1.0",
+        "method": "one sentence split into two assertions (temperature / light cycle)",
+        "extracted_at": "2026-11-30T00:00:00Z",
+        "review_status": "machine_draft"
+      }
+    },
+    {
+      "np_id": "urn:nanopub:demo-nanopub-001:a007",
+      "assertion": {
+        "assertion_id": "a007",
+        "text": "Mice were housed on a 12 h light cycle.",
+        "subject": {
+          "name": "mice",
+          "type": "population",
+          "entity_id": null
+        },
+        "predicate": {
+          "id": "has_value",
+          "label": "had light cycle",
+          "iri": "https://w3id.org/station-p1/rel/has-value"
+        },
+        "object": {
+          "name": "light cycle",
+          "type": "quantity",
+          "entity_id": null
+        },
+        "qualifiers": {
+          "population": "male C57BL/6 mice",
+          "unit": "h",
+          "section": "Methods"
+        },
+        "polarity": "positive",
+        "claim_type": "descriptive",
+        "falsification_test": "Check the light-cycle setting; if it is not 12 h, the assertion is false.",
+        "atomicity": {
+          "single_claim": true,
+          "clauses": 1,
+          "split_from": "p001-b007"
+        }
+      },
+      "evidence": [
+        {
+          "evidence_id": "e001",
+          "role": "direct",
+          "snippet": "Mice were housed at 22 °C on a 12 h light cycle.",
+          "locator": {
+            "doc": "paper.txt",
+            "page": 1,
+            "section": "2 Methods",
+            "block_id": "p001-b007",
+            "paragraph": 7,
+            "sentence": 1,
+            "char_start": 874,
+            "char_end": 922
+          },
+          "minimal_sufficient": true,
+          "supports": "value (light cycle)",
+          "note": null
+        }
+      ],
+      "credibility": {
+        "grade": "B",
+        "score": 0.8,
+        "basis": [
+          "direct_evidence",
+          "method_described",
+          "single_source"
+        ],
+        "rationale": "方法段直接给出 12 h 光周期，可复核；单篇方法描述，B。",
+        "limitations": [
+          "仅方法描述"
+        ]
+      },
+      "gaps": [],
+      "provenance": {
+        "source_id": "src-demo-001",
+        "extracted_by": "skill:nanopub-assertion-evidence@0.1.0",
+        "method": "one sentence split into two assertions (temperature / light cycle)",
+        "extracted_at": "2026-11-30T00:00:00Z",
+        "review_status": "machine_draft"
+      }
+    }
+  ],
+  "qc": {
+    "assertions_total": 7,
+    "atomic_rate": "7/7",
+    "anchored_rate": "7/7",
+    "source_completeness": "5/7",
+    "number_traceability": "8/8",
+    "gaps_declared": 4,
+    "validator": "validate_nanopub 0.1.0",
+    "failures": []
+  },
+  "uncertainty": [
+    {
+      "where": "a004",
+      "reason": "肝重的具体数值只在 Table 2，正文未给；未读表，因此不把数值写进断言。",
+      "needs": "人工读 Table 2 后补 object.value；补不上则保留缺口。"
+    },
+    {
+      "where": "a005",
+      "reason": "能量消耗未测量，机制是否成立无法由本文材料判断。",
+      "needs": "人工确认该断言是否只作为作者假设保留，或补外部证据。"
+    }
+  ],
+  "change_log": [
+    {
+      "action": "source_indexed",
+      "detail": "paper.txt → examples/output/index.json（2 页 / 18 块 / 35 句）",
+      "at": "step 1"
+    },
+    {
+      "action": "assertions_extracted",
+      "detail": "从 5 个块抽出 7 条断言；p001-b007 一句拆为 a006、a007",
+      "at": "step 2"
+    },
+    {
+      "action": "evidence_anchored",
+      "detail": "7/7 片段逐字命中，偏移由 source_index.py attach 回填",
+      "at": "step 3"
+    },
+    {
+      "action": "credibility_scored",
+      "detail": "按 evidence-strength.json 0.1.0 复算，review_status 均为 machine_draft",
+      "at": "step 4"
+    },
+    {
+      "action": "gaps_declared",
+      "detail": "4 条缺口：效应量缺失、阴性结果未报功效、表格数值未读、中介变量未测量",
+      "at": "step 5"
+    }
+  ]
+}
