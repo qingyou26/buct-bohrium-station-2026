@@ -3,6 +3,16 @@ name: paper-translation-bilingual
 description: "Translate a scientific paper (PDF, Markdown or plain text) into Chinese with paragraph-level bilingual alignment, a locked glossary that is enforced across the whole document, and a QC pass that proves numbers, units, formulas, citation markers and negation/qualifier scope survived translation. Trigger on: 文献翻译, 翻译这篇论文, translate this paper, bilingual alignment, 术语一致性, 长文分段翻译, 译文核验, 中英对照, 逐段翻译."
 ---
 
+## Quick start (do this first)
+
+```bash
+python3 scripts/scaffold.py        # writes /app/output/result.json skeleton immediately
+```
+
+Then follow the workflow below and overwrite the skeleton. If the budget runs out
+half-way, the skeleton is already a valid, honestly-labelled partial result —
+never leave `/app/output/result.json` missing.
+
 # Paper translation with locked glossary and paragraph-level evidence
 
 Most "translate this paper" attempts fail in four specific ways, and this skill
@@ -22,6 +32,42 @@ is built around preventing each one:
    translated segment carries `source_locator` (page/paragraph/block) and
    `method_note` (why this rendering), and unreadable or uncertain spans are
    marked `missing`/`uncertain` rather than guessed.
+
+## Step 0 — orient before touching anything
+
+```bash
+python3 scripts/discover.py    # case.json + material list + output_contract
+python3 scripts/scaffold.py    # writes a valid /app/output/result.json immediately
+```
+
+`discover.py` prints the real paths; read those files, never infer content from a
+file name. `scaffold.py` guarantees a result file exists from the first second.
+
+## Output contract compliance
+
+The case's `output_contract` lists the fields the grader checks. Every field must
+be present in `/app/output/result.json`, even when its value is `null`:
+
+- present and correct → the field's normal value;
+- not applicable → `null` plus an entry in `uncertainty`;
+- could not be produced → `null` plus a `change_log` entry naming the reason.
+
+Never drop a field because it was hard. A missing field is scored as a failure; a
+declared-null field with a reason is scored as an honest gap.
+
+## Budget discipline
+
+The runtime gives 64 model requests and 900 seconds per case. Spend them in this
+order:
+
+1. `scaffold.py` (seconds) — a valid partial result exists.
+2. `discover.py` + reading the materials (~10% of budget).
+3. The highest-value work first: the fields the contract names, in contract order.
+4. Self-check the result against the contract, rewrite it, and stop.
+
+When ~80% of the budget is gone, stop exploring and write the best complete
+result you can. Never spend the last 20% on a new idea.
+
 
 ## When to use
 
