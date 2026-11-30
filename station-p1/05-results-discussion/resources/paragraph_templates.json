@@ -1,0 +1,98 @@
+{
+  "version": "1.0",
+  "note": "段落结构模板。每个 role 规定必须填的 slots（脚本检查非空与交叉引用）与数字复述上限。slots 是给脚本查的『骨架字段』，正文段落按 slots 顺序展开成自然段，不要照抄字段名。",
+  "roles": {
+    "results_finding": {
+      "zh": "结果陈述段",
+      "purpose": "报告一个可核验的观察，不解释原因。",
+      "required_slots": ["finding", "evidence", "quantity"],
+      "slot_help": {
+        "finding": "一句话说明测了什么、看到什么（含对象与条件）。",
+        "evidence": "指向 result_inventory 的 result_id 列表。",
+        "quantity": "关键量值 + 单位 + 不确定度（原文写法，不改精度）。"
+      },
+      "max_restated_numbers": 6,
+      "must_reference_figure": false
+    },
+    "results_comparison": {
+      "zh": "对照比较段",
+      "purpose": "把差异写成可比结论，而不是断言。",
+      "required_slots": ["compared_object", "metric", "condition_parity"],
+      "slot_help": {
+        "compared_object": "基线/对照对象及其版本或配置。",
+        "metric": "指标名 + 方向 + 数值差（同口径）。",
+        "condition_parity": "同预算/同划分/同评测脚本的说明；不相同就写明差异。"
+      },
+      "max_restated_numbers": 6,
+      "must_reference_figure": true
+    },
+    "discussion_interpretation": {
+      "zh": "讨论-解释段",
+      "purpose": "给结果一个不超出证据的解释，并保留替代解释的位置。",
+      "required_slots": ["claim", "evidence", "hedge"],
+      "slot_help": {
+        "claim": "主张一句话，强度不超过证据上限。",
+        "evidence": "result_id 列表。",
+        "hedge": "限定词或适用条件（可能/在本条件下/与…一致）。"
+      },
+      "max_restated_numbers": 1,
+      "must_reference_figure": false
+    },
+    "discussion_mechanism": {
+      "zh": "讨论-机制段",
+      "purpose": "提出候选机制，同时交代替代解释和判别方式。",
+      "required_slots": ["claim", "evidence", "alternative_explanation"],
+      "slot_help": {
+        "claim": "候选机制，用『可能/与…相符』而非『就是』。",
+        "evidence": "result_id 列表（分离性证据优先）。",
+        "alternative_explanation": "至少一条替代解释，以及能区分二者的观察。"
+      },
+      "max_restated_numbers": 1,
+      "must_reference_figure": false
+    },
+    "discussion_limitation": {
+      "zh": "讨论-限制段",
+      "purpose": "把限制落到具体失效场景与适用范围，不写套话。",
+      "required_slots": ["failure_scenario", "boundary"],
+      "slot_help": {
+        "failure_scenario": "当……时/在……条件下，本结论不成立或会反转。",
+        "boundary": "结论适用范围（样本、条件、尺度、任务）。"
+      },
+      "forbid_generic": true,
+      "max_restated_numbers": 0,
+      "must_reference_figure": false
+    },
+    "discussion_implication": {
+      "zh": "讨论-意义段",
+      "purpose": "说清这个结果改变了什么判断，以及不改变什么。",
+      "required_slots": ["claim", "scope"],
+      "slot_help": {
+        "claim": "对领域的意义，一句。",
+        "scope": "适用对象与前置条件；不适用时明说。"
+      },
+      "max_restated_numbers": 0,
+      "must_reference_figure": false
+    }
+  },
+  "section_rules": {
+    "min_paragraphs": 3,
+    "require_roles": ["results_finding", "discussion_interpretation", "discussion_limitation"],
+    "max_restated_number_ratio": 0.5,
+    "note": "max_restated_number_ratio：全节数字中『已在结果清单出现过』的比例上限，超过说明讨论段在复述表格，应改为方向与量级。"
+  },
+  "generic_limitation_phrases": [
+    "存在一定局限", "存在局限性", "具有一定的局限性", "样本量有限",
+    "未来工作", "未来将进一步", "有待进一步研究", "有待深入",
+    "进一步研究是必要的", "不足之处", "受限于时间", "受限于条件",
+    "limitations exist", "future work", "further studies are needed",
+    "not without limitations", "more work is required"
+  ],
+  "conditional_markers_zh": [
+    "当", "若", "一旦", "在.{0,16}(条件|情况|范围|场景|设置|尺度|任务)下",
+    "适用于", "不适用于", "超出", "仅在", "直到", "低于", "高于"
+  ],
+  "conditional_markers_en": [
+    "when", "if ", "once", "under ", "only for", "fails when", "beyond",
+    "does not apply", "up to", "no longer"
+  ]
+}
