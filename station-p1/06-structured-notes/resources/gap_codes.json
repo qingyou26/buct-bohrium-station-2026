@@ -1,0 +1,61 @@
+{
+  "version": "1.0",
+  "purpose": "The only labels allowed in a note's gap fields. A gap is not a failure of the run; it is a recorded, bounded statement about what the paper does not give. Guessing is never a substitute for a gap code.",
+  "codes": [
+    {
+      "code": "not_reported",
+      "zh": "论文未报告",
+      "meaning": "The paper is readable and simply does not state this field (e.g. no sample size, no confidence interval, no limitation section).",
+      "text_allowed": false,
+      "human_action": "Optional: check supplementary material if the case provides it; otherwise accept as a real absence."
+    },
+    {
+      "code": "not_extractable",
+      "zh": "材料不可提取",
+      "meaning": "The text exists visually but cannot be read reliably: scan without OCR, formula rendered as an image, garbled glyphs, column order lost.",
+      "text_allowed": true,
+      "human_action": "Open the cited page/box yourself; OCR or re-render, then re-run the skill."
+    },
+    {
+      "code": "not_applicable",
+      "zh": "字段不适用",
+      "meaning": "The field has no meaning for this paper type or section (e.g. 'limitations' of a one-page editorial, data field for a pure theory note).",
+      "text_allowed": false,
+      "human_action": "None; record it so a reader does not read the silence as concealment."
+    },
+    {
+      "code": "ambiguous",
+      "zh": "原文含糊",
+      "meaning": "Text is readable but the claim cannot be pinned down (hedged, self-contradictory within one paragraph, undefined comparison).",
+      "text_allowed": true,
+      "human_action": "Quote the ambiguous span in text and decide downstream; do not resolve it silently."
+    },
+    {
+      "code": "conflicting",
+      "zh": "材料内部冲突",
+      "meaning": "Two places in the material disagree (abstract vs table, text vs figure caption, main text vs appendix).",
+      "text_allowed": true,
+      "human_action": "Record both anchors in the gap detail and check the original pages; the note must not pick a winner."
+    },
+    {
+      "code": "out_of_scope",
+      "zh": "超出任务边界",
+      "meaning": "The field would need material the case does not provide (e.g. replication data, external literature).",
+      "text_allowed": false,
+      "human_action": "State the boundary in the final answer instead of filling the field."
+    }
+  ],
+  "scopes": [
+    "paper",
+    "paper_card:<field_key>",
+    "section:<section_id>",
+    "section:<section_id>:<field_key>",
+    "knowledge:<item_id>",
+    "material"
+  ],
+  "rules": [
+    "A gap always names a scope that exists in the note (paper, a card field, a section, or an item).",
+    "A gap with code not_extractable or ambiguous must point at where the problem is (anchor or page/box), so a human can go there.",
+    "Never replace a gap with an invented value, a plausible default, or a value copied from a similar paper."
+  ]
+}
