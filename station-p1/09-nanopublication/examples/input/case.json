@@ -1,0 +1,22 @@
+{
+  "_note": "示例输入，非评分案例。原文是 examples/input/paper.txt 里自己编写的合成文本，不是真实论文。",
+  "case_id": "demo-nanopub-001",
+  "task": "从论文文本中抽取单一、可证伪的科研断言；为每条断言绑定逐字证据片段与原文位置；记录来源元数据；给出可复算的可信度等级；标注缺口。",
+  "materials": [
+    {"path": "paper.txt", "role": "main", "type": "text/plain"}
+  ],
+  "output_contract": [
+    "case_id",
+    "status",
+    "source_metadata",
+    "nanopublications",
+    "qc",
+    "uncertainty",
+    "change_log"
+  ],
+  "constraints": {
+    "max_assertions": 20,
+    "language": "en",
+    "require_char_offsets": true
+  }
+}
