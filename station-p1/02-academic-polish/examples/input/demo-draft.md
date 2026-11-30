@@ -1,0 +1,3 @@
+# 3 Results and Discussion
+
+In recent years, the removal of methylene blue by photocatalytic films has attracted increasing attention [4]. It is worth noting that the films was deposited by a simple spin-coating method. The implementation of the calcination process was conducted at 500 °C for 2 h in air. After 60 min of irradiation, the removal efficiency increased from 41.2 % to 78.4 %, therefore the film is very stable. We think the film maybe has great potential in wastewater treatment. The film was characterized by XRD (X-ray diffraction) and the results of XRD showed that the anatase phase was retained (Fig. 2a).
