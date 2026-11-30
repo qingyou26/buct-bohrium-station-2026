@@ -1,0 +1,24 @@
+{
+  "case_id": "example-synthetic-intro",
+  "_note": "示例输入，非评分案例。所有数值、文献均为演示脚本而合成，不对应任何真实实验或真实论文。",
+  "task": "Write the introduction and related-work section of a research paper from the supplied result tables, notes and reference list. Keep every number traceable to a result file, every claim bound to evidence or marked as author judgment, and flag material gaps instead of filling them in.",
+  "materials": [
+    "results/metrics.csv",
+    "results/table3.md",
+    "results/notes.md"
+  ],
+  "refs": "refs.bib",
+  "audience": "reviewers of a systems-for-science venue",
+  "language": "en",
+  "output_contract": [
+    "case_id",
+    "status",
+    "manuscript",
+    "claim_ledger",
+    "evidence_index",
+    "qc",
+    "sources",
+    "uncertainty",
+    "change_log"
+  ]
+}
