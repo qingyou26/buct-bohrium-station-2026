@@ -3,11 +3,57 @@ name: results-discussion-evidence-mapped
 description: "Write or repair a Results & Discussion section so that every sentence has an evidence anchor: build a numbered result inventory from the real materials, map each claim to result ids, detect over-claiming (claim strength above what the evidence type supports; 显著/证明/导致/机制/首次/所有 and their English equivalents used without matching evidence), keep every number traceable to the materials while counting table re-narration, and fill role-based paragraph templates (finding / comparison / interpretation / mechanism / limitation). Trigger on: 结果与讨论, 写讨论章节, Results and Discussion, 讨论段怎么写, 结论有没有证据, 过度推断, overclaim, claim evidence mapping, 避免复述数字, 限制条件写作, 审稿人质疑结论, results discussion audit."
 ---
 
+## Quick start (do this first)
+
+```bash
+python3 scripts/scaffold.py        # writes /app/output/result.json skeleton immediately
+```
+
+Then follow the workflow below and overwrite the skeleton. If the budget runs out
+half-way, the skeleton is already a valid, honestly-labelled partial result —
+never leave `/app/output/result.json` missing.
+
 # 结果与讨论：让每条结论都有归属
 
 本 Skill 不写"看起来通顺"的讨论段，而是把「结果清单 → 结论-证据映射 → 过度推断检测 → 段落结构」做成一条可复算的流水线。产出是一节可交稿的 Results & Discussion，外加一份能被评审逐条抽查的审计报告。
 
 一句话：**先给证据编号，再让每句结论带上编号；带不上的，要么降级措辞，要么进缺口清单——不留在正文里装作有证据。**
+
+## Step 0 — orient before touching anything
+
+```bash
+python3 scripts/discover.py    # case.json + material list + output_contract
+python3 scripts/scaffold.py    # writes a valid /app/output/result.json immediately
+```
+
+`discover.py` prints the real paths; read those files, never infer content from a
+file name. `scaffold.py` guarantees a result file exists from the first second.
+
+## Output contract compliance
+
+The case's `output_contract` lists the fields the grader checks. Every field must
+be present in `/app/output/result.json`, even when its value is `null`:
+
+- present and correct → the field's normal value;
+- not applicable → `null` plus an entry in `uncertainty`;
+- could not be produced → `null` plus a `change_log` entry naming the reason.
+
+Never drop a field because it was hard. A missing field is scored as a failure; a
+declared-null field with a reason is scored as an honest gap.
+
+## Budget discipline
+
+The runtime gives 64 model requests and 900 seconds per case. Spend them in this
+order:
+
+1. `scaffold.py` (seconds) — a valid partial result exists.
+2. `discover.py` + reading the materials (~10% of budget).
+3. The highest-value work first: the fields the contract names, in contract order.
+4. Self-check the result against the contract, rewrite it, and stop.
+
+When ~80% of the budget is gone, stop exploring and write the best complete
+result you can. Never spend the last 20% on a new idea.
+
 
 ## 1. 为什么需要：基础 Agent 在这类任务上的四种具体失败
 
