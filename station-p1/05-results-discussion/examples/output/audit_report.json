@@ -1,0 +1,348 @@
+{
+  "tool": "claim_audit.py",
+  "version": "1.0",
+  "case_id": "demo-rd-001",
+  "summary": {
+    "paragraphs": 4,
+    "claims": 5,
+    "results": 4,
+    "errors": 1,
+    "warnings": 11,
+    "infos": 3,
+    "blocking": 7,
+    "claims_with_evidence": "4/5",
+    "claims_beyond_evidence": 1
+  },
+  "numeric": {
+    "numbers_in_text": 10,
+    "anchored": 9,
+    "restated": 9,
+    "discussion_numbers": 3,
+    "discussion_restated": 2,
+    "discussion_restated_ratio": 0.667,
+    "novel": 1,
+    "index_only": 0,
+    "derived": 0,
+    "novel_detail": [
+      {
+        "value": "37.2",
+        "canon": "37.2",
+        "para_id": "RD-03"
+      }
+    ],
+    "index_only_detail": [],
+    "derived_detail": [],
+    "by_paragraph": {
+      "RD-01": {
+        "anchored": 7,
+        "cap": 6,
+        "role": "results_finding",
+        "over": true
+      },
+      "RD-02": {
+        "anchored": 0,
+        "cap": 6,
+        "role": "results_comparison",
+        "over": false
+      },
+      "RD-03": {
+        "anchored": 2,
+        "cap": 1,
+        "role": "discussion_interpretation",
+        "over": true
+      },
+      "RD-04": {
+        "anchored": 0,
+        "cap": 0,
+        "role": "discussion_limitation",
+        "over": false
+      }
+    }
+  },
+  "structure": {
+    "roles_present": [
+      "results_finding",
+      "results_comparison",
+      "discussion_interpretation",
+      "discussion_limitation"
+    ],
+    "missing_required_roles": []
+  },
+  "coverage": [
+    {
+      "claim_id": "C1",
+      "paragraph": "RD-01",
+      "strength": "descriptive",
+      "evidence": [
+        "R1",
+        "R2"
+      ],
+      "ceiling": "comparative",
+      "within_evidence": true
+    },
+    {
+      "claim_id": "C2",
+      "paragraph": "RD-02",
+      "strength": "comparative",
+      "evidence": [
+        "R2"
+      ],
+      "ceiling": "comparative",
+      "within_evidence": true
+    },
+    {
+      "claim_id": "C3",
+      "paragraph": "RD-03",
+      "strength": "causal",
+      "evidence": [
+        "R2"
+      ],
+      "ceiling": "comparative",
+      "within_evidence": false
+    },
+    {
+      "claim_id": "C4",
+      "paragraph": "RD-03",
+      "strength": "comparative",
+      "evidence": [
+        "R2"
+      ],
+      "ceiling": "comparative",
+      "within_evidence": true
+    },
+    {
+      "claim_id": "C5",
+      "paragraph": "RD-04",
+      "strength": "descriptive",
+      "evidence": [],
+      "ceiling": "none",
+      "within_evidence": true
+    }
+  ],
+  "findings": [
+    {
+      "code": "number_restatement",
+      "severity": "info",
+      "blocking": false,
+      "where": {
+        "para_id": "RD-01"
+      },
+      "detail": "本段复述了 7 个已登记数值（role=results_finding 上限 6）",
+      "suggest": "讨论段用方向与量级代替精确值；把数字留在结果段或表里"
+    },
+    {
+      "code": "para_missing_slot",
+      "severity": "warn",
+      "blocking": false,
+      "where": {
+        "para_id": "RD-02"
+      },
+      "detail": "role=results_comparison 缺必需槽位 condition_parity",
+      "suggest": "同预算/同划分/同评测脚本的说明；不相同就写明差异。"
+    },
+    {
+      "code": "stat_word_without_stat",
+      "severity": "warn",
+      "blocking": true,
+      "where": {
+        "para_id": "RD-02",
+        "claim_id": "C2"
+      },
+      "detail": "『显著』需要统计证据，但被引结果里没有检验/p 值/置信区间",
+      "suggest": "补统计量，或改成：数值上更高 / 存在差异（未检验）"
+    },
+    {
+      "code": "para_missing_slot",
+      "severity": "warn",
+      "blocking": false,
+      "where": {
+        "para_id": "RD-03"
+      },
+      "detail": "role=discussion_interpretation 缺必需槽位 hedge",
+      "suggest": "限定词或适用条件（可能/在本条件下/与…一致）。"
+    },
+    {
+      "code": "strength_exceeds_evidence",
+      "severity": "warn",
+      "blocking": true,
+      "where": {
+        "para_id": "RD-03",
+        "claim_id": "C3"
+      },
+      "detail": "声称强度 causal 超过证据上限 comparative（证据类型：controlled_comparison）",
+      "suggest": "把 strength 降到 comparative，或补到能支撑 causal 的证据（见 resources/evidence_types.json 的 upgrade_paths）"
+    },
+    {
+      "code": "word_unsupported",
+      "severity": "warn",
+      "blocking": true,
+      "where": {
+        "para_id": "RD-03",
+        "claim_id": "C3"
+      },
+      "detail": "正文『证明』要求 causal 级证据，被引证据最高只到 comparative",
+      "suggest": "改成：与…一致 / 提示 / 支持…的可能"
+    },
+    {
+      "code": "word_unsupported",
+      "severity": "warn",
+      "blocking": true,
+      "where": {
+        "para_id": "RD-03",
+        "claim_id": "C3"
+      },
+      "detail": "正文『导致』要求 causal 级证据，被引证据最高只到 comparative",
+      "suggest": "改成：伴随 / 与…同向变化 / 在…条件下出现"
+    },
+    {
+      "code": "word_outranks_claim",
+      "severity": "warn",
+      "blocking": false,
+      "where": {
+        "para_id": "RD-03",
+        "claim_id": "C3"
+      },
+      "detail": "用了『通路』（隐含 mechanistic），但 claim 只声明 causal",
+      "suggest": "要么把 strength 提到 mechanistic 并补证据，要么改成：候选解释之一 / 与…通路的作用相符"
+    },
+    {
+      "code": "word_unsupported",
+      "severity": "warn",
+      "blocking": true,
+      "where": {
+        "para_id": "RD-03",
+        "claim_id": "C3"
+      },
+      "detail": "正文『通路』要求 mechanistic 级证据，被引证据最高只到 comparative",
+      "suggest": "改成：候选解释之一 / 与…通路的作用相符 / 可能的中间环节"
+    },
+    {
+      "code": "novel_number",
+      "severity": "warn",
+      "blocking": true,
+      "where": {
+        "para_id": "RD-03",
+        "value": "37.2"
+      },
+      "detail": "数字 37.2 在结果清单与材料索引中都找不到",
+      "suggest": "删除；或补材料出处；或作为 derived_numbers 声明换算来源。禁止估算补齐"
+    },
+    {
+      "code": "number_restatement",
+      "severity": "info",
+      "blocking": false,
+      "where": {
+        "para_id": "RD-03"
+      },
+      "detail": "本段复述了 2 个已登记数值（role=discussion_interpretation 上限 1）",
+      "suggest": "讨论段用方向与量级代替精确值；把数字留在结果段或表里"
+    },
+    {
+      "code": "para_missing_slot",
+      "severity": "warn",
+      "blocking": false,
+      "where": {
+        "para_id": "RD-04"
+      },
+      "detail": "role=discussion_limitation 缺必需槽位 boundary",
+      "suggest": "结论适用范围（样本、条件、尺度、任务）。"
+    },
+    {
+      "code": "generic_limitation",
+      "severity": "error",
+      "blocking": true,
+      "where": {
+        "para_id": "RD-04"
+      },
+      "detail": "限制段只有套话：存在一定局限",
+      "suggest": "改写成「当……时/在……条件下本结论不成立」，并给适用边界"
+    },
+    {
+      "code": "section_number_restatement",
+      "severity": "info",
+      "blocking": false,
+      "where": {
+        "section": "results_discussion"
+      },
+      "detail": "讨论段 67% 的数字是结果段已出现的值复述（上限 50%）",
+      "suggest": "讨论段改成方向/量级，把精确值留给结果与表；只保留 1 个最能说明差异的数"
+    },
+    {
+      "code": "status_optimistic",
+      "severity": "warn",
+      "blocking": false,
+      "where": {
+        "status": "ok"
+      },
+      "detail": "仍有阻塞项但 status=ok",
+      "suggest": "改成 partial，或先修完阻塞项"
+    }
+  ],
+  "verdict": {
+    "pass": false,
+    "blocking_codes": [
+      "generic_limitation",
+      "novel_number",
+      "stat_word_without_stat",
+      "strength_exceeds_evidence",
+      "word_unsupported"
+    ],
+    "next_actions": [
+      {
+        "code": "stat_word_without_stat",
+        "where": {
+          "para_id": "RD-02",
+          "claim_id": "C2"
+        },
+        "do": "补统计量，或改成：数值上更高 / 存在差异（未检验）"
+      },
+      {
+        "code": "strength_exceeds_evidence",
+        "where": {
+          "para_id": "RD-03",
+          "claim_id": "C3"
+        },
+        "do": "把 strength 降到 comparative，或补到能支撑 causal 的证据（见 resources/evidence_types.json 的 upgrade_paths）"
+      },
+      {
+        "code": "word_unsupported",
+        "where": {
+          "para_id": "RD-03",
+          "claim_id": "C3"
+        },
+        "do": "改成：与…一致 / 提示 / 支持…的可能"
+      },
+      {
+        "code": "word_unsupported",
+        "where": {
+          "para_id": "RD-03",
+          "claim_id": "C3"
+        },
+        "do": "改成：伴随 / 与…同向变化 / 在…条件下出现"
+      },
+      {
+        "code": "word_unsupported",
+        "where": {
+          "para_id": "RD-03",
+          "claim_id": "C3"
+        },
+        "do": "改成：候选解释之一 / 与…通路的作用相符 / 可能的中间环节"
+      },
+      {
+        "code": "novel_number",
+        "where": {
+          "para_id": "RD-03",
+          "value": "37.2"
+        },
+        "do": "删除；或补材料出处；或作为 derived_numbers 声明换算来源。禁止估算补齐"
+      },
+      {
+        "code": "generic_limitation",
+        "where": {
+          "para_id": "RD-04"
+        },
+        "do": "改写成「当……时/在……条件下本结论不成立」，并给适用边界"
+      }
+    ]
+  }
+}
