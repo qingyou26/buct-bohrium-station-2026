@@ -1,0 +1,511 @@
+{
+  "tool": "source_index",
+  "version": "0.1.0",
+  "source_id": "src-demo-001",
+  "input": "C:\\Users\\lenovo\\Documents\\buct\\station-p1\\09-nanopublication\\examples\\input\\paper.txt",
+  "sha256": "3998f9ae1925c0cbd414f1e0808796003797944fcb0eb763d4492f1123445794",
+  "extractor": {
+    "path": "examples/input/paper.txt",
+    "extractor": "plain-text",
+    "warning": null
+  },
+  "chars": 1940,
+  "pages": [
+    {
+      "page": 1,
+      "char_start": 0,
+      "char_end": 1052,
+      "blocks": [
+        "p001-b001",
+        "p001-b002",
+        "p001-b003",
+        "p001-b004",
+        "p001-b005",
+        "p001-b006",
+        "p001-b007"
+      ]
+    },
+    {
+      "page": 2,
+      "char_start": 1053,
+      "char_end": 1940,
+      "blocks": [
+        "p002-b001",
+        "p002-b002",
+        "p002-b003",
+        "p002-b004",
+        "p002-b005",
+        "p002-b006",
+        "p002-b007",
+        "p002-b008",
+        "p002-b009",
+        "p002-b010",
+        "p002-b011"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "block_id": "p001-b001",
+      "page": 1,
+      "paragraph": 1,
+      "section": null,
+      "char_start": 0,
+      "char_end": 218,
+      "in_references": false,
+      "text": "=== SYNTHETIC DEMO TEXT - written only to illustrate this skill's format. === It is NOT a real publication, NOT a real study, and must not be cited. === All names, values and the reference entry below are placeholders.",
+      "sentences": [
+        {
+          "sentence_id": "p001-b001-s001",
+          "index": 1,
+          "char_start": 0,
+          "char_end": 73,
+          "text": "=== SYNTHETIC DEMO TEXT - written only to illustrate this skill's format."
+        },
+        {
+          "sentence_id": "p001-b001-s002",
+          "index": 2,
+          "char_start": 74,
+          "char_end": 148,
+          "text": "=== It is NOT a real publication, NOT a real study, and must not be cited."
+        },
+        {
+          "sentence_id": "p001-b001-s003",
+          "index": 3,
+          "char_start": 149,
+          "char_end": 218,
+          "text": "=== All names, values and the reference entry below are placeholders."
+        }
+      ]
+    },
+    {
+      "block_id": "p001-b002",
+      "page": 1,
+      "paragraph": 2,
+      "section": "Abstract",
+      "char_start": 219,
+      "char_end": 227,
+      "in_references": false,
+      "text": "Abstract",
+      "sentences": [
+        {
+          "sentence_id": "p001-b002-s001",
+          "index": 1,
+          "char_start": 219,
+          "char_end": 227,
+          "text": "Abstract"
+        }
+      ]
+    },
+    {
+      "block_id": "p001-b003",
+      "page": 1,
+      "paragraph": 3,
+      "section": "Abstract",
+      "char_start": 228,
+      "char_end": 629,
+      "in_references": false,
+      "text": "We examined whether a synthetic test compound alters body weight in mice. Male C57BL/6 mice received the test compound (n = 12) or vehicle (n = 12) by oral gavage for 8 weeks. Body weight was higher in the treated group than in the vehicle group (41.2 g vs 36.8 g, p = 0.004). Food intake did not differ between groups. Liver weight was increased (Table 2). Plasma glucose was reduced in treated mice.",
+      "sentences": [
+        {
+          "sentence_id": "p001-b003-s001",
+          "index": 1,
+          "char_start": 228,
+          "char_end": 301,
+          "text": "We examined whether a synthetic test compound alters body weight in mice."
+        },
+        {
+          "sentence_id": "p001-b003-s002",
+          "index": 2,
+          "char_start": 302,
+          "char_end": 403,
+          "text": "Male C57BL/6 mice received the test compound (n = 12) or vehicle (n = 12) by oral gavage for 8 weeks."
+        },
+        {
+          "sentence_id": "p001-b003-s003",
+          "index": 3,
+          "char_start": 404,
+          "char_end": 504,
+          "text": "Body weight was higher in the treated group than in the vehicle group (41.2 g vs 36.8 g, p = 0.004)."
+        },
+        {
+          "sentence_id": "p001-b003-s004",
+          "index": 4,
+          "char_start": 505,
+          "char_end": 547,
+          "text": "Food intake did not differ between groups."
+        },
+        {
+          "sentence_id": "p001-b003-s005",
+          "index": 5,
+          "char_start": 548,
+          "char_end": 585,
+          "text": "Liver weight was increased (Table 2)."
+        },
+        {
+          "sentence_id": "p001-b003-s006",
+          "index": 6,
+          "char_start": 586,
+          "char_end": 629,
+          "text": "Plasma glucose was reduced in treated mice."
+        }
+      ]
+    },
+    {
+      "block_id": "p001-b004",
+      "page": 1,
+      "paragraph": 4,
+      "section": "1 Introduction",
+      "char_start": 630,
+      "char_end": 644,
+      "in_references": false,
+      "text": "1 Introduction",
+      "sentences": [
+        {
+          "sentence_id": "p001-b004-s001",
+          "index": 1,
+          "char_start": 630,
+          "char_end": 644,
+          "text": "1 Introduction"
+        }
+      ]
+    },
+    {
+      "block_id": "p001-b005",
+      "page": 1,
+      "paragraph": 5,
+      "section": "1 Introduction",
+      "char_start": 645,
+      "char_end": 863,
+      "in_references": false,
+      "text": "Nanopublication-style extraction requires atomic claims with traceable evidence. This paragraph exists only to show how a long sentence becomes several assertions, and it makes no scientific claim that should be cited.",
+      "sentences": [
+        {
+          "sentence_id": "p001-b005-s001",
+          "index": 1,
+          "char_start": 645,
+          "char_end": 725,
+          "text": "Nanopublication-style extraction requires atomic claims with traceable evidence."
+        },
+        {
+          "sentence_id": "p001-b005-s002",
+          "index": 2,
+          "char_start": 726,
+          "char_end": 863,
+          "text": "This paragraph exists only to show how a long sentence becomes several assertions, and it makes no scientific claim that should be cited."
+        }
+      ]
+    },
+    {
+      "block_id": "p001-b006",
+      "page": 1,
+      "paragraph": 6,
+      "section": "2 Methods",
+      "char_start": 864,
+      "char_end": 873,
+      "in_references": false,
+      "text": "2 Methods",
+      "sentences": [
+        {
+          "sentence_id": "p001-b006-s001",
+          "index": 1,
+          "char_start": 864,
+          "char_end": 873,
+          "text": "2 Methods"
+        }
+      ]
+    },
+    {
+      "block_id": "p001-b007",
+      "page": 1,
+      "paragraph": 7,
+      "section": "2 Methods",
+      "char_start": 874,
+      "char_end": 1052,
+      "in_references": false,
+      "text": "Mice were housed at 22 °C on a 12 h light cycle. The test compound was dissolved in saline and given by oral gavage at a single dose. The dose was chosen from a pilot experiment.",
+      "sentences": [
+        {
+          "sentence_id": "p001-b007-s001",
+          "index": 1,
+          "char_start": 874,
+          "char_end": 922,
+          "text": "Mice were housed at 22 °C on a 12 h light cycle."
+        },
+        {
+          "sentence_id": "p001-b007-s002",
+          "index": 2,
+          "char_start": 923,
+          "char_end": 1007,
+          "text": "The test compound was dissolved in saline and given by oral gavage at a single dose."
+        },
+        {
+          "sentence_id": "p001-b007-s003",
+          "index": 3,
+          "char_start": 1008,
+          "char_end": 1052,
+          "text": "The dose was chosen from a pilot experiment."
+        }
+      ]
+    },
+    {
+      "block_id": "p002-b001",
+      "page": 2,
+      "paragraph": 1,
+      "section": "3 Results",
+      "char_start": 1053,
+      "char_end": 1062,
+      "in_references": false,
+      "text": "3 Results",
+      "sentences": [
+        {
+          "sentence_id": "p002-b001-s001",
+          "index": 1,
+          "char_start": 1053,
+          "char_end": 1062,
+          "text": "3 Results"
+        }
+      ]
+    },
+    {
+      "block_id": "p002-b002",
+      "page": 2,
+      "paragraph": 2,
+      "section": "3.1 Body weight",
+      "char_start": 1063,
+      "char_end": 1078,
+      "in_references": false,
+      "text": "3.1 Body weight",
+      "sentences": [
+        {
+          "sentence_id": "p002-b002-s001",
+          "index": 1,
+          "char_start": 1063,
+          "char_end": 1078,
+          "text": "3.1 Body weight"
+        }
+      ]
+    },
+    {
+      "block_id": "p002-b003",
+      "page": 2,
+      "paragraph": 3,
+      "section": "3.1 Body weight",
+      "char_start": 1079,
+      "char_end": 1359,
+      "in_references": false,
+      "text": "At week 8, body weight was 41.2 g in the treated group and 36.8 g in the vehicle group (p = 0.004, two-tailed t-test). Food intake did not differ between groups (3.1 g/day vs 3.0 g/day, p = 0.62). Plasma glucose was lower in the treated group (7.8 mmol/L vs 9.1 mmol/L, p = 0.03).",
+      "sentences": [
+        {
+          "sentence_id": "p002-b003-s001",
+          "index": 1,
+          "char_start": 1079,
+          "char_end": 1197,
+          "text": "At week 8, body weight was 41.2 g in the treated group and 36.8 g in the vehicle group (p = 0.004, two-tailed t-test)."
+        },
+        {
+          "sentence_id": "p002-b003-s002",
+          "index": 2,
+          "char_start": 1198,
+          "char_end": 1275,
+          "text": "Food intake did not differ between groups (3.1 g/day vs 3.0 g/day, p = 0.62)."
+        },
+        {
+          "sentence_id": "p002-b003-s003",
+          "index": 3,
+          "char_start": 1276,
+          "char_end": 1359,
+          "text": "Plasma glucose was lower in the treated group (7.8 mmol/L vs 9.1 mmol/L, p = 0.03)."
+        }
+      ]
+    },
+    {
+      "block_id": "p002-b004",
+      "page": 2,
+      "paragraph": 4,
+      "section": "3.2 Liver",
+      "char_start": 1360,
+      "char_end": 1369,
+      "in_references": false,
+      "text": "3.2 Liver",
+      "sentences": [
+        {
+          "sentence_id": "p002-b004-s001",
+          "index": 1,
+          "char_start": 1360,
+          "char_end": 1369,
+          "text": "3.2 Liver"
+        }
+      ]
+    },
+    {
+      "block_id": "p002-b005",
+      "page": 2,
+      "paragraph": 5,
+      "section": "3.2 Liver",
+      "char_start": 1370,
+      "char_end": 1428,
+      "in_references": false,
+      "text": "Liver weight was increased in the treated group (Table 2).",
+      "sentences": [
+        {
+          "sentence_id": "p002-b005-s001",
+          "index": 1,
+          "char_start": 1370,
+          "char_end": 1428,
+          "text": "Liver weight was increased in the treated group (Table 2)."
+        }
+      ]
+    },
+    {
+      "block_id": "p002-b006",
+      "page": 2,
+      "paragraph": 6,
+      "section": "4 Discussion",
+      "char_start": 1429,
+      "char_end": 1441,
+      "in_references": false,
+      "text": "4 Discussion",
+      "sentences": [
+        {
+          "sentence_id": "p002-b006-s001",
+          "index": 1,
+          "char_start": 1429,
+          "char_end": 1441,
+          "text": "4 Discussion"
+        }
+      ]
+    },
+    {
+      "block_id": "p002-b007",
+      "page": 2,
+      "paragraph": 7,
+      "section": "4 Discussion",
+      "char_start": 1442,
+      "char_end": 1677,
+      "in_references": false,
+      "text": "These findings suggest that the test compound increases body weight in mice through a mechanism that remains unknown. Reduced energy expenditure may mediate the effect, although energy expenditure was not measured in the present study.",
+      "sentences": [
+        {
+          "sentence_id": "p002-b007-s001",
+          "index": 1,
+          "char_start": 1442,
+          "char_end": 1559,
+          "text": "These findings suggest that the test compound increases body weight in mice through a mechanism that remains unknown."
+        },
+        {
+          "sentence_id": "p002-b007-s002",
+          "index": 2,
+          "char_start": 1560,
+          "char_end": 1677,
+          "text": "Reduced energy expenditure may mediate the effect, although energy expenditure was not measured in the present study."
+        }
+      ]
+    },
+    {
+      "block_id": "p002-b008",
+      "page": 2,
+      "paragraph": 8,
+      "section": "5 Limitations",
+      "char_start": 1678,
+      "char_end": 1691,
+      "in_references": false,
+      "text": "5 Limitations",
+      "sentences": [
+        {
+          "sentence_id": "p002-b008-s001",
+          "index": 1,
+          "char_start": 1678,
+          "char_end": 1691,
+          "text": "5 Limitations"
+        }
+      ]
+    },
+    {
+      "block_id": "p002-b009",
+      "page": 2,
+      "paragraph": 9,
+      "section": "5 Limitations",
+      "char_start": 1692,
+      "char_end": 1821,
+      "in_references": false,
+      "text": "Energy expenditure was not measured. The study used a single dose and a single mouse strain, and no female animals were included.",
+      "sentences": [
+        {
+          "sentence_id": "p002-b009-s001",
+          "index": 1,
+          "char_start": 1692,
+          "char_end": 1728,
+          "text": "Energy expenditure was not measured."
+        },
+        {
+          "sentence_id": "p002-b009-s002",
+          "index": 2,
+          "char_start": 1729,
+          "char_end": 1821,
+          "text": "The study used a single dose and a single mouse strain, and no female animals were included."
+        }
+      ]
+    },
+    {
+      "block_id": "p002-b010",
+      "page": 2,
+      "paragraph": 10,
+      "section": "References",
+      "char_start": 1822,
+      "char_end": 1832,
+      "in_references": true,
+      "text": "References",
+      "sentences": [
+        {
+          "sentence_id": "p002-b010-s001",
+          "index": 1,
+          "char_start": 1822,
+          "char_end": 1832,
+          "text": "References"
+        }
+      ]
+    },
+    {
+      "block_id": "p002-b011",
+      "page": 2,
+      "paragraph": 11,
+      "section": "References",
+      "char_start": 1833,
+      "char_end": 1940,
+      "in_references": true,
+      "text": "1. Placeholder R. A synthetic reference entry used only for layout demonstration. Demo Journal. 2020;1:1-2.",
+      "sentences": [
+        {
+          "sentence_id": "p002-b011-s001",
+          "index": 1,
+          "char_start": 1833,
+          "char_end": 1835,
+          "text": "1."
+        },
+        {
+          "sentence_id": "p002-b011-s002",
+          "index": 2,
+          "char_start": 1836,
+          "char_end": 1850,
+          "text": "Placeholder R."
+        },
+        {
+          "sentence_id": "p002-b011-s003",
+          "index": 3,
+          "char_start": 1851,
+          "char_end": 1914,
+          "text": "A synthetic reference entry used only for layout demonstration."
+        },
+        {
+          "sentence_id": "p002-b011-s004",
+          "index": 4,
+          "char_start": 1915,
+          "char_end": 1940,
+          "text": "Demo Journal. 2020;1:1-2."
+        }
+      ]
+    }
+  ],
+  "text": "=== SYNTHETIC DEMO TEXT - written only to illustrate this skill's format. === It is NOT a real publication, NOT a real study, and must not be cited. === All names, values and the reference entry below are placeholders. Abstract We examined whether a synthetic test compound alters body weight in mice. Male C57BL/6 mice received the test compound (n = 12) or vehicle (n = 12) by oral gavage for 8 weeks. Body weight was higher in the treated group than in the vehicle group (41.2 g vs 36.8 g, p = 0.004). Food intake did not differ between groups. Liver weight was increased (Table 2). Plasma glucose was reduced in treated mice. 1 Introduction Nanopublication-style extraction requires atomic claims with traceable evidence. This paragraph exists only to show how a long sentence becomes several assertions, and it makes no scientific claim that should be cited. 2 Methods Mice were housed at 22 °C on a 12 h light cycle. The test compound was dissolved in saline and given by oral gavage at a single dose. The dose was chosen from a pilot experiment. 3 Results 3.1 Body weight At week 8, body weight was 41.2 g in the treated group and 36.8 g in the vehicle group (p = 0.004, two-tailed t-test). Food intake did not differ between groups (3.1 g/day vs 3.0 g/day, p = 0.62). Plasma glucose was lower in the treated group (7.8 mmol/L vs 9.1 mmol/L, p = 0.03). 3.2 Liver Liver weight was increased in the treated group (Table 2). 4 Discussion These findings suggest that the test compound increases body weight in mice through a mechanism that remains unknown. Reduced energy expenditure may mediate the effect, although energy expenditure was not measured in the present study. 5 Limitations Energy expenditure was not measured. The study used a single dose and a single mouse strain, and no female animals were included. References 1. Placeholder R. A synthetic reference entry used only for layout demonstration. Demo Journal. 2020;1:1-2."
+}
