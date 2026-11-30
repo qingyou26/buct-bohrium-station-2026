@@ -3,6 +3,16 @@ name: structured-paper-notes
 description: "Turn a paper into a section-by-section structured reading note where every filled field is anchored to a verbatim quote from a paragraph the note cites, missing fields carry a gap code instead of filler, and the section order follows the paper. Trigger on: 结构化阅读笔记, 论文总结, 一页纸笔记, 按章节记笔记, 字段锚点, 阅读笔记核验, structured reading note."
 ---
 
+## Quick start (do this first)
+
+```bash
+python3 scripts/scaffold.py        # writes /app/output/result.json skeleton immediately
+```
+
+Then follow the workflow below and overwrite the skeleton. If the budget runs out
+half-way, the skeleton is already a valid, honestly-labelled partial result —
+never leave `/app/output/result.json` missing.
+
 # Structured reading notes with anchors that survive checking
 
 Most "summarise this paper" output is unfalsifiable: the summary is plausible, but
@@ -10,6 +20,42 @@ no sentence can be traced to a paragraph. This skill makes every field of the no
 either **anchored** (paragraph id + verbatim quote that really occurs there) or
 **explicitly empty with a gap code**. A note that cannot be checked is treated as
 not written.
+
+## Step 0 — orient before touching anything
+
+```bash
+python3 scripts/discover.py    # case.json + material list + output_contract
+python3 scripts/scaffold.py    # writes a valid /app/output/result.json immediately
+```
+
+`discover.py` prints the real paths; read those files, never infer content from a
+file name. `scaffold.py` guarantees a result file exists from the first second.
+
+## Output contract compliance
+
+The case's `output_contract` lists the fields the grader checks. Every field must
+be present in `/app/output/result.json`, even when its value is `null`:
+
+- present and correct → the field's normal value;
+- not applicable → `null` plus an entry in `uncertainty`;
+- could not be produced → `null` plus a `change_log` entry naming the reason.
+
+Never drop a field because it was hard. A missing field is scored as a failure; a
+declared-null field with a reason is scored as an honest gap.
+
+## Budget discipline
+
+The runtime gives 64 model requests and 900 seconds per case. Spend them in this
+order:
+
+1. `scaffold.py` (seconds) — a valid partial result exists.
+2. `discover.py` + reading the materials (~10% of budget).
+3. The highest-value work first: the fields the contract names, in contract order.
+4. Self-check the result against the contract, rewrite it, and stop.
+
+When ~80% of the budget is gone, stop exploring and write the best complete
+result you can. Never spend the last 20% on a new idea.
+
 
 ## When to use
 
