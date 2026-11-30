@@ -1,0 +1,7 @@
+{
+  "case_id": "demo-001",
+  "material": "examples/paper.example.md",
+  "direction": "en->zh",
+  "output_contract": ["case_id", "status", "translation", "glossary", "qc", "sources", "uncertainty", "change_log"],
+  "note": "示例输入，非评分案例"
+}
