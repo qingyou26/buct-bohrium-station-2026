@@ -1,0 +1,201 @@
+{
+  "case_id": "demo-zh-001",
+  "_note": "示例，非评分案例。演示中文分支：段落无空格时的断句、中文按字计算的改动率、以及“不改也是一种编辑决定”的 KEEP 记录。文段为虚构演示。",
+  "status": "ok",
+  "task": {
+    "genre": "journal-article",
+    "genre_source": "assumed",
+    "language": "zh",
+    "audience": "中文期刊审稿人",
+    "constraints": [
+      "保留引用标号 [4]",
+      "保留图指 图2a",
+      "不得新增实验数据"
+    ]
+  },
+  "polished_text": "光催化薄膜去除亚甲基蓝的效果与薄膜的结晶度相关[4]。样品在室温下经浸渍法制备。XRD 表征结果表明，退火后锐钛矿相得以保留（图2a）。",
+  "segments": [
+    {
+      "segment_id": "p001-s01",
+      "locator": {
+        "section": "4 结果与讨论",
+        "paragraph": 1,
+        "sentence": 1
+      },
+      "source": "光催化薄膜去除亚甲基蓝的效果与薄膜的结晶度相关[4]。",
+      "target": "光催化薄膜去除亚甲基蓝的效果与薄膜的结晶度相关[4]。",
+      "edits": [
+        {
+          "type": "KEEP",
+          "before": "与薄膜的结晶度相关",
+          "after": "与薄膜的结晶度相关",
+          "reason": "原句只陈述相关性，没有升级为因果，引用[4]也在位；按 P2 保留，不为“更学术”改成“决定”或“导致”",
+          "principle": "P2"
+        }
+      ],
+      "waivers": [],
+      "flags": []
+    },
+    {
+      "segment_id": "p001-s02",
+      "locator": {
+        "section": "4 结果与讨论",
+        "paragraph": 1,
+        "sentence": 2
+      },
+      "source": "值得注意的是，样品是在室温下通过浸渍法制备的。",
+      "target": "样品在室温下经浸渍法制备。",
+      "edits": [
+        {
+          "type": "VAG",
+          "before": "值得注意的是，",
+          "after": "",
+          "reason": "提醒语，删去后命题不变；中文摘要里这类提示语越多，实质内容越稀",
+          "principle": "P7"
+        },
+        {
+          "type": "CLR",
+          "before": "样品是在室温下通过浸渍法制备的",
+          "after": "样品在室温下经浸渍法制备",
+          "reason": "“是……的”判断句式冗余，压缩为主谓宾；室温条件与浸渍法原样保留",
+          "principle": "P0"
+        }
+      ],
+      "waivers": [],
+      "flags": []
+    },
+    {
+      "segment_id": "p001-s03",
+      "locator": {
+        "section": "4 结果与讨论",
+        "paragraph": 1,
+        "sentence": 3
+      },
+      "source": "对样品的XRD表征结果表明，退火后锐钛矿相得以保留（图2a）。",
+      "target": "XRD 表征结果表明，退火后锐钛矿相得以保留（图2a）。",
+      "edits": [
+        {
+          "type": "NOM",
+          "before": "对样品的XRD表征结果表明",
+          "after": "XRD 表征结果表明",
+          "reason": "“对X的Y表明”是名词化中心语，还原为方法作主语；样品在上文已出现，删除不丢信息",
+          "principle": "P8"
+        }
+      ],
+      "waivers": [],
+      "flags": []
+    }
+  ],
+  "glossary": [
+    {
+      "term": "亚甲基蓝",
+      "locked_form": "亚甲基蓝",
+      "variants_seen": [
+        "亚甲蓝",
+        "MB"
+      ],
+      "action": "kept",
+      "evidence": [
+        "p001-s01"
+      ]
+    },
+    {
+      "term": "浸渍法",
+      "locked_form": "浸渍法",
+      "variants_seen": [
+        "浸涂法",
+        "浸渍"
+      ],
+      "action": "kept",
+      "evidence": [
+        "p001-s02"
+      ]
+    },
+    {
+      "term": "锐钛矿",
+      "locked_form": "锐钛矿",
+      "variants_seen": [
+        "锐钛型",
+        "anatase"
+      ],
+      "action": "kept",
+      "evidence": [
+        "p001-s03"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "segment_id": "p001-s01",
+      "quote": "与薄膜的结晶度相关[4]"
+    },
+    {
+      "segment_id": "p001-s03",
+      "quote": "锐钛矿相得以保留（图2a）"
+    }
+  ],
+  "uncertainty": [
+    {
+      "segment_id": "p001-s01",
+      "reason": "只给出“与结晶度相关”，未给结晶度数值、样本量与统计量",
+      "needs": "作者补结晶度区间与相关系数；本次未改（改了就变成新数据）"
+    }
+  ],
+  "change_log": [
+    {
+      "action": "genre_assumed",
+      "detail": "case 未声明 genre，按期刊论文处理，来源记为 assumed",
+      "at": "step 1"
+    },
+    {
+      "action": "segmented",
+      "detail": "1 段 3 句（中文按 。！？ 断句，不去掉全角标点）",
+      "at": "step 2"
+    },
+    {
+      "action": "glossary_frozen",
+      "detail": "3 条术语，均无变体",
+      "at": "step 3"
+    },
+    {
+      "action": "qc",
+      "detail": "scripts/qc.py 通过，0 失败",
+      "at": "step 6"
+    }
+  ],
+  "qc": {
+    "case_id": "demo-zh-001",
+    "status": "ok",
+    "segments_in": 3,
+    "segments_out": 3,
+    "coverage": "3/3",
+    "polished_text_covers_segments": "3/3",
+    "numbers_preserved": "3/3",
+    "units_preserved": "3/3",
+    "citations_preserved": "3/3",
+    "figure_refs_preserved": "3/3",
+    "hedge_consistency": "3/3",
+    "negation_preserved": "3/3",
+    "quantifier_preserved": "3/3",
+    "glossary_consistency": "3/3",
+    "edit_locatable": "3/3",
+    "minimal_edit": "3/3",
+    "changed_ratio_median": 0.0741,
+    "over_rewrite": [],
+    "causal_upgrade": [],
+    "empty_phrase_residue": {
+      "high": 0,
+      "medium": 0,
+      "waived": 0
+    },
+    "edit_types": {
+      "CLR": 1,
+      "KEEP": 1,
+      "NOM": 1,
+      "VAG": 1
+    },
+    "failures": [],
+    "warnings": [],
+    "ok": true
+  }
+}
