@@ -1,0 +1,47 @@
+{
+ "case_id": "demo-notes-001",
+ "passed": true,
+ "failures": [],
+ "warnings": [],
+ "checks": {
+  "anchor_resolution": "72/72",
+  "section_coverage": "11/11"
+ },
+ "metrics": {
+  "sections_detected": 11,
+  "sections_noted": 11,
+  "section_coverage": "11/11 = 100%",
+  "fields_required": 6,
+  "fields_filled": 6,
+  "field_coverage": "6/6 = 100%",
+  "notes_total": 11,
+  "notes_anchored": 11,
+  "anchors_total": 20,
+  "anchors_verified": 20,
+  "anchor_verification": "20/20 = 100%",
+  "numbers_checked": 54,
+  "numbers_verified": 54,
+  "number_fidelity": "54/54 = 100%",
+  "gaps_labeled": 3,
+  "gaps_by_code": {
+   "not_extractable": 1,
+   "not_reported": 2
+  },
+  "knowledge_items": 4,
+  "knowledge_items_anchored": 4
+ },
+ "recomputed_quality": {
+  "sections_detected": 11,
+  "sections_noted": 11,
+  "notes_total": 11,
+  "anchors_total": 20,
+  "anchors_verified": 20,
+  "gaps_labeled": 3,
+  "knowledge_items": 4
+ },
+ "index": {
+  "paragraphs": 23,
+  "sections": 16,
+  "figures": 2
+ }
+}
