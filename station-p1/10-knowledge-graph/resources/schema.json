@@ -1,0 +1,22 @@
+{
+  "version": "1.0",
+  "node_types": {
+    "material": "chemical, biological or structural material",
+    "method": "synthesis route, characterisation technique, analysis method",
+    "task": "the problem the work addresses",
+    "metric": "measurable quantity (flux, rejection, accuracy)",
+    "result": "a reported finding with its value and condition",
+    "researcher": "author or cited group"
+  },
+  "relations": [
+    "used_in", "part_of", "supports", "compares_with", "outperforms",
+    "contradicts", "modifies", "measured_by", "derived_from"
+  ],
+  "rules": [
+    "every node and edge needs at least one provenance item {paper, locator, quote}",
+    "quote is verbatim, 8-200 characters, from the named paper",
+    "an alias merge requires merge_basis (definition, shared identifier, identical formula)",
+    "contradictory quantitative results keep both edges and add a conflict record",
+    "a query answer must cite node/edge ids, or say unanswerable and name the missing relation"
+  ]
+}
