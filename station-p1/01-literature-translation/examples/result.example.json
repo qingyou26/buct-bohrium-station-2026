@@ -1,0 +1,45 @@
+{
+  "case_id": "demo-001",
+  "status": "ok",
+  "direction": "en->zh",
+  "translation": [
+    {
+      "segment_id": "p01-s01",
+      "source_locator": {"page": 1, "section": "2.1", "paragraph": 1},
+      "source": "Samples were lyophilized for 48 h and then redissolved in 0.1 M PBS (pH 7.4).",
+      "target": "样品经冷冻干燥 48 h，随后复溶于 0.1 M PBS（pH 7.4）中。",
+      "method_note": "被动语态改为受事主语句；lyophilized→冷冻干燥（锁定），redissolved→复溶（锁定）",
+      "flags": []
+    },
+    {
+      "segment_id": "p01-s02",
+      "source_locator": {"page": 1, "section": "3.1", "paragraph": 2},
+      "source": "The pure water flux was 45.2 L m-2 h-1 bar-1 at 0.1 MPa, and the BSA rejection reached 98.6% (n = 3) [12].",
+      "target": "纯水通量为 45.2 L m-2 h-1 bar-1（0.1 MPa），BSA 截留率达 98.6%（n = 3）[12]。",
+      "method_note": "数值与单位原样保留；引用标记 [12] 原样保留",
+      "flags": []
+    }
+  ],
+  "glossary": [
+    {"source_term": "lyophilized", "target_term": "冷冻干燥", "locked": true, "occurrences": 1, "evidence": ["p01-s01"]},
+    {"source_term": "redissolved", "target_term": "复溶", "locked": true, "occurrences": 1, "evidence": ["p01-s01"]},
+    {"source_term": "pure water flux", "target_term": "纯水通量", "locked": true, "occurrences": 1, "evidence": ["p01-s02"]},
+    {"source_term": "BSA rejection", "target_term": "BSA 截留率", "locked": true, "occurrences": 1, "evidence": ["p01-s02"]}
+  ],
+  "qc": {
+    "segments_in": 2, "segments_out": 2,
+    "numbers_preserved": "2/2", "units_preserved": "2/2",
+    "formulas_preserved": "0/0", "citation_markers_preserved": "1/1",
+    "negation_preserved": "0/0", "glossary_consistency": "4/4",
+    "failures": []
+  },
+  "sources": [
+    {"segment_id": "p01-s01", "page": 1, "quote": "lyophilized for 48 h"},
+    {"segment_id": "p01-s02", "page": 1, "quote": "98.6% (n = 3) [12]"}
+  ],
+  "uncertainty": [],
+  "change_log": [
+    {"action": "glossary_locked", "detail": "4 terms", "at": "step 3"},
+    {"action": "translated", "detail": "2 segments", "at": "step 4"}
+  ]
+}
