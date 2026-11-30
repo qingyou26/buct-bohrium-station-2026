@@ -1,0 +1,20 @@
+{
+  "version": "1.0.0",
+  "syntax_regex": "^10\\.\\d{4,9}/[^\\s\"'<>]+$",
+  "extract_regex": "10\\.\\d{4,9}/[^\\s\"'<>，；,;]+",
+  "strip_prefixes": [
+    "(?i)^https?://(dx\\.)?doi\\.org/",
+    "(?i)^doi\\s*[:：]\\s*",
+    "(?i)^https?://doi\\.org/"
+  ],
+  "trailing_punctuation": ".,;:、。",
+  "example_prefixes": ["10.5555", "10.0000", "10.1234", "10.9999"],
+  "example_prefix_note": "示例/测试前缀。10.5555 为 Crossref 文档中的示例前缀，命中时条目标记为 synthetic_or_example，必须人工核验，不得当作真实 DOI 引用。",
+  "resolver_template": "https://doi.org/{doi}",
+  "metadata_api_template": "https://api.crossref.org/works/{doi}",
+  "notes": [
+    "DOI 语法校验只判断形状，不判断是否存在；真伪核验必须走 resolver 或 Crossref/DataCite，脚本离线时不发起网络请求。",
+    "预印本 DOI 常见形如 10.48550/arXiv.1905.01234，与正式版 DOI 不同，去重时按 preprint_published 规则处理。",
+    "无效 DOI 不剔除条目：保留在 doi_raw，渲染时不输出，并写入 uncertainty。"
+  ]
+}
