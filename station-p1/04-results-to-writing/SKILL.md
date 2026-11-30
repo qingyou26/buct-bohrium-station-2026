@@ -3,6 +3,16 @@ name: results-to-writing
 description: "Turn raw results (tables, metrics, run logs, notes) into a writing-ready evidence index, then write or check an introduction/related-work section against it so that every number and every claim has a traceable source and every research gap is tied to a contribution. Trigger on: 从结果反推写作, 结果数据回溯, 结果与写作对应, evidence index, claim ledger, 引言写作, 研究缺口, 结果不能编造, 写作核对."
 ---
 
+## Quick start (do this first)
+
+```bash
+python3 scripts/scaffold.py        # writes /app/output/result.json skeleton immediately
+```
+
+Then follow the workflow below and overwrite the skeleton. If the budget runs out
+half-way, the skeleton is already a valid, honestly-labelled partial result —
+never leave `/app/output/result.json` missing.
+
 # From result files to defensible prose
 
 Writing from results fails silently: a number appears in the draft that exists in
@@ -10,6 +20,42 @@ no table, a contribution is claimed without an experiment behind it, a "research
 gap" is asserted with no literature support, and filler sentences hide all three.
 This skill builds an evidence index first, then writes or audits the prose against
 it, and refuses to let an unbacked number through.
+
+## Step 0 — orient before touching anything
+
+```bash
+python3 scripts/discover.py    # case.json + material list + output_contract
+python3 scripts/scaffold.py    # writes a valid /app/output/result.json immediately
+```
+
+`discover.py` prints the real paths; read those files, never infer content from a
+file name. `scaffold.py` guarantees a result file exists from the first second.
+
+## Output contract compliance
+
+The case's `output_contract` lists the fields the grader checks. Every field must
+be present in `/app/output/result.json`, even when its value is `null`:
+
+- present and correct → the field's normal value;
+- not applicable → `null` plus an entry in `uncertainty`;
+- could not be produced → `null` plus a `change_log` entry naming the reason.
+
+Never drop a field because it was hard. A missing field is scored as a failure; a
+declared-null field with a reason is scored as an honest gap.
+
+## Budget discipline
+
+The runtime gives 64 model requests and 900 seconds per case. Spend them in this
+order:
+
+1. `scaffold.py` (seconds) — a valid partial result exists.
+2. `discover.py` + reading the materials (~10% of budget).
+3. The highest-value work first: the fields the contract names, in contract order.
+4. Self-check the result against the contract, rewrite it, and stop.
+
+When ~80% of the budget is gone, stop exploring and write the best complete
+result you can. Never spend the last 20% on a new idea.
+
 
 ## When to use
 
