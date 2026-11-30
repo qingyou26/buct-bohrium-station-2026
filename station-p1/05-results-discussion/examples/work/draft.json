@@ -1,0 +1,133 @@
+{
+  "case_id": "demo-rd-001",
+  "status": "ok",
+  "_note": "【示例，非评分案例】这是故意留下缺陷的草稿：含一个材料里没有的数字、一处没有统计证据的『显著』、一处超出证据上限的因果断言、一个套话限制段。用来演示 claim_audit.py 能抓到什么。",
+  "section": {
+    "kind": "results_discussion",
+    "heading": "结果与讨论（示例草稿）",
+    "paragraphs": [
+      {
+        "para_id": "RD-01",
+        "role": "results_finding",
+        "text": "在 25 °C 下，对照组三次重复的酶活为 11.8、12.1 和 12.0 µmol min⁻¹ mg⁻¹，处理组三次重复为 18.6、18.9 和 18.4 µmol min⁻¹ mg⁻¹（表 1）。",
+        "slots": {
+          "finding": "25 °C 下对照组与处理组的酶活",
+          "evidence": ["R1", "R2"],
+          "quantity": "11.8/12.1/12.0 vs 18.6/18.9/18.4 µmol min⁻¹ mg⁻¹"
+        },
+        "claims": [
+          {
+            "claim_id": "C1",
+            "text": "在 25 °C 下，对照组三次重复的酶活为 11.8、12.1 和 12.0 µmol min⁻¹ mg⁻¹，处理组三次重复为 18.6、18.9 和 18.4 µmol min⁻¹ mg⁻¹（表 1）。",
+            "strength": "descriptive",
+            "support": "direct",
+            "evidence": ["R1", "R2"]
+          }
+        ]
+      },
+      {
+        "para_id": "RD-02",
+        "role": "results_comparison",
+        "text": "处理组的酶活高于对照组（表 1），差异显著。",
+        "slots": {
+          "compared_object": "同批次 25 °C 对照（D1-D3）",
+          "metric": "activity_umol_min_mg 均值"
+        },
+        "claims": [
+          {
+            "claim_id": "C2",
+            "text": "处理组的酶活高于对照组（表 1），差异显著。",
+            "strength": "comparative",
+            "support": "direct",
+            "evidence": ["R2"]
+          }
+        ]
+      },
+      {
+        "para_id": "RD-03",
+        "role": "discussion_interpretation",
+        "text": "这证明化合物 X 通过抑制降解通路导致活性升高。处理组 18.6 与对照组 12.0 的差异达 37.2%。",
+        "slots": {
+          "claim": "化合物 X 通过抑制降解通路导致活性升高",
+          "evidence": ["R2"]
+        },
+        "claims": [
+          {
+            "claim_id": "C3",
+            "text": "这证明化合物 X 通过抑制降解通路导致活性升高。",
+            "strength": "causal",
+            "support": "direct",
+            "evidence": ["R2"]
+          },
+          {
+            "claim_id": "C4",
+            "text": "处理组 18.6 与对照组 12.0 的差异达 37.2%。",
+            "strength": "comparative",
+            "support": "direct",
+            "evidence": ["R2"]
+          }
+        ]
+      },
+      {
+        "para_id": "RD-04",
+        "role": "discussion_limitation",
+        "text": "本研究存在一定局限性，未来工作需要进一步开展。",
+        "slots": {
+          "failure_scenario": "本研究存在一定局限性"
+        },
+        "claims": [
+          {
+            "claim_id": "C5",
+            "text": "本研究存在一定局限性，未来工作需要进一步开展。",
+            "strength": "descriptive",
+            "support": "absent",
+            "gap_id": "G1",
+            "evidence": []
+          }
+        ]
+      }
+    ]
+  },
+  "result_inventory": [
+    {
+      "result_id": "R1",
+      "what": "25 °C 对照组酶活，3 次独立重复",
+      "type": "replicated_measurement",
+      "locator": {"file": "materials/results_table.csv", "rows": "D1-D3", "table": "Table 1", "column": "activity_umol_min_mg"},
+      "values": ["11.8", "12.1", "12.0", "n=3", "SD 0.4", "25 °C"]
+    },
+    {
+      "result_id": "R2",
+      "what": "25 °C 处理组酶活，同批次同板，3 次重复",
+      "type": "controlled_comparison",
+      "locator": {"file": "materials/results_table.csv", "rows": "D4-D6", "table": "Table 1", "column": "activity_umol_min_mg"},
+      "values": ["18.6", "18.9", "18.4", "n=3", "SD 0.6", "25 °C"]
+    },
+    {
+      "result_id": "R3",
+      "what": "37 °C 对照组酶活，3 次独立重复",
+      "type": "replicated_measurement",
+      "locator": {"file": "materials/results_table.csv", "rows": "D7-D9", "table": "Table 1", "column": "activity_umol_min_mg"},
+      "values": ["19.4", "19.9", "19.6", "n=3", "37 °C"]
+    },
+    {
+      "result_id": "R4",
+      "what": "37 °C 处理组酶活，3 次重复",
+      "type": "controlled_comparison",
+      "locator": {"file": "materials/results_table.csv", "rows": "D10-D12", "table": "Table 1", "column": "activity_umol_min_mg"},
+      "values": ["22.9", "23.4", "23.1", "n=3", "37 °C"]
+    }
+  ],
+  "gaps": [
+    {
+      "gap_id": "G1",
+      "claim_id": "C5",
+      "what": "限制条件没有落到具体失效场景，且未记录适用范围阈值",
+      "why_it_matters": "读者无法判断结论在哪些条件下不成立",
+      "material_needed": "作者确认底物浓度范围与两个温度点是否就是适用范围",
+      "owner": "author",
+      "blocking": true,
+      "fallback_wording": "当底物浓度超出本实验所用范围，或温度不在所测温度点时，上述差异可能不成立"
+    }
+  ]
+}
