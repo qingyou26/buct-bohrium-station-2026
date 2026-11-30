@@ -1,0 +1,107 @@
+{
+  "_meta": {
+    "name": "assertion-vocabulary",
+    "version": "0.1.0",
+    "license": "CC-BY-4.0",
+    "scope": "受控词表：断言谓词、断言类型、极性、证据角色、缺口状态、可信度依据码。由 scripts/nanopub_lib.py 与 scripts/validate_nanopub.py 读取，下游程序可直接复用。",
+    "provenance": "为本 Skill 编写，不从任何单一既有本体复制。谓词 IRI 使用本 Skill 自带命名空间；映射到 RO / OBI / ECO 等正式本体由使用方按需完成，映射结果需自行核验。",
+    "maintenance": "只增不删：删除谓词会让旧结果校验失败，废弃谓词标 deprecated:true 并保留。新增谓词前先确认现有谓词无法覆盖。"
+  },
+  "namespace": "https://w3id.org/station-p1/rel/",
+  "limits": {
+    "max_assertion_words": 45,
+    "max_assertion_chars": 380,
+    "min_falsification_test_chars": 20,
+    "min_snippet_chars": 16,
+    "max_snippet_chars": 600,
+    "min_evidence_per_assertion": 1,
+    "max_assertions_warn": 200
+  },
+  "hedge_patterns": [
+    "may", "might", "could", "possibly", "potentially", "likely", "unlikely",
+    "suggest", "suggests", "suggested", "propose", "proposes", "appear", "appears",
+    "consistent with", "it is conceivable", "可能", "或许", "也许", "提示", "推测", "倾向于"
+  ],
+  "evaluative_patterns": [
+    "plays a key role", "plays an important role", "plays a critical role",
+    "is important", "is novel", "is interesting", "is valuable", "is promising",
+    "具有重要义", "具有重要", "非常重要", "意义重大", "新颖"
+  ],
+  "negation_cues": [
+    "no ", "not ", "did not", "does not", "was not", "were not", "unchanged",
+    "did not differ", "no difference", "absent", "缺乏", "没有", "未", "无显著", "不"
+  ],
+  "claim_types": [
+    {"id": "causal", "label_zh": "因果", "definition": "干预/暴露导致观测量改变。", "evidence_floor": "direct", "cap_grade": null},
+    {"id": "associational", "label_zh": "关联", "definition": "两量共变，未声明因果。", "evidence_floor": "direct", "cap_grade": null},
+    {"id": "comparative", "label_zh": "比较", "definition": "两组/两条件在某量上的差异或无差异。", "evidence_floor": "direct", "cap_grade": null},
+    {"id": "descriptive", "label_zh": "描述", "definition": "报告测量值、组成、方法参数等事实。", "evidence_floor": "direct", "cap_grade": null},
+    {"id": "methodological", "label_zh": "方法", "definition": "对实验/分析方法本身的陈述。", "evidence_floor": "direct", "cap_grade": null},
+    {"id": "hypothesis", "label_zh": "假设", "definition": "作者提出但未在本研究中检验的机制性主张。", "evidence_floor": "contextual", "cap_grade": "C"},
+    {"id": "attribution", "label_zh": "归属", "definition": "某主张归属于某作者/某文献，而非本研究结论。", "evidence_floor": "direct", "cap_grade": null}
+  ],
+  "polarities": [
+    {"id": "positive", "label_zh": "肯定", "definition": "断言主张效应/差异/存在。"},
+    {"id": "negative", "label_zh": "否定", "definition": "断言主张无效应/无差异/未检出。"},
+    {"id": "mixed", "label_zh": "混合", "definition": "同一断言内含方向相反的结果，应拆分为多条。"}
+  ],
+  "evidence_roles": [
+    {"id": "direct", "label_zh": "直接证据", "definition": "片段本身直接陈述该断言所述结果（同一结果、同一主体、同一比较）。", "weight": 1.0},
+    {"id": "indirect", "label_zh": "间接推论", "definition": "片段陈述可推出该断言，但需一步推理（如只给表号、只给图、只给统计量）。", "weight": 0.6},
+    {"id": "contextual", "label_zh": "背景/推测", "definition": "片段只提供背景、动机或作者推测，不陈述结果本身。", "weight": 0.2},
+    {"id": "contradicting", "label_zh": "相冲突", "definition": "片段与该断言矛盾。存在此类证据时必须在 gaps 中记录 conflicting。", "weight": -0.6}
+  ],
+  "gap_status": [
+    {"id": "not_reported", "label_zh": "原文未报告", "definition": "断言成立所需字段在材料中不存在。", "needs_human": true},
+    {"id": "no_evidence", "label_zh": "无支撑证据", "definition": "能找到断言出处，但找不到支撑该断言的证据片段。", "needs_human": true},
+    {"id": "conflicting", "label_zh": "证据冲突", "definition": "同一断言存在相互矛盾的证据片段。", "needs_human": true},
+    {"id": "ambiguous", "label_zh": "表述歧义", "definition": "原文指代/范围/单位不清，无法唯一解释。", "needs_human": true},
+    {"id": "needs_human", "label_zh": "需人工判断", "definition": "机器无法判定，需人工回原文确认。", "needs_human": true},
+    {"id": "truncated", "label_zh": "材料截断", "definition": "材料缺页/缺段/无文本层导致无法读取。", "needs_human": false},
+    {"id": "out_of_scope", "label_zh": "超出范围", "definition": "该字段不属于本案例抽取范围。", "needs_human": false}
+  ],
+  "basis_codes": [
+    {"id": "direct_evidence", "label_zh": "有直接证据", "polarity_hint": "positive"},
+    {"id": "multiple_direct_evidence", "label_zh": "多条独立直接证据", "polarity_hint": "positive"},
+    {"id": "controlled_comparison", "label_zh": "有对照组", "polarity_hint": "positive"},
+    {"id": "quantitative_result", "label_zh": "给出带单位数值", "polarity_hint": "positive"},
+    {"id": "statistical_test_reported", "label_zh": "报告统计检验", "polarity_hint": "positive"},
+    {"id": "effect_size_reported", "label_zh": "报告效应量", "polarity_hint": "positive"},
+    {"id": "sample_size_reported", "label_zh": "报告样本量", "polarity_hint": "positive"},
+    {"id": "replicated", "label_zh": "有重复/独立验证", "polarity_hint": "positive"},
+    {"id": "peer_reviewed_venue", "label_zh": "同行评议来源", "polarity_hint": "positive"},
+    {"id": "indirect_inference", "label_zh": "需一步推理", "polarity_hint": "negative"},
+    {"id": "table_only", "label_zh": "仅表格给出", "polarity_hint": "negative"},
+    {"id": "figure_only", "label_zh": "仅插图给出", "polarity_hint": "negative"},
+    {"id": "single_source", "label_zh": "单一来源", "polarity_hint": "negative"},
+    {"id": "single_study", "label_zh": "单一研究", "polarity_hint": "negative"},
+    {"id": "no_quantitative_value", "label_zh": "无带单位数值", "polarity_hint": "negative"},
+    {"id": "no_effect_size", "label_zh": "未报告效应量", "polarity_hint": "negative"},
+    {"id": "underpowered_negative", "label_zh": "阴性结果未报功效", "polarity_hint": "negative"},
+    {"id": "hedged_wording", "label_zh": "原文使用推测措辞", "polarity_hint": "negative"},
+    {"id": "author_hypothesis", "label_zh": "作者假设", "polarity_hint": "negative"},
+    {"id": "conflicting_evidence", "label_zh": "存在冲突证据", "polarity_hint": "negative"},
+    {"id": "method_described", "label_zh": "仅描述方法", "polarity_hint": "neutral"}
+  ],
+  "predicates": [
+    {"id": "increases", "iri": "https://w3id.org/station-p1/rel/increases", "label_zh": "增加/升高", "definition": "在某比较条件下，主体的被测量高于对照。方向：subject -> object。", "claim_type_hint": "causal", "inverse": "decreases", "object_kind": "measurable_quantity", "lemmas": ["increase", "increases", "increased", "raise", "raises", "raised", "higher", "greater", "增加", "升高", "上升", "高于"], "note": "原文只给组间差异而无人为干预时，claim_type 应为 comparative，不得写成 causal。"},
+    {"id": "decreases", "iri": "https://w3id.org/station-p1/rel/decreases", "label_zh": "减少/降低", "definition": "在某比较条件下，主体的被测量低于对照。方向：subject -> object。", "claim_type_hint": "causal", "inverse": "increases", "object_kind": "measurable_quantity", "lemmas": ["decrease", "decreases", "decreased", "reduce", "reduces", "reduced", "lower", "lowered", "减少", "降低", "下降", "低于"], "note": "同 increases。"},
+    {"id": "no_difference", "iri": "https://w3id.org/station-p1/rel/no-difference", "label_zh": "无差异", "definition": "两组在某被测量上未检出差异。属阴性断言，必须有否定线索。", "claim_type_hint": "comparative", "inverse": null, "object_kind": "measurable_quantity", "negation_cue_required": true, "lemmas": ["did not change", "did not differ", "no difference", "unchanged", "comparable", "similar", "未改变", "无显著差异", "无差异"], "note": "阴性结果不得写成 increases/decreases 的否定形式；极性必须为 negative。"},
+    {"id": "is_associated_with", "iri": "https://w3id.org/station-p1/rel/is-associated-with", "label_zh": "与…相关", "definition": "两量共变，原文未声明因果。", "claim_type_hint": "associational", "inverse": null, "object_kind": "entity_or_quantity", "lemmas": ["associated with", "association", "correlat", "相关", "关联"], "note": "相关不等于因果；若原文明确写 cause/lead to，改用 causes。"},
+    {"id": "causes", "iri": "https://w3id.org/station-p1/rel/causes", "label_zh": "导致", "definition": "原文明确声明因果（cause / lead to / result in / 导致）。", "claim_type_hint": "causal", "inverse": null, "object_kind": "event_or_state", "lemmas": ["cause", "causes", "caused", "leads to", "lead to", "result in", "results in", "导致", "引起", "造成"], "note": "因果断言要求 direct 证据且有对照或时间先后，否则降级为 is_associated_with。"},
+    {"id": "inhibits", "iri": "https://w3id.org/station-p1/rel/inhibits", "label_zh": "抑制", "definition": "主体降低客体的活性/过程。", "claim_type_hint": "causal", "inverse": "activates", "object_kind": "process_or_activity", "lemmas": ["inhibit", "inhibits", "inhibited", "suppress", "suppresses", "block", "blocks", "抑制", "阻断"], "note": null},
+    {"id": "activates", "iri": "https://w3id.org/station-p1/rel/activates", "label_zh": "激活", "definition": "主体提高客体的活性/过程。", "claim_type_hint": "causal", "inverse": "inhibits", "object_kind": "process_or_activity", "lemmas": ["activate", "activates", "activated", "induce", "induces", "promote", "promotes", "激活", "诱导", "促进"], "note": null},
+    {"id": "binds_to", "iri": "https://w3id.org/station-p1/rel/binds-to", "label_zh": "结合", "definition": "两实体存在物理结合。", "claim_type_hint": "causal", "inverse": null, "object_kind": "molecular_entity", "lemmas": ["bind", "binds", "bound", "binding", "结合"], "note": "需区分 in vitro 结合与体内功能，功能结论不得由结合直接推出。"},
+    {"id": "expresses", "iri": "https://w3id.org/station-p1/rel/expresses", "label_zh": "表达", "definition": "某细胞/组织表达某基因或蛋白。", "claim_type_hint": "descriptive", "inverse": null, "object_kind": "gene_or_protein", "lemmas": ["express", "expresses", "expressed", "expression", "表达"], "note": "必须带上检测层级（mRNA/蛋白）与体系（细胞系/组织），否则为过宽断言。"},
+    {"id": "has_value", "iri": "https://w3id.org/station-p1/rel/has-value", "label_zh": "测得值为", "definition": "报告某量的数值与单位。", "claim_type_hint": "descriptive", "inverse": null, "object_kind": "quantity", "lemmas": ["was", "were", "measured", "值为", "测得", "达到"], "note": "数值必须能在证据片段或限定条件中找到，否则视为不可溯源。"},
+    {"id": "is_more_than", "iri": "https://w3id.org/station-p1/rel/is-more-than", "label_zh": "高于", "definition": "某量在组 A 中高于组 B（纯比较，不含干预语义）。", "claim_type_hint": "comparative", "inverse": "is_less_than", "object_kind": "measurable_quantity", "lemmas": ["higher than", "greater than", "more than", "higher", "greater", "高于", "多于"], "note": "用于纯比较表述（was higher in A than in B）；有干预语义时改用 increases。"},
+    {"id": "is_less_than", "iri": "https://w3id.org/station-p1/rel/is-less-than", "label_zh": "低于", "definition": "某量在组 A 中低于组 B。", "claim_type_hint": "comparative", "inverse": "is_more_than", "object_kind": "measurable_quantity", "lemmas": ["lower than", "less than", "lower", "less", "低于", "少于"], "note": null},
+    {"id": "predicts", "iri": "https://w3id.org/station-p1/rel/predicts", "label_zh": "预测", "definition": "某变量可预测某结局（需报告预测性能指标）。", "claim_type_hint": "associational", "inverse": null, "object_kind": "outcome", "lemmas": ["predict", "predicts", "predicted", "predictive", "预测"], "note": "无 AUC/HR/校准等指标时只能记为 hypothesis。"},
+    {"id": "requires", "iri": "https://w3id.org/station-p1/rel/requires", "label_zh": "依赖/需要", "definition": "某过程依赖某条件或组分。", "claim_type_hint": "causal", "inverse": null, "object_kind": "condition_or_component", "lemmas": ["require", "requires", "required", "dependent on", "需要", "依赖"], "note": null},
+    {"id": "was_not_detected", "iri": "https://w3id.org/station-p1/rel/was-not-detected", "label_zh": "未检出", "definition": "某物质/信号在检测限内未检出。", "claim_type_hint": "descriptive", "inverse": null, "object_kind": "entity_or_signal", "negation_cue_required": true, "lemmas": ["not detected", "undetectable", "below the detection limit", "未检出", "低于检测限"], "note": "必须带上检测限或方法，否则不得写成“不存在”。"},
+    {"id": "is_located_in", "iri": "https://w3id.org/station-p1/rel/is-located-in", "label_zh": "位于", "definition": "解剖/空间定位。", "claim_type_hint": "descriptive", "inverse": null, "object_kind": "anatomical_site", "lemmas": ["located in", "expressed in", "found in", "位于", "分布于", "存在于"], "note": null},
+    {"id": "uses_method", "iri": "https://w3id.org/station-p1/rel/uses-method", "label_zh": "使用方法", "definition": "研究采用某方法/模型。", "claim_type_hint": "methodological", "inverse": null, "object_kind": "method", "lemmas": ["using", "used", "performed", "采用", "使用", "通过"], "note": null},
+    {"id": "has_prevalence", "iri": "https://w3id.org/station-p1/rel/has-prevalence", "label_zh": "患病率/发生率", "definition": "报告人群中的比例。", "claim_type_hint": "descriptive", "inverse": null, "object_kind": "proportion", "lemmas": ["prevalence", "incidence", "proportion", "患病率", "发生率", "占比"], "note": "必须带分母与人群定义，缺一即为过宽断言。"},
+    {"id": "mediates", "iri": "https://w3id.org/station-p1/rel/mediates", "label_zh": "中介", "definition": "某变量中介了主体对客体的效应。", "claim_type_hint": "hypothesis", "inverse": null, "object_kind": "mechanism", "lemmas": ["mediate", "mediates", "mediated", "through", "via", "中介", "通过"], "note": "中介断言需要中介分析或多组实验；仅讨论段推测时 claim_type 只能是 hypothesis。"}
+  ]
+}
