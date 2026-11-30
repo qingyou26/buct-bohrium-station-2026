@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Structured reading note result (/app/output/result.json)",
+  "version": "1.0",
+  "type": "object",
+  "required": ["case_id", "status", "paper", "outline", "paper_card", "section_notes", "knowledge_items", "gaps", "quality", "sources", "uncertainty", "change_log"],
+  "properties": {
+    "case_id": {"type": "string", "description": "Copied from /input/case.json; never invented."},
+    "status": {"type": "string", "enum": ["ok", "partial", "unreadable", "refused"]},
+    "paper": {
+      "type": "object",
+      "required": ["title", "material_type", "text_layer"],
+      "properties": {
+        "title": {"type": "string"},
+        "authors": {"type": "string"},
+        "year": {"type": "string"},
+        "venue": {"type": "string"},
+        "doi": {"type": "string"},
+        "language": {"type": "string", "enum": ["en", "zh", "mixed", "other"]},
+        "material_type": {"type": "string", "enum": ["pdf_text", "pdf_scanned", "markdown", "txt", "docx", "html", "unknown"]},
+        "text_layer": {"type": "boolean"},
+        "page_count": {"type": "integer"},
+        "parse_notes": {"type": "string"}
+      }
+    },
+    "outline": {
+      "type": "array",
+      "description": "Section skeleton exactly as detected in the material, in the paper's own order.",
+      "items": {
+        "type": "object",
+        "required": ["order", "section", "title", "role"],
+        "properties": {
+          "order": {"type": "integer"},
+          "section": {"type": "string"},
+          "title": {"type": "string"},
+          "role": {"type": "string"},
+          "page": {"type": ["integer", "null"]},
+          "pid_start": {"type": "string"}
+        }
+      }
+    },
+    "paper_card": {
+      "type": "object",
+      "description": "field_key -> {text, status, anchors[]}",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status", "anchors"],
+        "properties": {
+          "text": {"type": ["string", "array", "null"]},
+          "status": {"type": "string", "enum": ["reported", "not_reported", "uncertain", "not_applicable"]},
+          "anchors": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "section_notes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["section", "title", "role", "fields", "anchors"],
+        "properties": {
+          "section": {"type": "string"},
+          "title": {"type": "string"},
+          "role": {"type": "string"},
+          "fields": {"type": "object"},
+          "anchors": {"type": "array", "items": {"type": "string"}},
+          "gap": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "knowledge_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item_id", "type", "term", "anchors"],
+        "properties": {
+          "item_id": {"type": "string"},
+          "type": {"type": "string", "enum": ["term", "abbreviation", "variable", "metric", "dataset", "tool", "claim"]},
+          "term": {"type": "string"},
+          "definition": {"type": "string"},
+          "synonyms": {"type": "array", "items": {"type": "string"}},
+          "unit": {"type": "string"},
+          "anchors": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["gap_id", "scope", "code", "detail"],
+        "properties": {
+          "gap_id": {"type": "string"},
+          "scope": {"type": "string"},
+          "code": {"type": "string"},
+          "detail": {"type": "string"},
+          "anchors": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "description": "Recomputed by notes_qc.py; copy the recomputed block, do not hand-write it.",
+      "properties": {
+        "sections_detected": {"type": "integer"},
+        "sections_noted": {"type": "integer"},
+        "fields_required": {"type": "integer"},
+        "fields_filled": {"type": "integer"},
+        "notes_total": {"type": "integer"},
+        "anchors_total": {"type": "integer"},
+        "anchors_verified": {"type": "integer"},
+        "numbers_checked": {"type": "integer"},
+        "numbers_verified": {"type": "integer"},
+        "gaps_labeled": {"type": "integer"}
+      }
+    },
+    "sources": {
+      "type": "array",
+      "description": "Anchor table: one row per pid referenced anywhere in the note. Quotes must be verbatim substrings of that paragraph.",
+      "items": {
+        "type": "object",
+        "required": ["pid", "quote"],
+        "properties": {
+          "pid": {"type": "string"},
+          "page": {"type": ["integer", "null"]},
+          "section": {"type": "string"},
+          "quote": {"type": "string"}
+        }
+      }
+    },
+    "uncertainty": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["scope", "reason"],
+        "properties": {
+          "scope": {"type": "string"},
+          "reason": {"type": "string"},
+          "needs": {"type": "string"}
+        }
+      }
+    },
+    "change_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["action", "detail"],
+        "properties": {
+          "action": {"type": "string"},
+          "detail": {"type": "string"},
+          "at": {"type": "string"}
+        }
+      }
+    }
+  },
+  "notes": [
+    "This schema is documentation plus a light structural check; notes_qc.py validates the semantic rules (anchors resolve, quotes verbatim, numbers traceable, gaps scoped).",
+    "Extra keys are allowed; missing required keys are fatal for the run.",
+    "A field object may appear only in paper_card and section_notes.fields; do not invent a third place."
+  ]
+}
