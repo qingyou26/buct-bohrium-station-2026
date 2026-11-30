@@ -1,0 +1,156 @@
+{
+  "_meta": {
+    "name": "assertion-patterns",
+    "version": "0.1.0",
+    "license": "CC-BY-4.0",
+    "scope": "拆句模式库：把复合句/推测句/表图引用拆成单一可证伪断言的示意模板。",
+    "provenance": "全部为本 Skill 编写的**合成模板**，用占位符（X/A/B/n/p/表号）表示，不含任何真实论文的句子、数值或文献。",
+    "usage": "抽取时先匹配模式，再按 atoms 拆；atoms 里的占位符必须替换为原文中的实际主体与限定条件，替换后仍要能在证据片段中找到对应表述。"
+  },
+  "patterns": [
+    {
+      "id": "coordination-two-results",
+      "layer": "en",
+      "source_pattern": "{X} increased {A} and decreased {B}.",
+      "problem": "并列两个结果，真假可以不同：一个成立另一个可能不成立。",
+      "atoms": [
+        {"text": "{X} increased {A} relative to {comparator}.", "predicate": "increases", "claim_type": "causal"},
+        {"text": "{X} decreased {B} relative to {comparator}.", "predicate": "decreases", "claim_type": "causal"}
+      ],
+      "qualifiers_to_keep": ["comparator", "duration", "dose", "population"],
+      "note": "两条断言共用同一原句，split_from 都填该 block_id。"
+    },
+    {
+      "id": "causal-plus-mechanism",
+      "layer": "en",
+      "source_pattern": "{X} increased {A} through {M}.",
+      "problem": "把“效应”和“机制”塞进一句：机制若无中介实验，证据等级远低于效应。",
+      "atoms": [
+        {"text": "{X} increased {A} relative to {comparator}.", "predicate": "increases", "claim_type": "causal"},
+        {"text": "{M} mediates the effect of {X} on {A}.", "predicate": "mediates", "claim_type": "hypothesis"}
+      ],
+      "qualifiers_to_keep": ["comparator", "duration", "population"],
+      "note": "机制那条通常只能到 hypothesis；若原文没做中介分析，gaps 记 no_evidence。"
+    },
+    {
+      "id": "comparative-with-test",
+      "layer": "en",
+      "source_pattern": "{A} was {v1} in {group1} and {v2} in {group2} (p = {p}).",
+      "problem": "数值、单位、比较组、统计量混在一句；抽错单位或丢掉比较组会让断言变成不可复核。",
+      "atoms": [
+        {"text": "{A} was higher in {group1} than in {group2} ({v1} vs {v2}).", "predicate": "is_more_than", "claim_type": "comparative"}
+      ],
+      "qualifiers_to_keep": ["population", "comparator", "unit", "statistical_test", "n"],
+      "note": "数值与单位必须逐字留在断言或 qualifiers 里，否则数字溯源会失败。"
+    },
+    {
+      "id": "negative-result",
+      "layer": "en",
+      "source_pattern": "{X} did not change {A} (p = {p}).",
+      "problem": "阴性结果容易被改写成“X 影响 A”的否定式，或干脆漏掉。",
+      "atoms": [
+        {"text": "{X} did not change {A} relative to {comparator}.", "predicate": "no_difference", "claim_type": "comparative", "polarity": "negative"}
+      ],
+      "qualifiers_to_keep": ["n", "statistical_test", "duration"],
+      "note": "极性必须是 negative；同时把“未报功效/样本量小”写进 gaps 或 limitations。"
+    },
+    {
+      "id": "hedged-discussion",
+      "layer": "en",
+      "source_pattern": "These findings suggest that {X} may {predicate_verb} {A}, although this was not measured.",
+      "problem": "讨论段的推测被当成结果写进断言，是科研抽取最常见的事实漂移。",
+      "atoms": [
+        {"text": "The authors propose that {X} may {predicate_verb} {A}.", "predicate": "is_associated_with", "claim_type": "hypothesis"},
+        {"text": "{X} {predicate_verb}s {A}.", "predicate": "causes", "claim_type": "causal", "status": "不要生成这条"}
+      ],
+      "qualifiers_to_keep": ["section: discussion"],
+      "note": "只能生成第一条（带 attribution 语义），并在 gaps 记 no_evidence；第二条禁止生成。"
+    },
+    {
+      "id": "table-figure-reference",
+      "layer": "en",
+      "source_pattern": "{A} was higher in {group1} (Table {n}).",
+      "problem": "正文只给方向、数值在图/表里；直接把方向写成带数值的断言就是编造。",
+      "atoms": [
+        {"text": "{A} was higher in {group1}.", "predicate": "is_more_than", "claim_type": "comparative", "evidence_role": "indirect"},
+        {"text": "{A} was {v} in {group1}.", "predicate": "has_value", "claim_type": "descriptive", "status": "只有在读到 Table {n} 后才允许"}
+      ],
+      "qualifiers_to_keep": ["table", "figure", "unit"],
+      "note": "locator 填 table/figure 字段；gaps 记 not_reported 并把 needs 指向该表。"
+    },
+    {
+      "id": "dose-response",
+      "layer": "en",
+      "source_pattern": "{X} at {d1} and {d2} {mg/kg} increased {A} dose-dependently.",
+      "problem": "两个剂量两个结果被压成一句，任一剂量出错整句都错。",
+      "atoms": [
+        {"text": "{X} at {d1} increased {A} relative to {comparator}.", "predicate": "increases", "claim_type": "causal"},
+        {"text": "{X} at {d2} increased {A} relative to {comparator}.", "predicate": "increases", "claim_type": "causal"},
+        {"text": "The effect of {X} on {A} increased with dose from {d1} to {d2}.", "predicate": "increases", "claim_type": "comparative"}
+      ],
+      "qualifiers_to_keep": ["dose", "duration", "route", "population"],
+      "note": "剂量进 qualifiers.dose，不要只写在断言正文里。"
+    },
+    {
+      "id": "subgroup",
+      "layer": "en",
+      "source_pattern": "The effect was observed in {subgroup} but not in {other_subgroup}.",
+      "problem": "亚组结论被推广到全人群，主体范围被悄悄放大。",
+      "atoms": [
+        {"text": "In {subgroup}, {X} increased {A}.", "predicate": "increases", "claim_type": "causal"},
+        {"text": "In {other_subgroup}, {X} did not change {A}.", "predicate": "no_difference", "claim_type": "comparative", "polarity": "negative"}
+      ],
+      "qualifiers_to_keep": ["population", "subgroup_definition"],
+      "note": "subject 必须带亚组限定，不得去掉后写成全人群结论。"
+    },
+    {
+      "id": "method-parameters",
+      "layer": "en",
+      "source_pattern": "{Samples} were {treatment} at {T} for {t}.",
+      "problem": "方法句常含 2–3 个可独立核对的参数，合成一句后无法判断哪个参数错了。",
+      "atoms": [
+        {"text": "{Samples} were {treatment}.", "predicate": "uses_method", "claim_type": "methodological"},
+        {"text": "{Samples} were kept at {T}.", "predicate": "has_value", "claim_type": "descriptive"},
+        {"text": "{Samples} were {treatment} for {t}.", "predicate": "has_value", "claim_type": "methodological"}
+      ],
+      "qualifiers_to_keep": ["temperature", "duration", "instrument"],
+      "note": "三条都指向同一 block_id；参数缺失就记 not_reported，不要补默认值。"
+    },
+    {
+      "id": "attribution",
+      "layer": "en",
+      "source_pattern": "{Author} et al. reported that {X} {verb} {A}.",
+      "problem": "把他人文献的结论当成该论文自己的结果，来源链断掉。",
+      "atoms": [
+        {"text": "{Author} et al. reported that {X} {verb} {A}.", "predicate": "is_associated_with", "claim_type": "attribution"}
+      ],
+      "qualifiers_to_keep": ["cited_source"],
+      "note": "claim_type 必须是 attribution；provenance 里注明二手来源，不得写成 primary。"
+    },
+    {
+      "id": "correlation-as-causation",
+      "layer": "en",
+      "source_pattern": "{A} was associated with {B}, suggesting that {A} drives {B}.",
+      "problem": "把相关句改写成因果断言，关系方向被拔高。",
+      "atoms": [
+        {"text": "{A} was associated with {B}.", "predicate": "is_associated_with", "claim_type": "associational"},
+        {"text": "{A} drives {B}.", "predicate": "causes", "claim_type": "causal", "status": "需原文有干预/时序证据，否则不生成"}
+      ],
+      "qualifiers_to_keep": ["population", "adjustment", "study_design"],
+      "note": "默认只生成相关那条；因果那条要么有证据，要么写进 gaps 说明为什么没生成。"
+    },
+    {
+      "id": "zh-multi-clause",
+      "layer": "zh",
+      "source_pattern": "{X}可使{A}升高，同时{B}降低，且{C}无明显变化。",
+      "problem": "中文长句用逗号并列三个结果，整段塞进一个断言字段就无法逐条核验。",
+      "atoms": [
+        {"text": "{X}可使{A}升高。", "predicate": "increases", "claim_type": "causal"},
+        {"text": "{X}可使{B}降低。", "predicate": "decreases", "claim_type": "causal"},
+        {"text": "{X}对{C}无明显影响。", "predicate": "no_difference", "claim_type": "comparative", "polarity": "negative"}
+      ],
+      "qualifiers_to_keep": ["剂量", "时间", "对象"],
+      "note": "中文没有空格，句子切分依赖标点；“无明显变化/无显著差异”必须映射到 no_difference 且极性 negative。"
+    }
+  ]
+}
