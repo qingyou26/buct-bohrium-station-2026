@@ -1,0 +1,346 @@
+{
+  "case_id": "demo-en-001",
+  "_note": "示例，非评分案例。演示用虚构文段，不含真实研究数据；qc 块由 scripts/qc.py --update-result 真实生成。",
+  "status": "ok",
+  "task": {
+    "genre": "journal-article",
+    "genre_source": "declared",
+    "language": "en",
+    "audience": "期刊审稿人",
+    "constraints": [
+      "保留引用标号 [4]",
+      "保留图指 Fig. 2a",
+      "不得新增实验数据"
+    ]
+  },
+  "polished_text": "In recent years, the removal of methylene blue by photocatalytic films has attracted increasing attention [4]. The films were deposited by a simple spin-coating method. The films were calcined at 500 °C for 2 h in air. After 60 min of irradiation, the removal efficiency increased from 41.2 % to 78.4 %, therefore the film is stable. The film may be suitable for wastewater treatment. X-ray diffraction (XRD) showed that the anatase phase was retained (Fig. 2a).",
+  "segments": [
+    {
+      "segment_id": "p001-s01",
+      "locator": {
+        "section": "3 Results and Discussion",
+        "paragraph": 1,
+        "sentence": 1
+      },
+      "source": "In recent years, the removal of methylene blue by photocatalytic films has attracted increasing attention [4].",
+      "target": "In recent years, the removal of methylene blue by photocatalytic films has attracted increasing attention [4].",
+      "edits": [
+        {
+          "type": "KEEP",
+          "before": "has attracted increasing attention",
+          "after": "has attracted increasing attention",
+          "reason": "空话开场，但删去后摘要失去研究动机句；原文未给出研究缺口证据，凭空补写会引入新事实，故保留原文并列 uncertainty U1",
+          "principle": "P7"
+        }
+      ],
+      "waivers": [
+        {
+          "pattern_id": "VAG-EN-03",
+          "reason": "作者未提供研究缺口证据，改写动机句等于编造事实；选择保留并标注待补，而不是替换成看似具体的新论断"
+        }
+      ],
+      "flags": [
+        "waiver_applied"
+      ]
+    },
+    {
+      "segment_id": "p001-s02",
+      "locator": {
+        "section": "3 Results and Discussion",
+        "paragraph": 1,
+        "sentence": 2
+      },
+      "source": "It is worth noting that the films was deposited by a simple spin-coating method.",
+      "target": "The films were deposited by a simple spin-coating method.",
+      "edits": [
+        {
+          "type": "VAG",
+          "before": "It is worth noting that",
+          "after": "",
+          "reason": "纯提醒语，删去后命题不变；句子的信息全部保留，只减少了阅读负担",
+          "principle": "P7"
+        },
+        {
+          "type": "GRA",
+          "before": "the films was deposited",
+          "after": "the films were deposited",
+          "reason": "主谓一致：复数主语 films 需要 were；时态保持方法描述所需的过去时",
+          "principle": "P1"
+        }
+      ],
+      "waivers": [],
+      "flags": []
+    },
+    {
+      "segment_id": "p001-s03",
+      "locator": {
+        "section": "3 Results and Discussion",
+        "paragraph": 1,
+        "sentence": 3
+      },
+      "source": "The implementation of the calcination process was conducted at 500 °C for 2 h in air.",
+      "target": "The films were calcined at 500 °C for 2 h in air.",
+      "edits": [
+        {
+          "type": "NOM",
+          "before": "The implementation of the calcination process was conducted",
+          "after": "The films were calcined",
+          "reason": "轻动词+名词化还原为动词 calcine；施事取自上一句的 films，条件 500 °C / 2 h / air 原样保留",
+          "principle": "P8"
+        }
+      ],
+      "waivers": [],
+      "flags": []
+    },
+    {
+      "segment_id": "p001-s04",
+      "locator": {
+        "section": "3 Results and Discussion",
+        "paragraph": 1,
+        "sentence": 4
+      },
+      "source": "After 60 min of irradiation, the removal efficiency increased from 41.2 % to 78.4 %, therefore the film is very stable.",
+      "target": "After 60 min of irradiation, the removal efficiency increased from 41.2 % to 78.4 %, therefore the film is stable.",
+      "edits": [
+        {
+          "type": "VAG",
+          "before": "the film is very stable",
+          "after": "the film is stable",
+          "reason": "very 是无标度程度副词，删去不改变“稳定”这一主张；稳定性本身缺循环数据，见 uncertainty U2",
+          "principle": "P7"
+        },
+        {
+          "type": "KEEP",
+          "before": "therefore",
+          "after": "therefore",
+          "reason": "therefore 把单点效率提升当作稳定性证据，推理不足；改成 indicates 会削弱主张强度、属于改动主张，故保留原文并标 U2",
+          "principle": "P9"
+        }
+      ],
+      "waivers": [],
+      "flags": [
+        "logic_reviewed"
+      ]
+    },
+    {
+      "segment_id": "p001-s05",
+      "locator": {
+        "section": "3 Results and Discussion",
+        "paragraph": 1,
+        "sentence": 5
+      },
+      "source": "We think the film maybe has great potential in wastewater treatment.",
+      "target": "The film may be suitable for wastewater treatment.",
+      "edits": [
+        {
+          "type": "VAG",
+          "before": "We think the film maybe has great potential in",
+          "after": "The film may be suitable for",
+          "reason": "去人称评价框架 We think 与宣传化短语 great potential；maybe→may 同为 1 级限定，不确定度不变",
+          "principle": "P7"
+        },
+        {
+          "type": "PAS",
+          "before": "We think",
+          "after": "",
+          "reason": "Methods/Results 段不出现“我们认为”式主观框架，主语回到研究对象 film",
+          "principle": "P6"
+        }
+      ],
+      "waivers": [],
+      "flags": []
+    },
+    {
+      "segment_id": "p001-s06",
+      "locator": {
+        "section": "3 Results and Discussion",
+        "paragraph": 1,
+        "sentence": 6
+      },
+      "source": "The film was characterized by XRD (X-ray diffraction) and the results of XRD showed that the anatase phase was retained (Fig. 2a).",
+      "target": "X-ray diffraction (XRD) showed that the anatase phase was retained (Fig. 2a).",
+      "edits": [
+        {
+          "type": "CONS",
+          "before": "XRD (X-ray diffraction)",
+          "after": "X-ray diffraction (XRD)",
+          "reason": "缩写首次出现应先全称后缩写；术语表 T3 锁定为 X-ray diffraction (XRD)",
+          "principle": "P5"
+        },
+        {
+          "type": "PAS",
+          "before": "The film was characterized by",
+          "after": "",
+          "reason": "被动“was characterized by”把方法抬成主语；XRD 直接作主语更短，且未丢失表征手段信息",
+          "principle": "P6"
+        },
+        {
+          "type": "NOM",
+          "before": "and the results of XRD showed",
+          "after": "showed",
+          "reason": "the results of XRD showed 是名词化冗余，与前半句重复；压缩后主动词仍是 showed，限定强度不变",
+          "principle": "P8"
+        }
+      ],
+      "waivers": [],
+      "flags": []
+    }
+  ],
+  "glossary": [
+    {
+      "term": "methylene blue",
+      "locked_form": "methylene blue",
+      "variants_seen": [
+        "MB",
+        "methylene-blue"
+      ],
+      "action": "kept",
+      "evidence": [
+        "p001-s01"
+      ]
+    },
+    {
+      "term": "spin-coating",
+      "locked_form": "spin-coating",
+      "variants_seen": [
+        "spin coating",
+        "spin coated"
+      ],
+      "action": "unified",
+      "evidence": [
+        "p001-s02"
+      ],
+      "note": "原文为定语位置（spin-coating method），保留连字符；作名词单独使用时才写 spin coating"
+    },
+    {
+      "term": "removal efficiency",
+      "locked_form": "removal efficiency",
+      "variants_seen": [
+        "degradation rate",
+        "removal rate"
+      ],
+      "action": "kept",
+      "evidence": [
+        "p001-s04"
+      ]
+    },
+    {
+      "term": "X-ray diffraction",
+      "locked_form": "X-ray diffraction (XRD)",
+      "full_name": "X-ray diffraction",
+      "abbrev": "XRD",
+      "variants_seen": [
+        "XRD (X-ray diffraction)"
+      ],
+      "action": "unified",
+      "evidence": [
+        "p001-s06"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "segment_id": "p001-s01",
+      "quote": "has attracted increasing attention [4]"
+    },
+    {
+      "segment_id": "p001-s03",
+      "quote": "500 °C for 2 h in air"
+    },
+    {
+      "segment_id": "p001-s04",
+      "quote": "41.2 % to 78.4 %"
+    },
+    {
+      "segment_id": "p001-s06",
+      "quote": "anatase phase was retained (Fig. 2a)"
+    }
+  ],
+  "uncertainty": [
+    {
+      "segment_id": "p001-s01",
+      "reason": "开场句为空泛研究现状，未给出研究缺口与文献支撑",
+      "needs": "作者补充 1–2 篇对比文献并写出具体缺口后替换该句"
+    },
+    {
+      "segment_id": "p001-s04",
+      "reason": "单次 60 min 效率提升不足以支撑“稳定”，therefore 的因果推理缺证据",
+      "needs": "补循环实验数据；或由作者确认把 therefore 降级为 indicates（会削弱主张，需作者决定）"
+    }
+  ],
+  "change_log": [
+    {
+      "action": "genre_resolved",
+      "detail": "case.json 声明 genre=journal-article",
+      "at": "step 1"
+    },
+    {
+      "action": "segmented",
+      "detail": "1 段 6 句，编号 p001-s01..s06",
+      "at": "step 2"
+    },
+    {
+      "action": "glossary_frozen",
+      "detail": "4 条术语，2 条执行统一（X-ray diffraction (XRD)、spin-coating）",
+      "at": "step 3"
+    },
+    {
+      "action": "waiver",
+      "detail": "VAG-EN-03 保留并记 U1，理由见 segments[0].waivers",
+      "at": "step 5"
+    },
+    {
+      "action": "qc",
+      "detail": "scripts/qc.py 全部通过；1 条 med 警告（CON-EN-01 therefore）",
+      "at": "step 6"
+    }
+  ],
+  "qc": {
+    "case_id": "demo-en-001",
+    "status": "ok",
+    "segments_in": 6,
+    "segments_out": 6,
+    "coverage": "6/6",
+    "polished_text_covers_segments": "6/6",
+    "numbers_preserved": "6/6",
+    "units_preserved": "6/6",
+    "citations_preserved": "6/6",
+    "figure_refs_preserved": "6/6",
+    "hedge_consistency": "6/6",
+    "negation_preserved": "6/6",
+    "quantifier_preserved": "6/6",
+    "glossary_consistency": "4/4",
+    "edit_locatable": "6/6",
+    "minimal_edit": "6/6",
+    "changed_ratio_median": 0.3125,
+    "over_rewrite": [],
+    "causal_upgrade": [],
+    "empty_phrase_residue": {
+      "high": 0,
+      "medium": 1,
+      "waived": 1
+    },
+    "edit_types": {
+      "CONS": 1,
+      "GRA": 1,
+      "KEEP": 2,
+      "NOM": 2,
+      "PAS": 2,
+      "VAG": 3
+    },
+    "failures": [],
+    "warnings": [
+      {
+        "check": "empty_phrase_waived",
+        "segment_id": "p001-s01",
+        "detail": "VAG-EN-03 命中「has attracted increasing attention」，已按 waiver 保留"
+      },
+      {
+        "check": "empty_phrase_soft",
+        "segment_id": "p001-s04",
+        "detail": "CON-EN-01 命中「therefore」(medium)：连接词必须对应真实的推理步；关联性结果后接 therefore 会变成因果升级。"
+      }
+    ],
+    "ok": true
+  }
+}
