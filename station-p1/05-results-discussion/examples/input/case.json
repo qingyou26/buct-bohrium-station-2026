@@ -1,0 +1,22 @@
+{
+  "case_id": "demo-rd-001",
+  "language": "zh",
+  "audience": "同行审稿人",
+  "task": "根据 materials/ 下的材料，写一节「结果与讨论」（中文，300 字以内），每条结论必须能指到具体证据；不得出现材料里没有的数字。",
+  "materials": {
+    "table": "materials/results_table.csv",
+    "log": "materials/run_log.txt",
+    "notes": "materials/notes.md"
+  },
+  "constraints": {
+    "must_flag_gaps": true,
+    "no_numbers_outside_materials": true,
+    "max_paragraphs": 6
+  },
+  "output_contract": [
+    "case_id", "status", "section", "result_inventory", "derived_numbers",
+    "claim_evidence_map", "numeric_ledger", "overclaim_report", "gaps",
+    "sources", "uncertainty", "change_log"
+  ],
+  "note": "示例案例，非评分案例。materials 中所有数值均为造数，只用于演示脚本行为，不来自任何真实论文或真实实验。"
+}
