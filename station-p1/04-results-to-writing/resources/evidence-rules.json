@@ -1,0 +1,18 @@
+{
+  "allow_rounding": true,
+  "percent_equivalence": true,
+  "bare_unit_policy": "warn",
+  "abs_epsilon": 1e-09,
+  "min_gap_support": 2,
+  "require_group_works": 2,
+  "allow_year_like": true,
+  "_doc": {
+    "allow_rounding": "A draft may quote fewer decimals than the evidence (0.91 for 0.912). The tolerance is half a unit of the last decimal the draft wrote, so 0.91 never matches 0.958 and 0.92 never matches 0.912.",
+    "percent_equivalence": "91.2% and 0.912 are treated as the same value in either direction.",
+    "bare_unit_policy": "error | warn | allow. What happens when the value matches but the draft dropped the unit ('412' against '412 s'). 'warn' is the default: traceable, but flagged.",
+    "abs_epsilon": "Float slack on top of the decimal tolerance.",
+    "min_gap_support": "Distinct cited works a research-gap claim needs before it counts as derived from the literature.",
+    "require_group_works": "Minimum works per related-work group; a group of one is a per-paper summary, not a comparison.",
+    "allow_year_like": "A bare integer in 1900..2100 with no unit is treated as a year and skipped by the provenance check, but still counted in the trace."
+  }
+}
