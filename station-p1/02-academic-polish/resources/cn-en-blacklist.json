@@ -1,0 +1,320 @@
+{
+  "meta": {
+    "name": "中英学术空话与冗余黑名单",
+    "version": "1.0.0",
+    "scope": "学术润色的目标文本（英文与中文各一份）。只用于定位候选问题，不用于自动改写。",
+    "usage": "scripts/qc.py 读取本文件，在改文（target）上做高严重度复扫；命中不等于必须删，可在 result.json 的 segment.waivers 里写明理由后豁免。",
+    "maintenance": "新增条目需给出 id、lang、category、severity、action、why；pattern 为 Python re 语法，qc.py 以 re.IGNORECASE 编译。",
+    "categories": {
+      "VAG": "空话/宣传化/无信息填充",
+      "PAS": "被动与施事缺失",
+      "NOM": "冗余名词化",
+      "CON": "连接词与逻辑关系",
+      "CONS": "一致性（术语/缩写/大小写/连字符）",
+      "CLR": "清晰度与信息重心"
+    },
+    "severity": {
+      "high": "命中即判失败，除非有 waiver",
+      "med": "记为警告，由人工判断",
+      "low": "仅提示"
+    }
+  },
+  "entries": [
+    {
+      "id": "VAG-EN-01",
+      "lang": "en",
+      "category": "VAG",
+      "severity": "high",
+      "pattern": "it (?:is|should be) (?:worth )?(?:noting|noted|emphasi[sz]ed) that",
+      "why": "纯提醒语，删去后命题不变；保留只会稀释主张。",
+      "action": "delete",
+      "example": {"before": "It is worth noting that the film was dense.", "after": "The film was dense."}
+    },
+    {
+      "id": "VAG-EN-02",
+      "lang": "en",
+      "category": "VAG",
+      "severity": "high",
+      "pattern": "plays? (?:a|an) (?:crucial|important|key|vital|significant) role",
+      "why": "用评价词替代机制描述；审稿人会要求给出“如何起作用”。",
+      "action": "replace_with_mechanism",
+      "example": {"before": "The interlayer plays a crucial role in ion transport.", "after": "The interlayer shortens the ion diffusion path along the basal plane."}
+    },
+    {
+      "id": "VAG-EN-03",
+      "lang": "en",
+      "category": "VAG",
+      "severity": "high",
+      "pattern": "(?:has|have) attracted (?:more and more|increasing|considerable|much) attention",
+      "why": "开场套话；不能作为研究理由，且无法核验。",
+      "action": "replace_with_gap",
+      "example": {"before": "MXene membranes have attracted increasing attention.", "after": "MXene membranes swell in water, which limits their use in saline feeds [3]."}
+    },
+    {
+      "id": "VAG-EN-04",
+      "lang": "en",
+      "category": "VAG",
+      "severity": "high",
+      "pattern": "more and more",
+      "why": "口语比较级；学术文本用 increasing 或直接给量。",
+      "action": "replace"
+    },
+    {
+      "id": "VAG-EN-05",
+      "lang": "en",
+      "category": "VAG",
+      "severity": "high",
+      "pattern": "great potential|promising candidate|widely applicable",
+      "why": "未给条件的断言即宣传语。",
+      "action": "flag_or_condition",
+      "example": {"before": "The catalyst has great potential in wastewater treatment.", "after": "The catalyst retained 82% of its initial rate after four cycles at pH 7."}
+    },
+    {
+      "id": "VAG-EN-06",
+      "lang": "en",
+      "category": "VAG",
+      "severity": "medium",
+      "pattern": "in order to",
+      "why": "可缩写为 to，不影响语义。",
+      "action": "replace"
+    },
+    {
+      "id": "VAG-EN-07",
+      "lang": "en",
+      "category": "VAG",
+      "severity": "medium",
+      "pattern": "due to the fact that|for the reason that|at the present time|a large number of",
+      "why": "冗长短语，压缩后句子更易读。",
+      "action": "replace"
+    },
+    {
+      "id": "VAG-EN-08",
+      "lang": "en",
+      "category": "VAG",
+      "severity": "medium",
+      "pattern": "it can be (?:seen|observed) that|obviously|clearly|undoubtedly|of course|as we all know",
+      "why": "替读者下判断；学术文本应让证据说话。",
+      "action": "delete_or_rewrite"
+    },
+    {
+      "id": "VAG-EN-09",
+      "lang": "en",
+      "category": "VAG",
+      "severity": "medium",
+      "pattern": "\\bvery\\b|\\bquite\\b|\\bextremely\\b",
+      "why": "无标度的程度副词；应换成数值或删去。",
+      "action": "delete_or_quantify"
+    },
+    {
+      "id": "VAG-EN-10",
+      "lang": "en",
+      "category": "VAG",
+      "severity": "low",
+      "pattern": "\\bnovel\\b|\\bfirst time\\b",
+      "why": "新颖性主张需要证据（对比文献）支撑，只能标记待作者确认。",
+      "action": "flag"
+    },
+    {
+      "id": "NOM-EN-01",
+      "lang": "en",
+      "category": "NOM",
+      "severity": "medium",
+      "pattern": "the (?:implementation|utilization|application|realization) of",
+      "why": "名词化把动作藏起来，句子的施事与动作都不见了。",
+      "action": "deverbalize",
+      "example": {"before": "The implementation of the calcination step was conducted at 500 °C.", "after": "The films were calcined at 500 °C."}
+    },
+    {
+      "id": "NOM-EN-02",
+      "lang": "en",
+      "category": "NOM",
+      "severity": "medium",
+      "pattern": "conduct(?:ed|s)? (?:an? )?(?:investigation|study|analysis|measurement|characterization)|perform(?:ed|s)? (?:an? )?(?:analysis|measurement)",
+      "why": "conduct an analysis of ≈ analyse；多一个动词就多一层歧义。",
+      "action": "deverbalize"
+    },
+    {
+      "id": "NOM-EN-03",
+      "lang": "en",
+      "category": "NOM",
+      "severity": "medium",
+      "pattern": "make(?:s|d)? use of|give(?:s|n)? rise to|carry out (?:a|an|the) ",
+      "why": "轻动词+名词的固定搭配，通常有单词动词等价物。",
+      "action": "deverbalize"
+    },
+    {
+      "id": "PAS-EN-01",
+      "lang": "en",
+      "category": "PAS",
+      "severity": "medium",
+      "pattern": "was (?:conducted|performed|carried out|done) by",
+      "why": "施事已知却放到句尾，信息重心错位。",
+      "action": "activate",
+      "example": {"before": "The coating was deposited by magnetron sputtering.", "after": "Magnetron sputtering deposited the coating."}
+    },
+    {
+      "id": "PAS-EN-02",
+      "lang": "en",
+      "category": "PAS",
+      "severity": "low",
+      "pattern": "it (?:was|is) (?:found|observed|noted) that",
+      "why": "掩盖了谁观察、在哪个条件观察；必要时改为 We observed / The spectra show。",
+      "action": "attribute_or_keep",
+      "example": {"before": "It was found that the peak shifted to 34.2°.", "after": "The (002) peak shifted to 34.2° after annealing (Fig. 2b)."}
+    },
+    {
+      "id": "CON-EN-01",
+      "lang": "en",
+      "category": "CON",
+      "severity": "medium",
+      "pattern": "\\btherefore\\b|\\bthus\\b|\\bhence\\b|\\bconsequently\\b",
+      "why": "连接词必须对应真实的推理步；关联性结果后接 therefore 会变成因果升级。",
+      "action": "verify_logic"
+    },
+    {
+      "id": "CON-EN-02",
+      "lang": "en",
+      "category": "CON",
+      "severity": "medium",
+      "pattern": "on the other hand|in addition|moreover|furthermore",
+      "why": "一段里超过一次即形成“连接词雨”，逻辑关系被稀释。",
+      "action": "thin_out"
+    },
+    {
+      "id": "VAG-ZH-01",
+      "lang": "zh",
+      "category": "VAG",
+      "severity": "high",
+      "pattern": "众所周知|不言而喻",
+      "why": "没有来源的共识断言。",
+      "action": "delete"
+    },
+    {
+      "id": "VAG-ZH-02",
+      "lang": "zh",
+      "category": "VAG",
+      "severity": "high",
+      "pattern": "值得注意的是|需要指出的是|应当指出的是",
+      "why": "提醒语，删除后命题不变。",
+      "action": "delete"
+    },
+    {
+      "id": "VAG-ZH-03",
+      "lang": "zh",
+      "category": "VAG",
+      "severity": "high",
+      "pattern": "具有(?:重要|深远|重大)的?(?:意义|价值)|具有广阔的应用前景|提供了新的思路|填补了[^。；]{0,8}空白",
+      "why": "评价性套话；除非给出可核验的后果，否则只是宣传。",
+      "action": "replace_with_evidence"
+    },
+    {
+      "id": "VAG-ZH-04",
+      "lang": "zh",
+      "category": "VAG",
+      "severity": "high",
+      "pattern": "越来越(?:多|受到|得到)|引起了?(?:广泛|极大)的?关注",
+      "why": "研究现状的空泛概括，不能支撑研究动机。",
+      "action": "replace_with_gap"
+    },
+    {
+      "id": "VAG-ZH-05",
+      "lang": "zh",
+      "category": "VAG",
+      "severity": "medium",
+      "pattern": "非常|极大地|十分|相当|很大程度上",
+      "why": "无标度程度副词，应换成数值或删去。",
+      "action": "delete_or_quantify"
+    },
+    {
+      "id": "VAG-ZH-06",
+      "lang": "zh",
+      "category": "VAG",
+      "severity": "medium",
+      "pattern": "在一定程度上",
+      "why": "既像限定又无限定内容；要么给出条件，要么删去。",
+      "action": "specify_condition_or_delete"
+    },
+    {
+      "id": "VAG-ZH-07",
+      "lang": "zh",
+      "category": "VAG",
+      "severity": "low",
+      "pattern": "首次|率先",
+      "why": "新颖性主张需要对比文献支撑，只能标记待作者确认。",
+      "action": "flag"
+    },
+    {
+      "id": "NOM-ZH-01",
+      "lang": "zh",
+      "category": "NOM",
+      "severity": "medium",
+      "pattern": "进行了?[^。；，]{0,10}(?:研究|分析|测试|表征|考察|探讨)|开展了?[^。；，]{0,10}(?:工作|研究)",
+      "why": "“进行+名词”吞掉动词，句子失去动作与施事。",
+      "action": "deverbalize",
+      "example": {"before": "对样品进行了XRD表征。", "after": "用XRD表征了样品。"}
+    },
+    {
+      "id": "NOM-ZH-02",
+      "lang": "zh",
+      "category": "NOM",
+      "severity": "medium",
+      "pattern": "对[^。；，]{0,14}的(?:研究|分析|表征|测试)",
+      "why": "名词化中心语；“对X的研究表明”可直接写“X表明”。",
+      "action": "deverbalize"
+    },
+    {
+      "id": "PAS-ZH-01",
+      "lang": "zh",
+      "category": "PAS",
+      "severity": "medium",
+      "pattern": "被进行了|被采用为|被观察到",
+      "why": "汉语被动+进行，双重冗余；施事不明。",
+      "action": "activate"
+    },
+    {
+      "id": "PAS-ZH-02",
+      "lang": "zh",
+      "category": "PAS",
+      "severity": "low",
+      "pattern": "可以发现|可以看出|不难看出",
+      "why": "替读者下判断，掩盖证据位置。",
+      "action": "delete_or_anchor"
+    },
+    {
+      "id": "CON-ZH-01",
+      "lang": "zh",
+      "category": "CON",
+      "severity": "medium",
+      "pattern": "从而|因此|由此可见|综上所述",
+      "why": "需与原文的推理关系对应；关联结果接“从而”即因果升级。",
+      "action": "verify_logic"
+    },
+    {
+      "id": "CON-ZH-02",
+      "lang": "zh",
+      "category": "CON",
+      "severity": "low",
+      "pattern": "首先[^。]{0,60}其次|一方面[^。]{0,60}另一方面",
+      "why": "模板式结构词，若内容本身不是并列，会造成伪逻辑。",
+      "action": "verify_logic"
+    },
+    {
+      "id": "CONS-ZH-01",
+      "lang": "zh",
+      "category": "CONS",
+      "severity": "medium",
+      "pattern": "的的|了了|，，|。。",
+      "why": "输入或粘贴造成的重复标点与虚词。",
+      "action": "fix"
+    },
+    {
+      "id": "CONS-EN-01",
+      "lang": "en",
+      "category": "CONS",
+      "severity": "medium",
+      "pattern": "\\bthe the\\b|\\bof of\\b|\\band and\\b|,,|\\.\\.",
+      "why": "输入或粘贴造成的重复词与标点。",
+      "action": "fix"
+    }
+  ]
+}
