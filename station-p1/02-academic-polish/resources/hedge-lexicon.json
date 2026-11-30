@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "name": "主张强度与逻辑关系护栏词表",
+    "version": "1.0.0",
+    "purpose": "把“限定强度不得被加强或削弱”变成可机械比对的量：每个限定词归入 0–3 级，逐句比对强度直方图；关联词与因果词分表，防止把相关性改写成因果。",
+    "usage": "scripts/qc.py 读取 tiers / negation / quantifier / correlation / causal 五个键；terms 为 Python re 片段，逐句 findall 后按级别计数。",
+    "rules": [
+      "同一句的强度直方图必须与原文一致：删掉 may 等于把结论加强，加上 may 等于把结论削弱，两者都算失败。",
+      "允许 ±1 级的等价替换（suggests ↔ indicates），但必须在 edit.reason 里写明依据。",
+      "原文只有 correlation 词（associated with / 相关）时，改文出现 causal 词（leads to / 导致）即判因果升级，除非有 waiver。",
+      "限定词只能来自原文；补写限定词同样视为改动主张，需要作者确认。"
+    ]
+  },
+  "tiers": [
+    {
+      "tier": 3,
+      "label": "绝对/无保留",
+      "gloss": "断言为普遍成立、无例外、已被证明",
+      "en": ["\\balways\\b", "\\bnever\\b", "\\bentirely\\b", "\\bcompletely\\b", "\\bfully\\b", "\\bproves?\\b", "\\bproven\\b", "\\bconclusively\\b", "\\bundoubtedly\\b", "\\bcertainly\\b", "\\bevery\\b", "\\bno\\b", "\\bnone\\b", "\\bcannot\\b"],
+      "zh": ["必然", "完全", "彻底", "全部", "均", "所有", "证明", "毫无疑问", "显然", "从不", "从未", "无法"]
+    },
+    {
+      "tier": 2,
+      "label": "强",
+      "gloss": "直接支持、幅度明确的结论",
+      "en": ["\\bdemonstrates?\\b", "\\bdemonstrated\\b", "\\bshows?\\b", "\\bshowed\\b", "\\bconfirms?\\b", "\\bconfirmed\\b", "\\bestablishes?\\b", "\\bsignificantly\\b", "\\bsubstantially\\b", "\\bmarkedly\\b", "\\bstrongly\\b", "\\brobustly\\b"],
+      "zh": ["表明", "显著", "大幅", "明显", "充分说明", "证实", "确证"]
+    },
+    {
+      "tier": 1,
+      "label": "中",
+      "gloss": "有条件的支持、通常用 may/indicate/suggest",
+      "en": ["\\bsuggests?\\b", "\\bindicates?\\b", "\\bappears?\\b", "\\bseems?\\b", "\\blikely\\b", "\\bprobably\\b", "\\bmay\\b", "\\bmaybe\\b", "\\boften\\b", "\\btypically\\b", "\\bgenerally\\b", "\\bapproximately\\b", "\\bup to\\b"],
+      "zh": ["提示", "可能", "往往", "通常", "一般", "约", "大约", "似乎", "倾向于"]
+    },
+    {
+      "tier": 0,
+      "label": "回避/最低",
+      "gloss": "明确表示不确定",
+      "en": ["\\bmight\\b", "\\bcould\\b", "\\barguably\\b", "\\bconceivably\\b", "\\bthere is a possibility\\b"],
+      "zh": ["或许", "也许", "有待", "尚不能"]
+    }
+  ],
+  "negation": ["\\bnot\\b", "\\bno\\b", "\\bnever\\b", "\\bnone\\b", "\\bneither\\b", "\\bnor\\b", "\\bcannot\\b", "\\bwithout\\b", "\\bexcept\\b", "\\bexcluding\\b", "\\babsence of\\b", "\\black(?:s|ed)? of\\b", "不", "非", "无", "未", "没有", "除", "除非", "缺乏", "不能"],
+  "quantifier": ["\\ball\\b", "\\bevery\\b", "\\beach\\b", "\\bany\\b", "\\bsome\\b", "\\bmost\\b", "\\bmany\\b", "\\bfew\\b", "\\bseveral\\b", "\\bonly\\b", "所有", "全部", "每个", "任一", "某些", "一些", "大多数", "许多", "少数", "几个", "仅", "只"],
+  "correlation": ["\\bassociated with\\b", "\\bassociation between\\b", "\\bcorrelat(?:es|ed|ion)\\b", "\\brelated to\\b", "\\bcoincides? with\\b", "\\baccompanied by\\b", "\\btends? to\\b", "与[^。；]{0,8}相关", "相关", "伴随", "同步变化"],
+  "causal": ["\\bcaus(?:e|es|ed|ing)\\b", "\\bleads? to\\b", "\\bled to\\b", "\\bresults? in\\b", "\\bresulting in\\b", "\\bdue to\\b", "\\bbecause of\\b", "\\bdrives?\\b", "\\binduces?\\b", "\\battributable to\\b", "导致", "引起", "造成", "致使", "归因于", "因为", "驱动"]
+}
