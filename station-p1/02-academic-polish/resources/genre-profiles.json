@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "name": "文体画像（语域与体裁默认值）",
+    "version": "1.0.0",
+    "how_to_use": "case.json 未指定 genre 时，按 material 特征（标题/关键词/是否含“回复”“申请书”“学位论文”等）就近取值，并把选择记入 result.task.genre 与 result.task.genre_source（declared|inferred|assumed）。三类来源里 assumed 必须在 uncertainty 里列一条。",
+    "fields": {
+      "person": "允许的人称与主语策略",
+      "tense": "各语步的默认时态",
+      "hedge_tolerance": "允许的限定强度上限（对应 hedge-lexicon 的 tier）",
+      "banned": "该体裁尤其要清除的表达",
+      "sentence_chars": "建议句长（字符）",
+      "notes": "易错点"
+    }
+  },
+  "genres": [
+    {
+      "id": "journal-article",
+      "label_zh": "期刊论文（正文/摘要）",
+      "trigger_terms": ["abstract", "introduction", "methods", "results", "discussion", "references", "图", "表"],
+      "person": "以第三人称与无主被动为主；We 只在明确是作者动作时使用，且全篇一致。",
+      "tense": ["背景与普遍事实：现在时", "本文工作与结论：过去时/现在完成时", "图表描述：现在时", "方法：过去时被动"],
+      "hedge_tolerance": 2,
+      "banned": ["VAG-EN-03", "VAG-ZH-03", "VAG-ZH-04", "VAG-EN-05"],
+      "sentence_chars": [18, 35],
+      "notes": "摘要禁止出现未在正文出现的结论强度；图表指向必须与图号一致。"
+    },
+    {
+      "id": "thesis",
+      "label_zh": "学位论文章节",
+      "trigger_terms": ["chapter", "thesis", "dissertation", "第1章", "学位论文", "本章"],
+      "person": "可用“本章/本文”，避免“我们”（除非明确集体工作）。",
+      "tense": ["方法：过去时", "原理：现在时", "结果：过去时", "解释：现在时"],
+      "hedge_tolerance": 2,
+      "banned": ["VAG-ZH-01", "VAG-ZH-03"],
+      "sentence_chars": [25, 50],
+      "notes": "章节自指（本章、上节）需全篇统一，不能混用“本文/本工作/本课题”。"
+    },
+    {
+      "id": "grant-proposal",
+      "label_zh": "基金申请书",
+      "trigger_terms": ["proposal", "aim", "objective", "申请书", "研究目标", "拟解决"],
+      "person": "第一人称复数 We/我们 是常规，不要强行去人称。",
+      "tense": ["前期工作：过去时/现在完成时", "拟开展工作：将来时或现在时", "科学问题：现在时"],
+      "hedge_tolerance": 2,
+      "banned": ["VAG-ZH-04", "VAG-EN-03"],
+      "sentence_chars": [25, 45],
+      "notes": "目标句不得弱化为 may；可行性论述要落到条件与已有证据，不得靠“具有重大意义”。"
+    },
+    {
+      "id": "response-to-reviewer",
+      "label_zh": "审稿回复",
+      "trigger_terms": ["reviewer", "comment", "response", "审稿", "回复", "意见"],
+      "person": "We thank / We have added：第一人称复数固定使用，逐条对位。",
+      "tense": ["回应动作：现在完成时（We have revised...）", "引用改后原文：现在时"],
+      "hedge_tolerance": 1,
+      "banned": ["VAG-EN-01", "VAG-EN-08"],
+      "sentence_chars": [20, 40],
+      "notes": "每条意见必须有“意见原文—回应—改动位置”三件套；不得用模糊表述代替实际改动。"
+    },
+    {
+      "id": "abstract-only",
+      "label_zh": "独立摘要/亮点",
+      "trigger_terms": ["abstract", "graphical abstract", "highlights", "摘要"],
+      "person": "无主句或第三人称；不出现 We（除非期刊允许）。",
+      "tense": ["方法与结果：过去时", "结论：现在时"],
+      "hedge_tolerance": 2,
+      "banned": ["VAG-EN-01", "VAG-EN-05", "VAG-ZH-03", "VAG-ZH-04"],
+      "sentence_chars": [15, 30],
+      "notes": "摘要里每个数字都必须来自正文；删空话后字数下降是正常结果，不要为凑字数补形容词。"
+    }
+  ]
+}
