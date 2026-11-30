@@ -1,0 +1,48 @@
+{
+  "case_id": "demo-en-001",
+  "status": "ok",
+  "segments_in": 6,
+  "segments_out": 6,
+  "coverage": "6/6",
+  "polished_text_covers_segments": "6/6",
+  "numbers_preserved": "6/6",
+  "units_preserved": "6/6",
+  "citations_preserved": "6/6",
+  "figure_refs_preserved": "6/6",
+  "hedge_consistency": "6/6",
+  "negation_preserved": "6/6",
+  "quantifier_preserved": "6/6",
+  "glossary_consistency": "4/4",
+  "edit_locatable": "6/6",
+  "minimal_edit": "6/6",
+  "changed_ratio_median": 0.3125,
+  "over_rewrite": [],
+  "causal_upgrade": [],
+  "empty_phrase_residue": {
+    "high": 0,
+    "medium": 1,
+    "waived": 1
+  },
+  "edit_types": {
+    "CONS": 1,
+    "GRA": 1,
+    "KEEP": 2,
+    "NOM": 2,
+    "PAS": 2,
+    "VAG": 3
+  },
+  "failures": [],
+  "warnings": [
+    {
+      "check": "empty_phrase_waived",
+      "segment_id": "p001-s01",
+      "detail": "VAG-EN-03 命中「has attracted increasing attention」，已按 waiver 保留"
+    },
+    {
+      "check": "empty_phrase_soft",
+      "segment_id": "p001-s04",
+      "detail": "CON-EN-01 命中「therefore」(medium)：连接词必须对应真实的推理步；关联性结果后接 therefore 会变成因果升级。"
+    }
+  ],
+  "ok": true
+}
