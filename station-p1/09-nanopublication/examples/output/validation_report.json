@@ -1,0 +1,103 @@
+{
+  "tool": "validate_nanopub",
+  "version": "0.1.0",
+  "result": "C:\\Users\\lenovo\\Documents\\buct\\station-p1\\09-nanopublication\\examples\\output\\result.json",
+  "case_id": "demo-nanopub-001",
+  "status": "ok",
+  "sources": [
+    {
+      "path": "examples/input/paper.txt",
+      "extractor": "plain-text"
+    }
+  ],
+  "ok": true,
+  "counts": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "metrics": {
+    "nps": 7,
+    "assertions": 7,
+    "assertions_atomic": 7,
+    "evidence_rows": 7,
+    "evidence_anchored": 7,
+    "evidence_locatable": 7,
+    "direct_rows": 5,
+    "quadruple_complete": 7,
+    "number_tokens": 8,
+    "number_traceable": 8,
+    "gaps": 4,
+    "unsupported": 0,
+    "atomic_rate": "7/7",
+    "anchored_rate": "7/7",
+    "locatable_rate": "7/7",
+    "number_traceability": "8/8",
+    "quadruple_rate": "7/7",
+    "direct_share": 0.71,
+    "source_completeness": "5/7",
+    "sources": [
+      "examples/input/paper.txt"
+    ]
+  },
+  "quadruples": [
+    {
+      "np_id": "urn:nanopub:demo-nanopub-001:a001",
+      "assertion": true,
+      "evidence": true,
+      "source": true,
+      "credibility": true,
+      "complete": true
+    },
+    {
+      "np_id": "urn:nanopub:demo-nanopub-001:a002",
+      "assertion": true,
+      "evidence": true,
+      "source": true,
+      "credibility": true,
+      "complete": true
+    },
+    {
+      "np_id": "urn:nanopub:demo-nanopub-001:a003",
+      "assertion": true,
+      "evidence": true,
+      "source": true,
+      "credibility": true,
+      "complete": true
+    },
+    {
+      "np_id": "urn:nanopub:demo-nanopub-001:a004",
+      "assertion": true,
+      "evidence": true,
+      "source": true,
+      "credibility": true,
+      "complete": true
+    },
+    {
+      "np_id": "urn:nanopub:demo-nanopub-001:a005",
+      "assertion": true,
+      "evidence": true,
+      "source": true,
+      "credibility": true,
+      "complete": true
+    },
+    {
+      "np_id": "urn:nanopub:demo-nanopub-001:a006",
+      "assertion": true,
+      "evidence": true,
+      "source": true,
+      "credibility": true,
+      "complete": true
+    },
+    {
+      "np_id": "urn:nanopub:demo-nanopub-001:a007",
+      "assertion": true,
+      "evidence": true,
+      "source": true,
+      "credibility": true,
+      "complete": true
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "notes": []
+}
