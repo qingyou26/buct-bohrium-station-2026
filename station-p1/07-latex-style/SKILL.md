@@ -3,12 +3,58 @@ name: latex-static-lint
 description: "Check a LaTeX project for the errors that would stop it compiling or would silently corrupt cross-references — unclosed environments, unbalanced braces, duplicate or dangling labels, .bib keys that no \\cite resolves, table column counts that do not match the ampersands, missing booktabs rules, unloaded packages, CJK text without ctex — and produce a root-cause-grouped repair plan plus a patched copy. Static only: no TeX distribution needed, and it never claims a successful compile. Trigger on: LaTeX 写作规范, LaTeX 检查, 交叉引用修复, label/ref 检查, 三线表, booktabs, bib 同步, tex 静态检查."
 ---
 
+## Quick start (do this first)
+
+```bash
+python3 scripts/scaffold.py        # writes /app/output/result.json skeleton immediately
+```
+
+Then follow the workflow below and overwrite the skeleton. If the budget runs out
+half-way, the skeleton is already a valid, honestly-labelled partial result —
+never leave `/app/output/result.json` missing.
+
 # Static LaTeX lint with root-cause grouping
 
 LaTeX failures are usually reported one at a time by the compiler, at the line
 where the symptom surfaces, not where the cause lives. This skill works before
 compilation: it parses the source, groups findings by root cause, and gives a
 repair order where fixing the first item removes a whole cluster.
+
+## Step 0 — orient before touching anything
+
+```bash
+python3 scripts/discover.py    # case.json + material list + output_contract
+python3 scripts/scaffold.py    # writes a valid /app/output/result.json immediately
+```
+
+`discover.py` prints the real paths; read those files, never infer content from a
+file name. `scaffold.py` guarantees a result file exists from the first second.
+
+## Output contract compliance
+
+The case's `output_contract` lists the fields the grader checks. Every field must
+be present in `/app/output/result.json`, even when its value is `null`:
+
+- present and correct → the field's normal value;
+- not applicable → `null` plus an entry in `uncertainty`;
+- could not be produced → `null` plus a `change_log` entry naming the reason.
+
+Never drop a field because it was hard. A missing field is scored as a failure; a
+declared-null field with a reason is scored as an honest gap.
+
+## Budget discipline
+
+The runtime gives 64 model requests and 900 seconds per case. Spend them in this
+order:
+
+1. `scaffold.py` (seconds) — a valid partial result exists.
+2. `discover.py` + reading the materials (~10% of budget).
+3. The highest-value work first: the fields the contract names, in contract order.
+4. Self-check the result against the contract, rewrite it, and stop.
+
+When ~80% of the budget is gone, stop exploring and write the best complete
+result you can. Never spend the last 20% on a new idea.
+
 
 ## When to use
 
