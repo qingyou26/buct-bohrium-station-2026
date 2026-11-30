@@ -1,0 +1,69 @@
+{
+  "version": "1.0",
+  "note": "证据强度等级表。claim.strength 的可取等级与每种 result.type 所能支撑的最高等级。脚本 claim_audit.py 用 max_claim 判断是否过度推断：claim 声明强度高于被引证据的最高可支撑等级即为过度推断。",
+  "tiers": [
+    {"name": "descriptive", "rank": 1, "zh": "描述", "meaning": "只报告观察到的量值/现象，不含比较或因果。"},
+    {"name": "associational", "rank": 2, "zh": "关联", "meaning": "两个量共同变化，未控制混杂，不说方向性原因。"},
+    {"name": "comparative", "rank": 3, "zh": "比较", "meaning": "在与对照可比的条件下，A 与 B 有差异（含统计显著差异）。"},
+    {"name": "causal", "rank": 4, "zh": "因果", "meaning": "改变 X 导致 Y 变化，需要干预/控制组证据。"},
+    {"name": "mechanistic", "rank": 5, "zh": "机制", "meaning": "指出经由哪条通路/环节起作用，需要阻断、敲除、消融等分离性证据。"},
+    {"name": "generalizing", "rank": 6, "zh": "外推", "meaning": "超出本研究样本/条件/任务的普适结论，需要外部验证或多队列重复。"}
+  ],
+  "evidence_types": {
+    "single_observation": {
+      "rank": 1,
+      "max_claim": "descriptive",
+      "zh": "单次观测/单条记录",
+      "limit": "无重复、无离散度，不能支撑任何比较结论。"
+    },
+    "replicated_measurement": {
+      "rank": 2,
+      "max_claim": "associational",
+      "zh": "有重复的测量（n≥3，报告 SD/SE/SEM/IQR）",
+      "limit": "能说稳定与离散，不能说不确定来源，也不能说组间差异成立。"
+    },
+    "controlled_comparison": {
+      "rank": 3,
+      "max_claim": "comparative",
+      "zh": "同条件的对照比较（同预算、同数据划分、同评测口径）",
+      "limit": "只能说差异，不能说原因；对照条件不一致时连差异也不能说。"
+    },
+    "statistical_test": {
+      "rank": 3,
+      "max_claim": "comparative",
+      "zh": "统计检验（检验名 + p 值/置信区间/效应量）",
+      "limit": "显著 ≠ 重要 ≠ 因果；样本量与多重比较必须交代。"
+    },
+    "intervention_experiment": {
+      "rank": 4,
+      "max_claim": "causal",
+      "zh": "干预实验（主动改变自变量 + 对照条件）",
+      "limit": "只在操纵范围内成立；干预不干净（同时改了别的东西）时降为关联。"
+    },
+    "mechanistic_probe": {
+      "rank": 5,
+      "max_claim": "mechanistic",
+      "zh": "机制探针（阻断/敲除/消融/中介分析，能分离出具体环节）",
+      "limit": "分离不彻底时只能写候选机制，必须并列替代解释。"
+    },
+    "external_validation": {
+      "rank": 6,
+      "max_claim": "generalizing",
+      "zh": "外部验证（独立队列/独立数据集/独立实验室复现）",
+      "limit": "外部验证的范围之外仍不可外推；跨域需重新限定边界。"
+    },
+    "author_assertion": {
+      "rank": 0,
+      "max_claim": "none",
+      "zh": "仅作者判断/经验陈述，材料中无对应结果",
+      "limit": "不能作为结论的唯一证据，只能进缺口清单交作者确认。"
+    }
+  },
+  "upgrade_paths": {
+    "descriptive->comparative": "补同条件对照（同预算、同划分、同评测脚本）。",
+    "comparative->causal": "补干预或消融，并说明干预没有同时改变其他因素。",
+    "causal->mechanistic": "补阻断/敲除/中介分析，并排除替代通路。",
+    "mechanistic->generalizing": "补独立数据集或独立队列的外部验证。",
+    "associational->causal": "不允许跳跃：先补干预，再改词。"
+  }
+}
