@@ -1,0 +1,89 @@
+{
+  "version": "1.0.0",
+  "scope": "同一批稿件与文献库内部的两两比较；不做跨库全局合并。所有合并决策必须能被字段证据复述。",
+  "normalize": {
+    "unicode": "NFKC",
+    "casefold": true,
+    "strip_leading_articles": ["a", "an", "the"],
+    "strip_markup": true,
+    "drop_punctuation_and_space": true,
+    "stem_split_chars": [":", "：", "?", "？", "—", "——"],
+    "doi": "小写；去掉 https://doi.org/ 或 doi: 前缀；去掉尾部 . , ;"
+  },
+  "compare_fields": ["doi", "title", "authors", "year", "volume", "issue", "pages", "container"],
+  "thresholds": {
+    "title_similarity_same": 1.0,
+    "title_similarity_near": 0.95,
+    "title_similarity_author": 0.92,
+    "title_similarity_stem": 0.9,
+    "year_delta_same": 0,
+    "year_delta_version": 2,
+    "min_report_similarity": 0.55
+  },
+  "rules": [
+    {
+      "id": "same_doi",
+      "decision": "auto_merge",
+      "confidence": 0.99,
+      "why": "DOI 归一后完全相同（小写、去解析前缀、去尾部标点）"
+    },
+    {
+      "id": "same_title_author_year",
+      "decision": "auto_merge",
+      "confidence": 0.96,
+      "why": "题名归一后相同，第一作者与年份一致"
+    },
+    {
+      "id": "near_identical_title",
+      "decision": "auto_merge",
+      "confidence": 0.93,
+      "why": "题名相似度 ≥0.95，第一作者一致，年份相同"
+    },
+    {
+      "id": "same_title_author_version",
+      "decision": "propose_merge",
+      "confidence": 0.84,
+      "why": "题名相同、作者一致但年份相差 ≤2，可能是勘误/再版/预印本，需人工确认"
+    },
+    {
+      "id": "preprint_published",
+      "decision": "propose_merge",
+      "confidence": 0.8,
+      "why": "题名与第一作者一致，其中一条为预印本（arXiv/eprint），另一条有正式 DOI"
+    },
+    {
+      "id": "title_stem_preprint",
+      "decision": "propose_merge",
+      "confidence": 0.76,
+      "why": "主标题相同、作者一致、年份接近，且涉及预印本"
+    },
+    {
+      "id": "metadata_conflict",
+      "decision": "propose_merge",
+      "confidence": 0.6,
+      "why": "题名高度相似但年/卷/期/页冲突，不允许自动合并"
+    },
+    {
+      "id": "doi_conflict",
+      "decision": "propose_merge",
+      "confidence": 0.6,
+      "why": "两个不同 DOI 指向相似题名：默认视为不同版本，需人工确认"
+    },
+    {
+      "id": "same_author_year_diff_title",
+      "decision": "keep_separate",
+      "confidence": 0.8,
+      "why": "同作者同年份但题名差异大，判定为不同文献，防止误合并"
+    }
+  ],
+  "never_auto_merge": [
+    "两条都有 DOI 且不相同（除非其中一条是 10.48550/arXiv.* 预印本 DOI）",
+    "年/卷/期/页存在硬冲突",
+    "题名相似但第一作者不同"
+  ],
+  "outputs": {
+    "auto_merge": "直接合并为一条，写入 references，并在 evidence 中给出命中规则",
+    "propose_merge": "不改变输出条目；写入 merge_proposals 与 uncertainty，需人工确认或用 --merge-proposals 显式接受",
+    "keep_separate": "保留两条，写入 dedupe.clusters 与 evidence，说明为何不合并"
+  }
+}
