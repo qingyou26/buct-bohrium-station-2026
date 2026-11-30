@@ -1,0 +1,120 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.invalid/results-to-writing/claim-ledger.schema.json",
+  "title": "Claim ledger (result -> claim -> evidence binding)",
+  "description": "Documentation schema. check_writing.py enforces the same rules with clearer error messages; this file exists so the contract can be inspected and reused by other tools.",
+  "type": "object",
+  "required": ["claims", "contributions"],
+  "additionalProperties": true,
+  "properties": {
+    "case_id": {"type": "string"},
+    "allowed_numbers": {
+      "type": "array",
+      "description": "Escape hatch for structural numbers (figure/section indices). Each entry needs a reason and is reported separately.",
+      "items": {
+        "type": "object",
+        "required": ["value", "reason"],
+        "properties": {
+          "value": {"type": "string"},
+          "reason": {"type": "string", "minLength": 4}
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim_id", "type"],
+        "properties": {
+          "claim_id": {"type": "string", "pattern": "^[A-Za-z]+-\\d+$"},
+          "section": {
+            "enum": ["background", "related", "gap", "contributions", "other"]
+          },
+          "type": {
+            "enum": ["empirical", "qualitative", "method", "literature", "gap", "judgment"]
+          },
+          "text": {"type": "string"},
+          "evidence": {"type": "array", "items": {"type": "string", "pattern": "^E-\\d+$"}},
+          "citations": {"type": "array", "items": {"type": "string"}},
+          "method_refs": {"type": "array", "items": {"type": "string"}},
+          "addressed_by": {"type": "array", "items": {"type": "string", "pattern": "^C-\\d+$"}},
+          "scope": {"type": "array", "items": {"type": "string"}},
+          "reason": {"type": "string"}
+        },
+        "allOf": [
+          {
+            "if": {"properties": {"type": {"enum": ["empirical", "qualitative"]}}},
+            "then": {"required": ["evidence"], "properties": {"evidence": {"minItems": 1}}}
+          },
+          {
+            "if": {"properties": {"type": {"const": "method"}}},
+            "then": {"required": ["method_refs"], "properties": {"method_refs": {"minItems": 1}}}
+          },
+          {
+            "if": {"properties": {"type": {"const": "literature"}}},
+            "then": {"required": ["citations"], "properties": {"citations": {"minItems": 1}}}
+          },
+          {
+            "if": {"properties": {"type": {"const": "gap"}}},
+            "then": {
+              "required": ["citations", "addressed_by"],
+              "properties": {"citations": {"minItems": 2}, "addressed_by": {"minItems": 1}}
+            }
+          },
+          {
+            "if": {"properties": {"type": {"const": "judgment"}}},
+            "then": {
+              "required": ["scope", "reason"],
+              "properties": {"scope": {"minItems": 1}, "reason": {"minLength": 4}}
+            }
+          }
+        ]
+      }
+    },
+    "contributions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["contribution_id", "text", "claims"],
+        "properties": {
+          "contribution_id": {"type": "string", "pattern": "^C-\\d+$"},
+          "text": {"type": "string", "minLength": 8},
+          "claims": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+        }
+      }
+    },
+    "groups": {
+      "type": "array",
+      "description": "Related-work grouping. Fewer than two groups, or a group with fewer than two works, fails gate G2.",
+      "items": {
+        "type": "object",
+        "required": ["group_id", "dimension", "works"],
+        "properties": {
+          "group_id": {"type": "string"},
+          "dimension": {"type": "string", "minLength": 4},
+          "claim_id": {"type": "string"},
+          "works": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "anyOf": [
+                {"type": "string"},
+                {
+                  "type": "object",
+                  "required": ["key", "route", "limitation"],
+                  "properties": {
+                    "key": {"type": "string"},
+                    "setting": {"type": "string"},
+                    "route": {"type": "string"},
+                    "eval": {"type": "string"},
+                    "limitation": {"type": "string"}
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
