@@ -1,0 +1,59 @@
+{
+  "doc_id": "demo-zh",
+  "input": "demo-draft-zh.md",
+  "encoding": "utf-8-sig",
+  "sha256": "db6d77b9f7bff3b966ddf8660b7fe2f65e716dc791c5ac5c95f00cc22357d050",
+  "sections": [
+    {
+      "title": "4 结果与讨论",
+      "after_paragraphs": 0
+    }
+  ],
+  "segments": [
+    {
+      "segment_id": "p001-s01",
+      "locator": {
+        "section": "4 结果与讨论",
+        "paragraph": 1,
+        "sentence": 1
+      },
+      "source": "光催化薄膜去除亚甲基蓝的效果与薄膜的结晶度相关[4]。",
+      "start": 11,
+      "end": 38,
+      "flags": []
+    },
+    {
+      "segment_id": "p001-s02",
+      "locator": {
+        "section": "4 结果与讨论",
+        "paragraph": 1,
+        "sentence": 2
+      },
+      "source": "值得注意的是，样品是在室温下通过浸渍法制备的。",
+      "start": 38,
+      "end": 61,
+      "flags": []
+    },
+    {
+      "segment_id": "p001-s03",
+      "locator": {
+        "section": "4 结果与讨论",
+        "paragraph": 1,
+        "sentence": 3
+      },
+      "source": "对样品的XRD表征结果表明，退火后锐钛矿相得以保留（图2a）。",
+      "start": 61,
+      "end": 92,
+      "flags": []
+    }
+  ],
+  "stats": {
+    "paragraphs": 1,
+    "segments": 3,
+    "chars": 93,
+    "avg_chars": 27.0,
+    "long_sentences": 0,
+    "missing_offsets": 0,
+    "split_mismatch_paragraphs": []
+  }
+}
