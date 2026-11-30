@@ -1,0 +1,38 @@
+{
+  "version": "1.0.0",
+  "$comment": "result.json 契约骨架。scripts/gate.py 读取 required / status_enum / invariants 做交付前自检。",
+  "required": [
+    "case_id",
+    "status",
+    "target_style",
+    "materials",
+    "references",
+    "intext_citations",
+    "dedupe",
+    "reconcile",
+    "missing_fields",
+    "uncertainty",
+    "change_log",
+    "qc"
+  ],
+  "status_enum": ["ok", "partial", "unreadable", "refused"],
+  "status_semantics": {
+    "ok": "材料全部可读，无悬空引用、无未匹配条目、无必需字段缺失",
+    "partial": "已产出可用结果，但存在悬空引用/未匹配条目/必需字段缺失/文件不可读等已列明缺陷",
+    "unreadable": "没有可读的稿件或文献库文本层，未产出实质结果",
+    "refused": "输入不是参考文献管理任务"
+  },
+  "invariants": [
+    "qc.markers_total == len(intext_citations)",
+    "qc.markers_resolved + qc.markers_dangling == qc.markers_total",
+    "qc.entries_total == len(references)",
+    "qc.entries_cited + qc.entries_uncited == qc.entries_total",
+    "status == 'ok' implies qc.markers_dangling == 0 and qc.missing_required_fields == 0",
+    "every uncertainty item has non-empty reason and needs",
+    "every reference has entry_id, number-or-null, formatted"
+  ],
+  "notes": [
+    "references[].number 在顺序编码制下为 1..N 连续整数；著者-出版年制下允许为 null。",
+    "所有定位信息写在 sources / evidence / locator 字段中，脚本不生成无法回溯的结论。"
+  ]
+}
