@@ -1,0 +1,92 @@
+{
+  "case_id": "<case id from /input/case.json>",
+  "_doc": "结果——声明对应模板（claim ledger）。复制到 /app/work/ledger.json，逐条填写。claim 编号 K-xx，贡献 C-xx，空白 G-xx。规则：没有 evidence / citations / method_refs 的句子不许出现在稿子里，除非标为 judgment 并写 scope + reason。",
+  "_how_to_read": {
+    "claims[].section": "background | related | gap | contributions | other（写哪一段，build_skeleton.py 按它落位）",
+    "claims[].type": "empirical（本文实测）| qualitative（本文定性）| method（本文方法）| literature（他人工作）| gap（研究空白）| judgment（作者判断）",
+    "claims[].evidence": "结果文件里的 E-id，来自 evidence_index.json；empirical/qualitative 必填",
+    "claims[].citations": "参考文献 key；literature 至少 1 个，gap 至少 min_gap_support 个",
+    "claims[].method_refs": "method 类型的定位，例如 'Sec 3.2' 或 'fig:1'",
+    "claims[].addressed_by": "gap 类型必填，指向贡献 C-id",
+    "claims[].scope": "适用范围，例如 'held-out split, n=500'；judgment 必填",
+    "claims[].reason": "judgment 类型必填，为什么这是判断而不是事实"
+  },
+  "claims": [
+    {
+      "claim_id": "K-01",
+      "section": "background",
+      "type": "literature",
+      "text": "<一句可核对的话，不要写数字，除非该数字在 evidence 里>",
+      "citations": ["<ref-key>"],
+      "evidence": [],
+      "scope": []
+    },
+    {
+      "claim_id": "K-02",
+      "section": "related",
+      "type": "literature",
+      "text": "<转述他人工作：结论 + 适用条件 + 局限>",
+      "citations": ["<ref-key>"],
+      "evidence": [],
+      "scope": []
+    },
+    {
+      "claim_id": "K-03",
+      "section": "gap",
+      "type": "gap",
+      "text": "<由已引工作的共同限制推出的空白>",
+      "citations": ["<ref-key-a>", "<ref-key-b>"],
+      "evidence": [],
+      "addressed_by": ["C-01"],
+      "scope": []
+    },
+    {
+      "claim_id": "K-04",
+      "section": "contributions",
+      "type": "empirical",
+      "text": "<贡献背后的实测陈述，数字只能来自 evidence>",
+      "citations": [],
+      "evidence": ["E-0000"],
+      "scope": ["<数据集 / 划分 / 重复次数>"]
+    },
+    {
+      "claim_id": "K-05",
+      "section": "other",
+      "type": "judgment",
+      "text": "<作者判断，例如适用边界的推测>",
+      "citations": [],
+      "evidence": [],
+      "scope": ["<这条判断覆盖的范围>"],
+      "reason": "<为什么这样判断，依据是什么>"
+    }
+  ],
+  "contributions": [
+    {
+      "contribution_id": "C-01",
+      "text": "<一条可核对贡献：做了什么 + 达到什么 + 在什么范围内>",
+      "claims": ["K-04"]
+    }
+  ],
+  "groups": [
+    {
+      "group_id": "G1",
+      "dimension": "<比较维度：问题设定 / 方法路线 / 数据与评价>",
+      "claim_id": "K-02",
+      "works": [
+        {
+          "key": "<ref-key>",
+          "setting": "<问题设定>",
+          "route": "<方法路线>",
+          "eval": "<数据与评价方式>",
+          "limitation": "<原文承认的或可验证的局限>"
+        }
+      ]
+    }
+  ],
+  "allowed_numbers": [
+    {
+      "value": "1",
+      "reason": "<为什么这个数字不需要证据，例如 'figure index in Fig. 1'；能不用就不用>"
+    }
+  ]
+}
