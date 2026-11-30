@@ -1,0 +1,39 @@
+{
+  "version": "1.0",
+  "note": "缺口清单模板。结果与讨论章节允许有缺口，不允许有『装作没缺口』。每条缺口必须能被作者在 5 分钟内判断：缺什么材料、影响哪个结论、谁来补、是否阻塞交稿。",
+  "gap_record_schema": {
+    "gap_id": "G1",
+    "claim_id": "C2",
+    "what": "一句话：缺什么",
+    "why_it_matters": "影响哪句结论的哪一级强度",
+    "material_needed": "补什么材料能解决（配置文件/日志/作者确认/原文页码）",
+    "owner": "author | experimenter | editor | none",
+    "blocking": true,
+    "fallback_wording": "在你补材料之前，正文先这么写"
+  },
+  "severity_rules": [
+    {"when": "claim.support == 'absent'", "blocking": true, "action": "该结论不得留在正文，移入缺口清单并给出 fallback_wording。"},
+    {"when": "claim.support == 'partial'", "blocking": false, "action": "正文保留但降级措辞，并列入缺口清单。"},
+    {"when": "证据类型为 author_assertion", "blocking": true, "action": "不得作为唯一证据；补实验或明确写成作者判断。"},
+    {"when": "数值不在材料索引中", "blocking": true, "action": "删除该数值或标为待确认，禁止估算补齐。"},
+    {"when": "对照条件不可比（预算/划分/版本不同）", "blocking": true, "action": "写清差异，把比较限缩到同条件部分。"},
+    {"when": "统计量缺失但正文用了显著/无关", "blocking": true, "action": "补检验结果或改词。"}
+  ],
+  "coverage_checklist": [
+    {"id": "K1", "zh": "步骤", "question": "关键步骤是否按输入-操作-输出-判断条件写全，没有把多步压成一句？", "evidence": "result_inventory / 材料步骤记录"},
+    {"id": "K2", "zh": "设置", "question": "训练/验证/测试是否分开写，硬件、软件版本、随机种子、重复次数是否给全？", "evidence": "日志首行、环境文件、config"},
+    {"id": "K3", "zh": "参数", "question": "每个参数是否带名称、取值、单位、作用对象、来源？", "evidence": "config 键值 + 行号"},
+    {"id": "K4", "zh": "数据", "question": "数据集名称、版本、规模、预处理、划分比例与随机方式、各子集用途是否清楚？", "evidence": "数据说明/划分脚本/清单文件"},
+    {"id": "K5", "zh": "对照", "question": "基线对象与版本、是否同预算、指标与统计方式是否交代，比较是否可比？", "evidence": "基线配置、评测脚本"},
+    {"id": "K6", "zh": "复现与限制", "question": "复现清单（代码版本、环境、命令、数据获取）是否齐；限制是否指向具体失效场景？", "evidence": "README/requirements/命令记录"}
+  ],
+  "results_discussion_specific": [
+    {"id": "R1", "question": "每个图/表是否在正文至少被引用一次，且引用位置紧邻对应结论？"},
+    {"id": "R2", "question": "每个结论能否指到具体 result_id 与材料行/表行/图号？"},
+    {"id": "R3", "question": "讨论段是否在复述表格数字？是否有该用方向/量级而错用了精确值？"},
+    {"id": "R4", "question": "是否出现材料里没有的数字（含百分比换算、四舍五入后的新值）？"},
+    {"id": "R5", "question": "机制段是否给了替代解释与判别方式，而不是单一路径断言？"},
+    {"id": "R6", "question": "限制段是否写了『当……时结论不成立』，而不是『存在局限』？"},
+    {"id": "R7", "question": "外推性结论是否有外部验证或明确的适用范围限定？"}
+  ]
+}
