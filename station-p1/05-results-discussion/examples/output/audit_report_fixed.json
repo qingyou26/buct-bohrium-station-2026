@@ -1,0 +1,151 @@
+{
+  "tool": "claim_audit.py",
+  "version": "1.0",
+  "case_id": "demo-rd-001",
+  "summary": {
+    "paragraphs": 5,
+    "claims": 5,
+    "results": 4,
+    "errors": 0,
+    "warnings": 0,
+    "infos": 1,
+    "blocking": 0,
+    "claims_with_evidence": "5/5",
+    "claims_beyond_evidence": 0
+  },
+  "numeric": {
+    "numbers_in_text": 6,
+    "anchored": 5,
+    "restated": 5,
+    "discussion_numbers": 0,
+    "discussion_restated": 0,
+    "discussion_restated_ratio": 0.0,
+    "novel": 0,
+    "index_only": 0,
+    "derived": 1,
+    "novel_detail": [],
+    "index_only_detail": [],
+    "derived_detail": [
+      {
+        "value": "55.0",
+        "canon": "55",
+        "para_id": "RD-02"
+      }
+    ],
+    "by_paragraph": {
+      "RD-01": {
+        "anchored": 5,
+        "cap": 6,
+        "role": "results_finding",
+        "over": false
+      },
+      "RD-02": {
+        "anchored": 0,
+        "cap": 6,
+        "role": "results_comparison",
+        "over": false
+      },
+      "RD-03": {
+        "anchored": 0,
+        "cap": 1,
+        "role": "discussion_interpretation",
+        "over": false
+      },
+      "RD-04": {
+        "anchored": 0,
+        "cap": 1,
+        "role": "discussion_mechanism",
+        "over": false
+      },
+      "RD-05": {
+        "anchored": 0,
+        "cap": 0,
+        "role": "discussion_limitation",
+        "over": false
+      }
+    }
+  },
+  "structure": {
+    "roles_present": [
+      "results_finding",
+      "results_comparison",
+      "discussion_interpretation",
+      "discussion_mechanism",
+      "discussion_limitation"
+    ],
+    "missing_required_roles": []
+  },
+  "coverage": [
+    {
+      "claim_id": "C1",
+      "paragraph": "RD-01",
+      "strength": "descriptive",
+      "evidence": [
+        "R1",
+        "R2"
+      ],
+      "ceiling": "comparative",
+      "within_evidence": true
+    },
+    {
+      "claim_id": "C2",
+      "paragraph": "RD-02",
+      "strength": "comparative",
+      "evidence": [
+        "R2"
+      ],
+      "ceiling": "comparative",
+      "within_evidence": true
+    },
+    {
+      "claim_id": "C3",
+      "paragraph": "RD-03",
+      "strength": "comparative",
+      "evidence": [
+        "R2"
+      ],
+      "ceiling": "comparative",
+      "within_evidence": true
+    },
+    {
+      "claim_id": "C4",
+      "paragraph": "RD-04",
+      "strength": "associational",
+      "evidence": [
+        "R1",
+        "R2"
+      ],
+      "ceiling": "comparative",
+      "within_evidence": true
+    },
+    {
+      "claim_id": "C5",
+      "paragraph": "RD-05",
+      "strength": "descriptive",
+      "evidence": [
+        "R1",
+        "R3"
+      ],
+      "ceiling": "associational",
+      "within_evidence": true
+    }
+  ],
+  "findings": [
+    {
+      "code": "derived_number_used",
+      "severity": "info",
+      "blocking": false,
+      "where": {
+        "para_id": "RD-02",
+        "value": "55.0"
+      },
+      "detail": "使用了声明的换算值 55.0",
+      "suggest": "确认 derived_numbers 里有 from 与 why"
+    }
+  ],
+  "verdict": {
+    "pass": true,
+    "blocking_codes": [],
+    "next_actions": []
+  }
+}
