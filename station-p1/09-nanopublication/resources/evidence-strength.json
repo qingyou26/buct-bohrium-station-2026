@@ -1,0 +1,61 @@
+{
+  "_meta": {
+    "name": "evidence-strength",
+    "version": "0.1.0",
+    "license": "CC-BY-4.0",
+    "scope": "证据强度分级与可信度评分的可复算规则。scripts/nanopub_lib.py 按本文件的权重/阈值计算 expected_score 与 expected_grade，validate_nanopub.py 用它检查结果里的 grade 是否被高估。",
+    "provenance": "为本 Skill 编写的启发式评分规则，不是临床/领域证据分级金标准（非 GRADE、非 Oxford CEBM）。它只保证“同一输入可复算出同一分数”，不保证“分数等于真实可信度”。",
+    "maintenance": "改权重必须同时改 version 并在 change_log 记录；旧结果会因权重变化出现 drift 警告，这是预期行为。"
+  },
+  "formula": {
+    "base": "0.5 * evidence_component + 0.5 * design_component",
+    "evidence_component": "min(1.0, max(0.0, sum(role.weight)))；无证据时为 0",
+    "design_component": "study_designs[source_metadata.study_design].weight",
+    "final": "clamp(base + bonus - penalty, 0, 1)，再套用 caps",
+    "rounding": "保留 3 位小数，向下取整（floor）以避免向上凑级"
+  },
+  "study_designs": [
+    {"id": "meta_analysis", "label_zh": "系统综述/Meta 分析", "weight": 0.95},
+    {"id": "rct", "label_zh": "随机对照试验", "weight": 1.0},
+    {"id": "controlled_experiment", "label_zh": "有对照的实验", "weight": 0.9},
+    {"id": "cohort", "label_zh": "队列研究", "weight": 0.85},
+    {"id": "case_control", "label_zh": "病例对照", "weight": 0.75},
+    {"id": "cross_sectional", "label_zh": "横断面/调查", "weight": 0.65},
+    {"id": "in_vivo_animal", "label_zh": "动物实验", "weight": 0.7},
+    {"id": "in_vitro", "label_zh": "体外/细胞实验", "weight": 0.55},
+    {"id": "computational", "label_zh": "计算/建模", "weight": 0.55},
+    {"id": "case_report", "label_zh": "病例报告", "weight": 0.45},
+    {"id": "review", "label_zh": "综述（二手）", "weight": 0.4},
+    {"id": "qualitative", "label_zh": "质性研究", "weight": 0.45},
+    {"id": "unknown", "label_zh": "未说明设计", "weight": 0.3}
+  ],
+  "bonus": [
+    {"code": "multiple_direct_evidence", "delta": 0.05, "when": "direct 角色证据条数 >= 2"}
+  ],
+  "penalty": [
+    {"code": "single_source", "delta": -0.05, "when": "证据只来自一份文档（n_docs <= 1）"},
+    {"code": "no_quantitative_value", "delta": -0.1, "when": "claim_type ∈ {causal, associational, comparative, descriptive} 且证据片段中没有任何带单位数值"},
+    {"code": "no_effect_size", "delta": -0.03, "when": "证据片段含统计检验（p 值）但无效应量/置信区间"},
+    {"code": "underpowered_negative", "delta": -0.1, "when": "谓词为 no_difference / was_not_detected（阴性结果未报功效）"},
+    {"code": "hedged_wording", "delta": -0.05, "when": "断言文本命中 hedge_patterns"},
+    {"code": "conflicting_evidence", "delta": -0.25, "when": "存在 role=contradicting 的证据"}
+  ],
+  "caps": [
+    {"when": "claim_type == hypothesis", "cap": 0.6, "reason": "假设未在本研究检验，最高只能到 C"},
+    {"when": "无 direct 证据且存在 indirect 证据", "cap": 0.62, "reason": "仅有间接证据时最高只能到 B"},
+    {"when": "证据为空", "cap": 0.0, "reason": "无证据即无分数"}
+  ],
+  "grades": [
+    {"id": "A", "min_score": 0.85, "label_zh": "强：直接证据 + 有对照设计 + 带单位数值", "requires": ["至少 1 条 direct 证据", "study_design.weight >= 0.7"]},
+    {"id": "B", "min_score": 0.68, "label_zh": "中：直接证据但设计或报告有局限"},
+    {"id": "C", "min_score": 0.48, "label_zh": "弱：间接证据/表图未读/阴性未报功效"},
+    {"id": "D", "min_score": 0.0, "label_zh": "很弱或不可判：仅推测、无证据或证据冲突"}
+  ],
+  "overstatement_rules": [
+    "declared grade 高于 expected grade 时记错误 GRADE_OVERSTATED。",
+    "claim_type=causal 但没有 direct 证据时记错误 CAUSAL_WITHOUT_DIRECT。",
+    "claim_type=hypothesis 但 grade 为 A/B 时记错误 HYPOTHESIS_OVERGRADED。",
+    "score 与 expected_score 相差 > 0.12 时记警告 SCORE_DRIFT（规则可能有版本差异）。"
+  ],
+  "reliability_note": "本评分只用于横向比较同一案例下的断言质量，不用于给论文或作者打分；不得写入任何“本结果 90 分”式表述。"
+}
