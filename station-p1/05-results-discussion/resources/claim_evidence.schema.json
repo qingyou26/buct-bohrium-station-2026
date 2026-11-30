@@ -1,0 +1,109 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Results & Discussion draft / result.json",
+  "description": "本 Skill 的工作产物结构。前 4 个顶层字段是写给脚本看的（claim_audit.py 校验），其余是 output_contract 要求的结果字段。draft.json 可以只有 case_id/section/result_inventory/gaps；result.json 必须是超集。",
+  "type": "object",
+  "required": ["case_id", "section", "result_inventory"],
+  "properties": {
+    "case_id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["ok", "partial", "unreadable", "refused"], "default": "ok"},
+    "section": {
+      "type": "object",
+      "required": ["paragraphs"],
+      "properties": {
+        "kind": {"type": "string", "default": "results_discussion"},
+        "heading": {"type": "string"},
+        "paragraphs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["para_id", "role", "claims"],
+            "properties": {
+              "para_id": {"type": "string", "pattern": "^[A-Za-z]+-[0-9]+$"},
+              "role": {"type": "string"},
+              "text": {"type": "string", "description": "成稿段落；缺失时脚本用 slots 拼不出正文，会报 warn"},
+              "slots": {"type": "object", "description": "按 role 的 required_slots 填；evidence 槽位是 result_id 数组"},
+              "claims": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["claim_id", "text", "strength", "evidence"],
+                  "properties": {
+                    "claim_id": {"type": "string"},
+                    "text": {"type": "string", "description": "主张所在的原句（逐字，便于定位）"},
+                    "strength": {"enum": ["descriptive", "associational", "comparative", "causal", "mechanistic", "generalizing"]},
+                    "evidence": {"type": "array", "items": {"type": "string"}, "description": "result_id 列表，至少 1 个（support=absent 时留空并挂缺口）"},
+                    "support": {"enum": ["direct", "partial", "absent"], "default": "direct"},
+                    "gap_id": {"type": "string", "description": "support != direct 时必填，指向 gaps[].gap_id"}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "result_inventory": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["result_id", "what", "type", "locator", "values"],
+        "properties": {
+          "result_id": {"type": "string", "pattern": "^R[0-9]+$"},
+          "what": {"type": "string"},
+          "type": {"type": "string", "description": "见 resources/evidence_types.json 的 evidence_types 键"},
+          "locator": {
+            "type": "object",
+            "description": "至少一项：file/page/line/table/figure/row/column/section（取自实际材料，不猜）",
+            "minProperties": 1
+          },
+          "values": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "原文写法的量值（含单位/不确定度）；正文数字必须能在这里或材料索引里找到"
+          },
+          "stat": {"type": "object", "description": "test/p/ci/n/effect，缺就留空不要编"}
+        }
+      }
+    },
+    "derived_numbers": {
+      "type": "array",
+      "description": "正文里由已登记数值算出来的数（百分比、差值、倍数），必须声明来源与公式",
+      "items": {
+        "type": "object",
+        "required": ["value", "from", "why"],
+        "properties": {
+          "value": {"type": "string"},
+          "from": {"type": "array", "items": {"type": "string"}},
+          "formula": {"type": "string"},
+          "why": {"type": "string"}
+        }
+      }
+    },
+    "claim_evidence_map": {"type": "array", "description": "由 claims 展平得到，供人读与评审抽查"},
+    "numeric_ledger": {"type": "array", "description": "每个正文数字一条：value/where/source/verbatim"},
+    "overclaim_report": {"type": "object", "description": "claim_audit.py 的 findings 摘要回填"},
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["gap_id", "claim_id", "what", "material_needed", "blocking"],
+        "properties": {
+          "gap_id": {"type": "string"},
+          "claim_id": {"type": "string"},
+          "what": {"type": "string"},
+          "why_it_matters": {"type": "string"},
+          "material_needed": {"type": "string"},
+          "owner": {"enum": ["author", "experimenter", "editor", "none"]},
+          "blocking": {"type": "boolean"},
+          "fallback_wording": {"type": "string"}
+        }
+      }
+    },
+    "sources": {"type": "array", "items": {"type": "object", "required": ["claim_id", "locator", "quote"]}},
+    "uncertainty": {"type": "array", "items": {"type": "object", "required": ["id", "reason", "needs"]}},
+    "change_log": {"type": "array", "items": {"type": "object", "required": ["action", "detail"]}}
+  }
+}
