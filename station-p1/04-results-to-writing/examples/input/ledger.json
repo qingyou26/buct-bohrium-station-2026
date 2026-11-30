@@ -1,0 +1,158 @@
+{
+  "case_id": "example-synthetic-intro",
+  "_note": "示例用的声明台账（非评分案例）。evidence 指向 examples/output/evidence_index.json 里实际生成的 E-id；这些 E-id 由 extract_evidence.py 在该示例结果目录上跑出来，可复现。",
+  "claims": [
+    {
+      "claim_id": "K-01",
+      "section": "background",
+      "type": "literature",
+      "text": "Fixed-budget retrieval keeps answer latency predictable because the number of retrieved passages is chosen before any query arrives.",
+      "citations": ["smith2019"],
+      "evidence": []
+    },
+    {
+      "claim_id": "K-02",
+      "section": "background",
+      "type": "literature",
+      "text": "Per-query controllers choose a budget at run time, but they are trained and evaluated per dataset, so the controller does not transfer for free.",
+      "citations": ["lee2021"],
+      "evidence": []
+    },
+    {
+      "claim_id": "K-03",
+      "section": "related",
+      "type": "literature",
+      "text": "Along the fixed-budget route the budget is a static top-k: gains are reported on open-domain text and recall is tied to the chosen k.",
+      "citations": ["smith2019", "lee2021"],
+      "evidence": []
+    },
+    {
+      "claim_id": "K-04",
+      "section": "related",
+      "type": "literature",
+      "text": "The reranking route buys precision with a second scoring pass, and the two routes differ in where they spend latency rather than in whether they can bound it.",
+      "citations": ["chen2020", "park2022"],
+      "evidence": []
+    },
+    {
+      "claim_id": "G-01",
+      "section": "gap",
+      "type": "gap",
+      "text": "Both routes fix the retrieval budget before inference, so a deployment cannot trade latency for accuracy per query.",
+      "citations": ["smith2019", "park2022"],
+      "evidence": [],
+      "addressed_by": ["C-01"]
+    },
+    {
+      "claim_id": "G-02",
+      "section": "gap",
+      "type": "gap",
+      "text": "Neither route reports accuracy under a hard per-query latency cap, so the cost of the static budget is unmeasured.",
+      "citations": ["lee2021", "chen2020"],
+      "evidence": [],
+      "addressed_by": ["C-02"]
+    },
+    {
+      "claim_id": "K-05",
+      "section": "contributions",
+      "type": "empirical",
+      "text": "A per-query controller raises exact-match accuracy from 0.864 to 0.912 on the 500-example held-out split.",
+      "citations": [],
+      "evidence": ["E-0005", "E-0001", "E-0013"],
+      "scope": ["held-out split, n=500, single seed"]
+    },
+    {
+      "claim_id": "K-06",
+      "section": "contributions",
+      "type": "empirical",
+      "text": "Removing the retrieval stage drops accuracy to 0.851, while removing reranking alone leaves 0.883.",
+      "citations": [],
+      "evidence": ["E-0025", "E-0029"],
+      "scope": ["ablation on the same held-out split"]
+    },
+    {
+      "claim_id": "K-07",
+      "section": "contributions",
+      "type": "empirical",
+      "text": "The controller reaches 0.912 accuracy with 412 s of training time, against 905 s for the slower baseline.",
+      "citations": [],
+      "evidence": ["E-0001", "E-0004", "E-0012"],
+      "scope": ["one 24 GB GPU, single run"]
+    },
+    {
+      "claim_id": "K-08",
+      "section": "contributions",
+      "type": "qualitative",
+      "text": "The evaluation covers English inputs only, so the Chinese setting remains untested.",
+      "citations": [],
+      "evidence": ["E-0017"],
+      "scope": ["all experiments"]
+    },
+    {
+      "claim_id": "K-09",
+      "section": "contributions",
+      "type": "judgment",
+      "text": "We attribute the difference between 0.851 and 0.912 mainly to when retrieval happens rather than to model capacity.",
+      "citations": [],
+      "evidence": ["E-0025", "E-0001"],
+      "scope": ["held-out split, n=500, single seed"],
+      "reason": "the ablation removes only the retrieval stage, which changes retrieval timing but not model capacity"
+    }
+  ],
+  "contributions": [
+    {
+      "contribution_id": "C-01",
+      "text": "A per-query retrieval controller that chooses the budget at inference time.",
+      "claims": ["K-05", "K-06"]
+    },
+    {
+      "contribution_id": "C-02",
+      "text": "A controlled comparison of the resulting accuracy/latency trade-off against two static-budget baselines.",
+      "claims": ["K-07"]
+    }
+  ],
+  "groups": [
+    {
+      "group_id": "G1",
+      "dimension": "method route: fixed-budget retrieval",
+      "claim_id": "K-03",
+      "works": [
+        {
+          "key": "smith2019",
+          "setting": "open-domain question answering",
+          "route": "static top-k retrieval before reading",
+          "eval": "open-domain text, exact match",
+          "limitation": "recall tied to a k fixed before inference; no per-query latency cap"
+        },
+        {
+          "key": "lee2021",
+          "setting": "dataset-specific QA controllers",
+          "route": "learned budget controller trained per dataset",
+          "eval": "per-dataset accuracy, no latency budget reported",
+          "limitation": "controller does not transfer across datasets; evaluation is per dataset"
+        }
+      ]
+    },
+    {
+      "group_id": "G2",
+      "dimension": "method route: second-pass reranking",
+      "claim_id": "K-04",
+      "works": [
+        {
+          "key": "chen2020",
+          "setting": "retrieval-augmented reading",
+          "route": "second scoring pass over retrieved passages",
+          "eval": "precision at fixed recall",
+          "limitation": "adds a full second pass, so latency grows with the candidate set"
+        },
+        {
+          "key": "park2022",
+          "setting": "retrieval depth selection",
+          "route": "learned retrieval depth",
+          "eval": "accuracy vs depth curves",
+          "limitation": "depth is still chosen offline; no hard per-query latency cap"
+        }
+      ]
+    }
+  ]
+}
