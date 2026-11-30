@@ -1,0 +1,52 @@
+{
+  "_illustrative": "结构示意文件，不是真实基线运行记录。它模拟一种常见的“通篇压缩摘要”输出：有段落式总结、没有字段锚点、没有缺口标注。用途只有一个：让 metrics.py 的 --baseline 对照口径可以被实际跑一遍。示例，非评分案例。",
+  "case_id": "demo-notes-001",
+  "status": "ok",
+  "paper": {
+    "title": "Stability of a model enzyme (DEMO-1) in three buffer formulations over 12 weeks at 4 °C",
+    "authors": "",
+    "year": "",
+    "venue": "DEMO — synthetic text, not a real publication",
+    "doi": "",
+    "language": "mixed",
+    "material_type": "markdown",
+    "text_layer": true,
+    "page_count": 8,
+    "parse_notes": "flat summary skeleton used to demonstrate the metrics comparison"
+  },
+  "outline": [
+    {"order": 1, "section": "S3", "title": "Abstract", "role": "abstract", "page": 1, "pid_start": "P0002"},
+    {"order": 2, "section": "1", "title": "Introduction", "role": "introduction", "page": 2, "pid_start": "P0003"},
+    {"order": 3, "section": "2", "title": "Materials and methods", "role": "method", "page": 3, "pid_start": null},
+    {"order": 4, "section": "3", "title": "Results", "role": "results", "page": 4, "pid_start": null},
+    {"order": 5, "section": "4", "title": "Discussion", "role": "discussion", "page": 6, "pid_start": "P0017"},
+    {"order": 6, "section": "5", "title": "Limitations", "role": "limitations", "page": 7, "pid_start": "P0020"},
+    {"order": 7, "section": "6", "title": "Conclusion", "role": "conclusion", "page": 8, "pid_start": "P0021"}
+  ],
+  "paper_card": {
+    "research_question": {"text": "比较三种缓冲液配方对 DEMO-1 冷藏稳定性的影响。", "status": "reported", "anchors": []},
+    "data": {"text": "三种配方、单一批次 DEMO-1、4 °C 保存 12 周。", "status": "reported", "anchors": []},
+    "method": {"text": "定期取样测活性与聚集，做描述性比较。", "status": "reported", "anchors": []},
+    "key_findings": {"text": "缓冲液 B 的活性保持最好、聚集最少。", "status": "reported", "anchors": []},
+    "limitations": {"text": "单批次、配方多变量混杂、仅测试一个温度。", "status": "reported", "anchors": []},
+    "conclusion": {"text": "在测试条件下推荐缓冲液 B。", "status": "reported", "anchors": []}
+  },
+  "section_notes": [
+    {
+      "section": "1",
+      "title": "Introduction",
+      "role": "introduction",
+      "anchors": [],
+      "fields": {
+        "purpose": {"text": "介绍研究背景与目标。", "status": "reported", "anchors": []},
+        "findings": {"text": "既有研究多为单时点比较。", "status": "reported", "anchors": []}
+      }
+    }
+  ],
+  "knowledge_items": [],
+  "gaps": [],
+  "quality": {},
+  "sources": [],
+  "uncertainty": [],
+  "change_log": [{"action": "flat_summary", "detail": "示意用的通篇摘要，无锚点", "at": "illustrative"}]
+}
