@@ -1,0 +1,18 @@
+{
+  "case_id": "demo-en-001",
+  "_note": "示例，非评分案例。演示 /input/case.json 的字段形状；正式案例由平台提供，字段可能更多。",
+  "task_type": "academic-language-polish",
+  "material": ["examples/input/demo-draft.md"],
+  "genre": "journal-article",
+  "language": "en",
+  "audience": "期刊审稿人",
+  "constraints": [
+    "逐句润色，不合并段落",
+    "保留全部数字、单位、引用编号与图指",
+    "不得新增原文没有的事实或数据",
+    "输出润色后的完整文本 + 逐句修改说明"
+  ],
+  "glossary_hint": ["spin-coating", "X-ray diffraction", "removal efficiency"],
+  "output_contract": ["case_id", "status", "polished_text", "segments", "glossary",
+                      "sources", "uncertainty", "change_log", "qc"]
+}
