@@ -1,0 +1,18 @@
+{
+  "case_id": "demo-notes-001",
+  "material": {
+    "paper": "examples/demo_paper.md",
+    "type": "markdown",
+    "note": "示例，非评分案例"
+  },
+  "task": "把论文转成与章节对齐的结构化笔记：章节切分，字段化（研究问题/数据/方法/结果/局限/结论），每个字段锚回原文段落号，缺口显式标注。",
+  "output_contract": [
+    "case_id", "status", "paper", "outline", "paper_card", "section_notes",
+    "knowledge_items", "gaps", "quality", "sources", "uncertainty", "change_log"
+  ],
+  "constraints": {
+    "do_not_fabricate": "page numbers, dates, sample sizes and values must come from the material; if absent, use a gap code",
+    "language": "notes in the task language, quotes verbatim in the source language"
+  },
+  "note": "This file is a worked example for the skill, not a scored case."
+}
