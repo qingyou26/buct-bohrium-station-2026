@@ -1,0 +1,480 @@
+{
+ "version": "1.0",
+ "material": {
+  "path": "C:\\Users\\lenovo\\Documents\\buct\\station-p1\\06-structured-notes\\examples\\demo_paper.md",
+  "chars": 5774,
+  "language": "en",
+  "explicit_page_markers": true
+ },
+ "page_count": 8,
+ "sections": [
+  {
+   "order": 1,
+   "section": "S1",
+   "title": "DEMO PAPER — synthetic text written only to exercise this skill's scripts",
+   "core_title": "DEMO PAPER — synthetic text written only to exercise this skill's scripts",
+   "role": "front_matter",
+   "level": 1,
+   "page": 1,
+   "pid_start": "P0001",
+   "pid_end": "P0001",
+   "paragraph_count": 1,
+   "source": "markdown"
+  },
+  {
+   "order": 2,
+   "section": "S2",
+   "title": "Stability of a model enzyme (DEMO-1) in three buffer formulations over 12 weeks at 4 °C",
+   "core_title": "Stability of a model enzyme (DEMO-1) in three buffer formulations over 12 weeks at 4 °C",
+   "role": "front_matter",
+   "level": 1,
+   "page": 1,
+   "pid_start": null,
+   "pid_end": null,
+   "paragraph_count": 0,
+   "source": "markdown"
+  },
+  {
+   "order": 3,
+   "section": "S3",
+   "title": "Abstract",
+   "core_title": "Abstract",
+   "role": "abstract",
+   "level": 2,
+   "page": 1,
+   "pid_start": "P0002",
+   "pid_end": "P0002",
+   "paragraph_count": 1,
+   "source": "markdown"
+  },
+  {
+   "order": 4,
+   "section": "1",
+   "title": "1 Introduction",
+   "core_title": "Introduction",
+   "role": "introduction",
+   "level": 1,
+   "page": 2,
+   "pid_start": "P0003",
+   "pid_end": "P0005",
+   "paragraph_count": 3,
+   "source": "markdown"
+  },
+  {
+   "order": 5,
+   "section": "2",
+   "title": "2 Materials and methods",
+   "core_title": "Materials and methods",
+   "role": "method",
+   "level": 1,
+   "page": 3,
+   "pid_start": null,
+   "pid_end": null,
+   "paragraph_count": 0,
+   "source": "markdown"
+  },
+  {
+   "order": 6,
+   "section": "2.1",
+   "title": "2.1 Materials",
+   "core_title": "Materials",
+   "role": "method",
+   "level": 2,
+   "page": 3,
+   "pid_start": "P0006",
+   "pid_end": "P0006",
+   "paragraph_count": 1,
+   "source": "markdown"
+  },
+  {
+   "order": 7,
+   "section": "2.2",
+   "title": "2.2 Stability protocol",
+   "core_title": "Stability protocol",
+   "role": "method",
+   "level": 2,
+   "page": 3,
+   "pid_start": "P0007",
+   "pid_end": "P0008",
+   "paragraph_count": 2,
+   "source": "markdown",
+   "role_inherited_from": "2"
+  },
+  {
+   "order": 8,
+   "section": "2.3",
+   "title": "2.3 Activity and aggregation assays",
+   "core_title": "Activity and aggregation assays",
+   "role": "method",
+   "level": 2,
+   "page": 3,
+   "pid_start": "P0009",
+   "pid_end": "P0009",
+   "paragraph_count": 1,
+   "source": "markdown",
+   "role_inherited_from": "2"
+  },
+  {
+   "order": 9,
+   "section": "2.4",
+   "title": "2.4 Statistics",
+   "core_title": "Statistics",
+   "role": "method",
+   "level": 2,
+   "page": 3,
+   "pid_start": "P0010",
+   "pid_end": "P0010",
+   "paragraph_count": 1,
+   "source": "markdown"
+  },
+  {
+   "order": 10,
+   "section": "3",
+   "title": "3 Results",
+   "core_title": "Results",
+   "role": "results",
+   "level": 1,
+   "page": 4,
+   "pid_start": null,
+   "pid_end": null,
+   "paragraph_count": 0,
+   "source": "markdown"
+  },
+  {
+   "order": 11,
+   "section": "3.1",
+   "title": "3.1 Activity retention",
+   "core_title": "Activity retention",
+   "role": "results",
+   "level": 2,
+   "page": 4,
+   "pid_start": "P0011",
+   "pid_end": "P0013",
+   "paragraph_count": 3,
+   "source": "markdown",
+   "role_inherited_from": "3"
+  },
+  {
+   "order": 12,
+   "section": "3.2",
+   "title": "3.2 Aggregation",
+   "core_title": "Aggregation",
+   "role": "results",
+   "level": 2,
+   "page": 5,
+   "pid_start": "P0014",
+   "pid_end": "P0016",
+   "paragraph_count": 3,
+   "source": "markdown",
+   "role_inherited_from": "3"
+  },
+  {
+   "order": 13,
+   "section": "4",
+   "title": "4 Discussion",
+   "core_title": "Discussion",
+   "role": "discussion",
+   "level": 1,
+   "page": 6,
+   "pid_start": "P0017",
+   "pid_end": "P0019",
+   "paragraph_count": 3,
+   "source": "markdown"
+  },
+  {
+   "order": 14,
+   "section": "5",
+   "title": "5 Limitations",
+   "core_title": "Limitations",
+   "role": "limitations",
+   "level": 1,
+   "page": 7,
+   "pid_start": "P0020",
+   "pid_end": "P0020",
+   "paragraph_count": 1,
+   "source": "markdown"
+  },
+  {
+   "order": 15,
+   "section": "6",
+   "title": "6 Conclusion",
+   "core_title": "Conclusion",
+   "role": "conclusion",
+   "level": 1,
+   "page": 8,
+   "pid_start": "P0021",
+   "pid_end": "P0021",
+   "paragraph_count": 1,
+   "source": "markdown"
+  },
+  {
+   "order": 16,
+   "section": "S4",
+   "title": "References",
+   "core_title": "References",
+   "role": "references",
+   "level": 2,
+   "page": 8,
+   "pid_start": "P0022",
+   "pid_end": "P0023",
+   "paragraph_count": 2,
+   "source": "markdown"
+  }
+ ],
+ "paragraphs": [
+  {
+   "pid": "P0001",
+   "section": "S1",
+   "section_title": "DEMO PAPER — synthetic text written only to exercise this skill's scripts",
+   "role": "front_matter",
+   "page": 1,
+   "kind": "body",
+   "chars": 140,
+   "text": "示例，非评分案例。 本文不是真实论文，不来自任何真实实验，其中的数值全部为演示脚本而虚构。请勿引用。It exists so a reviewer can run the three scripts end to end without a real paper at hand."
+  },
+  {
+   "pid": "P0002",
+   "section": "S3",
+   "section_title": "Abstract",
+   "role": "abstract",
+   "page": 1,
+   "kind": "body",
+   "chars": 409,
+   "text": "We compared three buffer formulations for storing the model enzyme DEMO-1 at 4 °C for 12 weeks. Activity retention at week 12 was 61% in buffer A, 84% in buffer B and 45% in buffer C. Aggregation was lowest in buffer B (3.1% of total protein). We conclude that buffer B is the most suitable of the three formulations tested, but the study did not test storage above 8 °C and did not include a freeze-thaw arm."
+  },
+  {
+   "pid": "P0003",
+   "section": "1",
+   "section_title": "1 Introduction",
+   "role": "introduction",
+   "page": 2,
+   "kind": "body",
+   "chars": 192,
+   "text": "Recombinant enzymes used as reagents lose activity during refrigerated storage, and the choice of buffer is one of the few variables a laboratory can control without reformulating the protein."
+  },
+  {
+   "pid": "P0004",
+   "section": "1",
+   "section_title": "1 Introduction",
+   "role": "introduction",
+   "page": 2,
+   "kind": "body",
+   "chars": 171,
+   "text": "Earlier comparisons of buffer systems usually report activity at a single time point, which makes it impossible to separate an initial loss from a slow continuous decline."
+  },
+  {
+   "pid": "P0005",
+   "section": "1",
+   "section_title": "1 Introduction",
+   "role": "introduction",
+   "page": 2,
+   "kind": "body",
+   "chars": 214,
+   "text": "We therefore followed three formulations over twelve weeks with monthly sampling, and recorded both activity retention and aggregate formation, so that the two failure modes could be compared on the same time axis."
+  },
+  {
+   "pid": "P0006",
+   "section": "2.1",
+   "section_title": "2.1 Materials",
+   "role": "method",
+   "page": 3,
+   "kind": "body",
+   "chars": 152,
+   "text": "DEMO-1 was produced in-house and used without further purification. All salts were of analytical grade and solutions were prepared with ultrapure water."
+  },
+  {
+   "pid": "P0007",
+   "section": "2.2",
+   "section_title": "2.2 Stability protocol",
+   "role": "method",
+   "page": 3,
+   "kind": "body",
+   "chars": 174,
+   "text": "Each formulation was aliquoted into 24 low-binding tubes and stored at 4 °C in the dark. One tube per formulation was removed at weeks 0, 4, 8 and 12 and assayed immediately."
+  },
+  {
+   "pid": "P0008",
+   "section": "2.2",
+   "section_title": "2.2 Stability protocol",
+   "role": "method",
+   "page": 3,
+   "kind": "body",
+   "chars": 238,
+   "text": "Buffer A contained 20 mM phosphate at pH 7.0, buffer B contained 20 mM phosphate plus 150 mM sodium chloride at pH 7.0, and buffer C contained 20 mM citrate at pH 6.0. Formulations were prepared on the same day from the same DEMO-1 batch."
+  },
+  {
+   "pid": "P0009",
+   "section": "2.3",
+   "section_title": "2.3 Activity and aggregation assays",
+   "role": "method",
+   "page": 3,
+   "kind": "body",
+   "chars": 295,
+   "text": "Activity was measured with a colorimetric substrate assay in triplicate, and is reported as the percentage of the week 0 value of the same formulation. Aggregation was measured by size-exclusion chromatography and is reported as the percentage of total protein in the high-molecular-weight peak."
+  },
+  {
+   "pid": "P0010",
+   "section": "2.4",
+   "section_title": "2.4 Statistics",
+   "role": "method",
+   "page": 3,
+   "kind": "body",
+   "chars": 132,
+   "text": "Values are means of three technical replicates. No formal hypothesis test was applied; differences are described rather than tested."
+  },
+  {
+   "pid": "P0011",
+   "section": "3.1",
+   "section_title": "3.1 Activity retention",
+   "role": "results",
+   "page": 4,
+   "kind": "body",
+   "chars": 270,
+   "text": "Activity in buffer B remained above 80% at every time point, ending at 84% at week 12. Buffer A fell to 61% by week 12, with most of the loss occurring between weeks 4 and 8. Buffer C fell to 45% by week 12 and was the only formulation below 50% at the end of the study."
+  },
+  {
+   "pid": "P0012",
+   "section": "3.1",
+   "section_title": "3.1 Activity retention",
+   "role": "results",
+   "page": 4,
+   "kind": "caption",
+   "chars": 149,
+   "text": "Figure 1. Activity retention of DEMO-1 over 12 weeks in buffers A, B and C. Points are means of three technical replicates; error bars are not shown."
+  },
+  {
+   "pid": "P0013",
+   "section": "3.1",
+   "section_title": "3.1 Activity retention",
+   "role": "results",
+   "page": 4,
+   "kind": "body",
+   "chars": 132,
+   "text": "The decline in buffer C was already visible at week 4, at which point activity was 72%, whereas buffer A was still at 94% at week 4."
+  },
+  {
+   "pid": "P0014",
+   "section": "3.2",
+   "section_title": "3.2 Aggregation",
+   "role": "results",
+   "page": 5,
+   "kind": "body",
+   "chars": 187,
+   "text": "Aggregation at week 12 was 3.1% in buffer B, 7.8% in buffer A and 11.4% in buffer C. The ranking of the formulations by aggregation was the inverse of their ranking by activity retention."
+  },
+  {
+   "pid": "P0015",
+   "section": "3.2",
+   "section_title": "3.2 Aggregation",
+   "role": "results",
+   "page": 5,
+   "kind": "caption",
+   "chars": 87,
+   "text": "Table 1. Aggregate content at week 12 as a percentage of total protein, by formulation."
+  },
+  {
+   "pid": "P0016",
+   "section": "3.2",
+   "section_title": "3.2 Aggregation",
+   "role": "results",
+   "page": 5,
+   "kind": "body",
+   "chars": 136,
+   "text": "We did not measure aggregation at intermediate time points, so the shape of the aggregation curve is unknown for all three formulations."
+  },
+  {
+   "pid": "P0017",
+   "section": "4",
+   "section_title": "4 Discussion",
+   "role": "discussion",
+   "page": 6,
+   "kind": "body",
+   "chars": 190,
+   "text": "The results are consistent with a protective effect of ionic strength on DEMO-1, since the formulation with added sodium chloride retained the most activity and formed the fewest aggregates."
+  },
+  {
+   "pid": "P0018",
+   "section": "4",
+   "section_title": "4 Discussion",
+   "role": "discussion",
+   "page": 6,
+   "kind": "body",
+   "chars": 250,
+   "text": "An alternative explanation is that the pH difference between buffer B and buffer C, rather than the salt, drives the difference in stability. The present design cannot separate these two factors because salt concentration and pH were varied together."
+  },
+  {
+   "pid": "P0019",
+   "section": "4",
+   "section_title": "4 Discussion",
+   "role": "discussion",
+   "page": 6,
+   "kind": "body",
+   "chars": 204,
+   "text": "The observation that buffer A lost most of its activity between weeks 4 and 8 suggests that the relevant process is not a constant-rate decay, but the study has too few time points to fit a kinetic model."
+  },
+  {
+   "pid": "P0020",
+   "section": "5",
+   "section_title": "5 Limitations",
+   "role": "limitations",
+   "page": 7,
+   "kind": "body",
+   "chars": 394,
+   "text": "All measurements come from a single DEMO-1 batch, so batch-to-batch variability is not represented. Only three formulations were tested and they differ in more than one variable. Storage was tested only at 4 °C. Technical replicates are not independent biological replicates. Finally, the activity assay was performed at room temperature, which may not reflect behaviour at storage temperature."
+  },
+  {
+   "pid": "P0021",
+   "section": "6",
+   "section_title": "6 Conclusion",
+   "role": "conclusion",
+   "page": 8,
+   "kind": "body",
+   "chars": 318,
+   "text": "Within the conditions tested, buffer B preserved DEMO-1 activity best and produced the least aggregation over 12 weeks at 4 °C. Because salt and pH were confounded, the result identifies a formulation rather than a mechanism, and extrapolation to other enzymes or to higher temperatures is not supported by these data."
+  },
+  {
+   "pid": "P0022",
+   "section": "S4",
+   "section_title": "References",
+   "role": "references",
+   "page": 8,
+   "kind": "body",
+   "chars": 99,
+   "text": "[1] Example A, Example B. A synthetic reference entry used only as filler. J Demo Stud. 2020;1:1-2."
+  },
+  {
+   "pid": "P0023",
+   "section": "S4",
+   "section_title": "References",
+   "role": "references",
+   "page": 8,
+   "kind": "body",
+   "chars": 73,
+   "text": "[2] Example C. Another synthetic reference entry. Demo Rev. 2021;3:10-15."
+  }
+ ],
+ "figures": [
+  {
+   "label": "Figure 1",
+   "kind": "figure",
+   "number": "1",
+   "pid": "P0012",
+   "page": 4,
+   "caption": "Figure 1. Activity retention of DEMO-1 over 12 weeks in buffers A, B and C. Points are means of three technical replicates; error bars are not shown."
+  },
+  {
+   "label": "Table 1",
+   "kind": "table",
+   "number": "1",
+   "pid": "P0015",
+   "page": 5,
+   "caption": "Table 1. Aggregate content at week 12 as a percentage of total protein, by formulation."
+  }
+ ],
+ "warnings": [
+  {
+   "code": "running_headers_dropped",
+   "detail": "DEMO-1 stability — synthetic text, not a real publication"
+  }
+ ]
+}
