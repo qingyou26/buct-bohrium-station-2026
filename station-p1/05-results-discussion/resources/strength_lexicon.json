@@ -1,0 +1,102 @@
+{
+  "version": "1.0",
+  "note": "推断强度词表。每个条目描述一个会把结论强度抬高的措辞：implies_tier 是『用了这个词，读者会认为你主张到哪一级』。脚本据此做两件事：(1) 词比 claim.strength 声明更强 -> word_outranks_claim；(2) 词比证据上限更强 -> word_unsupported。requires_stat=true 的词在没有任何统计证据时必须改词。前置 8 字内出现否定词（不/未/无法/难以/不能/未必/尚无）时视为对冲，不报。",
+  "hedge_markers_zh": ["可能", "或许", "提示", "表明", "与…一致", "倾向于", "在本研究条件下", "不能排除"],
+  "hedge_markers_en": ["may", "might", "suggest", "is consistent with", "appears to", "under our conditions"],
+  "negation_zh": ["不", "未", "无法", "难以", "不能", "未能", "尚未", "未必", "不足以", "不能排除"],
+  "negation_en": ["not", "cannot", "cannot be", "fail to", "fails to", "no evidence", "unable to", "without"],
+  "words": [
+    {
+      "id": "significant",
+      "zh": ["显著", "显著性"],
+      "en": ["significant", "significantly"],
+      "implies_tier": "comparative",
+      "requires_stat": true,
+      "suggest": ["数值上更高", "存在差异（未检验）", "在本数据中观察到差异"],
+      "note": "没有检验就没有『显著』；有检验也要写检验名与样本量。"
+    },
+    {
+      "id": "prove",
+      "zh": ["证明", "证实", "确证", "足以说明", "毋庸置疑"],
+      "en": ["prove", "proves", "proved", "proving", "proven", "demonstrate", "demonstrates", "demonstrated",
+             "establish that", "establishes that", "established that", "confirm that", "confirms that", "confirmed that"],
+      "implies_tier": "causal",
+      "requires_stat": false,
+      "suggest": ["与…一致", "提示", "支持…的可能", "在本实验条件下表现为"],
+      "note": "观察性材料几乎不能『证明』；改为方向性陈述并保留替代解释。"
+    },
+    {
+      "id": "cause",
+      "zh": ["导致", "引起", "造成", "使得", "因果", "因为…所以", "从而"],
+      "en": ["causes", "cause", "caused", "causing", "leads to", "lead to", "leading to",
+             "results in", "result in", "resulting in", "due to", "because of", "drives", "drove"],
+      "implies_tier": "causal",
+      "requires_stat": false,
+      "suggest": ["伴随", "与…同向变化", "在…条件下出现", "可能通过…影响"],
+      "note": "没有干预证据只能写伴随或关联。"
+    },
+    {
+      "id": "mechanism",
+      "zh": ["机制", "归因于", "通路", "经由", "介导", "根源在于"],
+      "en": ["mechanism", "mechanisms", "attributable to", "mediated by", "pathway", "pathways", "underlying cause"],
+      "implies_tier": "mechanistic",
+      "requires_stat": false,
+      "suggest": ["候选解释之一", "与…通路的作用相符", "可能的中间环节"],
+      "note": "没有分离性实验，只能写候选机制并列出替代解释。"
+    },
+    {
+      "id": "first",
+      "zh": ["首次", "首个", "第一个", "国内外首次", "尚无报道"],
+      "en": ["first", "the first", "novel", "unprecedented", "no prior work"],
+      "implies_tier": "generalizing",
+      "requires_stat": false,
+      "suggest": ["在本研究检索范围内未见", "与已有报告相比"],
+      "note": "『首次』必须有检索范围与检索日期，否则一律降级；材料无检索记录时进缺口清单。"
+    },
+    {
+      "id": "universal",
+      "zh": ["普遍", "所有", "任何", "全部", "无一例外", "完全", "必然", "始终", "从不", "均不存在"],
+      "en": ["all", "any", "always", "never", "universally", "completely", "invariably", "every"],
+      "implies_tier": "generalizing",
+      "requires_stat": false,
+      "suggest": ["在本研究的 N 个样本中", "在所测条件范围内", "多数"],
+      "note": "全称量词超出样本范围；把范围写回句子里。"
+    },
+    {
+      "id": "no_effect",
+      "zh": ["无关", "不影响", "没有差异", "无差异", "不敏感"],
+      "en": ["no effect", "no difference", "independent of", "unaffected", "insensitive"],
+      "implies_tier": "comparative",
+      "requires_stat": true,
+      "suggest": ["未观察到可检出的差异", "变化幅度在…以内", "在本样本量下未检出"],
+      "note": "『无差异』需要等效性检验或置信区间，否则是样本量不足。"
+    },
+    {
+      "id": "better",
+      "zh": ["优于", "高于", "低于", "相比", "相较于", "超过", "领先"],
+      "en": ["better than", "higher than", "lower than", "outperforms", "compared with", "superior"],
+      "implies_tier": "comparative",
+      "requires_stat": false,
+      "suggest": ["数值上更高/更低", "在相同预算下高 X"],
+      "note": "比较必须写清对照对象、版本与预算是否相同。"
+    },
+    {
+      "id": "correlate",
+      "zh": ["相关", "伴随", "随…变化", "正相关", "负相关"],
+      "en": ["correlates", "correlated", "correlate", "associated with", "co-varies"],
+      "implies_tier": "associational",
+      "requires_stat": false,
+      "suggest": ["与…同向变化"],
+      "note": "相关不是因果，句子里不要出现原因动词。"
+    },
+    {
+      "id": "reproducible",
+      "zh": ["可完全复现", "完全一致", "与原文一致"],
+      "en": ["exactly reproduces", "matches exactly", "identical to"],
+      "implies_tier": "comparative",
+      "requires_stat": false,
+      "suggest": ["在容差内一致（容差 ±X）", "与原文报告值接近"],
+      "note": "复现一致性要给容差与比较口径，否则不可核验。"
+    }
+  ]
+}
