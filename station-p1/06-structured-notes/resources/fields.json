@@ -1,0 +1,45 @@
+{
+  "version": "1.0",
+  "purpose": "Field dictionary for the two layers of a structured note: one paper card (same fields for every paper, so cards compare side by side) and per-section notes (fields follow the paper's own sections). Every field value must carry anchors into the paragraph index.",
+  "status_values": ["reported", "not_reported", "uncertain", "not_applicable"],
+  "status_rules": {
+    "reported": "The paper states it and the text was read. text non-empty, anchors >= 1.",
+    "not_reported": "The paper does not report it. text empty, anchors empty, a gap entry must exist.",
+    "uncertain": "Text exists but is ambiguous or only partly readable. text may hold what is readable, anchors point at the ambiguous span, a gap entry with code ambiguous or not_extractable must exist.",
+    "not_applicable": "The field does not apply to this paper. text empty, anchors empty."
+  },
+  "paper_card_fields": [
+    {"key": "research_question", "zh": "研究问题", "required": true, "kind": "text", "hint": "The question the paper claims to answer, in the paper's own terms. One or two sentences."},
+    {"key": "data", "zh": "数据/材料", "required": true, "kind": "text", "hint": "What was studied: samples, datasets, subjects, instruments, sample sizes as reported. Do not infer n."},
+    {"key": "method", "zh": "方法与条件", "required": true, "kind": "text", "hint": "Design and the conditions that make the result hold (temperature, dose, duration, controls, statistics)."},
+    {"key": "key_findings", "zh": "主要发现", "required": true, "kind": "list", "hint": "Reported findings with their effect direction and magnitude as stated; no rounding beyond the source."},
+    {"key": "limitations", "zh": "局限", "required": true, "kind": "list", "hint": "Author-stated limitations and the conditions under which the conclusion would not hold."},
+    {"key": "conclusion", "zh": "结论", "required": true, "kind": "text", "hint": "What the authors conclude, at the strength they claim (association vs causation, in vitro vs in vivo)."},
+    {"key": "novelty", "zh": "新颖点", "required": false, "kind": "text", "hint": "Authors' claimed contribution relative to prior work."},
+    {"key": "open_questions", "zh": "待解问题", "required": false, "kind": "list", "hint": "Questions the paper raises but does not answer; mark as note-level inference, not author claim."}
+  ],
+  "section_note_fields": [
+    {"key": "purpose", "zh": "本章目的", "required": true, "hint": "Why this section exists in the paper's argument."},
+    {"key": "approach", "zh": "方法/条件", "required": false, "hint": "What was done here and under which conditions."},
+    {"key": "findings", "zh": "结果", "required": false, "hint": "What was observed, with reported values and their direction."},
+    {"key": "claim", "zh": "结论/推论", "required": false, "hint": "What the authors claim from this section."},
+    {"key": "link", "zh": "承接关系", "required": false, "hint": "How this section connects to the previous and next section in the argument."},
+    {"key": "caveat", "zh": "本章前提/限制", "required": false, "hint": "Assumptions, controls or conditions stated here that the rest of the paper relies on."}
+  ],
+  "section_note_rule": "Each section note needs a non-empty purpose plus at least one of approach / findings / claim / caveat, or a gap entry for that section. References, acknowledgments, funding and appendix sections are exempt.",
+  "knowledge_item_types": ["term", "abbreviation", "variable", "metric", "dataset", "tool", "claim"],
+  "knowledge_item_keys": {
+    "required": ["item_id", "type", "term", "anchors"],
+    "optional": ["definition", "synonyms", "unit", "section", "note"]
+  },
+  "knowledge_item_rules": [
+    "One concept per item; synonyms go in the same item, never a second item.",
+    "Definitions are quoted or closely paraphrased from an anchored paragraph, not written from outside knowledge.",
+    "A variable's unit and range are recorded only when the paper states them."
+  ],
+  "human_confirm_only": [
+    "Whether a limitation is 'serious' for a given downstream use",
+    "Whether two papers in a comparison are on the same scale",
+    "Whether an inferred open question is genuinely open"
+  ]
+}
