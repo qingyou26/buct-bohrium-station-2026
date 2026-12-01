@@ -250,3 +250,15 @@ Python 3.9+，只用标准库，无网络依赖。`scripts/*.py` 的 `--resource
 - 数值按规范化比较（`12.0`、`12`、`12.00` 视为同一值），因此**格式/精度退化不会被报出**：判据是"能不能在材料里找到这个数"，不是"精度是否照抄"。
 - 英文材料的词表覆盖弱于中文，长英文句的否定/对冲窗口（前 18 字符）可能截断。
 - 它保证"不无据"，不保证"写得好"：段落是否流畅、术语是否符合期刊风格，仍需人改。
+
+## Before you finish — contract gate
+
+```bash
+python3 scripts/contract_check.py    # lists every contract field still missing or empty
+```
+
+Run it last, fill what it lists, run it again until it prints `VERDICT: complete`.
+A contract field that cannot be produced is set to `null` **and** recorded in
+`change_log` + `uncertainty`; that counts as an honest gap. A field that is simply
+absent counts as a failure.
+
