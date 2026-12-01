@@ -1,0 +1,660 @@
+{
+  "tool": {
+    "name": "texlint",
+    "version": "0.1.0",
+    "mode": "static",
+    "compiled": false
+  },
+  "project": {
+    "root": "C:\\Users\\lenovo\\Documents\\buct\\station-p1\\07-latex-style\\work\\src",
+    "main": "main.tex",
+    "tex_files": [
+      "main.tex"
+    ],
+    "bib_files": [
+      "refs.bib"
+    ],
+    "other_tex_in_dir": [],
+    "total_lines": 55
+  },
+  "status": {
+    "errors": 8,
+    "warnings": 8,
+    "info": 3,
+    "static_ok": false,
+    "clean": false
+  },
+  "build": {
+    "engine": "pdflatex",
+    "predicted": {
+      "latex_passes": 3,
+      "bib_runs": 1
+    },
+    "will_converge": false,
+    "nonconvergent_reasons": [
+      "1 个 \\ref 目标不存在，编译会一直报 undefined references",
+      "1 个引用键无法解析"
+    ],
+    "note": "静态预测：按 \\ref/\\tableofcontents/\\cite 的依赖保守估算所需轮次；未运行 TeX，不构成编译结论。"
+  },
+  "packages": [
+    "amsmath",
+    "booktabs",
+    "graphicx",
+    "hyperref",
+    "multirow"
+  ],
+  "groups": [
+    {
+      "group_id": "G1",
+      "key": "bibdup:wang2021",
+      "rule": "BIB_DUPLICATE_KEY",
+      "severity": "error",
+      "symbol": "wang2021",
+      "count": 1,
+      "finding_ids": [
+        "F0009"
+      ],
+      "headline": "键 'wang2021' 在 .bib 里重复定义。",
+      "one_fix": "给重复的条目换唯一键。"
+    },
+    {
+      "group_id": "G2",
+      "key": "cite:chen2020",
+      "rule": "CITE_KEY_MISSING",
+      "severity": "error",
+      "symbol": "chen2020",
+      "count": 1,
+      "finding_ids": [
+        "F0010"
+      ],
+      "headline": "\\cite{chen2020} 在文献库里不存在。",
+      "one_fix": "补条目，或把键改成 .bib 里真实存在的键。"
+    },
+    {
+      "group_id": "G3",
+      "key": "cjk",
+      "rule": "CJK_NO_SUPPORT",
+      "severity": "error",
+      "symbol": "cjk",
+      "count": 1,
+      "finding_ids": [
+        "F0002"
+      ],
+      "headline": "源码含汉字（首个在第 13 行），但导言区没有 ctex/xeCJK/CJK，文档类也不是 ctex*。",
+      "one_fix": "加 \\usepackage[UTF8]{ctex}（或 xeCJK），并用 xelatex/lualatex 编译。"
+    },
+    {
+      "group_id": "G4",
+      "key": "label:sec:method",
+      "rule": "LABEL_DUPLICATE",
+      "severity": "error",
+      "symbol": "sec:method",
+      "count": 1,
+      "finding_ids": [
+        "F0003"
+      ],
+      "headline": "标签 'sec:method' 共定义 2 次（先前位置：main.tex:19）。",
+      "one_fix": "把后出现的改成唯一名字，并同步改掉引用它的 \\ref。"
+    },
+    {
+      "group_id": "G5",
+      "key": "label:<empty>",
+      "rule": "LABEL_EMPTY",
+      "severity": "error",
+      "symbol": "<empty>",
+      "count": 1,
+      "finding_ids": [
+        "F0004"
+      ],
+      "headline": "存在 \\label{}（空标签）。",
+      "one_fix": "填入唯一名称，或删掉该 \\label。"
+    },
+    {
+      "group_id": "G6",
+      "key": "pkg:float",
+      "rule": "PKG_MISSING",
+      "severity": "error",
+      "symbol": "float",
+      "count": 1,
+      "finding_ids": [
+        "F0012"
+      ],
+      "headline": "用到 [H]（1 处），但导言区没有加载 float。",
+      "one_fix": "在导言区加载对应宏包（按报错里给出的宏→宏包映射）。"
+    },
+    {
+      "group_id": "G7",
+      "key": "ref:eq:rate",
+      "rule": "REF_UNRESOLVED",
+      "severity": "error",
+      "symbol": "eq:rate",
+      "count": 1,
+      "finding_ids": [
+        "F0005"
+      ],
+      "headline": "\\ref{eq:rate} 在项目内找不到同名 \\label（共 1 处引用它）。",
+      "one_fix": "补 \\label{该名字}，或把 \\ref 改成实际存在的标签。"
+    },
+    {
+      "group_id": "G8",
+      "key": "tabcells:main.tex#1",
+      "rule": "TABLE_CELL_COUNT",
+      "severity": "error",
+      "symbol": "main.tex#1",
+      "count": 1,
+      "finding_ids": [
+        "F0017"
+      ],
+      "headline": "该行有 5 个单元格，列声明 \"lcc\" 是 3 列。",
+      "one_fix": "按列声明增删 &，或对跨列单元格用 \\multicolumn{n}{...}{...}。"
+    },
+    {
+      "group_id": "G9",
+      "key": "tabhline:main.tex#1",
+      "rule": "TABLE_HLINE_BOOKTABS",
+      "severity": "warning",
+      "symbol": "main.tex#1",
+      "count": 3,
+      "finding_ids": [
+        "F0014",
+        "F0015",
+        "F0016"
+      ],
+      "headline": "三线表位置用了 \\hline；booktabs 规范要求 \\toprule/\\midrule/\\bottomrule（本表第 1/3 条横线）。",
+      "one_fix": "加载 booktabs，并把首条 \\hline 换成 \\toprule、末条换 \\bottomrule、中间换 \\midrule。（1 处改动可消除 3 条发现）"
+    },
+    {
+      "group_id": "G10",
+      "key": "labelcap:figure",
+      "rule": "LABEL_BEFORE_CAPTION",
+      "severity": "warning",
+      "symbol": "figure",
+      "count": 1,
+      "finding_ids": [
+        "F0008"
+      ],
+      "headline": "浮动体 figure 内 \\label 出现在 \\caption 之前，引用会指向错误的编号。",
+      "one_fix": "把 \\label 移到同浮动体的 \\caption{...} 之后。"
+    },
+    {
+      "group_id": "G11",
+      "key": "textmode:_",
+      "rule": "MATH_UNDERSCORE_TEXT",
+      "severity": "warning",
+      "symbol": "_",
+      "count": 1,
+      "finding_ids": [
+        "F0001"
+      ],
+      "headline": "正文模式下出现未转义的 '_'：TeX 会报 Missing $ inserted。",
+      "one_fix": "改成 \\_ ，或用 $...$ 包成数学模式。"
+    },
+    {
+      "group_id": "G12",
+      "key": "pkg:hyperref-order",
+      "rule": "PKG_HYPERREF_NOT_LAST",
+      "severity": "warning",
+      "symbol": "hyperref",
+      "count": 1,
+      "finding_ids": [
+        "F0013"
+      ],
+      "headline": "hyperref 在第 10 行加载，之后第 11 行又加载了 amsmath。",
+      "one_fix": "把 \\usepackage{hyperref} 移到导言区最后一个 \\usepackage 的位置。"
+    },
+    {
+      "group_id": "G13",
+      "key": "tpl:abstract",
+      "rule": "TPL_EMPTY_ABSTRACT",
+      "severity": "warning",
+      "symbol": "abstract",
+      "count": 1,
+      "finding_ids": [
+        "F0019"
+      ],
+      "headline": "abstract 环境为空。",
+      "one_fix": "填入真实摘要，或删掉占位环境。"
+    },
+    {
+      "group_id": "G14",
+      "key": "tpl:maketitle",
+      "rule": "TPL_NO_MAKETITLE",
+      "severity": "warning",
+      "symbol": "maketitle",
+      "count": 1,
+      "finding_ids": [
+        "F0018"
+      ],
+      "headline": "有 \\title 但没有 \\maketitle。",
+      "one_fix": "在 \\begin{document} 之后补 \\maketitle（或模板规定的等价写法）。"
+    },
+    {
+      "group_id": "G15",
+      "key": "citeunused:zhao2022",
+      "rule": "CITE_UNUSED_ENTRY",
+      "severity": "info",
+      "symbol": "zhao2022",
+      "count": 1,
+      "finding_ids": [
+        "F0011"
+      ],
+      "headline": "条目 'zhao2022' 从未被 \\cite。",
+      "one_fix": "确认是否漏引；确实不引用可删除条目。"
+    },
+    {
+      "group_id": "G16",
+      "key": "labelunused:sec:method",
+      "rule": "LABEL_UNUSED",
+      "severity": "info",
+      "symbol": "sec:method",
+      "count": 1,
+      "finding_ids": [
+        "F0006"
+      ],
+      "headline": "标签 'sec:method' 定义了但从未被 \\ref。",
+      "one_fix": "确认是否漏引；确定不用就删掉。"
+    },
+    {
+      "group_id": "G17",
+      "key": "labelunused:sec:discussion",
+      "rule": "LABEL_UNUSED",
+      "severity": "info",
+      "symbol": "sec:discussion",
+      "count": 1,
+      "finding_ids": [
+        "F0007"
+      ],
+      "headline": "标签 'sec:discussion' 定义了但从未被 \\ref。",
+      "one_fix": "确认是否漏引；确定不用就删掉。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F0002",
+      "rule": "CJK_NO_SUPPORT",
+      "severity": "error",
+      "title": "正文含中文但没有中文支持宏包/文档类",
+      "file": "main.tex",
+      "line": 13,
+      "col": null,
+      "snippet": "\\title{示例稿件：静态自洽检查演示}",
+      "message": "源码含汉字（首个在第 13 行），但导言区没有 ctex/xeCJK/CJK，文档类也不是 ctex*。",
+      "why": "pdflatex 下直接报 'Unicode character not set up for use with LaTeX'，整段中文消失。",
+      "fix": "加 \\usepackage[UTF8]{ctex}（或 xeCJK），并用 xelatex/lualatex 编译。",
+      "symbol": "cjk",
+      "group": "cjk",
+      "auto_fixable": false,
+      "code": "E001"
+    },
+    {
+      "id": "F0003",
+      "rule": "LABEL_DUPLICATE",
+      "severity": "error",
+      "title": "同一个 \\label 定义了不止一次",
+      "file": "main.tex",
+      "line": 23,
+      "col": null,
+      "snippet": "\\subsection{结果}\\label{sec:method}",
+      "message": "标签 'sec:method' 共定义 2 次（先前位置：main.tex:19）。",
+      "why": "重复标签时 LaTeX 只保留一个，另一处 \\ref 会静默指向错误的图/表/公式（不报错，最危险）。",
+      "fix": "把后出现的改成唯一名字，并同步改掉引用它的 \\ref。",
+      "symbol": "sec:method",
+      "group": "label:sec:method",
+      "auto_fixable": false,
+      "code": "E002"
+    },
+    {
+      "id": "F0005",
+      "rule": "REF_UNRESOLVED",
+      "severity": "error",
+      "title": "\\ref 指向的标签在全项目里不存在",
+      "file": "main.tex",
+      "line": 24,
+      "col": null,
+      "snippet": "表 \\ref{tab:yield} 与图 \\ref{fig:curve} 给出结果，速率常数见式 \\ref{eq:rate}，",
+      "message": "\\ref{eq:rate} 在项目内找不到同名 \\label（共 1 处引用它）。",
+      "why": "编译会一直提示 'There were undefined references' 且成品里印出 ??。",
+      "fix": "补 \\label{该名字}，或把 \\ref 改成实际存在的标签。",
+      "symbol": "eq:rate",
+      "group": "ref:eq:rate",
+      "auto_fixable": false,
+      "code": "E003"
+    },
+    {
+      "id": "F0012",
+      "rule": "PKG_MISSING",
+      "severity": "error",
+      "title": "使用了未加载宏包提供的宏",
+      "file": "main.tex",
+      "line": 27,
+      "col": null,
+      "snippet": "\\begin{table}[H]",
+      "message": "用到 [H]（1 处），但导言区没有加载 float。",
+      "why": "TeX 不认识该控制序列会报 'Undefined control sequence'，并连带把该命令的参数一起吞掉，一处漏包常常炸出十几条互不相干的报错。",
+      "fix": "在导言区加载对应宏包（按报错里给出的宏→宏包映射）。",
+      "symbol": "float",
+      "group": "pkg:float",
+      "auto_fixable": true,
+      "code": "E004"
+    },
+    {
+      "id": "F0017",
+      "rule": "TABLE_CELL_COUNT",
+      "severity": "error",
+      "title": "表格某行的单元格数与列声明不一致",
+      "file": "main.tex",
+      "line": 33,
+      "col": null,
+      "snippet": "A & 92.5 & 1.2",
+      "message": "该行有 5 个单元格，列声明 \"lcc\" 是 3 列。",
+      "why": "这就是编译期 'Extra alignment tab has been changed to \\cr' 的静态等价物：行里 & 多了或少了，表格会整体错位。",
+      "fix": "按列声明增删 &，或对跨列单元格用 \\multicolumn{n}{...}{...}。",
+      "symbol": "main.tex#1",
+      "group": "tabcells:main.tex#1",
+      "auto_fixable": false,
+      "code": "E005"
+    },
+    {
+      "id": "F0004",
+      "rule": "LABEL_EMPTY",
+      "severity": "error",
+      "title": "\\label{} 为空",
+      "file": "main.tex",
+      "line": 51,
+      "col": null,
+      "snippet": "\\section{讨论}\\label{sec:discussion}\\label{}",
+      "message": "存在 \\label{}（空标签）。",
+      "why": "空标签永远引用不到，也是\"改了名但漏改\"的典型残留。",
+      "fix": "填入唯一名称，或删掉该 \\label。",
+      "symbol": "<empty>",
+      "group": "label:<empty>",
+      "auto_fixable": false,
+      "code": "E006"
+    },
+    {
+      "id": "F0010",
+      "rule": "CITE_KEY_MISSING",
+      "severity": "error",
+      "title": "\\cite 的键在 .bib 里不存在",
+      "file": "main.tex",
+      "line": 52,
+      "col": null,
+      "snippet": "与文献 \\cite{wang2021,liu2019,chen2020} 相比，本方法的回收率更高。",
+      "message": "\\cite{chen2020} 在文献库里不存在。",
+      "why": "该引用会显示为 [?]，且 BibTeX 报 'Warning--I didn't find a database entry'。",
+      "fix": "补条目，或把键改成 .bib 里真实存在的键。",
+      "symbol": "chen2020",
+      "group": "cite:chen2020",
+      "auto_fixable": false,
+      "code": "E007"
+    },
+    {
+      "id": "F0009",
+      "rule": "BIB_DUPLICATE_KEY",
+      "severity": "error",
+      "title": ".bib 里键重复",
+      "file": "refs.bib",
+      "line": 12,
+      "col": null,
+      "snippet": "",
+      "message": "键 'wang2021' 在 .bib 里重复定义。",
+      "why": "BibTeX 只保留一个，另一条被静默丢弃。",
+      "fix": "给重复的条目换唯一键。",
+      "symbol": "wang2021",
+      "group": "bibdup:wang2021",
+      "auto_fixable": false,
+      "code": "E008"
+    },
+    {
+      "id": "F0013",
+      "rule": "PKG_HYPERREF_NOT_LAST",
+      "severity": "warning",
+      "title": "hyperref 后面又加载了别的宏包",
+      "file": "main.tex",
+      "line": 10,
+      "col": null,
+      "snippet": "\\usepackage{hyperref}",
+      "message": "hyperref 在第 10 行加载，之后第 11 行又加载了 amsmath。",
+      "why": "hyperref 需要最后加载（少数例外除外），否则链接与目录可能异常或直接报冲突。",
+      "fix": "把 \\usepackage{hyperref} 移到导言区最后一个 \\usepackage 的位置。",
+      "symbol": "hyperref",
+      "group": "pkg:hyperref-order",
+      "auto_fixable": true,
+      "code": "W001"
+    },
+    {
+      "id": "F0018",
+      "rule": "TPL_NO_MAKETITLE",
+      "severity": "warning",
+      "title": "有 \\title 但没有 \\maketitle",
+      "file": "main.tex",
+      "line": 13,
+      "col": null,
+      "snippet": "\\title{示例稿件：静态自洽检查演示}",
+      "message": "有 \\title 但没有 \\maketitle。",
+      "why": "标题信息不会被排版出来。",
+      "fix": "在 \\begin{document} 之后补 \\maketitle（或模板规定的等价写法）。",
+      "symbol": "maketitle",
+      "group": "tpl:maketitle",
+      "auto_fixable": false,
+      "code": "W002"
+    },
+    {
+      "id": "F0019",
+      "rule": "TPL_EMPTY_ABSTRACT",
+      "severity": "warning",
+      "title": "摘要环境为空",
+      "file": "main.tex",
+      "line": 16,
+      "col": null,
+      "snippet": "\\begin{abstract}",
+      "message": "abstract 环境为空。",
+      "why": "空摘要多属占位残留，提交前会被判为未完成。",
+      "fix": "填入真实摘要，或删掉占位环境。",
+      "symbol": "abstract",
+      "group": "tpl:abstract",
+      "auto_fixable": false,
+      "code": "W003"
+    },
+    {
+      "id": "F0001",
+      "rule": "MATH_UNDERSCORE_TEXT",
+      "severity": "warning",
+      "title": "正文模式下出现未转义的 _ 或 ^",
+      "file": "main.tex",
+      "line": 21,
+      "col": null,
+      "snippet": "初始质量，y_i 表示回收质量（这一处故意没有进数学模式）。",
+      "message": "正文模式下出现未转义的 '_'：TeX 会报 Missing $ inserted。",
+      "why": "正文里的 _ / ^ 会报 'Missing $ inserted'，是中文稿件里最常见的隐形错误。",
+      "fix": "改成 \\_ ，或用 $...$ 包成数学模式。",
+      "symbol": "_",
+      "group": "textmode:_",
+      "auto_fixable": false,
+      "code": "W004"
+    },
+    {
+      "id": "F0014",
+      "rule": "TABLE_HLINE_BOOKTABS",
+      "severity": "warning",
+      "title": "三线表位置用了 \\hline",
+      "file": "main.tex",
+      "line": 30,
+      "col": null,
+      "snippet": "\\hline",
+      "message": "三线表位置用了 \\hline；booktabs 规范要求 \\toprule/\\midrule/\\bottomrule（本表第 1/3 条横线）。",
+      "why": "多数期刊/学位模板要求 booktabs 三线表（\\toprule/\\midrule/\\bottomrule），\\hline 的粗细与间距不符合规范。",
+      "fix": "加载 booktabs，并把首条 \\hline 换成 \\toprule、末条换 \\bottomrule、中间换 \\midrule。",
+      "symbol": "main.tex#1",
+      "group": "tabhline:main.tex#1",
+      "auto_fixable": true,
+      "code": "W005"
+    },
+    {
+      "id": "F0015",
+      "rule": "TABLE_HLINE_BOOKTABS",
+      "severity": "warning",
+      "title": "三线表位置用了 \\hline",
+      "file": "main.tex",
+      "line": 32,
+      "col": null,
+      "snippet": "\\hline",
+      "message": "三线表位置用了 \\hline；booktabs 规范要求 \\toprule/\\midrule/\\bottomrule（本表第 2/3 条横线）。",
+      "why": "多数期刊/学位模板要求 booktabs 三线表（\\toprule/\\midrule/\\bottomrule），\\hline 的粗细与间距不符合规范。",
+      "fix": "加载 booktabs，并把首条 \\hline 换成 \\toprule、末条换 \\bottomrule、中间换 \\midrule。",
+      "symbol": "main.tex#1",
+      "group": "tabhline:main.tex#1",
+      "auto_fixable": true,
+      "code": "W006"
+    },
+    {
+      "id": "F0016",
+      "rule": "TABLE_HLINE_BOOKTABS",
+      "severity": "warning",
+      "title": "三线表位置用了 \\hline",
+      "file": "main.tex",
+      "line": 35,
+      "col": null,
+      "snippet": "\\hline",
+      "message": "三线表位置用了 \\hline；booktabs 规范要求 \\toprule/\\midrule/\\bottomrule（本表第 3/3 条横线）。",
+      "why": "多数期刊/学位模板要求 booktabs 三线表（\\toprule/\\midrule/\\bottomrule），\\hline 的粗细与间距不符合规范。",
+      "fix": "加载 booktabs，并把首条 \\hline 换成 \\toprule、末条换 \\bottomrule、中间换 \\midrule。",
+      "symbol": "main.tex#1",
+      "group": "tabhline:main.tex#1",
+      "auto_fixable": true,
+      "code": "W007"
+    },
+    {
+      "id": "F0008",
+      "rule": "LABEL_BEFORE_CAPTION",
+      "severity": "warning",
+      "title": "浮动体里 \\label 出现在 \\caption 之前",
+      "file": "main.tex",
+      "line": 40,
+      "col": null,
+      "snippet": "\\label{fig:curve}",
+      "message": "浮动体 figure 内 \\label 出现在 \\caption 之前，引用会指向错误的编号。",
+      "why": "此时 \\label 拿到的是上一节的编号，\\ref 会指向错误的节（编译不报错，静默错）。",
+      "fix": "把 \\label 移到同浮动体的 \\caption{...} 之后。",
+      "symbol": "figure",
+      "group": "labelcap:figure",
+      "auto_fixable": false,
+      "code": "W008"
+    },
+    {
+      "id": "F0006",
+      "rule": "LABEL_UNUSED",
+      "severity": "info",
+      "title": "标签定义了但从未被引用",
+      "file": "main.tex",
+      "line": 19,
+      "col": null,
+      "snippet": "\\section{方法}\\label{sec:method}",
+      "message": "标签 'sec:method' 定义了但从未被 \\ref。",
+      "why": "不算错，但常见于改名残留，会让人误以为图/表已被引用。",
+      "fix": "确认是否漏引；确定不用就删掉。",
+      "symbol": "sec:method",
+      "group": "labelunused:sec:method",
+      "auto_fixable": false,
+      "code": "I001"
+    },
+    {
+      "id": "F0007",
+      "rule": "LABEL_UNUSED",
+      "severity": "info",
+      "title": "标签定义了但从未被引用",
+      "file": "main.tex",
+      "line": 51,
+      "col": null,
+      "snippet": "\\section{讨论}\\label{sec:discussion}\\label{}",
+      "message": "标签 'sec:discussion' 定义了但从未被 \\ref。",
+      "why": "不算错，但常见于改名残留，会让人误以为图/表已被引用。",
+      "fix": "确认是否漏引；确定不用就删掉。",
+      "symbol": "sec:discussion",
+      "group": "labelunused:sec:discussion",
+      "auto_fixable": false,
+      "code": "I002"
+    },
+    {
+      "id": "F0011",
+      "rule": "CITE_UNUSED_ENTRY",
+      "severity": "info",
+      "title": ".bib 条目从未被 \\cite",
+      "file": "refs.bib",
+      "line": 0,
+      "col": null,
+      "snippet": "",
+      "message": "条目 'zhao2022' 从未被 \\cite。",
+      "why": "会进入参考文献表（BibTeX 默认只输出被引条目，但 biblatex 常全量输出）。",
+      "fix": "确认是否漏引；确实不引用可删除条目。",
+      "symbol": "zhao2022",
+      "group": "citeunused:zhao2022",
+      "auto_fixable": false,
+      "code": "I003"
+    }
+  ],
+  "edits": [
+    {
+      "file": "main.tex",
+      "line": 12,
+      "kind": "insert_after",
+      "text": "\\usepackage{float}",
+      "finding": "F0012",
+      "risk": "low"
+    },
+    {
+      "file": "main.tex",
+      "line": 10,
+      "kind": "delete",
+      "finding": "F0013",
+      "risk": "low"
+    },
+    {
+      "file": "main.tex",
+      "line": 12,
+      "kind": "insert_after",
+      "text": "\\usepackage{hyperref}",
+      "finding": "F0013",
+      "risk": "low"
+    },
+    {
+      "file": "main.tex",
+      "line": 30,
+      "kind": "replace",
+      "text": "    \\toprule",
+      "finding": "F0014",
+      "risk": "medium"
+    },
+    {
+      "file": "main.tex",
+      "line": 32,
+      "kind": "replace",
+      "text": "    \\midrule",
+      "finding": "F0015",
+      "risk": "medium"
+    },
+    {
+      "file": "main.tex",
+      "line": 35,
+      "kind": "replace",
+      "text": "    \\bottomrule",
+      "finding": "F0016",
+      "risk": "medium"
+    }
+  ],
+  "summary": {
+    "labels": 7,
+    "refs": 4,
+    "cites": 1,
+    "bib_entries": 3,
+    "environments": 6
+  },
+  "limits": [
+    "静态分析不执行 TeX：宏展开、宏包冲突、字体缺失、内存/递归深度等只能在真编译时暴露。",
+    "轮次预测是按 \\ref/\\cite/目录依赖的保守下界，不是实测轮次。",
+    "单元格数检查在列声明含自定义列型（dcolumn 的 D、类文件自定义列）时自动跳过，避免误报。",
+    "公式语义、数值正确性、版式观感不在检查范围。",
+    "本机若无 TeX 发行版，本报告不能作为\"编译通过\"的证据。"
+  ]
+}
