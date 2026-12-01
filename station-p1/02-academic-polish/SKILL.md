@@ -141,3 +141,15 @@ result you can. Never spend the last 20% on a new idea.
 - 改动率阈值不可跨语言比较（中文按字、英文按词），只用于同稿内对比。
 - 长文分批靠同一份 `glossary.json` 保证跨批一致，仍可能漏扫，需人工回扫。
 - 不做排版，不生成 PDF/Word；产出是可继续编辑的文本与 JSON。
+
+## Before you finish — contract gate
+
+```bash
+python3 scripts/contract_check.py    # lists every contract field still missing or empty
+```
+
+Run it last, fill what it lists, run it again until it prints `VERDICT: complete`.
+A contract field that cannot be produced is set to `null` **and** recorded in
+`change_log` + `uncertainty`; that counts as an honest gap. A field that is simply
+absent counts as a failure.
+
