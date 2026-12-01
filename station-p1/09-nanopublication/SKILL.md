@@ -67,7 +67,7 @@ skill).
 ## Runtime contract
 
 Input `/input/case.json` + `task.md`, usually with the source paper text.
-Output `/app/output/result.json` plus, when asked, `nanopubs.trig` (TriG export):
+Output `/app/output/result.json` plus, when asked, `nanopubs.trig.txt` (TriG export):
 
 ```json
 {
@@ -120,7 +120,7 @@ checks the four-tuple (assertion / evidence / source / confidence), single
 assertions, verbatim quotes, offsets, number provenance, metadata honesty,
 confidence not inflated, and gap marking.
 
-**Step 6 — Export.** `python3 scripts/export_trig.py` writes `nanopubs.trig` for
+**Step 6 — Export.** `python3 scripts/export_trig.py` writes `nanopubs.trig.txt` for
 any consumer that can read TriG, keeping ids stable across runs.
 
 ## Failure handling
