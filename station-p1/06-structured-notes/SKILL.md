@@ -141,6 +141,17 @@ a before/after comparison (fields anchored, sections covered, gaps declared).
  "change_log": [{"action": "indexed", "detail": "6 paragraphs", "at": "step 1"}]}
 ```
 
+## Before you finish — contract gate
+
+```bash
+python3 scripts/contract_check.py    # lists every contract field still missing or empty
+```
+
+Run it last, fill what it lists, run it again until it prints `VERDICT: complete`.
+A contract field that cannot be produced is set to `null` **and** recorded in
+`change_log` + `uncertainty`; that counts as an honest gap. A field that is simply
+absent counts as a failure.
+
 ## Limits
 
 - No OCR: scanned papers are reported as unreadable.
