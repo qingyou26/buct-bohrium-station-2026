@@ -1,0 +1,56 @@
+% =============================================================================
+% 示例，非评分案例（illustrative example, NOT a scored case）
+% 这个文件故意保留了 15 类常见的 LaTeX 缺陷，用来演示 texlint 的
+% 「结构解析 -> 规则检查 -> 可解释修改建议 -> 修改后自查」闭环。
+% 不要把它当作范文，也不要把它的检查结果当作正式案例结果。
+% =============================================================================
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{hyperref}
+\title{示例稿件：静态自洽检查演示}
+\author{示例作者}
+\begin{document}
+\begin{abstract}
+\end{abstract}
+
+\section{方法}\label{sec:method}
+样品在 25\,°C 下处理 48\,h，回收率为 92.5\%。其中 $x_i$ 表示第 i 个样本的
+初始质量，y_i 表示回收质量（这一处故意没有进数学模式）。
+
+\subsection{结果}\label{sec:method}
+表 \ref{tab:yield} 与图 \ref{fig:curve} 给出结果，速率常数见式 \ref{eq:rate}，
+我们自己测得的产率见式 \eqref{eq:yield}。
+
+\begin{table}[H]
+  \caption{回收率与相对标准偏差}\label{tab:yield}
+  \begin{tabular}{lcc}
+    \hline
+    样品 & 回收率 (\%) & RSD (\%) \\
+    \hline
+    A & 92.5 & 1.2
+    B & 91.8 & 1.5 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{figure}
+  \label{fig:curve}
+  \caption{回收率随处理时间的变化}
+  \centering
+  % 示例中不提供真实图片；实际使用时换成 \includegraphics{curve.pdf}
+  \fbox{占位图}
+\end{figure}
+
+\begin{equation}\label{eq:yield}
+  Y = \frac{m}{m_{0}} \times 100\%
+\end{equation}
+
+\section{讨论}\label{sec:discussion}\label{}
+与文献 \cite{wang2021,liu2019,chen2020} 相比，本方法的回收率更高。
+
+\bibliography{refs}
+\end{document}
