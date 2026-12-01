@@ -1,0 +1,14 @@
+{
+ "case_id": "demo-refs-001",
+ "manuscript": "manuscript.md",
+ "style": "gbt7714-2015",
+ "note": "示例输入（合成数据），不是评分案例",
+ "output_contract": [
+  "case_id",
+  "status",
+  "entries",
+  "duplicates",
+  "citations",
+  "problems"
+ ]
+}
