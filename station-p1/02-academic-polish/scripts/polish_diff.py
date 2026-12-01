@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """polish_diff.py -- 生成“润色前 / 润色后”逐句对照与改动率（纯标准库）。
 
