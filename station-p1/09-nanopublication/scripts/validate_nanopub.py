@@ -525,6 +525,18 @@ def validate(result, sources, case_meta=None, vocab=None, strength=None):
 sources_info = []
 
 
+def matched_predicates(text, preds):
+    """Return the ids of vocabulary predicates whose lemma occurs in the text."""
+    low = (text or "").lower()
+    hits = []
+    for pid, meta in (preds or {}).items():
+        for lemma in meta.get("lemmas", []) or []:
+            if lemma and lemma.lower() in low:
+                hits.append(pid)
+                break
+    return hits
+
+
 def main() -> int:
     global sources_info
     ap = argparse.ArgumentParser(description="validate a nanopublication result")
