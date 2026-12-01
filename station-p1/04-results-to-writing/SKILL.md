@@ -144,6 +144,17 @@ invented numbers.
  "open_items": [], "change_log": [{"action": "evidence_index_built", "detail": "1 claim", "at": "step 2"}]}
 ```
 
+## Before you finish — contract gate
+
+```bash
+python3 scripts/contract_check.py    # lists every contract field still missing or empty
+```
+
+Run it last, fill what it lists, run it again until it prints `VERDICT: complete`.
+A contract field that cannot be produced is set to `null` **and** recorded in
+`change_log` + `uncertainty`; that counts as an honest gap. A field that is simply
+absent counts as a failure.
+
 ## Limits
 
 - The index is only as good as the result files; a missing table becomes an
