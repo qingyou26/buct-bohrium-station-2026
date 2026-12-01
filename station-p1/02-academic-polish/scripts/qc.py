@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """qc.py -- 学术润色结果自检（纯标准库，无第三方依赖）。
 
