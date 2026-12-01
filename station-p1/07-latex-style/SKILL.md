@@ -146,6 +146,17 @@ Output excerpt:
  "change_log": [{"action": "linted", "detail": "1 file", "at": "step 1"}]}
 ```
 
+## Before you finish — contract gate
+
+```bash
+python3 scripts/contract_check.py    # lists every contract field still missing or empty
+```
+
+Run it last, fill what it lists, run it again until it prints `VERDICT: complete`.
+A contract field that cannot be produced is set to `null` **and** recorded in
+`change_log` + `uncertainty`; that counts as an honest gap. A field that is simply
+absent counts as a failure.
+
 ## Limits
 
 - No compilation, no package installation, no visual layout check.
