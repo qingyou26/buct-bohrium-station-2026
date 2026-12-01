@@ -1,0 +1,463 @@
+@prefix np:   <http://www.nanopub.org/nschema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rel:  <https://w3id.org/station-p1/rel/> .
+
+# case_id: demo-nanopub-001
+# status:  ok
+
+# --- nanopublication a001 ---
+<https://w3id.org/station-p1/np/demo-nanopub-001/a001> np:hasAssertion <https://w3id.org/station-p1/np/demo-nanopub-001/a001/assertion> ;
+    np:hasProvenance <https://w3id.org/station-p1/np/demo-nanopub-001/a001/provenance> ;
+    np:hasPublicationInfo <https://w3id.org/station-p1/np/demo-nanopub-001/a001/pubinfo> .
+
+<https://w3id.org/station-p1/np/demo-nanopub-001/a001/assertion> {
+  <https://w3id.org/station-p1/np/demo-nanopub-001/a001/assertion/claim> a rel:ScientificAssertion ;
+      rel:subject <https://w3id.org/station-p1/np/demo-nanopub-001/entity/oral_test_compound> ;
+      rel:predicate <https://w3id.org/station-p1/rel/increases> ;
+      rel:object <https://w3id.org/station-p1/np/demo-nanopub-001/entity/body_weight> ;
+      rel:text "In male C57BL/6 mice, 8 weeks of oral test compound increased body weight relative to vehicle (41.2 g vs 36.8 g)." ;
+      rel:polarity "positive" ;
+      rel:claimType "causal" ;
+      rel:falsificationTest "Repeat the 8-week comparison with a vehicle group; if body weight does not differ between groups, the assertion is false." ;
+      rel:splitFrom "p002-b003" ;
+      rel:atomic "true"^^xsd:boolean ;
+      rel:qualifier [ rel:key "population" ; rel:value "male C57BL/6 mice" ] ;
+      rel:qualifier [ rel:key "comparator" ; rel:value "vehicle" ] ;
+      rel:qualifier [ rel:key "duration" ; rel:value "8 weeks" ] ;
+      rel:qualifier [ rel:key "route" ; rel:value "oral gavage" ] ;
+      rel:qualifier [ rel:key "unit" ; rel:value "g" ] ;
+      rel:assertionId "a001" .
+  <https://w3id.org/station-p1/np/demo-nanopub-001/entity/oral_test_compound> a rel:Entity ; rdfs:label "oral test compound" .
+  <https://w3id.org/station-p1/np/demo-nanopub-001/entity/body_weight> a rel:Entity ; rdfs:label "body weight" .
+}
+
+<https://w3id.org/station-p1/np/demo-nanopub-001/a001/provenance> {
+  <https://w3id.org/station-p1/np/demo-nanopub-001/a001/provenance> prov:wasAttributedTo <https://w3id.org/station-p1/np/demo-nanopub-001/source/src-demo-001> ;
+      prov:generatedAtTime "2026-11-30T00:00:00Z"^^xsd:dateTime ;
+      rel:method "sentence split + predicate mapping + verbatim anchoring" .
+  <https://w3id.org/station-p1/np/demo-nanopub-001/evidence/a001/e001> a rel:Evidence ;
+      rel:claim <https://w3id.org/station-p1/np/demo-nanopub-001/a001/assertion/claim> ;
+      rel:role "direct" ;
+      rel:snippet "At week 8, body weight was 41.2 g in the treated group and 36.8 g in the vehicle group (p = 0.004, two-tailed t-test)." ;
+      rel:doc "paper.txt" ;
+      rel:page "2"^^xsd:integer ;
+      rel:section "3.1 Body weight" ;
+      rel:blockId "p002-b003" ;
+      rel:charStart "1079"^^xsd:integer ;
+      rel:charEnd "1197"^^xsd:integer ;
+      rel:minimalSufficient "true"^^xsd:boolean .
+  <https://w3id.org/station-p1/np/demo-nanopub-001/source/src-demo-001> a rel:SourceDocument ;
+      dct:title "Synthetic demo text for the nanopublication skill (not a real publication)" ;
+      dct:creator "Demo Author A" ;
+      dct:creator "Demo Author B" ;
+      dct:issued "2026"^^xsd:gYear ;
+      rel:version "example-v1 (synthetic)" ;
+      rel:sha256 "3998f9ae1925c0cbd414f1e0808796003797944fcb0eb763d4492f1123445794" ;
+      rel:sourceId "src-demo-001" .
+}
+
+<https://w3id.org/station-p1/np/demo-nanopub-001/a001/pubinfo> {
+  <https://w3id.org/station-p1/np/demo-nanopub-001/a001> a np:Nanopublication ;
+      dct:created "2026-11-30T00:00:00Z"^^xsd:dateTime ;
+      dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+      rel:caseId "demo-nanopub-001" ;
+      rel:credibilityGrade "B" ;
+      rel:credibilityScore "0.77"^^xsd:decimal ;
+      rel:basis "direct_evidence" ;
+      rel:basis "controlled_comparison" ;
+      rel:basis "quantitative_result" ;
+      rel:basis "statistical_test_reported" ;
+      rel:basis "single_source" ;
+      rel:basis "no_effect_size" ;
+      rel:reviewStatus "machine_draft" .
+  <https://w3id.org/station-p1/np/demo-nanopub-001/a001> rel:gap [ rel:field "credibility.effect_size" ; rel:status "not_reported" ; rel:needs "查原文补充材料是否报告 CI；没有则在 limitations 保留该缺口。" ] .
+}
+
+# --- nanopublication a002 ---
+<https://w3id.org/station-p1/np/demo-nanopub-001/a002> np:hasAssertion <https://w3id.org/station-p1/np/demo-nanopub-001/a002/assertion> ;
+    np:hasProvenance <https://w3id.org/station-p1/np/demo-nanopub-001/a002/provenance> ;
+    np:hasPublicationInfo <https://w3id.org/station-p1/np/demo-nanopub-001/a002/pubinfo> .
+
+<https://w3id.org/station-p1/np/demo-nanopub-001/a002/assertion> {
+  <https://w3id.org/station-p1/np/demo-nanopub-001/a002/assertion/claim> a rel:ScientificAssertion ;
+      rel:subject <https://w3id.org/station-p1/np/demo-nanopub-001/entity/oral_test_compound> ;
+      rel:predicate <https://w3id.org/station-p1/rel/no-difference> ;
+      rel:object <https://w3id.org/station-p1/np/demo-nanopub-001/entity/food_intake> ;
+      rel:text "Oral test compound did not change food intake in male C57BL/6 mice." ;
+      rel:polarity "negative" ;
+      rel:claimType "comparative" ;
+      rel:falsificationTest "Repeat the comparison with adequate statistical power; if food intake differs significantly between groups, the assertion is false." ;
+      rel:splitFrom "p002-b003" ;
+      rel:atomic "true"^^xsd:boolean ;
+      rel:qualifier [ rel:key "population" ; rel:value "male C57BL/6 mice" ] ;
+      rel:qualifier [ rel:key "comparator" ; rel:value "vehicle" ] ;
+      rel:qualifier [ rel:key "unit" ; rel:value "g/day" ] ;
+      rel:qualifier [ rel:key "n" ; rel:value "12" ] ;
+      rel:assertionId "a002" .
+  <https://w3id.org/station-p1/np/demo-nanopub-001/entity/oral_test_compound> a rel:Entity ; rdfs:label "oral test compound" .
+  <https://w3id.org/station-p1/np/demo-nanopub-001/entity/food_intake> a rel:Entity ; rdfs:label "food intake" .
+}
+
+<https://w3id.org/station-p1/np/demo-nanopub-001/a002/provenance> {
+  <https://w3id.org/station-p1/np/demo-nanopub-001/a002/provenance> prov:wasAttributedTo <https://w3id.org/station-p1/np/demo-nanopub-001/source/src-demo-001> ;
+      prov:generatedAtTime "2026-11-30T00:00:00Z"^^xsd:dateTime ;
+      rel:method "sentence split + predicate mapping + verbatim anchoring" .
+  <https://w3id.org/station-p1/np/demo-nanopub-001/evidence/a002/e001> a rel:Evidence ;
+      rel:claim <https://w3id.org/station-p1/np/demo-nanopub-001/a002/assertion/claim> ;
+      rel:role "direct" ;
+      rel:snippet "Food intake did not differ between groups (3.1 g/day vs 3.0 g/day, p = 0.62)." ;
+      rel:doc "paper.txt" ;
+      rel:page "2"^^xsd:integer ;
+      rel:section "3.1 Body weight" ;
+      rel:blockId "p002-b003" ;
+      rel:charStart "1198"^^xsd:integer ;
+      rel:charEnd "1275"^^xsd:integer ;
+      rel:minimalSufficient "true"^^xsd:boolean .
+  <https://w3id.org/station-p1/np/demo-nanopub-001/source/src-demo-001> a rel:SourceDocument ;
+      dct:title "Synthetic demo text for the nanopublication skill (not a real publication)" ;
+      dct:creator "Demo Author A" ;
+      dct:creator "Demo Author B" ;
+      dct:issued "2026"^^xsd:gYear ;
+      rel:version "example-v1 (synthetic)" ;
+      rel:sha256 "3998f9ae1925c0cbd414f1e0808796003797944fcb0eb763d4492f1123445794" ;
+      rel:sourceId "src-demo-001" .
+}
+
+<https://w3id.org/station-p1/np/demo-nanopub-001/a002/pubinfo> {
+  <https://w3id.org/station-p1/np/demo-nanopub-001/a002> a np:Nanopublication ;
+      dct:created "2026-11-30T00:00:00Z"^^xsd:dateTime ;
+      dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+      rel:caseId "demo-nanopub-001" ;
+      rel:credibilityGrade "C" ;
+      rel:credibilityScore "0.67"^^xsd:decimal ;
+      rel:basis "direct_evidence" ;
+      rel:basis "controlled_comparison" ;
+      rel:basis "quantitative_result" ;
+      rel:basis "statistical_test_reported" ;
+      rel:basis "underpowered_negative" ;
+      rel:basis "single_source" ;
+      rel:basis "no_effect_size" ;
+      rel:reviewStatus "machine_draft" .
+  <https://w3id.org/station-p1/np/demo-nanopub-001/a002> rel:gap [ rel:field "statistical_power" ; rel:status "not_reported" ; rel:needs "查 Methods 或补充材料中的 sample size / power 说明。" ] .
+}
+
+# --- nanopublication a003 ---
+<https://w3id.org/station-p1/np/demo-nanopub-001/a003> np:hasAssertion <https://w3id.org/station-p1/np/demo-nanopub-001/a003/assertion> ;
+    np:hasProvenance <https://w3id.org/station-p1/np/demo-nanopub-001/a003/provenance> ;
+    np:hasPublicationInfo <https://w3id.org/station-p1/np/demo-nanopub-001/a003/pubinfo> .
+
+<https://w3id.org/station-p1/np/demo-nanopub-001/a003/assertion> {
+  <https://w3id.org/station-p1/np/demo-nanopub-001/a003/assertion/claim> a rel:ScientificAssertion ;
+      rel:subject <https://w3id.org/station-p1/np/demo-nanopub-001/entity/oral_test_compound> ;
+      rel:predicate <https://w3id.org/station-p1/rel/decreases> ;
+      rel:object <https://w3id.org/station-p1/np/demo-nanopub-001/entity/plasma_glucose> ;
+      rel:text "Oral test compound reduced plasma glucose in male C57BL/6 mice." ;
+      rel:polarity "positive" ;
+      rel:claimType "causal" ;
+      rel:falsificationTest "Repeat the comparison; if plasma glucose does not differ between groups, the assertion is false." ;
+      rel:splitFrom "p002-b003" ;
+      rel:atomic "true"^^xsd:boolean ;
+      rel:qualifier [ rel:key "population" ; rel:value "male C57BL/6 mice" ] ;
+      rel:qualifier [ rel:key "comparator" ; rel:value "vehicle" ] ;
+      rel:qualifier [ rel:key "unit" ; rel:value "mmol/L" ] ;
+      rel:qualifier [ rel:key "duration" ; rel:value "8 weeks" ] ;
+      rel:assertionId "a003" .
+  <https://w3id.org/station-p1/np/demo-nanopub-001/entity/oral_test_compound> a rel:Entity ; rdfs:label "oral test compound" .
+  <https://w3id.org/station-p1/np/demo-nanopub-001/entity/plasma_glucose> a rel:Entity ; rdfs:label "plasma glucose" .
+}
+
+<https://w3id.org/station-p1/np/demo-nanopub-001/a003/provenance> {
+  <https://w3id.org/station-p1/np/demo-nanopub-001/a003/provenance> prov:wasAttributedTo <https://w3id.org/station-p1/np/demo-nanopub-001/source/src-demo-001> ;
+      prov:generatedAtTime "2026-11-30T00:00:00Z"^^xsd:dateTime ;
+      rel:method "sentence split + predicate mapping + verbatim anchoring" .
+  <https://w3id.org/station-p1/np/demo-nanopub-001/evidence/a003/e001> a rel:Evidence ;
+      rel:claim <https://w3id.org/station-p1/np/demo-nanopub-001/a003/assertion/claim> ;
+      rel:role "direct" ;
+      rel:snippet "Plasma glucose was lower in the treated group (7.8 mmol/L vs 9.1 mmol/L, p = 0.03)." ;
+      rel:doc "paper.txt" ;
+      rel:page "2"^^xsd:integer ;
+      rel:section "3.1 Body weight" ;
+      rel:blockId "p002-b003" ;
+      rel:charStart "1276"^^xsd:integer ;
+      rel:charEnd "1359"^^xsd:integer ;
+      rel:minimalSufficient "true"^^xsd:boolean .
+  <https://w3id.org/station-p1/np/demo-nanopub-001/source/src-demo-001> a rel:SourceDocument ;
+      dct:title "Synthetic demo text for the nanopublication skill (not a real publication)" ;
+      dct:creator "Demo Author A" ;
+      dct:creator "Demo Author B" ;
+      dct:issued "2026"^^xsd:gYear ;
+      rel:version "example-v1 (synthetic)" ;
+      rel:sha256 "3998f9ae1925c0cbd414f1e0808796003797944fcb0eb763d4492f1123445794" ;
+      rel:sourceId "src-demo-001" .
+}
+
+<https://w3id.org/station-p1/np/demo-nanopub-001/a003/pubinfo> {
+  <https://w3id.org/station-p1/np/demo-nanopub-001/a003> a np:Nanopublication ;
+      dct:created "2026-11-30T00:00:00Z"^^xsd:dateTime ;
+      dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+      rel:caseId "demo-nanopub-001" ;
+      rel:credibilityGrade "B" ;
+      rel:credibilityScore "0.77"^^xsd:decimal ;
+      rel:basis "direct_evidence" ;
+      rel:basis "controlled_comparison" ;
+      rel:basis "quantitative_result" ;
+      rel:basis "statistical_test_reported" ;
+      rel:basis "single_source" ;
+      rel:basis "no_effect_size" ;
+      rel:reviewStatus "machine_draft" .
+}
+
+# --- nanopublication a004 ---
+<https://w3id.org/station-p1/np/demo-nanopub-001/a004> np:hasAssertion <https://w3id.org/station-p1/np/demo-nanopub-001/a004/assertion> ;
+    np:hasProvenance <https://w3id.org/station-p1/np/demo-nanopub-001/a004/provenance> ;
+    np:hasPublicationInfo <https://w3id.org/station-p1/np/demo-nanopub-001/a004/pubinfo> .
+
+<https://w3id.org/station-p1/np/demo-nanopub-001/a004/assertion> {
+  <https://w3id.org/station-p1/np/demo-nanopub-001/a004/assertion/claim> a rel:ScientificAssertion ;
+      rel:subject <https://w3id.org/station-p1/np/demo-nanopub-001/entity/test-compound-treated_mice> ;
+      rel:predicate <https://w3id.org/station-p1/rel/is-more-than> ;
+      rel:object <https://w3id.org/station-p1/np/demo-nanopub-001/entity/vehicle-treated_mice> ;
+      rel:text "Liver weight was higher in test-compound-treated mice than in vehicle-treated mice." ;
+      rel:polarity "positive" ;
+      rel:claimType "comparative" ;
+      rel:falsificationTest "Read Table 2 and repeat the weighing; if liver weight does not differ between groups, the assertion is false." ;
+      rel:splitFrom "p002-b005" ;
+      rel:atomic "true"^^xsd:boolean ;
+      rel:qualifier [ rel:key "population" ; rel:value "male C57BL/6 mice" ] ;
+      rel:qualifier [ rel:key "measured_quantity" ; rel:value "liver weight" ] ;
+      rel:qualifier [ rel:key "table" ; rel:value "Table 2" ] ;
+      rel:assertionId "a004" .
+  <https://w3id.org/station-p1/np/demo-nanopub-001/entity/test-compound-treated_mice> a rel:Entity ; rdfs:label "test-compound-treated mice" .
+  <https://w3id.org/station-p1/np/demo-nanopub-001/entity/vehicle-treated_mice> a rel:Entity ; rdfs:label "vehicle-treated mice" .
+}
+
+<https://w3id.org/station-p1/np/demo-nanopub-001/a004/provenance> {
+  <https://w3id.org/station-p1/np/demo-nanopub-001/a004/provenance> prov:wasAttributedTo <https://w3id.org/station-p1/np/demo-nanopub-001/source/src-demo-001> ;
+      prov:generatedAtTime "2026-11-30T00:00:00Z"^^xsd:dateTime ;
+      rel:method "sentence split + predicate mapping + verbatim anchoring" .
+  <https://w3id.org/station-p1/np/demo-nanopub-001/evidence/a004/e001> a rel:Evidence ;
+      rel:claim <https://w3id.org/station-p1/np/demo-nanopub-001/a004/assertion/claim> ;
+      rel:role "indirect" ;
+      rel:snippet "Liver weight was increased in the treated group (Table 2)." ;
+      rel:doc "paper.txt" ;
+      rel:page "2"^^xsd:integer ;
+      rel:section "3.2 Liver" ;
+      rel:blockId "p002-b005" ;
+      rel:charStart "1370"^^xsd:integer ;
+      rel:charEnd "1428"^^xsd:integer ;
+      rel:table "Table 2" ;
+      rel:minimalSufficient "true"^^xsd:boolean .
+  <https://w3id.org/station-p1/np/demo-nanopub-001/source/src-demo-001> a rel:SourceDocument ;
+      dct:title "Synthetic demo text for the nanopublication skill (not a real publication)" ;
+      dct:creator "Demo Author A" ;
+      dct:creator "Demo Author B" ;
+      dct:issued "2026"^^xsd:gYear ;
+      rel:version "example-v1 (synthetic)" ;
+      rel:sha256 "3998f9ae1925c0cbd414f1e0808796003797944fcb0eb763d4492f1123445794" ;
+      rel:sourceId "src-demo-001" .
+}
+
+<https://w3id.org/station-p1/np/demo-nanopub-001/a004/pubinfo> {
+  <https://w3id.org/station-p1/np/demo-nanopub-001/a004> a np:Nanopublication ;
+      dct:created "2026-11-30T00:00:00Z"^^xsd:dateTime ;
+      dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+      rel:caseId "demo-nanopub-001" ;
+      rel:credibilityGrade "C" ;
+      rel:credibilityScore "0.5"^^xsd:decimal ;
+      rel:basis "indirect_inference" ;
+      rel:basis "table_only" ;
+      rel:basis "single_source" ;
+      rel:basis "no_quantitative_value" ;
+      rel:reviewStatus "machine_draft" .
+  <https://w3id.org/station-p1/np/demo-nanopub-001/a004> rel:gap [ rel:field "object.value" ; rel:status "not_reported" ; rel:needs "读 Table 2 后补 object.value 与统计量；补不上则保持无值。" ] .
+}
+
+# --- nanopublication a005 ---
+<https://w3id.org/station-p1/np/demo-nanopub-001/a005> np:hasAssertion <https://w3id.org/station-p1/np/demo-nanopub-001/a005/assertion> ;
+    np:hasProvenance <https://w3id.org/station-p1/np/demo-nanopub-001/a005/provenance> ;
+    np:hasPublicationInfo <https://w3id.org/station-p1/np/demo-nanopub-001/a005/pubinfo> .
+
+<https://w3id.org/station-p1/np/demo-nanopub-001/a005/assertion> {
+  <https://w3id.org/station-p1/np/demo-nanopub-001/a005/assertion/claim> a rel:ScientificAssertion ;
+      rel:subject <https://w3id.org/station-p1/np/demo-nanopub-001/entity/reduced_energy_expenditure> ;
+      rel:predicate <https://w3id.org/station-p1/rel/mediates> ;
+      rel:object <https://w3id.org/station-p1/np/demo-nanopub-001/entity/effect_of_test_compound_on_body_weight> ;
+      rel:text "Reduced energy expenditure mediates the effect of test compound on body weight in mice." ;
+      rel:polarity "positive" ;
+      rel:claimType "hypothesis" ;
+      rel:falsificationTest "Measure energy expenditure and run a mediation analysis; if energy expenditure is unchanged and no mediation is found, the assertion is false." ;
+      rel:splitFrom "p002-b007" ;
+      rel:atomic "true"^^xsd:boolean ;
+      rel:qualifier [ rel:key "population" ; rel:value "male C57BL/6 mice" ] ;
+      rel:qualifier [ rel:key "section" ; rel:value "Discussion" ] ;
+      rel:assertionId "a005" .
+  <https://w3id.org/station-p1/np/demo-nanopub-001/entity/reduced_energy_expenditure> a rel:Entity ; rdfs:label "reduced energy expenditure" .
+  <https://w3id.org/station-p1/np/demo-nanopub-001/entity/effect_of_test_compound_on_body_weight> a rel:Entity ; rdfs:label "effect of test compound on body weight" .
+}
+
+<https://w3id.org/station-p1/np/demo-nanopub-001/a005/provenance> {
+  <https://w3id.org/station-p1/np/demo-nanopub-001/a005/provenance> prov:wasAttributedTo <https://w3id.org/station-p1/np/demo-nanopub-001/source/src-demo-001> ;
+      prov:generatedAtTime "2026-11-30T00:00:00Z"^^xsd:dateTime ;
+      rel:method "sentence split + predicate mapping + verbatim anchoring" .
+  <https://w3id.org/station-p1/np/demo-nanopub-001/evidence/a005/e001> a rel:Evidence ;
+      rel:claim <https://w3id.org/station-p1/np/demo-nanopub-001/a005/assertion/claim> ;
+      rel:role "contextual" ;
+      rel:snippet "Reduced energy expenditure may mediate the effect, although energy expenditure was not measured in the present study." ;
+      rel:doc "paper.txt" ;
+      rel:page "2"^^xsd:integer ;
+      rel:section "4 Discussion" ;
+      rel:blockId "p002-b007" ;
+      rel:charStart "1560"^^xsd:integer ;
+      rel:charEnd "1677"^^xsd:integer ;
+      rel:minimalSufficient "true"^^xsd:boolean .
+  <https://w3id.org/station-p1/np/demo-nanopub-001/source/src-demo-001> a rel:SourceDocument ;
+      dct:title "Synthetic demo text for the nanopublication skill (not a real publication)" ;
+      dct:creator "Demo Author A" ;
+      dct:creator "Demo Author B" ;
+      dct:issued "2026"^^xsd:gYear ;
+      rel:version "example-v1 (synthetic)" ;
+      rel:sha256 "3998f9ae1925c0cbd414f1e0808796003797944fcb0eb763d4492f1123445794" ;
+      rel:sourceId "src-demo-001" .
+}
+
+<https://w3id.org/station-p1/np/demo-nanopub-001/a005/pubinfo> {
+  <https://w3id.org/station-p1/np/demo-nanopub-001/a005> a np:Nanopublication ;
+      dct:created "2026-11-30T00:00:00Z"^^xsd:dateTime ;
+      dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+      rel:caseId "demo-nanopub-001" ;
+      rel:credibilityGrade "D" ;
+      rel:credibilityScore "0.4"^^xsd:decimal ;
+      rel:basis "author_hypothesis" ;
+      rel:basis "indirect_inference" ;
+      rel:basis "single_source" ;
+      rel:basis "hedged_wording" ;
+      rel:reviewStatus "machine_draft" .
+  <https://w3id.org/station-p1/np/demo-nanopub-001/a005> rel:gap [ rel:field "evidence.direct" ; rel:status "no_evidence" ; rel:needs "补能量消耗测定或引用他人测量结果；否则该断言只能保留为假设。" ] .
+}
+
+# --- nanopublication a006 ---
+<https://w3id.org/station-p1/np/demo-nanopub-001/a006> np:hasAssertion <https://w3id.org/station-p1/np/demo-nanopub-001/a006/assertion> ;
+    np:hasProvenance <https://w3id.org/station-p1/np/demo-nanopub-001/a006/provenance> ;
+    np:hasPublicationInfo <https://w3id.org/station-p1/np/demo-nanopub-001/a006/pubinfo> .
+
+<https://w3id.org/station-p1/np/demo-nanopub-001/a006/assertion> {
+  <https://w3id.org/station-p1/np/demo-nanopub-001/a006/assertion/claim> a rel:ScientificAssertion ;
+      rel:subject <https://w3id.org/station-p1/np/demo-nanopub-001/entity/mice> ;
+      rel:predicate <https://w3id.org/station-p1/rel/has-value> ;
+      rel:object <https://w3id.org/station-p1/np/demo-nanopub-001/entity/housing_temperature> ;
+      rel:text "Mice were housed at 22 °C." ;
+      rel:polarity "positive" ;
+      rel:claimType "descriptive" ;
+      rel:falsificationTest "Check the recorded housing set point; if it is not 22 °C, the assertion is false." ;
+      rel:splitFrom "p001-b007" ;
+      rel:atomic "true"^^xsd:boolean ;
+      rel:qualifier [ rel:key "population" ; rel:value "male C57BL/6 mice" ] ;
+      rel:qualifier [ rel:key "unit" ; rel:value "°C" ] ;
+      rel:qualifier [ rel:key "section" ; rel:value "Methods" ] ;
+      rel:assertionId "a006" .
+  <https://w3id.org/station-p1/np/demo-nanopub-001/entity/mice> a rel:Entity ; rdfs:label "mice" .
+  <https://w3id.org/station-p1/np/demo-nanopub-001/entity/housing_temperature> a rel:Entity ; rdfs:label "housing temperature" .
+}
+
+<https://w3id.org/station-p1/np/demo-nanopub-001/a006/provenance> {
+  <https://w3id.org/station-p1/np/demo-nanopub-001/a006/provenance> prov:wasAttributedTo <https://w3id.org/station-p1/np/demo-nanopub-001/source/src-demo-001> ;
+      prov:generatedAtTime "2026-11-30T00:00:00Z"^^xsd:dateTime ;
+      rel:method "one sentence split into two assertions (temperature / light cycle)" .
+  <https://w3id.org/station-p1/np/demo-nanopub-001/evidence/a006/e001> a rel:Evidence ;
+      rel:claim <https://w3id.org/station-p1/np/demo-nanopub-001/a006/assertion/claim> ;
+      rel:role "direct" ;
+      rel:snippet "Mice were housed at 22 °C on a 12 h light cycle." ;
+      rel:doc "paper.txt" ;
+      rel:page "1"^^xsd:integer ;
+      rel:section "2 Methods" ;
+      rel:blockId "p001-b007" ;
+      rel:charStart "874"^^xsd:integer ;
+      rel:charEnd "922"^^xsd:integer ;
+      rel:minimalSufficient "true"^^xsd:boolean .
+  <https://w3id.org/station-p1/np/demo-nanopub-001/source/src-demo-001> a rel:SourceDocument ;
+      dct:title "Synthetic demo text for the nanopublication skill (not a real publication)" ;
+      dct:creator "Demo Author A" ;
+      dct:creator "Demo Author B" ;
+      dct:issued "2026"^^xsd:gYear ;
+      rel:version "example-v1 (synthetic)" ;
+      rel:sha256 "3998f9ae1925c0cbd414f1e0808796003797944fcb0eb763d4492f1123445794" ;
+      rel:sourceId "src-demo-001" .
+}
+
+<https://w3id.org/station-p1/np/demo-nanopub-001/a006/pubinfo> {
+  <https://w3id.org/station-p1/np/demo-nanopub-001/a006> a np:Nanopublication ;
+      dct:created "2026-11-30T00:00:00Z"^^xsd:dateTime ;
+      dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+      rel:caseId "demo-nanopub-001" ;
+      rel:credibilityGrade "B" ;
+      rel:credibilityScore "0.8"^^xsd:decimal ;
+      rel:basis "direct_evidence" ;
+      rel:basis "method_described" ;
+      rel:basis "single_source" ;
+      rel:reviewStatus "machine_draft" .
+}
+
+# --- nanopublication a007 ---
+<https://w3id.org/station-p1/np/demo-nanopub-001/a007> np:hasAssertion <https://w3id.org/station-p1/np/demo-nanopub-001/a007/assertion> ;
+    np:hasProvenance <https://w3id.org/station-p1/np/demo-nanopub-001/a007/provenance> ;
+    np:hasPublicationInfo <https://w3id.org/station-p1/np/demo-nanopub-001/a007/pubinfo> .
+
+<https://w3id.org/station-p1/np/demo-nanopub-001/a007/assertion> {
+  <https://w3id.org/station-p1/np/demo-nanopub-001/a007/assertion/claim> a rel:ScientificAssertion ;
+      rel:subject <https://w3id.org/station-p1/np/demo-nanopub-001/entity/mice> ;
+      rel:predicate <https://w3id.org/station-p1/rel/has-value> ;
+      rel:object <https://w3id.org/station-p1/np/demo-nanopub-001/entity/light_cycle> ;
+      rel:text "Mice were housed on a 12 h light cycle." ;
+      rel:polarity "positive" ;
+      rel:claimType "descriptive" ;
+      rel:falsificationTest "Check the light-cycle setting; if it is not 12 h, the assertion is false." ;
+      rel:splitFrom "p001-b007" ;
+      rel:atomic "true"^^xsd:boolean ;
+      rel:qualifier [ rel:key "population" ; rel:value "male C57BL/6 mice" ] ;
+      rel:qualifier [ rel:key "unit" ; rel:value "h" ] ;
+      rel:qualifier [ rel:key "section" ; rel:value "Methods" ] ;
+      rel:assertionId "a007" .
+  <https://w3id.org/station-p1/np/demo-nanopub-001/entity/mice> a rel:Entity ; rdfs:label "mice" .
+  <https://w3id.org/station-p1/np/demo-nanopub-001/entity/light_cycle> a rel:Entity ; rdfs:label "light cycle" .
+}
+
+<https://w3id.org/station-p1/np/demo-nanopub-001/a007/provenance> {
+  <https://w3id.org/station-p1/np/demo-nanopub-001/a007/provenance> prov:wasAttributedTo <https://w3id.org/station-p1/np/demo-nanopub-001/source/src-demo-001> ;
+      prov:generatedAtTime "2026-11-30T00:00:00Z"^^xsd:dateTime ;
+      rel:method "one sentence split into two assertions (temperature / light cycle)" .
+  <https://w3id.org/station-p1/np/demo-nanopub-001/evidence/a007/e001> a rel:Evidence ;
+      rel:claim <https://w3id.org/station-p1/np/demo-nanopub-001/a007/assertion/claim> ;
+      rel:role "direct" ;
+      rel:snippet "Mice were housed at 22 °C on a 12 h light cycle." ;
+      rel:doc "paper.txt" ;
+      rel:page "1"^^xsd:integer ;
+      rel:section "2 Methods" ;
+      rel:blockId "p001-b007" ;
+      rel:charStart "874"^^xsd:integer ;
+      rel:charEnd "922"^^xsd:integer ;
+      rel:minimalSufficient "true"^^xsd:boolean .
+  <https://w3id.org/station-p1/np/demo-nanopub-001/source/src-demo-001> a rel:SourceDocument ;
+      dct:title "Synthetic demo text for the nanopublication skill (not a real publication)" ;
+      dct:creator "Demo Author A" ;
+      dct:creator "Demo Author B" ;
+      dct:issued "2026"^^xsd:gYear ;
+      rel:version "example-v1 (synthetic)" ;
+      rel:sha256 "3998f9ae1925c0cbd414f1e0808796003797944fcb0eb763d4492f1123445794" ;
+      rel:sourceId "src-demo-001" .
+}
+
+<https://w3id.org/station-p1/np/demo-nanopub-001/a007/pubinfo> {
+  <https://w3id.org/station-p1/np/demo-nanopub-001/a007> a np:Nanopublication ;
+      dct:created "2026-11-30T00:00:00Z"^^xsd:dateTime ;
+      dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+      rel:caseId "demo-nanopub-001" ;
+      rel:credibilityGrade "B" ;
+      rel:credibilityScore "0.8"^^xsd:decimal ;
+      rel:basis "direct_evidence" ;
+      rel:basis "method_described" ;
+      rel:basis "single_source" ;
+      rel:reviewStatus "machine_draft" .
+}
