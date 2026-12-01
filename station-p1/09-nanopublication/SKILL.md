@@ -3,6 +3,16 @@ name: nanopublication-builder
 description: "Package a paper's findings as nanopublications: one falsifiable assertion per record, verbatim evidence snippets anchored to the source with offsets, honest source metadata (missing values declared, never invented), calibrated confidence, and gap codes for assertions the paper cannot support. Validates structure and re-checks every evidence quote against the source text. Trigger on: 纳米出版物, nanopublication, 断言-证据打包, 可信度分级, 证据锚定, 结构化科研结论."
 ---
 
+## Quick start (do this first)
+
+```bash
+python3 scripts/scaffold.py        # writes /app/output/result.json skeleton immediately
+```
+
+Then follow the workflow below and overwrite the skeleton. If the budget runs out
+half-way, the skeleton is already a valid, honestly-labelled partial result —
+never leave `/app/output/result.json` missing.
+
 # Nanopublications with verbatim evidence
 
 A nanopublication is only worth its bytes if the assertion can be falsified and
@@ -10,6 +20,42 @@ the evidence can be re-found. The failure modes are consistent: bundles of
 several claims in one "assertion", evidence snippets paraphrased instead of
 copied, metadata filled with plausible values, confidence inflated, and gaps
 hidden. This skill enforces the opposite.
+
+## Step 0 — orient before touching anything
+
+```bash
+python3 scripts/discover.py    # case.json + material list + output_contract
+python3 scripts/scaffold.py    # writes a valid /app/output/result.json immediately
+```
+
+`discover.py` prints the real paths; read those files, never infer content from a
+file name. `scaffold.py` guarantees a result file exists from the first second.
+
+## Output contract compliance
+
+The case's `output_contract` lists the fields the grader checks. Every field must
+be present in `/app/output/result.json`, even when its value is `null`:
+
+- present and correct → the field's normal value;
+- not applicable → `null` plus an entry in `uncertainty`;
+- could not be produced → `null` plus a `change_log` entry naming the reason.
+
+Never drop a field because it was hard. A missing field is scored as a failure; a
+declared-null field with a reason is scored as an honest gap.
+
+## Budget discipline
+
+The runtime gives 64 model requests and 900 seconds per case. Spend them in this
+order:
+
+1. `scaffold.py` (seconds) — a valid partial result exists.
+2. `discover.py` + reading the materials (~10% of budget).
+3. The highest-value work first: the fields the contract names, in contract order.
+4. Self-check the result against the contract, rewrite it, and stop.
+
+When ~80% of the budget is gone, stop exploring and write the best complete
+result you can. Never spend the last 20% on a new idea.
+
 
 ## When to use
 
