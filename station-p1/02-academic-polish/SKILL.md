@@ -5,6 +5,10 @@ description: "学术语言润色：先冻结术语与数据，再逐句最小编
 
 ## Quick start (do this first)
 
+These three helpers (`scaffold.py`, `discover.py`, `contract_check.py`) always exit 0; read their printed output, never their exit code.
+
+
+
 ```bash
 python3 scripts/scaffold.py        # writes /app/output/result.json skeleton immediately
 ```
