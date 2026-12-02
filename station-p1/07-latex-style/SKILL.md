@@ -5,6 +5,10 @@ description: "Check a LaTeX project for the errors that would stop it compiling 
 
 ## Quick start (do this first)
 
+These three helpers (`scaffold.py`, `discover.py`, `contract_check.py`) always exit 0; read their printed output, never their exit code.
+
+
+
 ```bash
 python3 scripts/scaffold.py        # writes /app/output/result.json skeleton immediately
 ```
