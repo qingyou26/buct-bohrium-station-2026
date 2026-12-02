@@ -5,6 +5,10 @@ description: "Reconcile a manuscript's citations with its reference list and ren
 
 ## Quick start (do this first)
 
+These three helpers (`scaffold.py`, `discover.py`, `contract_check.py`) always exit 0; read their printed output, never their exit code.
+
+
+
 ```bash
 python3 scripts/scaffold.py        # writes /app/output/result.json skeleton immediately
 ```
