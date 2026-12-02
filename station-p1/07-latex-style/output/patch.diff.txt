@@ -1,0 +1,12 @@
+--- a/main.tex
++++ b/main.tex
+@@ -8,7 +8,8 @@
+ \usepackage{graphicx}
+ \usepackage{booktabs}
+-\usepackage{hyperref}
+ \usepackage{amsmath}
+ \usepackage{multirow}
++\usepackage{float}
++\usepackage{hyperref}
+ \title{示例稿件：静态自洽检查演示}
+ \author{示例作者}
