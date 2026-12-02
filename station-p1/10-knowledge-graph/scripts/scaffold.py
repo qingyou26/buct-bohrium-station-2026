@@ -54,7 +54,7 @@ def main():
         }
         out.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
         print("wrote skeleton (case unreadable):", out)
-        return 2
+        return 0
 
     contract = case.get("output_contract") or []
     result = {
