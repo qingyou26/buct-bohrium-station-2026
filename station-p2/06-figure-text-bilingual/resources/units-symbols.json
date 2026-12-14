@@ -1,0 +1,275 @@
+{
+  "version": "1.0",
+  "title": "科学符号与单位规范表（科研图内文字）",
+  "notes": [
+    "本表用于扫描与提示，不替代案例给定的正确文本；默认策略 copy_exact：照抄案例给定文本，表里的规则只报告、不自动改字。",
+    "只有案例明确要求按 SI 规范重排符号、且 plan 里把 symbol_policy 设为 normalize_units 时，才按规则自动替换 error 级命中，并把用到的规则 id 写进 change_log。",
+    "微符号：μ（U+03BC，希腊字母 mu）与 µ（U+00B5，micro sign）都常见；本表把 U+03BC 作为规范形，U+00B5 仅提示（warn）。若案例给定 U+00B5，必须照抄并在 uncertainty 记录。",
+    "上下标一律使用 Unicode：⁻ ¹ ² ³ ⁴ ⁵ ⁶ ⁷ ⁸ ⁹ ⁰ ⁺ 与 ₀ ₁ ₂ ₃ ₄ ₅ ₆ ₇ ₈ ₉；不要用 ^ 或 HTML 标签。",
+    "数值与单位之间留一个普通空格（25 °C、5 mg/L）；° 与 C 之间不留空格；% 默认紧跟数值（50%）——期刊风格不同时以案例为准。"
+  ],
+  "micro_sign": {
+    "canonical": "μ",
+    "canonical_codepoint": "U+03BC",
+    "variant": "µ",
+    "variant_codepoint": "U+00B5",
+    "policy": "canonical_when_normalizing_else_copy_given"
+  },
+  "superscript_map": {
+    "0": "⁰",
+    "1": "¹",
+    "2": "²",
+    "3": "³",
+    "4": "⁴",
+    "5": "⁵",
+    "6": "⁶",
+    "7": "⁷",
+    "8": "⁸",
+    "9": "⁹",
+    "+": "⁺",
+    "-": "⁻",
+    "−": "⁻"
+  },
+  "subscript_map": {
+    "0": "₀",
+    "1": "₁",
+    "2": "₂",
+    "3": "₃",
+    "4": "₄",
+    "5": "₅",
+    "6": "₆",
+    "7": "₇",
+    "8": "₈",
+    "9": "₉"
+  },
+  "canonical_examples": [
+    {"wrong": "25oC", "right": "25 °C"},
+    {"wrong": "25℃", "right": "25 °C"},
+    {"wrong": "5um", "right": "5 μm"},
+    {"wrong": "5 uM", "right": "5 μM"},
+    {"wrong": "m-2", "right": "m⁻²"},
+    {"wrong": "m2/g", "right": "m²/g"},
+    {"wrong": "10^4 cells/mL", "right": "10⁴ cells/mL"},
+    {"wrong": "F g-1", "right": "F g⁻¹"},
+    {"wrong": "CO2", "right": "CO₂"},
+    {"wrong": "5mg/L", "right": "5 mg/L"},
+    {"wrong": "+/-", "right": "±"},
+    {"wrong": "R2 = 0.98", "right": "R² = 0.98"}
+  ],
+  "unit_tokens": [
+    "cells/mL", "mg/cm³", "mg/cm³", "g/cm³", "mol/L", "mmol/L", "mg/L", "g/L",
+    "m²/g", "m²/s", "cm²/s", "m⁻²", "m⁻¹", "cm⁻²", "L⁻¹", "mL⁻¹", "mol⁻¹", "g⁻¹",
+    "s⁻¹", "min⁻¹", "h⁻¹", "m³", "cm³", "dm³", "mm³", "m²", "cm²", "mm²", "μm²", "nm²",
+    "mm", "μm", "nm", "cm", "dm", "km", "ms", "μs", "min", "h", "d", "s", "m",
+    "μmol", "mmol", "nmol", "mol", "μg", "mg", "kg", "ng", "pg", "g",
+    "μL", "mL", "L", "μM", "mM", "nM", "pM", "M",
+    "kPa", "MPa", "GPa", "Pa", "kV", "mV", "kW", "mW", "kJ", "MHz", "kHz", "GHz", "Hz",
+    "rpm", "μS", "μA", "μW", "μV", "μF", "μH", "mA", "nA", "A", "K", "J", "W", "V",
+    "eV", "keV", "MeV", "atm", "bar", "°C", "%", "Ω", "Å", "a.u.", "M"
+  ],
+  "rules": [
+    {
+      "id": "SYM-MICRO-SIGN",
+      "kind": "regex",
+      "pattern": "µ",
+      "replacement": "μ",
+      "severity": "warn",
+      "title": "micro sign U+00B5",
+      "message": "使用了 micro sign µ（U+00B5）；规范形为 μ（U+03BC）。若案例给定文本就是 µ，则照抄并在 uncertainty 说明。"
+    },
+    {
+      "id": "SYM-MICRO-ASCII",
+      "kind": "regex",
+      "pattern": "(?<![A-Za-z])u(?=(?:mol|Pa|L|g|m|M|S|s|A|C|W|V|F|H|Ω|J)\\b)",
+      "replacement": "μ",
+      "severity": "error",
+      "title": "ASCII u used for micro",
+      "message": "用 ASCII u 代替微符号；应写 μ（如 μM、μL、μm、μg）。"
+    },
+    {
+      "id": "SYM-DEG-CELLS",
+      "kind": "regex",
+      "pattern": "℃",
+      "replacement": "°C",
+      "severity": "error",
+      "title": "single codepoint degree Celsius",
+      "message": "使用兼容码位 ℃；规范写法为 °C（U+00B0 + C），便于字体与检索一致。"
+    },
+    {
+      "id": "SYM-DEG-MASC",
+      "kind": "regex",
+      "pattern": "º(?=C)",
+      "replacement": "°",
+      "severity": "error",
+      "title": "masculine ordinal used as degree",
+      "message": "º 是阳性序数符，不是度符号；应写 °（U+00B0）。"
+    },
+    {
+      "id": "SYM-DEG-WORD",
+      "kind": "regex",
+      "pattern": "(?i)\\bdeg(?:ree)?s?\\s*\\.?\\s*C\\b",
+      "replacement": "°C",
+      "severity": "error",
+      "title": "degree Celsius spelled out",
+      "message": "温度单位应写 °C，不写 degC / deg C / degree C。"
+    },
+    {
+      "id": "SYM-DEG-SPACE",
+      "kind": "regex",
+      "pattern": "°\\s+C",
+      "replacement": "°C",
+      "severity": "error",
+      "title": "space between degree and C",
+      "message": "°C 内部不留空格；数值与 °C 之间留一个空格（25 °C）。"
+    },
+    {
+      "id": "SYM-DEG-OC",
+      "kind": "regex",
+      "pattern": "(?<![A-Za-z])oC(?![A-Za-z])",
+      "replacement": "°C",
+      "severity": "warn",
+      "title": "oC for degree Celsius",
+      "message": "oC 常见于把度符号打成字母 o；应写 °C。"
+    },
+    {
+      "id": "SYM-SUP-CARET",
+      "kind": "caret",
+      "pattern": "\\^([+\\-−]?\\d+)",
+      "severity": "error",
+      "title": "caret exponent",
+      "message": "幂次/单位指数不要用 ^；应使用 Unicode 上标（如 m⁻²、10⁴、R²）。"
+    },
+    {
+      "id": "SYM-SUP-UNITS",
+      "kind": "unit_exp",
+      "pattern": "(?<![A-Za-z])(mol|min|cm|mm|nm|μm|µm|mL|kg|Pa|m|s|h|d|L|g|K|J|W|V|A)([-−]?[123])(?![A-Za-z0-9])",
+      "severity": "error",
+      "title": "unit exponent written inline",
+      "message": "单位指数应写成上标（m⁻²、s⁻¹、g⁻¹、cm³），不要写 m-2 / m2 / cm3。"
+    },
+    {
+      "id": "SYM-SUB-CHEM",
+      "kind": "chem_digits",
+      "pattern": "(?<![A-Za-z0-9])(H2SO4|H2O2|C2H6|C2H4|C6H6|CH4|NH3|SO2|SO3|NO2|CO3|HCO3|H2O|CO2|H2S|O2|N2)(?![A-Za-z0-9])",
+      "severity": "error",
+      "title": "chemical formula digits inline",
+      "message": "化学式中的数字应为下标（CO₂、H₂O、NH₃、H₂SO₄）。"
+    },
+    {
+      "id": "SYM-R2",
+      "kind": "regex",
+      "pattern": "(?<![A-Za-z0-9])R2(?![0-9A-Za-z])",
+      "replacement": "R²",
+      "severity": "warn",
+      "title": "R2 for R squared",
+      "message": "决定系数应写 R²（上标 2），除非 R2 是样本/仪器编号。"
+    },
+    {
+      "id": "SYM-PLUSMINUS",
+      "kind": "regex",
+      "pattern": "\\+/-",
+      "replacement": "±",
+      "severity": "error",
+      "title": "plus-minus as ASCII",
+      "message": "正负号应写 ±。"
+    },
+    {
+      "id": "SYM-ARROW",
+      "kind": "regex",
+      "pattern": "-+>",
+      "replacement": "→",
+      "severity": "error",
+      "title": "ASCII arrow",
+      "message": "流程/指向箭头应写 →（或使用排版工具里的箭头符号）。"
+    },
+    {
+      "id": "SYM-APPROX",
+      "kind": "regex",
+      "pattern": "~\\s*(?=\\d)",
+      "replacement": "≈ ",
+      "severity": "warn",
+      "title": "tilde for approximately",
+      "message": "数值前的约等于建议写 ≈（~ 常用于区间，易歧义）。"
+    },
+    {
+      "id": "SYM-DEG-NUM",
+      "kind": "regex",
+      "pattern": "(\\d)\\s*deg(?:rees?)?\\b",
+      "replacement": "\\1°",
+      "severity": "warn",
+      "title": "degrees word after number",
+      "message": "角度/温度数值后的 deg / degrees 建议写 °。"
+    },
+    {
+      "id": "SYM-TIME-SEC",
+      "kind": "regex",
+      "pattern": "(?i)\\bsecs?\\b",
+      "replacement": "s",
+      "severity": "warn",
+      "title": "sec instead of s",
+      "message": "秒的单位符号为 s，不写 sec。"
+    },
+    {
+      "id": "SYM-TIME-HR",
+      "kind": "regex",
+      "pattern": "(?i)\\bhrs?\\b",
+      "replacement": "h",
+      "severity": "warn",
+      "title": "hr instead of h",
+      "message": "小时的单位符号为 h，不写 hr。"
+    },
+    {
+      "id": "SYM-TIME-MIN",
+      "kind": "regex",
+      "pattern": "(?i)\\bmins\\b",
+      "replacement": "min",
+      "severity": "warn",
+      "title": "mins instead of min",
+      "message": "分钟的单位符号为 min，不写 mins。"
+    },
+    {
+      "id": "SYM-LITER-ML",
+      "kind": "regex",
+      "pattern": "(?<=[0-9])ml\\b",
+      "replacement": "mL",
+      "severity": "warn",
+      "title": "ml instead of mL",
+      "message": "毫升的单位符号为 mL（大写 L）。"
+    },
+    {
+      "id": "SYM-LITER-L",
+      "kind": "regex",
+      "pattern": "(?<=[0-9/])l\\b",
+      "replacement": "L",
+      "severity": "warn",
+      "title": "l instead of L",
+      "message": "升的单位符号为 L（大写），避免与数字 1 混淆。"
+    },
+    {
+      "id": "SYM-X10",
+      "kind": "regex",
+      "pattern": "(?<=\\d)\\s*[xX]\\s*(?=10\\b)",
+      "replacement": " × ",
+      "severity": "warn",
+      "title": "x for multiplication sign",
+      "message": "乘号应写 ×（如 2 × 10⁴）。"
+    },
+    {
+      "id": "SYM-SCI-EXP",
+      "kind": "sci_exp",
+      "pattern": "([×x]\\s*10)([-−]?\\d+)\\b",
+      "severity": "error",
+      "title": "scientific notation exponent not superscript",
+      "message": "科学计数法指数应上标（2 × 10⁻³）。"
+    },
+    {
+      "id": "SYM-SPACING",
+      "kind": "regex",
+      "pattern": "(\\d)(m²|m³|cm²|cm³|mm²|μm²|nm²|μL|μg|μmol|μM|μS|μA|μW|μV|μm|mL|mg|kg|ng|pg|mmol|nmol|mol|mM|nM|pM|nm|mm|cm|km|ms|μs|min|kPa|MPa|GPa|Pa|kV|mV|kW|mW|kJ|MHz|kHz|GHz|Hz|rpm|°C|m⁻²|m⁻¹|s⁻¹|min⁻¹|cm⁻²|L⁻¹|mL⁻¹|mol⁻¹|g⁻¹|K|L|g|m|s|h|d|M|V|W|J)(?![A-Za-z])",
+      "replacement": "\\1 \\2",
+      "severity": "warn",
+      "title": "missing space between value and unit",
+      "message": "数值与单位之间应留一个空格（25 °C、5 mg/L）。若原出版风格要求紧排，以案例为准。"
+    }
+  ]
+}
