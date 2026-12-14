@@ -1,0 +1,13 @@
+{
+  "case_id": "demo-bad-001",
+  "example": true,
+  "_note": "示例，非评分案例。故意缺必填列并引用一个不存在的材料，用于演示失败定位与恢复点。",
+  "task_type": "multistep-data-analysis",
+  "task": "演示坏输入：必填列 protein_g 不存在，且 materials 中列了一个不存在的文件。",
+  "materials": ["demo-small.csv", "not-exist.csv"],
+  "expected_columns": ["group", "glucose_mmol_L", "protein_g"],
+  "output_contract": [
+    "case_id", "status", "cleaned_data", "statistics", "figures", "report",
+    "evidence", "uncertainty", "change_log", "quality_checks"
+  ]
+}
