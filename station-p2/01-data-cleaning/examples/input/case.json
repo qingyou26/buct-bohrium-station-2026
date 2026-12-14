@@ -1,0 +1,25 @@
+{
+  "_note": "示例，非评分案例。合成水质汇总表，用于演示 input -> dataclean.py -> cleaned_table.csv + quality_report + result.json 的完整接口；不是平台正式案例，也不是预制答案。",
+  "case_id": "example-water-quality-cleaning-001",
+  "title": "示例：河流水质汇总表清洗（示例，非评分案例）",
+  "description": "最小合成案例：含缺失编码、未检测、低于检出限、真实 0、完全重复、近似重复、同键冲突、规则异常、统计异常、混合单位与日期格式。仅用于演示。",
+  "task_type": "research-data-cleaning",
+  "materials": [
+    {"path": "sample_raw.csv", "kind": "table"},
+    {"path": "data-dictionary.md", "kind": "dictionary"},
+    {"path": "metric-rules.json", "kind": "rules"},
+    {"path": "cleaning-workorder.md", "kind": "workorder"}
+  ],
+  "output_contract": [
+    "case_id",
+    "status",
+    "cleaned_table",
+    "quality_report",
+    "field_issues",
+    "rules_applied",
+    "sources",
+    "uncertainty",
+    "change_log",
+    "qc"
+  ]
+}
