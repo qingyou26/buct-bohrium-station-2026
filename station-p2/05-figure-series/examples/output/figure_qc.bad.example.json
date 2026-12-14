@@ -1,0 +1,131 @@
+{
+  "report": "figure_qc",
+  "action": "figure_qc",
+  "note": "示例，非评分案例。由 case.example.json 归一化得到的工作计划；fig03 在示例计划中为 2 个 cell（以本计划为准）。真实运行时，AI 从 /input/case.json 读取并填写本文件。",
+  "style_id": "g01-example-series",
+  "style_lock_sha256": "270a6731f6b4cabe9cb352740897b62ec0fd43c8422750a7c4810eae6ecba5c1",
+  "style_errors": [],
+  "style_warnings": [],
+  "prompt_manifest_checked": true,
+  "prompt_issues": [],
+  "figures": [
+    {
+      "figure_id": "fig01",
+      "operation": "restyle",
+      "format": "svg",
+      "outputs": {
+        "svg": "figures/fig01.svg"
+      },
+      "status": "needs_fix",
+      "issues": [
+        {
+          "code": "LABEL_MISSING",
+          "severity": "fail",
+          "message": "required label 'AuNP' is not present as rendered text"
+        },
+        {
+          "code": "COLOR_NOT_LOCKED",
+          "severity": "fail",
+          "message": "colour #FF00FF is not in the style lock palette (#FF00FF)"
+        },
+        {
+          "code": "FONT_NOT_LOCKED",
+          "severity": "fail",
+          "message": "font-family 'comic sans ms' is not in the style lock (arial, helvetica, noto sans cjk sc, sans-serif)"
+        },
+        {
+          "code": "GRADIENT_FORBIDDEN",
+          "severity": "fail",
+          "message": "style lock forbids gradients but the SVG defines one"
+        },
+        {
+          "code": "SHADOW_FORBIDDEN",
+          "severity": "fail",
+          "message": "style lock forbids shadows/filters but the SVG uses one"
+        },
+        {
+          "code": "ASSET_COUNT_MISMATCH",
+          "severity": "fail",
+          "message": "asset A01 appears 2 time(s); content inventory requires 3"
+        }
+      ],
+      "metrics": {
+        "labels_required": 4,
+        "labels_found": 3,
+        "colors_allowed": 7,
+        "fonts_allowed": 4,
+        "asset_instances": {
+          "A01": 2,
+          "A02": 1
+        },
+        "font_family_declared": [
+          "arial",
+          "comic sans ms"
+        ]
+      }
+    },
+    {
+      "figure_id": "fig02",
+      "operation": "restyle",
+      "format": "svg",
+      "outputs": {
+        "svg": "figures/fig02.svg"
+      },
+      "status": "consistent",
+      "issues": [],
+      "metrics": {
+        "labels_required": 4,
+        "labels_found": 4,
+        "colors_allowed": 7,
+        "fonts_allowed": 4,
+        "asset_instances": {
+          "A01": 2,
+          "A03": 1,
+          "A02": 1
+        },
+        "font_family_declared": [
+          "arial"
+        ]
+      }
+    },
+    {
+      "figure_id": "fig03",
+      "operation": "new",
+      "format": "svg",
+      "outputs": {
+        "svg": "figures/fig03.svg"
+      },
+      "status": "consistent",
+      "issues": [],
+      "metrics": {
+        "labels_required": 4,
+        "labels_found": 4,
+        "colors_allowed": 7,
+        "fonts_allowed": 4,
+        "asset_instances": {
+          "A01": 2,
+          "A03": 2,
+          "A02": 1
+        },
+        "font_family_declared": [
+          "arial"
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "figures": 3,
+    "consistent": 2,
+    "review": 0,
+    "needs_fix": 1,
+    "fails": 6,
+    "warns_or_manual": 0
+  },
+  "verdict": "needs_fix",
+  "limits": [
+    "SVG checks are lexical: they verify the declared contract, not scientific meaning or visual quality.",
+    "Raster/PDF outputs cannot be inspected here; they require the visual checklist in resources/self-check.md.",
+    "A figure whose labels are converted to outlines cannot be label-checked; it is flagged manual.",
+    "Image models are stochastic: a clean config/prompt pair does not prove the rendered pixels obey it."
+  ]
+}
