@@ -1,0 +1,23 @@
+{
+  "case_id": "demo-multistep-001",
+  "example": true,
+  "_note": "示例，非评分案例。合成小数据，仅用于演示接口与完整流程；正式案例由平台提供，字段可能不同。",
+  "task_type": "multistep-data-analysis",
+  "task": "比较 control 与 treatment 两组的空腹血糖（glucose_mmol_L）和体重（weight_g），给出描述统计、分组比较、图表与可复核证据；表格含缺失标记、完全重复行与一个疑似异常值，按明示规则处理。",
+  "materials": ["demo-small.csv", "demo-replicates.json"],
+  "output_contract": [
+    "case_id", "status", "task_boundary", "plan", "cleaned_data", "statistics",
+    "figures", "report", "field_mapping", "evidence", "sources", "uncertainty",
+    "change_log", "quality_checks", "code", "queries"
+  ],
+  "data_dictionary": {
+    "glucose_mmol_L": {"description": "空腹血糖", "unit": "mmol/L"},
+    "weight_g": {"description": "体重", "unit": "g"},
+    "group": {"description": "实验分组", "unit": null}
+  },
+  "constraints": [
+    "不编造数值；缺失、重复、异常值处理规则必须写明",
+    "统计口径与图表误差线含义必须一致",
+    "保留原始值、字段映射、规则、结果、代码与质检证据"
+  ]
+}
