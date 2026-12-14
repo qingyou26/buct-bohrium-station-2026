@@ -1,0 +1,18 @@
+{
+  "note": "示例，非评分案例（合成图稿读回）",
+  "source": "视觉复核改后合成图稿后逐字读回（示例，非评分案例；正式运行时由视觉模型重读最终图稿）",
+  "labels": [
+    {"id": "L01", "text": "光照时间 (min)\nIrradiation time (min)"},
+    {"id": "L02", "text": "降解率 (%)\nDegradation rate (%)"},
+    {"id": "L03", "text": "0.1 g/L 催化剂\n0.1 g/L catalyst"},
+    {"id": "L04", "text": "BET 比表面积 (m²/g)\nBET surface area (m²/g)"},
+    {"id": "L05", "text": "25 °C，1 atm\n25 °C, 1 atm"},
+    {"id": "T01", "text": "0"},
+    {"id": "T02", "text": "20"},
+    {"id": "T03", "text": "40"},
+    {"id": "T04", "text": "Control"},
+    {"id": "T05", "text": "RhB"},
+    {"id": "T06", "text": "(a)"},
+    {"id": "T07", "text": "(b)"}
+  ]
+}
