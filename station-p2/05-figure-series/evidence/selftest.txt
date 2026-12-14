@@ -1,0 +1,19 @@
+G01 figure-series selftest — 示例，非评分案例 (synthetic example only)
+[PASS] style_example_valid — errors=0 warnings=0
+[PASS] style_invalid_detected — errors=4
+[PASS] seal_tamper_detected — tampered palette is detected; sealed copy stays valid
+[PASS] style_diff_classifies — drift=drift extension=extension_only
+[PASS] make_prompts_ready — figures=3 verdict=ready
+[PASS] prompt_generation_deterministic — same prompt hashes across two runs
+[PASS] make_prompts_blocks_bad_mapping — unknown asset id blocks prompt generation
+[PASS] figure_qc_good_consistent — summary={'figures': 3, 'consistent': 3, 'review': 0, 'needs_fix': 0, 'fails': 0, 'warns_or_manual': 0}
+[PASS] figure_qc_catches_seeded_violations — missing=[]
+[PASS] prompt_stale_detected — content changed after prompt compilation
+[PASS] contract_gate_incomplete_then_complete — skeleton flagged, filled result passes (empty uncertainty allowed)
+[PASS] delivery_check_pass — checks=10
+[PASS] package_audit_pass — files=38 total_bytes=295531 max_file=34215 warnings=['GITHUB_PENDING']
+[PASS] package_audit_rejects_binary — PNG in the package is rejected
+metrics: palette_roles=7 fonts=2 render_recipes=4 assets=3 figures=3 prompts=3 qc_good=consistent qc_bad=needs_fix
+package: files=38 total_bytes=295531 max_file_bytes=34215 violations=0 warnings=1
+style_lock_sha256: 270a6731f6b4cabe9cb352740897b62ec0fd43c8422750a7c4810eae6ecba5c1
+SELFTEST: 14/14 PASS
