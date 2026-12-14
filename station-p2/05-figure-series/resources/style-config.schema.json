@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "g01-style-config.schema.json",
+  "title": "G01 figure-series style lock",
+  "description": "A single JSON object that freezes the visual vocabulary of a figure series. The semantic object -> asset -> recipe mapping lives in the figure plan / asset-map CSV, so adding an object does not require changing the style. Roles are referenced by name; hex values are the only colours a delivered figure may use. scripts/style_lock.py validates this structure, seals it with lock_sha256 and classifies diffs.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "style_id",
+    "source",
+    "palette",
+    "typography",
+    "strokes",
+    "shapes",
+    "icons",
+    "render_recipes",
+    "rules"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "style_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable id reused across all figures and later additions/replacements."
+    },
+    "lock_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "sha256 of the canonically serialized config WITHOUT this field; set by 'style_lock.py seal'. Editing any other field after sealing makes validate fail until the style is intentionally resealed and diffed."
+    },
+    "source": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "description": "provided_config | reference_figure | style_notes | mixed | assumed (free text, recorded honestly)."
+        },
+        "refs": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "locked_at": {"type": "string"},
+        "notes": {"type": "string"}
+      }
+    },
+    "canvas": {
+      "type": "object",
+      "properties": {
+        "background": {"$ref": "#/$defs/hex"},
+        "margin_mm": {"type": "number", "minimum": 0},
+        "default_aspect": {"type": "string"},
+        "width_mm": {"type": "number", "exclusiveMinimum": 0},
+        "height_mm": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "palette": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"$ref": "#/$defs/hex"},
+      "description": "role -> exact colour. Role names are shared vocabulary ('ink', 'primary', 'accent', ...). Never introduce a colour outside this map + extra_allowed_hex."
+    },
+    "extra_allowed_hex": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/hex"},
+      "default": [],
+      "description": "Escape hatch for source-forced neutral colours; keep empty unless a case explicitly requires another exact colour."
+    },
+    "typography": {
+      "type": "object",
+      "required": ["family", "sizes_pt"],
+      "properties": {
+        "family": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {"type": "string", "minLength": 1},
+          "description": "language/script -> font family, e.g. latin/cjk. Every family here is allowed in figures."
+        },
+        "fallback": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "description": "Allowed generic / fallback families; keep this list identical in every figure."
+        },
+        "sizes_pt": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {"type": "number", "exclusiveMinimum": 0},
+          "description": "role -> point size, e.g. panel_label/node_label/annotation/legend."
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": {"type": "string"}
+        }
+      }
+    },
+    "strokes": {
+      "type": "object",
+      "required": ["widths_pt"],
+      "properties": {
+        "widths_pt": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {"type": "number", "exclusiveMinimum": 0},
+          "description": "role -> point width, e.g. outline/connector/emphasis."
+        },
+        "connector": {
+          "type": "object",
+          "properties": {
+            "style": {"type": "string", "description": "solid | dashed | ..."},
+            "arrowhead": {"type": "string", "description": "filled_triangle | open | none | ..."},
+            "orthogonal": {"type": "boolean"},
+            "label_placement": {"type": "string"}
+          }
+        },
+        "join": {"type": "string"},
+        "cap": {"type": "string"}
+      }
+    },
+    "shapes": {
+      "type": "object",
+      "properties": {
+        "corner_radius_mm": {"type": "number", "minimum": 0},
+        "gradient": {"type": "boolean", "default": false},
+        "shadow": {"type": "boolean", "default": false},
+        "texture": {"type": "string"}
+      }
+    },
+    "icons": {
+      "type": "object",
+      "properties": {
+        "style": {"type": "string"},
+        "outline_pt": {"type": "number", "exclusiveMinimum": 0},
+        "consistency": {"type": "string"}
+      }
+    },
+    "render_recipes": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"$ref": "#/$defs/recipe"},
+      "description": "recipe_id -> how an object class is drawn. The same recipe and approved asset must be reused for the same object in every figure. Adding a new recipe is classified as 'extension' (not drift) by style_lock.py diff."
+    },
+    "layout": {
+      "type": "object",
+      "description": "Free-form series constants: grid, reading order, panel-label position, caption policy, ..."
+    },
+    "rules": {
+      "type": "object",
+      "properties": {
+        "require": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "forbid": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      },
+      "description": "Short imperative rules copied verbatim into every prompt and negative prompt."
+    }
+  },
+  "$defs": {
+    "hex": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{3}([0-9A-Fa-f]{3})?$"
+    },
+    "positive": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "recipe": {
+      "type": "object",
+      "properties": {
+        "icon": {"type": "string"},
+        "fill_role": {"type": "string", "description": "must be a key of palette"},
+        "outline_role": {"type": "string", "description": "must be a key of palette"},
+        "outline_width": {"type": "string", "description": "must be a key of strokes.widths_pt"},
+        "label_role": {"type": "string", "description": "must be a key of typography.sizes_pt"},
+        "size_rule": {"type": "string"},
+        "notes": {"type": "string"},
+        "description": {"type": "string"}
+      }
+    }
+  }
+}
