@@ -1,0 +1,20 @@
+table_id,column,issue
+sample_raw,ph,rule outliers flagged: 1
+sample_raw,ph,statistical outliers flagged: 1
+sample_raw,turbidity_ntu,missing:2->2 (rate 13.33%)
+sample_raw,turbidity_ntu,sentinel code(s): 1
+sample_raw,turbidity_ntu,not_detected preserved: before=1 after=1
+sample_raw,turbidity_ntu,detected zeros kept as real values: before=1 after=1
+sample_raw,turbidity_ntu,statistical outliers flagged: 1
+sample_raw,nitrate_mg_L,missing:3->2 (rate 20.00%)
+sample_raw,nitrate_mg_L,sentinel code(s): 1
+sample_raw,nitrate_mg_L,detected zeros kept as real values: before=2 after=1
+sample_raw,nitrate_mg_L,statistical outliers flagged: 2
+sample_raw,lead_ug_L,below_lod preserved: before=1 after=1
+sample_raw,lead_ug_L,unit converted mg/L->μg/L: 1
+sample_raw,lead_ug_L,statistical outliers flagged: 3
+sample_raw,remark,missing:9->9 (rate 60.00%)
+sample_raw,*,"exact duplicate group kept row 3, dropped [4]"
+sample_raw,*,"near duplicate group kept row 5, dropped [6] (normalized_key)"
+sample_raw,*,"same-key conflict kept rows [7, 8]; differing columns ['nitrate_mg_L']"
+sample_raw,*,"similar rows [9, 10] with different key (similarity 1.00); kept"
