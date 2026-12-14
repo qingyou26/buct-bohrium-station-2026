@@ -1,0 +1,573 @@
+{
+  "fields": [
+    {
+      "table_id": "sample_raw",
+      "field": "sample_id",
+      "original_field": "sample_id",
+      "inferred_type": "text",
+      "type_source": "examples/input/data-dictionary.md#row1",
+      "unit": null,
+      "unit_source": null,
+      "outlier_action": "flag",
+      "rules": [
+        {
+          "attribute": "type",
+          "value": "text",
+          "source": "examples/input/data-dictionary.md#row1"
+        },
+        {
+          "attribute": "outlier_action",
+          "value": "flag",
+          "source": "examples/input/data-dictionary.md#row1"
+        },
+        {
+          "attribute": "description",
+          "value": "样品编号(主键,区分批次)",
+          "source": "examples/input/data-dictionary.md#row1"
+        }
+      ],
+      "changes_by_rule": {
+        "FMT-003": 1
+      },
+      "rule_flagged": 0,
+      "stat_flagged": 0
+    },
+    {
+      "table_id": "sample_raw",
+      "field": "batch",
+      "original_field": "batch",
+      "inferred_type": "text",
+      "type_source": "examples/input/data-dictionary.md#row2",
+      "unit": null,
+      "unit_source": null,
+      "outlier_action": "flag",
+      "rules": [
+        {
+          "attribute": "type",
+          "value": "text",
+          "source": "examples/input/data-dictionary.md#row2"
+        },
+        {
+          "attribute": "outlier_action",
+          "value": "flag",
+          "source": "examples/input/data-dictionary.md#row2"
+        },
+        {
+          "attribute": "description",
+          "value": "批次号(与样品编号、采样日期共同构成主键)",
+          "source": "examples/input/data-dictionary.md#row2"
+        }
+      ],
+      "changes_by_rule": {},
+      "rule_flagged": 0,
+      "stat_flagged": 0
+    },
+    {
+      "table_id": "sample_raw",
+      "field": "site",
+      "original_field": "site",
+      "inferred_type": "text",
+      "type_source": "examples/input/data-dictionary.md#row3",
+      "unit": null,
+      "unit_source": null,
+      "outlier_action": "flag",
+      "rules": [
+        {
+          "attribute": "type",
+          "value": "text",
+          "source": "examples/input/data-dictionary.md#row3"
+        },
+        {
+          "attribute": "outlier_action",
+          "value": "flag",
+          "source": "examples/input/data-dictionary.md#row3"
+        },
+        {
+          "attribute": "description",
+          "value": "采样断面",
+          "source": "examples/input/data-dictionary.md#row3"
+        }
+      ],
+      "changes_by_rule": {},
+      "rule_flagged": 0,
+      "stat_flagged": 0
+    },
+    {
+      "table_id": "sample_raw",
+      "field": "sampled_on",
+      "original_field": "sampled_on",
+      "inferred_type": "date",
+      "type_source": "examples/input/data-dictionary.md#row4",
+      "unit": null,
+      "unit_source": null,
+      "outlier_action": "flag",
+      "rules": [
+        {
+          "attribute": "type",
+          "value": "date",
+          "source": "examples/input/data-dictionary.md#row4"
+        },
+        {
+          "attribute": "outlier_action",
+          "value": "flag",
+          "source": "examples/input/data-dictionary.md#row4"
+        },
+        {
+          "attribute": "description",
+          "value": "采样日期",
+          "source": "examples/input/data-dictionary.md#row4"
+        }
+      ],
+      "changes_by_rule": {
+        "FMT-002": 2
+      },
+      "rule_flagged": 0,
+      "stat_flagged": 0
+    },
+    {
+      "table_id": "sample_raw",
+      "field": "ph",
+      "original_field": "ph",
+      "inferred_type": "numeric",
+      "type_source": "examples/input/data-dictionary.md#row5",
+      "unit": "pH",
+      "unit_source": null,
+      "outlier_action": "flag",
+      "rules": [
+        {
+          "attribute": "type",
+          "value": "numeric",
+          "source": "examples/input/data-dictionary.md#row5"
+        },
+        {
+          "attribute": "unit",
+          "value": "pH",
+          "source": "examples/input/metric-rules.json#qc.ph"
+        },
+        {
+          "attribute": "min",
+          "value": 0.0,
+          "source": "examples/input/metric-rules.json#qc.ph"
+        },
+        {
+          "attribute": "max",
+          "value": 14.0,
+          "source": "examples/input/metric-rules.json#qc.ph"
+        },
+        {
+          "attribute": "missing_codes",
+          "value": [
+            "-999"
+          ],
+          "source": [
+            "examples/input/data-dictionary.md#row5",
+            "examples/input/metric-rules.json#qc.ph"
+          ]
+        },
+        {
+          "attribute": "outlier_action",
+          "value": "flag",
+          "source": "examples/input/metric-rules.json#qc.ph"
+        },
+        {
+          "attribute": "description",
+          "value": "酸碱度",
+          "source": "examples/input/data-dictionary.md#row5"
+        }
+      ],
+      "changes_by_rule": {},
+      "rule_flagged": 1,
+      "stat_flagged": 1
+    },
+    {
+      "table_id": "sample_raw",
+      "field": "turbidity_ntu",
+      "original_field": "turbidity_ntu",
+      "inferred_type": "numeric",
+      "type_source": "examples/input/data-dictionary.md#row6",
+      "unit": "NTU",
+      "unit_source": "NTU",
+      "outlier_action": "flag",
+      "rules": [
+        {
+          "attribute": "type",
+          "value": "numeric",
+          "source": "examples/input/data-dictionary.md#row6"
+        },
+        {
+          "attribute": "unit",
+          "value": "NTU",
+          "source": "examples/input/metric-rules.json#qc.turbidity_ntu"
+        },
+        {
+          "attribute": "min",
+          "value": 0.0,
+          "source": "examples/input/metric-rules.json#qc.turbidity_ntu"
+        },
+        {
+          "attribute": "max",
+          "value": 1000.0,
+          "source": "examples/input/metric-rules.json#qc.turbidity_ntu"
+        },
+        {
+          "attribute": "missing_codes",
+          "value": [
+            "-999"
+          ],
+          "source": [
+            "examples/input/data-dictionary.md#row6",
+            "examples/input/metric-rules.json#qc.turbidity_ntu"
+          ]
+        },
+        {
+          "attribute": "outlier_action",
+          "value": "flag",
+          "source": "examples/input/metric-rules.json#qc.turbidity_ntu"
+        },
+        {
+          "attribute": "description",
+          "value": "浊度",
+          "source": "examples/input/data-dictionary.md#row6"
+        }
+      ],
+      "changes_by_rule": {
+        "MISS-001": 1
+      },
+      "rule_flagged": 0,
+      "stat_flagged": 1
+    },
+    {
+      "table_id": "sample_raw",
+      "field": "nitrate_mg_L",
+      "original_field": "nitrate_mg_L",
+      "inferred_type": "numeric",
+      "type_source": "examples/input/data-dictionary.md#row7",
+      "unit": "mg/L",
+      "unit_source": "mg/L",
+      "outlier_action": "flag",
+      "rules": [
+        {
+          "attribute": "type",
+          "value": "numeric",
+          "source": "examples/input/data-dictionary.md#row7"
+        },
+        {
+          "attribute": "unit",
+          "value": "mg/L",
+          "source": "examples/input/metric-rules.json#qc.nitrate_mg_L"
+        },
+        {
+          "attribute": "min",
+          "value": 0.0,
+          "source": "examples/input/metric-rules.json#qc.nitrate_mg_L"
+        },
+        {
+          "attribute": "max",
+          "value": 100.0,
+          "source": "examples/input/metric-rules.json#qc.nitrate_mg_L"
+        },
+        {
+          "attribute": "missing_codes",
+          "value": [
+            "-999",
+            "NA"
+          ],
+          "source": [
+            "examples/input/data-dictionary.md#row7",
+            "examples/input/metric-rules.json#qc.nitrate_mg_L"
+          ]
+        },
+        {
+          "attribute": "outlier_action",
+          "value": "flag",
+          "source": "examples/input/metric-rules.json#qc.nitrate_mg_L"
+        },
+        {
+          "attribute": "description",
+          "value": "硝酸盐氮",
+          "source": "examples/input/data-dictionary.md#row7"
+        }
+      ],
+      "changes_by_rule": {
+        "MISS-001": 3
+      },
+      "rule_flagged": 0,
+      "stat_flagged": 2
+    },
+    {
+      "table_id": "sample_raw",
+      "field": "lead_ug_L",
+      "original_field": "lead_ug_L",
+      "inferred_type": "numeric",
+      "type_source": "examples/input/data-dictionary.md#row8",
+      "unit": "μg/L",
+      "unit_source": "μg/L",
+      "outlier_action": "flag",
+      "rules": [
+        {
+          "attribute": "type",
+          "value": "numeric",
+          "source": "examples/input/data-dictionary.md#row8"
+        },
+        {
+          "attribute": "unit",
+          "value": "μg/L",
+          "source": "examples/input/metric-rules.json#qc.lead_ug_L"
+        },
+        {
+          "attribute": "min",
+          "value": 0.0,
+          "source": "examples/input/metric-rules.json#qc.lead_ug_L"
+        },
+        {
+          "attribute": "max",
+          "value": 1000.0,
+          "source": "examples/input/metric-rules.json#qc.lead_ug_L"
+        },
+        {
+          "attribute": "missing_codes",
+          "value": [
+            "-999"
+          ],
+          "source": [
+            "examples/input/data-dictionary.md#row8",
+            "examples/input/metric-rules.json#qc.lead_ug_L"
+          ]
+        },
+        {
+          "attribute": "outlier_action",
+          "value": "flag",
+          "source": "examples/input/metric-rules.json#qc.lead_ug_L"
+        },
+        {
+          "attribute": "description",
+          "value": "溶解态铅",
+          "source": "examples/input/data-dictionary.md#row8"
+        }
+      ],
+      "changes_by_rule": {
+        "UNIT-001": 1
+      },
+      "rule_flagged": 0,
+      "stat_flagged": 3
+    },
+    {
+      "table_id": "sample_raw",
+      "field": "remark",
+      "original_field": "remark",
+      "inferred_type": "text",
+      "type_source": "examples/input/data-dictionary.md#row9",
+      "unit": null,
+      "unit_source": null,
+      "outlier_action": "flag",
+      "rules": [
+        {
+          "attribute": "type",
+          "value": "text",
+          "source": "examples/input/data-dictionary.md#row9"
+        },
+        {
+          "attribute": "outlier_action",
+          "value": "flag",
+          "source": "examples/input/data-dictionary.md#row9"
+        },
+        {
+          "attribute": "description",
+          "value": "备注(文本,不得当作缺失值处理)",
+          "source": "examples/input/data-dictionary.md#row9"
+        }
+      ],
+      "changes_by_rule": {},
+      "rule_flagged": 0,
+      "stat_flagged": 0
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "MISS-001",
+      "name": "missing / numeric sentinel -> blank",
+      "source": "resources/missing-codes.json",
+      "policy": "No imputation. 0 is not missing.",
+      "count": 3
+    },
+    {
+      "rule_id": "MISS-002",
+      "name": "not detected token preserved",
+      "source": "resources/missing-codes.json",
+      "policy": "Not detected is not 0 and not missing; kept as a distinct token.",
+      "count": 0
+    },
+    {
+      "rule_id": "MISS-003",
+      "name": "below-LOD token preserved",
+      "source": "resources/missing-codes.json",
+      "policy": "Censored observation; kept as token, never converted to 0.",
+      "count": 0
+    },
+    {
+      "rule_id": "ZERO-001",
+      "name": "explicit zero meaning (only when a rule declares it)",
+      "source": "case rule",
+      "policy": "Honors zero_means only when explicitly provided.",
+      "count": 0
+    },
+    {
+      "rule_id": "UNIT-001",
+      "name": "unit conversion (Decimal, same dimension only)",
+      "source": "data dictionary / metric rules",
+      "policy": "Factor and before/after recorded; unknown/cross-dimension left untouched.",
+      "count": 1
+    },
+    {
+      "rule_id": "UNIT-002",
+      "name": "embedded unit stripped to declared column unit",
+      "source": "data dictionary / header",
+      "policy": "Only when the unit is recognized or equals the declared target.",
+      "count": 0
+    },
+    {
+      "rule_id": "FMT-001",
+      "name": "numeric format normalization (thousands separator, unicode minus)",
+      "source": "resources/field-rules.json",
+      "policy": "Value preserved; precision not reduced.",
+      "count": 0
+    },
+    {
+      "rule_id": "FMT-002",
+      "name": "date normalization to ISO-8601",
+      "source": "data dictionary / rules",
+      "policy": "Only unambiguous year-first formats or a declared date_format.",
+      "count": 1
+    },
+    {
+      "rule_id": "FMT-003",
+      "name": "text whitespace normalization",
+      "source": "resources/field-rules.json",
+      "policy": "Trim and collapse spaces; original case preserved.",
+      "count": 0
+    },
+    {
+      "rule_id": "DUP-001",
+      "name": "drop row identical in every cleaned cell",
+      "source": "dedupe rule",
+      "policy": "Keep most complete / least changed row (tie: earliest).",
+      "count": 0
+    },
+    {
+      "rule_id": "DUP-002",
+      "name": "drop row with same normalized primary key and semantically equal values",
+      "source": "dedupe rule",
+      "policy": "Key and similarity basis recorded; conflicting same-key rows are kept and flagged.",
+      "count": 0
+    },
+    {
+      "rule_id": "DUP-003",
+      "name": "drop row with formatting-only key difference and semantically equal values",
+      "source": "dedupe rule",
+      "policy": "Loose-key merge only ignoring case/space/punctuation; opt-out via rule.",
+      "count": 0
+    },
+    {
+      "rule_id": "DUP-004",
+      "name": "keyless semantic full-row duplicate",
+      "source": "dedupe rule",
+      "policy": "Used only when no primary-key column can be established.",
+      "count": 0
+    },
+    {
+      "rule_id": "KEY-001",
+      "name": "same-key value conflict — keep all rows and flag",
+      "source": "dedupe rule",
+      "policy": "Never silently resolve conflicting measurements.",
+      "count": 1
+    },
+    {
+      "rule_id": "SIM-001",
+      "name": "similar measurements but different key — keep and list for review",
+      "source": "dedupe rule",
+      "policy": "Similar rows may be different batches; no auto-merge.",
+      "count": 1
+    },
+    {
+      "rule_id": "OUT-001",
+      "name": "rule-based outlier flagged (physical / QC bounds)",
+      "source": "data dictionary / metric rules",
+      "policy": "Default flag only, no deletion or cap.",
+      "count": 1
+    },
+    {
+      "rule_id": "OUT-002",
+      "name": "statistical outlier flagged (IQR and/or modified z-score)",
+      "source": "resources/field-rules.json",
+      "policy": "Default flag only; thresholds and n recorded.",
+      "count": 7
+    },
+    {
+      "rule_id": "OUT-003",
+      "name": "outlier capped (only when a rule explicitly says cap)",
+      "source": "case rule",
+      "policy": "Action and bound recorded in ledger.",
+      "count": 0
+    },
+    {
+      "rule_id": "OUT-004",
+      "name": "outlier set to missing (only when a rule explicitly says null)",
+      "source": "case rule",
+      "policy": "Never a default; recorded in ledger.",
+      "count": 0
+    },
+    {
+      "rule_id": "OUT-005",
+      "name": "row dropped for outlier (only when a rule explicitly says drop_row)",
+      "source": "case rule",
+      "policy": "Never a default; recorded in ledger.",
+      "count": 0
+    },
+    {
+      "rule_id": "UNIT-003",
+      "name": "unresolved unit / conflicting units",
+      "source": "data dictionary / data",
+      "policy": "Leave original value untouched and write an uncertainty entry.",
+      "count": 0
+    },
+    {
+      "rule_id": "TYPE-001",
+      "name": "declared type honored even if data disagrees",
+      "source": "data dictionary",
+      "policy": "Non-conforming cells are left as text and flagged.",
+      "count": 0
+    }
+  ],
+  "dedupe": {
+    "description": "先删“清洗后逐格完全相同”的严格重复；再按真实主键（列名推断或规则显式给出）删“键规范化后所有值语义相同”的近似重复。同键但值冲突时不删，保留并标记 key_conflict。",
+    "prefer": "most_complete_then_least_changed",
+    "allow_loose_key_merge": true,
+    "loose_key_note": "只忽略大小写、空白与标点差异；若同一松散键下所有测量值语义相同则判近似重复，否则仅列为候选。",
+    "similarity_threshold": 0.9,
+    "report_similar_distinct_keys": true,
+    "key_includes_temporal": true,
+    "key_includes_batch": true,
+    "keys": [
+      "sample_id",
+      "batch",
+      "sampled_on"
+    ],
+    "key_source": "workorder/dictionary prose"
+  },
+  "outliers": {
+    "methods": [
+      "iqr",
+      "mad"
+    ],
+    "iqr_k": 1.5,
+    "mad_z": 3.5,
+    "min_n": 5,
+    "action": "flag",
+    "rule_action_default": "flag",
+    "description": "规则判定用字典/规则的物理或 QC 上下限；统计判定用 IQR(1.5) 与 modified z-score(MAD, 3.5)。两种判定分别标注 method。默认只标记（flag），不删除、不盖帽、不填补；只有规则显式指定 cap / null / drop_row 才改值，并计入 ledger。",
+    "note": "统计异常只在 n>=min_n 的列上计算；规则异常值先按规则判定并从统计分布计算中排除，避免掩盖其他点。"
+  },
+  "policy": {
+    "impute": false
+  }
+}
