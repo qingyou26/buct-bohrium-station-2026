@@ -1,0 +1,49 @@
+{
+  "version": "1.0",
+  "title": "图内文字排版规则（换行 / 字号 / 间距 / 不遮挡）",
+  "principles": [
+    "只改目标文字：版式、数据点、坐标、颜色、图例色块、箭头指向、面板编号与非目标标签一律不动。",
+    "先保内容，再谈长短：不得为塞进框而删科学限定语（温度、时间、浓度、n、误差、单位、统计量）；先换行，再在允许范围内调字号，最后才考虑移动文字位置。",
+    "换行点优先级：语义边界 > 括号前 > 量词/介词前 > 空格处；中文可字间换行，英文只在空格或连字符处换行；上下标与单位不得拆开。",
+    "双语版：中文与英文各占一行（或案例指定的分隔符），两种语言字号一致；不把中英混在同一行里挤成一长条。",
+    "字号：同角色（轴标题 / 面板标签 / 图例 / 注释）字号必须一致；不得低于案例下限；不得靠缩小字号掩盖内容超长。",
+    "间距：文字与图形元素（数据点、误差棒、坐标轴、色块、箭头、其他文字）之间留白 >= 2 px；宁可移动文字，也不要压住数据。",
+    "对齐：轴标题与坐标轴居中对齐；面板标签置于面板左上角且不压数据；图例文字与色块基线对齐。",
+    "字体：沿用原图字体族与字重；中文缺字时用同一无衬线 CJK 字族的可用替代字体，并记录替代情况。"
+  ],
+  "char_width_em": {
+    "cjk": 1.0,
+    "space": 0.3,
+    "ascii": 0.55,
+    "other": 0.8
+  },
+  "line_height_default": 1.2,
+  "line_height_range": [1.0, 1.8],
+  "line_width_tolerance": 1.02,
+  "overflow_factor": 1.1,
+  "min_gap_px": 2,
+  "bbox_tolerance_px": 0.5,
+  "font_spread_tolerance_pt": 1.0,
+  "role_defaults": {
+    "axis-title": {"max_line_em": 16, "max_lines": 2, "min_font_pt": 8},
+    "panel-label": {"max_line_em": 6, "max_lines": 1, "min_font_pt": 8},
+    "legend-entry": {"max_line_em": 18, "max_lines": 2, "min_font_pt": 7},
+    "annotation": {"max_line_em": 18, "max_lines": 3, "min_font_pt": 7},
+    "tick-label": {"max_line_em": 6, "max_lines": 1, "min_font_pt": 7},
+    "default": {"max_line_em": 18, "max_lines": 2, "min_font_pt": 7}
+  },
+  "line_break_guidance": [
+    "轴标题过长：'Physical quantity (unit)' 拆为 'Physical quantity' + '(unit)'；中文 '物理量（单位）' 优先在 '(' 前拆，不建议把单位单独留在孤立一行。",
+    "图例条目过长：优先保留 '名称 + 条件' 两行，例如 '0.1 g/L 催化剂' + '（未处理）' 之类；不得用 'Cat.' 这类自造缩写替代。",
+    "双语：中文一行、英文一行；每行独立套用 max_line_em，不要把两行并成一行。",
+    "英文只在空格 / 连字符处换行；'mg/L'、'm²/g'、'°C'、'CO₂'、'R²' 等不可拆开；中文单位括号可整体换到下一行。",
+    "位置不够：先平移文字到安全区，仍不够再把字号下调到不低于下限；仍不够则保留原字号、报告冲突，不删限定语。"
+  ],
+  "role_notes": {
+    "axis-title": "坐标轴标题，居中，与刻度数字留 >= 2 px 间距",
+    "panel-label": "(a)/(b) 面板编号，左上角，不压数据",
+    "legend-entry": "图例文字，与色块/线段基线对齐，色块与文字间 >= 2 px",
+    "annotation": "图内注释、条件说明、单位换算说明",
+    "tick-label": "刻度数字，语言检查豁免，保持与刻度对齐"
+  }
+}
