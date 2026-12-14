@@ -1,0 +1,75 @@
+{
+  "case_id": "demo-g01-not-scored",
+  "status": "ok",
+  "note": "示例，非评分案例。字段示意，不是实际运行结果；示例未调用真实生图模型，演示 SVG 由 run_example.py 在临时目录生成。",
+  "figures": [
+    {
+      "figure_id": "fig01",
+      "operation": "restyle",
+      "svg": "/app/output/fig01_uptake.svg",
+      "png": "/app/output/fig01_uptake.png",
+      "asset_ids": ["A01", "A02"],
+      "style_lock_sha256": "270a6731f6b4cabe9cb352740897b62ec0fd43c8422750a7c4810eae6ecba5c1",
+      "status": "ok"
+    },
+    {
+      "figure_id": "fig02",
+      "operation": "restyle",
+      "svg": "/app/output/fig02_cell.svg",
+      "png": "/app/output/fig02_cell.png",
+      "asset_ids": ["A01", "A02", "A03"],
+      "style_lock_sha256": "270a6731f6b4cabe9cb352740897b62ec0fd43c8422750a7c4810eae6ecba5c1",
+      "status": "ok"
+    },
+    {
+      "figure_id": "fig03",
+      "operation": "new",
+      "svg": "/app/output/fig03_accumulation.svg",
+      "png": "/app/output/fig03_accumulation.png",
+      "asset_ids": ["A01", "A02", "A03"],
+      "style_lock_sha256": "270a6731f6b4cabe9cb352740897b62ec0fd43c8422750a7c4810eae6ecba5c1",
+      "status": "ok"
+    }
+  ],
+  "style_config": "/app/output/style-lock.json",
+  "asset_mapping": "/app/output/asset-map.csv",
+  "prompts": {
+    "manifest": "/app/output/prompts/prompt_manifest.json",
+    "dir": "/app/output/prompts",
+    "style_lock_sha256": "270a6731f6b4cabe9cb352740897b62ec0fd43c8422750a7c4810eae6ecba5c1"
+  },
+  "qc": {
+    "verdict": "consistent",
+    "report": "/app/output/qc/figure_qc.json",
+    "style_lock_sha256": "270a6731f6b4cabe9cb352740897b62ec0fd43c8422750a7c4810eae6ecba5c1",
+    "fails": 0,
+    "warns_or_manual": 0,
+    "limitations": [
+      "SVG checks are lexical; they do not judge scientific meaning or visual quality.",
+      "If the case requires raster output only, visual review is recorded manually and cannot be machine-certified."
+    ]
+  },
+  "sources": [
+    {"role": "case", "path": "/input/case.json"},
+    {"role": "style_notes", "path": "/input/style-notes.txt"},
+    {"role": "asset", "asset_id": "A01", "path": "/input/assets/A01_gold_nanoparticle.png"},
+    {"role": "asset", "asset_id": "A02", "path": "/input/assets/A02_lipid_bilayer.png"},
+    {"role": "asset", "asset_id": "A03", "path": "/input/assets/A03_cell.png"}
+  ],
+  "uncertainty": [
+    {
+      "scope": "example",
+      "reason": "示例，非评分案例：合成输入与临时演示 SVG，不是真实科研图稿，示例未调用真实生图模型。",
+      "needs": "real case run"
+    }
+  ],
+  "change_log": [
+    {"action": "scaffold", "detail": "result.json skeleton written first", "at": "step 0"},
+    {"action": "style_lock", "detail": "style-config.example.json extracted from case style notes and sealed (270a6731...)", "at": "step 3"},
+    {"action": "figure_plan", "detail": "3 figures, 3 assets, content inventory recorded", "at": "step 4"},
+    {"action": "prompts_compiled", "detail": "3 figure prompts; same style hash and content hashes", "at": "step 5"},
+    {"action": "figures", "detail": "example output paths listed; real generation not performed in the example", "at": "step 6"},
+    {"action": "qc", "detail": "synthetic good SVGs consistent; seeded-bad SVG rejected; raster not applicable", "at": "step 7"},
+    {"action": "delivery", "detail": "make_prompts/figure_qc/delivery_check exercised on synthetic data; no real image model call", "at": "step 9"}
+  ]
+}
