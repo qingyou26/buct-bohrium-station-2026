@@ -1,0 +1,13 @@
+示例，非评分案例。以下是对临时目录中合成交付物的 delivery_check 输出（SVG 仅在临时目录生成，未放入提交包）。
+mode: output
+  [PASS] RESULT_PRESENT: result.json exists and parses as JSON
+  [PASS] CASE_ID: result.case_id is present
+  [PASS] STATUS: status is one of the four allowed values
+  [PASS] CONTRACT_FIELDS: contract fields missing=[] empty=[]
+  [PASS] FIGURES_LIST: result.figures is a non-empty list
+  [PASS] STYLE_FILE: style config exists and parses: style-config.json
+  [PASS] STYLE_VALID: style config validates; errors=[]
+  [PASS] ASSET_MAPPING: reusable asset mapping is present and non-empty
+  [PASS] FIGURE_FILES: all plan-declared figure files exist
+  [PASS] RESULT_FIGURE_FILES: files referenced by result.figures exist
+VERDICT: pass
