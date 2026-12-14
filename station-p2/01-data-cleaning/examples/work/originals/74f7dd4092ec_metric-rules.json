@@ -1,0 +1,58 @@
+{
+  "_note": "示例，非评分案例。合成数据的指标级单位 / QC 规则，用来演示结构化规则输入格式；真实案例以平台提供的数据字典与清洗任务单为准。",
+  "schema_version": "1.0",
+  "title": "示例：水质汇总表指标级单位/QC规则（示例，非评分案例）",
+  "units": {
+    "ph": "pH",
+    "turbidity_ntu": "NTU",
+    "nitrate_mg_L": "mg/L",
+    "lead_ug_L": "μg/L"
+  },
+  "qc": {
+    "ph": {
+      "min": 0,
+      "max": 14,
+      "missing_codes": ["-999"],
+      "outlier_action": "flag"
+    },
+    "turbidity_ntu": {
+      "min": 0,
+      "max": 1000,
+      "missing_codes": ["-999"],
+      "outlier_action": "flag"
+    },
+    "nitrate_mg_L": {
+      "min": 0,
+      "max": 100,
+      "missing_codes": ["-999", "NA"],
+      "outlier_action": "flag"
+    },
+    "lead_ug_L": {
+      "min": 0,
+      "max": 1000,
+      "missing_codes": ["-999"],
+      "outlier_action": "flag"
+    }
+  },
+  "dedupe": {
+    "keys": ["sample_id", "batch", "sampled_on"],
+    "prefer": "most_complete_then_least_changed",
+    "allow_loose_key_merge": true,
+    "similarity_threshold": 0.9,
+    "key_includes_temporal": true,
+    "key_includes_batch": true
+  },
+  "outliers": {
+    "methods": ["iqr", "mad"],
+    "iqr_k": 1.5,
+    "mad_z": 3.5,
+    "min_n": 5,
+    "action": "flag"
+  },
+  "missing": {
+    "impute": false,
+    "zero_is_real": true
+  },
+  "date_columns": ["sampled_on"],
+  "text_columns": ["sample_id", "batch", "site", "remark"]
+}
