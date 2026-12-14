@@ -1,0 +1,18 @@
+{
+  "note": "示例，非评分案例（合成图稿读回）",
+  "source": "读取自合成原图 figure-description.example.md 的标签清单（非评分案例）",
+  "labels": [
+    {"id": "L01", "text": "Irradation time (min)"},
+    {"id": "L02", "text": "Degration rate (%)"},
+    {"id": "L03", "text": "0.1 g/L cataylst"},
+    {"id": "L04", "text": "BET surface area (m2/g)"},
+    {"id": "L05", "text": "25oC, 1 atm"},
+    {"id": "T01", "text": "0"},
+    {"id": "T02", "text": "20"},
+    {"id": "T03", "text": "40"},
+    {"id": "T04", "text": "Control"},
+    {"id": "T05", "text": "RhB"},
+    {"id": "T06", "text": "(a)"},
+    {"id": "T07", "text": "(b)"}
+  ]
+}
