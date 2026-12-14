@@ -1,0 +1,16 @@
+{
+  "note": "示例，非评分案例（故意留缺陷的改后台账；用于证明核对器能抓到问题）",
+  "labels": [
+    {"id": "L01", "text": "光照时间 (min) / Irradiation time (min)"},
+    {"id": "L02", "text": "Degradation rate (%)"},
+    {"id": "L03", "text": "0.1 g/L 催化剂\n0.1 g/L cataylst"},
+    {"id": "L05", "text": "25oC, 1 atm"},
+    {"id": "T01", "text": "0"},
+    {"id": "T02", "text": "20"},
+    {"id": "T03", "text": "45"},
+    {"id": "T04", "text": "Control"},
+    {"id": "T05", "text": "RhB"},
+    {"id": "T06", "text": "(a)"},
+    {"id": "T07", "text": "(b)"}
+  ]
+}
