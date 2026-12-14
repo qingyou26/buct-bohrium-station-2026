@@ -1,0 +1,16 @@
+TOOL p2-stat-analysis 1.0.0 (statkit 1.0.0)
+COMMAND scripts/analyze.py --case examples/input/demo-case-three-group.json --out examples/output/result.three-group.example.json --report examples/output/report.three-group.example.md --log examples/output/run_log.three-group.example.txt --quiet
+CASE demo-three-group-example
+INPUT C:\Users\lenovo\Documents\buct\station-p2\02-stat-analysis\examples\input\demo-three-group.csv rows=48 sha256=8a5f77c5d31322106b911ac72a3e5a9a7566cd00e32867a5db9c28763458fd7a
+MODE multi_group (requested=multi_group)
+N raw=48 after_dedup=46 complete=45 analyzed=45
+DUPLICATES policy=exact removed=2
+MISSING excluded_listwise=1
+OUTLIERS policy=flag flagged=0
+ASSUMPTIONS normality=ok homogeneity=ok
+SELECTED One-way ANOVA (rule T05)
+PRIMARY statistic=288.5654630782491 df=2,42 p=2.8893665531856857e-25 significant=True
+EFFECT {"name": "eta squared", "value": 0.9321629751872811, "ci95": [0.9143340701305629, 0.9565323572783193], "band": "large"}
+RESULT status=ok contract_unresolved=[]
+OUTPUT result=examples\output\result.three-group.example.json report=examples\output\report.three-group.example.md
+ELAPSED_SEC 0.461
