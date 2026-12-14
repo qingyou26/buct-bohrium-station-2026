@@ -1,0 +1,27 @@
+{
+  "changes": [
+    {
+      "path": "palette.primary",
+      "kind": "changed",
+      "severity": "break",
+      "before": "#1F6E8C",
+      "after": "#E00000"
+    },
+    {
+      "path": "strokes.widths_pt.outline",
+      "kind": "changed",
+      "severity": "break",
+      "before": 0.6,
+      "after": 1.6
+    },
+    {
+      "path": "typography.family.latin",
+      "kind": "changed",
+      "severity": "break",
+      "before": "Arial",
+      "after": "Times New Roman"
+    }
+  ],
+  "verdict": "drift",
+  "note": "示例，非评分案例。在 style 上改动 palette.primary、typography.family.latin、strokes.widths_pt.outline 后应被判定为 drift。"
+}
