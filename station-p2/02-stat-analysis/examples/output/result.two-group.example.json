@@ -1,0 +1,943 @@
+{
+  "case_id": "demo-two-group-example",
+  "status": "ok",
+  "tool": {
+    "name": "p2-stat-analysis",
+    "version": "1.0.0",
+    "statkit_version": "1.0.0"
+  },
+  "analysis": {
+    "mode": "two_group",
+    "mode_requested": "two_group",
+    "design": "independent groups (synthetic parallel design)",
+    "question": "Treated 与 Control 的酶活性是否存在差异？差异多大、区间多宽？",
+    "outcome": "enzyme_activity",
+    "group": "group",
+    "outcome_b": null,
+    "x": null,
+    "y": null,
+    "cat_a": null,
+    "cat_b": null,
+    "unit": "U/mL",
+    "alpha": 0.05,
+    "seed": 20261214,
+    "bootstrap": 2000,
+    "permutations": 5000,
+    "example": true
+  },
+  "cleaning_summary": {
+    "input": {
+      "kind": "csv",
+      "path": "C:\\Users\\lenovo\\Documents\\buct\\station-p2\\02-stat-analysis\\examples\\input\\demo-two-group.csv",
+      "sha256": "c7d68e84c6dce1ee9855d155157d5ef48e5cc914b2e2075c6fba9deae351572d",
+      "bytes": 854,
+      "encoding": "utf-8-sig",
+      "delimiter": ",",
+      "blank_rows_skipped": 0
+    },
+    "rows": 34,
+    "columns": [
+      "record_id",
+      "group",
+      "enzyme_activity",
+      "batch",
+      "note"
+    ],
+    "data_dictionary": {
+      "record_id": {
+        "description": "合成记录编号",
+        "type": "string"
+      },
+      "group": {
+        "description": "处理组（Control=对照，Treated=处理）",
+        "type": "category"
+      },
+      "enzyme_activity": {
+        "description": "酶活性（合成数值）",
+        "type": "number",
+        "unit": "U/mL"
+      },
+      "batch": {
+        "description": "实验批次",
+        "type": "category"
+      },
+      "note": {
+        "description": "备注；示例数据中用于标注合成缺失/离群点",
+        "type": "string"
+      }
+    },
+    "field_types": {
+      "record_id": "text",
+      "group": "categorical",
+      "enzyme_activity": "numeric",
+      "batch": "categorical",
+      "note": "categorical"
+    },
+    "units": {
+      "enzyme_activity": "U/mL"
+    },
+    "missing": {
+      "counts_by_column_raw": {
+        "record_id": 0,
+        "group": 0,
+        "enzyme_activity": 2,
+        "batch": 0,
+        "note": 31
+      },
+      "counts_by_column_after_dedup": {
+        "record_id": 0,
+        "group": 0,
+        "enzyme_activity": 2,
+        "batch": 0,
+        "note": 29
+      },
+      "required_columns": [
+        "enzyme_activity",
+        "group"
+      ],
+      "missing_required_counts": {
+        "record_id": 0,
+        "group": 0,
+        "enzyme_activity": 2,
+        "batch": 0,
+        "note": 0
+      },
+      "invalid_numeric_by_column": {
+        "record_id": 0,
+        "group": 0,
+        "enzyme_activity": 0,
+        "batch": 0,
+        "note": 0
+      },
+      "rows_excluded_listwise": 2,
+      "exclusion_reasons": {
+        "missing_enzyme_activity": 2
+      },
+      "excluded_rows_sample": [
+        {
+          "row": 31,
+          "reasons": [
+            "missing_enzyme_activity"
+          ]
+        },
+        {
+          "row": 32,
+          "reasons": [
+            "missing_enzyme_activity"
+          ]
+        }
+      ],
+      "total_excluded_rows": 2
+    },
+    "duplicates": {
+      "policy": "exact",
+      "exact_duplicate_rows": [
+        33,
+        34
+      ],
+      "key_duplicate_rows": [],
+      "key_columns": null,
+      "key_incomplete_rows": 0,
+      "rows_removed": 2,
+      "removed_row_numbers": [
+        33,
+        34
+      ]
+    },
+    "outliers": {
+      "method": "Tukey IQR (1.5*IQR) and modified z-score (MAD, |0.6745*(x-median)/MAD|>3.5); union used for sensitivity",
+      "policy": "flag",
+      "vectors": [
+        {
+          "group": "Control",
+          "n": 16,
+          "iqr_flagged_rows": [],
+          "modified_z_flagged_rows": [],
+          "flagged_rows": [],
+          "flagged_values": []
+        },
+        {
+          "group": "Treated",
+          "n": 14,
+          "iqr_flagged_rows": [
+            30
+          ],
+          "modified_z_flagged_rows": [
+            30
+          ],
+          "flagged_rows": [
+            30
+          ],
+          "flagged_values": [
+            41.2
+          ]
+        }
+      ],
+      "flagged_rows": [
+        30
+      ],
+      "total_flagged": 1,
+      "note": "Outliers are flagged, not silently deleted. Small groups (n<4) are not flagged.",
+      "flagged_values": {
+        "outcome": [
+          41.2
+        ]
+      }
+    },
+    "n_accounting": {
+      "n_raw": 34,
+      "n_after_dedup": 32,
+      "n_complete": 30,
+      "n_analyzed": 30,
+      "steps": [
+        {
+          "step": "raw_rows",
+          "n": 34,
+          "removed": 0,
+          "detail": "rows read from csv"
+        },
+        {
+          "step": "duplicates_removed",
+          "n": 32,
+          "removed": 2,
+          "detail": "policy=exact; exact duplicate rows=2"
+        },
+        {
+          "step": "missing_required_listwise",
+          "n": 30,
+          "removed": 2,
+          "detail": "rows with missing/invalid required fields excluded and counted"
+        },
+        {
+          "step": "outlier_policy",
+          "n": 30,
+          "removed": 0,
+          "detail": "policy=flag; flagged=1"
+        }
+      ],
+      "by_group": {
+        "Control": 16,
+        "Treated": 14
+      },
+      "n_pairs": null,
+      "note": "n_analyzed is the number actually used by the primary test; sensitivity and descriptive tables may use different n as labelled."
+    }
+  },
+  "descriptive_stats": {
+    "variables": [
+      {
+        "name": "enzyme_activity",
+        "role": "outcome",
+        "type": "numeric",
+        "unit": "U/mL",
+        "overall": {
+          "n": 30,
+          "mean": 21.646666666666665,
+          "sd": 4.236600241844327,
+          "se": 0.7734938398633266,
+          "median": 21.4,
+          "q1": 19.35,
+          "q3": 22.849999999999998,
+          "iqr": 3.4999999999999964,
+          "min": 17.2,
+          "max": 41.2,
+          "range": 24.000000000000004,
+          "skewness": 3.495031832841966,
+          "kurtosis": 16.0913356592378,
+          "ci95_mean": [
+            20.06469413737115,
+            23.22863919596218
+          ],
+          "cv": 0.1957160567528947
+        },
+        "by_group": [
+          {
+            "group": "Control",
+            "n": 16,
+            "stats": {
+              "n": 16,
+              "mean": 19.41875,
+              "sd": 1.3550983974112978,
+              "se": 0.33877459935282445,
+              "median": 19.4,
+              "q1": 18.425,
+              "q3": 20.175,
+              "iqr": 1.75,
+              "min": 17.2,
+              "max": 22.1,
+              "range": 4.900000000000002,
+              "skewness": 0.37537191949452176,
+              "kurtosis": -0.27079424505020605,
+              "ci95_mean": [
+                18.696669034162227,
+                20.14083096583777
+              ],
+              "cv": 0.06978298795809709
+            }
+          },
+          {
+            "group": "Treated",
+            "n": 14,
+            "stats": {
+              "n": 14,
+              "mean": 24.192857142857143,
+              "sd": 4.982965488034717,
+              "se": 1.3317535447389084,
+              "median": 23.0,
+              "q1": 22.175,
+              "q3": 23.825,
+              "iqr": 1.6499999999999986,
+              "min": 21.2,
+              "max": 41.2,
+              "range": 20.000000000000004,
+              "skewness": 3.5146172124581594,
+              "kurtosis": 12.800367263409578,
+              "ci95_mean": [
+                21.315778526669988,
+                27.0699357590443
+              ],
+              "cv": 0.20596845831852978
+            }
+          }
+        ]
+      },
+      {
+        "name": "group",
+        "role": "group",
+        "type": "categorical",
+        "counts": {
+          "Control": 16,
+          "Treated": 14
+        }
+      }
+    ],
+    "n": 30,
+    "note": "SD uses n-1; quantiles use R type 7; skewness/kurtosis are bias-corrected."
+  },
+  "assumption_checks": {
+    "alpha": 0.05,
+    "normality": [
+      {
+        "label": "Control",
+        "n": 16,
+        "test": "D'Agostino-Pearson K2 normality test",
+        "alpha": 0.05,
+        "testable": true,
+        "statistic": 0.7102593757120443,
+        "df": 2,
+        "p_value": 0.7010825154242653,
+        "skewness": 0.37537191949452176,
+        "kurtosis_pearson": 2.729205754949794,
+        "verdict": "consistent_with_normality"
+      },
+      {
+        "label": "Treated",
+        "n": 14,
+        "test": "D'Agostino-Pearson K2 normality test",
+        "alpha": 0.05,
+        "testable": true,
+        "statistic": 43.85519643496076,
+        "df": 2,
+        "p_value": 2.9989211114411773e-10,
+        "skewness": 3.5146172124581594,
+        "kurtosis_pearson": 15.800367263409578,
+        "verdict": "violates_normality"
+      }
+    ],
+    "homogeneity": {
+      "test": "Levene test (median-centered / Brown-Forsythe)",
+      "alpha": 0.05,
+      "applicable": true,
+      "statistic": 0.6812973693216078,
+      "df1": 1,
+      "df2": 28,
+      "p_value": 0.4161177144649527,
+      "verdict": "consistent_with_homogeneity",
+      "variance_ratio_max_min": 13.521787146165986,
+      "group_variances": {
+        "Control": 1.8362916666666678,
+        "Treated": 24.829945054945064
+      }
+    },
+    "normality_status": "violated",
+    "homogeneity_status": "ok",
+    "normality_test_note": "Pure standard-library implementation uses D'Agostino-Pearson K2 (n>=8). Shapiro-Wilk is preferred where SciPy is available; cross-check if the runtime provides it.",
+    "caveats": [
+      "Normality tests have low power in small samples and can be over-sensitive in large samples; the decision also uses skewness, kurtosis and study design.",
+      "Levene's test is sensitive to non-normality; a non-significant result does not prove equal variances."
+    ]
+  },
+  "hypothesis_tests": {
+    "primary": {
+      "test": "Mann-Whitney U test",
+      "applicable": true,
+      "statistic": 219.5,
+      "u1": 219.5,
+      "u2": 4.5,
+      "p_value": 0.0001999600079984003,
+      "p_method": "permutation_tie_corrected",
+      "p_exact": null,
+      "p_permutation": 0.0001999600079984003,
+      "p_normal_approx": null,
+      "rank_biserial": 0.9598214285714286,
+      "n1": 14,
+      "n2": 16,
+      "ties_present": true,
+      "permutation_seed": 20261214,
+      "permutations": 5000,
+      "assumption": "independent observations; ordinal or non-normal data; same distribution shape under H0",
+      "alpha": 0.05,
+      "direction": "Treated - Control",
+      "n_by_group": {
+        "Control": 16,
+        "Treated": 14
+      },
+      "role": "primary",
+      "selection_rule": "T03",
+      "significant": true
+    },
+    "secondary": [
+      {
+        "test": "Student two-sample t-test",
+        "applicable": true,
+        "statistic": 3.688023038281434,
+        "df": 28,
+        "p_value": 0.0009634906095695022,
+        "mean_diff": 4.774107142857144,
+        "se_diff": 1.2944895119423683,
+        "ci95_mean_diff": [
+          2.122465581615357,
+          7.425748704098931
+        ],
+        "n1": 14,
+        "n2": 16,
+        "mean1": 24.192857142857143,
+        "mean2": 19.41875,
+        "var1": 24.829945054945064,
+        "var2": 1.8362916666666678,
+        "pooled_sd": 3.5372187455798714,
+        "assumption": "independent observations; normal-ish groups; equal variance",
+        "alpha": 0.05,
+        "direction": "Treated - Control",
+        "n_by_group": {
+          "Control": 16,
+          "Treated": 14
+        },
+        "role": "secondary"
+      },
+      {
+        "test": "Welch two-sample t-test",
+        "applicable": true,
+        "statistic": 3.4741819190992764,
+        "df": 14.683618094201883,
+        "p_value": 0.003494537497754805,
+        "mean_diff": 4.774107142857144,
+        "se_diff": 1.3741672871565944,
+        "ci95_mean_diff": [
+          1.8396326814028243,
+          7.708581604311464
+        ],
+        "n1": 14,
+        "n2": 16,
+        "mean1": 24.192857142857143,
+        "mean2": 19.41875,
+        "var1": 24.829945054945064,
+        "var2": 1.8362916666666678,
+        "assumption": "independent observations; normal-ish groups; equal variance NOT required",
+        "alpha": 0.05,
+        "direction": "Treated - Control",
+        "n_by_group": {
+          "Control": 16,
+          "Treated": 14
+        },
+        "role": "secondary"
+      }
+    ],
+    "selection": {
+      "rule_id": "T03",
+      "reason": "At least one group violates normality (D'Agostino-Pearson p < alpha); Mann-Whitney U is the pre-specified robust choice. Parametric tests are reported as sensitivity only.",
+      "normality_status": "violated",
+      "homogeneity_status": "ok"
+    },
+    "alpha": 0.05,
+    "significant": true,
+    "family": "single pre-specified primary test (two groups)"
+  },
+  "effect_sizes": {
+    "primary": {
+      "name": "rank-biserial correlation",
+      "value": 0.9598214285714286,
+      "ci95": [
+        0.8571428571428572,
+        1.0
+      ],
+      "ci_method": "percentile bootstrap (B=2000, seed=20261214)",
+      "direction": "Treated - Control",
+      "band": "large",
+      "threshold_kind": "r",
+      "B": 2000,
+      "seed": 20261214,
+      "alpha": 0.05,
+      "definition": "2*U1/(n1*n2) - 1 for Treated vs Control; positive = Treated tends larger"
+    },
+    "secondary": [
+      {
+        "name": "Cohen's d",
+        "value": 1.349678232035521,
+        "ci95": [
+          1.132307354480075,
+          3.988848903526442
+        ],
+        "ci_method": "percentile bootstrap of Cohen's d",
+        "direction": "Treated - Control",
+        "band": "large",
+        "threshold_kind": "d",
+        "B": 2000,
+        "seed": 20261214,
+        "alpha": 0.05,
+        "definition": "(mean(Treated) - mean(Control)) / pooled SD; positive = Treated larger"
+      },
+      {
+        "name": "Hedges' g",
+        "value": 1.313200441980507,
+        "ci95": [
+          1.1017044530076405,
+          3.881042176404106
+        ],
+        "ci_method": "percentile bootstrap of Cohen's d scaled by Hedges' J=0.9730",
+        "direction": "Treated - Control",
+        "band": "large",
+        "threshold_kind": "d",
+        "B": 2000,
+        "seed": 20261214,
+        "alpha": 0.05,
+        "definition": "Cohen's d multiplied by small-sample correction J; positive = Treated larger"
+      }
+    ],
+    "note": "Magnitude bands (negligible/small/medium/large) are conventions, not a decision rule; see resources/effect-sizes.json.",
+    "definitions_ref": "resources/effect-sizes.json"
+  },
+  "confidence_intervals": {
+    "confidence_level": 0.95,
+    "intervals": [
+      {
+        "parameter": "mean(Control)",
+        "estimate": 19.41875,
+        "ci95": [
+          18.696669034162227,
+          20.14083096583777
+        ],
+        "method": "t-based 95% CI of the mean (df=15)",
+        "role": "group_mean"
+      },
+      {
+        "parameter": "mean(Treated)",
+        "estimate": 24.192857142857143,
+        "ci95": [
+          21.315778526669988,
+          27.0699357590443
+        ],
+        "method": "t-based 95% CI of the mean (df=13)",
+        "role": "group_mean"
+      },
+      {
+        "parameter": "mean difference (Treated - Control)",
+        "estimate": 4.774107142857144,
+        "ci95": [
+          1.8396326814028243,
+          7.708581604311464
+        ],
+        "method": "t-based 95% CI from Welch two-sample t-test",
+        "role": "secondary_parametric_check"
+      },
+      {
+        "parameter": "rank-biserial correlation",
+        "estimate": 0.9598214285714286,
+        "ci95": [
+          0.8571428571428572,
+          1.0
+        ],
+        "method": "percentile bootstrap (B=2000, seed=20261214)",
+        "role": "effect_size"
+      },
+      {
+        "parameter": "Cohen's d",
+        "estimate": 1.349678232035521,
+        "ci95": [
+          1.132307354480075,
+          3.988848903526442
+        ],
+        "method": "percentile bootstrap of Cohen's d",
+        "role": "effect_size"
+      },
+      {
+        "parameter": "Hedges' g",
+        "estimate": 1.313200441980507,
+        "ci95": [
+          1.1017044530076405,
+          3.881042176404106
+        ],
+        "method": "percentile bootstrap of Cohen's d scaled by Hedges' J=0.9730",
+        "role": "effect_size"
+      }
+    ],
+    "note": "A 95% CI describes uncertainty of the estimated parameter under the model; it is NOT the range containing 95% of individuals."
+  },
+  "multiple_comparison": {
+    "applied": false,
+    "family_size": 1,
+    "reason": "Two groups and one pre-specified primary test; no multiplicity correction is needed. The three tests are alternative candidates chosen by assumptions, not three chances to find significance."
+  },
+  "interpretation": {
+    "question": "Treated 与 Control 的酶活性是否存在差异？差异多大、区间多宽？",
+    "summary": "在 alpha=0.05 下，Treated 与 Control 的 enzyme_activity U/mL 差异达到统计显著性：Mann-Whitney U test（统计量=219.5，df=NA，p=0.0002，p 计算方法=置换检验（tie-corrected））。 主检验为非参数方法；rank-biserial correlation=0.96（95% CI [0.857, 1]；按约定阈值为大），均值差（Treated - Control）= 4.774 U/mL（Welch 参考 95% CI [1.84, 7.709]，仅作参数敏感性）。",
+    "statistically_significant": true,
+    "effect_size_band": "large",
+    "practical_significance": "按常用约定阈值，rank-biserial correlation=0.96 属于“大”量级；这些阈值只是约定，是否具有实际/临床意义应结合领域最小重要差异、测量误差与代价判断。",
+    "what_you_can_say": [
+      "在本样本中，Treated 的 enzyme_activity 均值高于 Control，均值差 4.774 U/mL（95% CI [1.84, 7.709]），Mann-Whitney U test p=0.0002，效应量为 rank-biserial correlation=0.96（95% CI [0.857, 1]；按约定阈值为大）。"
+    ],
+    "what_you_cannot_say": [
+      "本结果证明处理有效/无效（'proves effective/ineffective'）。",
+      "两组完全相同（no difference），仅因为 p >= alpha。",
+      "差异必然真实存在（the difference is necessarily real）。",
+      "95% CI 包含 95% 的个体观测值。",
+      "统计显著就等于实际/临床意义重大。",
+      "仅凭本统计结果即可作因果推断。",
+      "Mann-Whitney U 显著时直接表述为'均值差异显著'（它检验的是分布位置/随机优势；均值差仅作描述）。"
+    ],
+    "assumptions_and_caveats": [
+      "设计/前提：独立观测、配对结构或列联表独立性若不成立，上述 p 值和 CI 不可靠。",
+      "数据检查：n 对账：raw_rows → n=34（移除 0）；duplicates_removed → n=32（移除 2）；missing_required_listwise → n=30（移除 2）；outlier_policy → n=30（移除 0）；缺失值（去重后、必需字段处理前）：note=29，enzyme_activity=2 个缺失单元；必需字段缺失或无效的 2 行被整行排除（listwise），已计入 n 对账。；完全重复行 2 条；去重策略为 exact，实际移除 2 条（保留首次出现）。；异常值：按组内 IQR/修正 z 标记 1 行（30）；策略为 flag。",
+      "单位：U/mL（来自参数/数据字典）。",
+      "检验选择：Mann-Whitney U test（At least one group violates normality (D'Agostino-Pearson p < alpha); Mann-Whitney U is the pre-specified robust choice. Parametric tests are reported as sensitivity only.）。",
+      "正态性状态=violated；方差齐性状态=ok（alpha=0.05）。",
+      "统计显著不等于实际重要；p 值不是“差异为真的概率”，95% CI 也不是个体取值范围。",
+      "本分析未做样本量/功效计算、未校正未指定的多结局或多变量族；这些需要预先设计。",
+      "异常值敏感性分析：排除被标记的 1 行后 n=29，Student two-sample t-test p<0.0001，仍达到显著。 显著性结论未因排除离群点而改变，但效应量估计仍可能变化。"
+    ],
+    "p_value_interpretation": "p 值是在零假设（如两组分布位置相同或总体无关联）成立时，观察到当前或更极端数据的概率；它不是“差异为真的概率”，也不能单独说明效应大小。",
+    "confidence_interval_interpretation": "95% CI 表示在当前模型与抽样假设下，该估计量的一个区间；它不代表 95% 的个体落在其中，也不能与 p 值分别解读为互相矛盾。",
+    "next_steps": [
+      "核对数据字典中的字段语义、单位与分组定义，并确认没有把字符串/编码值误当数值。",
+      "在报告中同时写清 n 对账、清洗规则、假设检验结果、所选检验及理由、效应量与 95% CI。",
+      "若需因果结论，改用随机化干预或更强的设计；仅靠观察数据的差异/相关不能支持因果。",
+      "若要提高精度，增加样本量或重复测量并预设主要终点与多重比较方案；不要反复换检验凑显著性。"
+    ],
+    "mode": "two_group_independent",
+    "alpha": 0.05,
+    "primary_test": "Mann-Whitney U test"
+  },
+  "figure_plan": {
+    "recommended": [
+      {
+        "id": "fig1",
+        "type": "boxplot_with_jitter",
+        "x": "group",
+        "y": "enzyme_activity",
+        "overlays": [
+          "all individual points",
+          "mean marker with 95% CI"
+        ],
+        "annotations": [
+          "n per group",
+          "primary test name and p",
+          "effect size with 95% CI"
+        ],
+        "rationale": "Two groups: the boxplot shows center/spread while jittered points expose small-n structure; adding mean marks prevents over-reading the median."
+      },
+      {
+        "id": "fig2",
+        "type": "qq_plot_by_group",
+        "x": "theoretical quantiles",
+        "y": "observed quantiles",
+        "rationale": "Show the normality assumption behind the selected test; pair with the assumption_checks table."
+      }
+    ],
+    "avoid": [
+      "bar chart of means with error bars only (hides distribution and n)",
+      "3-D anything",
+      "pie chart"
+    ],
+    "color_note": "Use color only as a redundant encoding (e.g., group color plus position); label n on the axis.",
+    "selection_ref": "resources/chart-selection.md"
+  },
+  "sensitivity": {
+    "performed": true,
+    "flagged_rows": [
+      30
+    ],
+    "n": 29,
+    "by_group": {
+      "Control": 16,
+      "Treated": 13
+    },
+    "primary_test": "Student two-sample t-test",
+    "p_value": 2.5339506346749473e-08,
+    "significant": true,
+    "effect": {
+      "name": "Cohen's d",
+      "value": 2.8896597242295994,
+      "ci95": [
+        2.1081822141404762,
+        4.484738099051256
+      ],
+      "band": "large"
+    },
+    "changed_significance": false,
+    "changed_effect_band": false,
+    "excluded_rows": [
+      30
+    ]
+  },
+  "n_accounting": {
+    "n_raw": 34,
+    "n_after_dedup": 32,
+    "n_complete": 30,
+    "n_analyzed": 30,
+    "steps": [
+      {
+        "step": "raw_rows",
+        "n": 34,
+        "removed": 0,
+        "detail": "rows read from csv"
+      },
+      {
+        "step": "duplicates_removed",
+        "n": 32,
+        "removed": 2,
+        "detail": "policy=exact; exact duplicate rows=2"
+      },
+      {
+        "step": "missing_required_listwise",
+        "n": 30,
+        "removed": 2,
+        "detail": "rows with missing/invalid required fields excluded and counted"
+      },
+      {
+        "step": "outlier_policy",
+        "n": 30,
+        "removed": 0,
+        "detail": "policy=flag; flagged=1"
+      }
+    ],
+    "by_group": {
+      "Control": 16,
+      "Treated": 14
+    },
+    "n_pairs": null,
+    "note": "n_analyzed is the number actually used by the primary test; sensitivity and descriptive tables may use different n as labelled."
+  },
+  "analysis_summary": {
+    "mode": "two_group_independent",
+    "groups": [
+      "Control",
+      "Treated"
+    ],
+    "n_by_group": {
+      "Control": 16,
+      "Treated": 14
+    },
+    "outcome": "enzyme_activity",
+    "unit": "U/mL",
+    "direction": "Treated - Control",
+    "primary_key": "mw",
+    "primary_test": "Mann-Whitney U test",
+    "primary_rule": "T03",
+    "p_method": "permutation_tie_corrected",
+    "statistic": 219.5,
+    "df": null,
+    "p_value": 0.0001999600079984003,
+    "significant": true,
+    "mean_diff": 4.774107142857144,
+    "ci95_mean_diff": [
+      1.8396326814028243,
+      7.708581604311464
+    ],
+    "effect": {
+      "name": "rank-biserial correlation",
+      "value": 0.9598214285714286,
+      "ci95": [
+        0.8571428571428572,
+        1.0
+      ],
+      "band": "large"
+    },
+    "normality_status": "violated",
+    "homogeneity_status": "ok",
+    "multiplicity_applied": false
+  },
+  "sources": [
+    {
+      "role": "case",
+      "path": "examples/input/demo-case-two-group.json",
+      "sha256": "f747cd9e2a441ec5d3a1993c108d82433a9b4a7a35ceafdd6209a1b30c02860b",
+      "case_id": "demo-two-group-example"
+    },
+    {
+      "kind": "csv",
+      "path": "C:\\Users\\lenovo\\Documents\\buct\\station-p2\\02-stat-analysis\\examples\\input\\demo-two-group.csv",
+      "sha256": "c7d68e84c6dce1ee9855d155157d5ef48e5cc914b2e2075c6fba9deae351572d",
+      "bytes": 854,
+      "encoding": "utf-8-sig",
+      "delimiter": ",",
+      "rows": 34,
+      "columns": [
+        "record_id",
+        "group",
+        "enzyme_activity",
+        "batch",
+        "note"
+      ],
+      "blank_rows_skipped": 0,
+      "role": "input_data"
+    },
+    {
+      "role": "data_dictionary",
+      "inline": true
+    }
+  ],
+  "uncertainty": [
+    {
+      "code": "listwise_missing",
+      "detail": "2 row(s) were excluded because a required field was missing or invalid; n dropped from 32 to 30. Counts by column: {\"enzyme_activity\": 2, \"note\": 29}",
+      "severity": "medium"
+    },
+    {
+      "code": "duplicate_rows_removed",
+      "detail": "2 duplicate row(s) removed (policy=exact); removed row numbers: [33, 34]",
+      "severity": "medium"
+    },
+    {
+      "code": "outliers_flagged",
+      "detail": "1 row(s) flagged by IQR/modified-z (rows: [30]); policy=flag. Flagging is not proof of measurement error.",
+      "severity": "medium"
+    },
+    {
+      "code": "assumption_violated",
+      "detail": "Normality rejected for Treated (p=<0.0001); primary test is the conservative/nonparametric choice.",
+      "severity": "medium"
+    },
+    {
+      "code": "normality_test_method",
+      "detail": "Normality is tested with the pure-standard-library D'Agostino-Pearson K2 (n>=8). If SciPy is available, cross-check with Shapiro-Wilk; do not silently swap tests.",
+      "severity": "info"
+    },
+    {
+      "code": "example_synthetic_data",
+      "detail": "示例，非评分案例（合成数据，仅用于演示 Skill 流程）",
+      "severity": "info"
+    },
+    {
+      "code": "processing_note",
+      "detail": "mode=two_group",
+      "severity": "info"
+    }
+  ],
+  "change_log": [
+    {
+      "action": "load_data",
+      "detail": "read C:\\Users\\lenovo\\Documents\\buct\\station-p2\\02-stat-analysis\\examples\\input\\demo-two-group.csv (34 rows, 5 columns)"
+    },
+    {
+      "action": "deduplicate",
+      "detail": "policy=exact; exact duplicate rows=2; removed=2; row numbers=[33, 34]"
+    },
+    {
+      "action": "missing_handling",
+      "detail": "listwise deletion of missing/invalid required fields: 2 row(s); n=32 -> 30"
+    },
+    {
+      "action": "outlier_policy",
+      "detail": "policy=flag; flagged=1 row(s); primary n=30"
+    },
+    {
+      "action": "assumptions",
+      "detail": "normality=violated; homogeneity=ok (alpha=0.05)"
+    },
+    {
+      "action": "test_selection",
+      "detail": "rule T03; primary=Mann-Whitney U test"
+    },
+    {
+      "action": "effect_and_ci",
+      "detail": "primary effect=rank-biserial correlation with 95% CI; standard-library D'Agostino-Pearson normality, bootstrap seed=20261214 B=2000"
+    },
+    {
+      "action": "multiplicity",
+      "detail": "not applied: single pre-specified test"
+    },
+    {
+      "action": "interpretation",
+      "detail": "p, effect size, 95% CI, n and assumptions reported together; no proof/causality wording; limitations listed"
+    },
+    {
+      "action": "not_done",
+      "detail": "no sample-size/power calculation, no causal design adjustment, no correction for unspecified secondary outcomes"
+    },
+    {
+      "action": "processing_note",
+      "detail": "mode=two_group"
+    },
+    {
+      "action": "contract",
+      "detail": "all 13 output_contract field(s) present/mapped"
+    }
+  ],
+  "reproducibility": {
+    "script": "scripts/analyze.py",
+    "script_version": "1.0.0",
+    "statkit_version": "1.0.0",
+    "command": "scripts/analyze.py --case examples/input/demo-case-two-group.json --out examples/output/result.two-group.example.json --report examples/output/report.two-group.example.md --log examples/output/run_log.two-group.example.txt",
+    "argv": [
+      "scripts/analyze.py",
+      "--case",
+      "examples/input/demo-case-two-group.json",
+      "--out",
+      "examples/output/result.two-group.example.json",
+      "--report",
+      "examples/output/report.two-group.example.md",
+      "--log",
+      "examples/output/run_log.two-group.example.txt"
+    ],
+    "seed": 20261214,
+    "bootstrap": 2000,
+    "permutations": 5000,
+    "python": "3.12.14",
+    "platform": "win32",
+    "input_sha256": "c7d68e84c6dce1ee9855d155157d5ef48e5cc914b2e2075c6fba9deae351572d",
+    "alpha": 0.05
+  },
+  "output_contract": [
+    "cleaning_summary",
+    "descriptive_stats",
+    "assumption_checks",
+    "hypothesis_tests",
+    "effect_sizes",
+    "confidence_intervals",
+    "multiple_comparison",
+    "interpretation",
+    "figure_plan",
+    "sources",
+    "uncertainty",
+    "change_log",
+    "reproducibility"
+  ],
+  "example": true,
+  "example_note": "示例，非评分案例（合成数据，仅用于演示 Skill 流程）",
+  "contract_field_status": {
+    "cleaning_summary": "present",
+    "descriptive_stats": "present",
+    "assumption_checks": "present",
+    "hypothesis_tests": "present",
+    "effect_sizes": "present",
+    "confidence_intervals": "present",
+    "multiple_comparison": "present",
+    "interpretation": "present",
+    "figure_plan": "present",
+    "sources": "present",
+    "uncertainty": "present",
+    "change_log": "present",
+    "reproducibility": "present"
+  }
+}
