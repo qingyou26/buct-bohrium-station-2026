@@ -1,0 +1,42 @@
+{
+  "case": "examples/input/case.json",
+  "case_id": "example-water-quality-cleaning-001",
+  "generated_at": "2026-12-14T12:31:33Z",
+  "materials": [
+    {
+      "path": "examples/input/sample_raw.csv",
+      "kind": "table",
+      "size": 778,
+      "sha256": "2bbb8d1044a644fc0c49e799bbbf3e684c98c377b9ba9d0e8acb09ff0fe6e0c9",
+      "snapshot": "examples/work/originals/2bbb8d1044a6_sample_raw.csv",
+      "encoding": "utf-8-sig"
+    },
+    {
+      "path": "examples/input/data-dictionary.md",
+      "kind": "dictionary",
+      "size": 1496,
+      "sha256": "d40d1e16fcbad5b2a846fea23da30eea48d9af8b6513aa94c01f9f2ce781fed0",
+      "snapshot": "examples/work/originals/d40d1e16fcba_data-dictionary.md",
+      "encoding": "utf-8-sig"
+    },
+    {
+      "path": "examples/input/metric-rules.json",
+      "kind": "rules",
+      "size": 1491,
+      "sha256": "74f7dd4092ecdf85e3556b91540b415c84a2949bc03c61499ae0ee1ac0d26aee",
+      "snapshot": "examples/work/originals/74f7dd4092ec_metric-rules.json",
+      "encoding": "utf-8-sig"
+    },
+    {
+      "path": "examples/input/cleaning-workorder.md",
+      "kind": "workorder",
+      "size": 1511,
+      "sha256": "46fd361b2165d1edb1c52146ac51ed61bdb26e46886faed84200d56901ecd080",
+      "snapshot": "examples/work/originals/46fd361b2165_cleaning-workorder.md",
+      "encoding": "utf-8-sig"
+    }
+  ],
+  "policy": {
+    "imputation": false
+  }
+}
