@@ -1,0 +1,82 @@
+# G01 figure-series prompt package
+# kind: figure
+# prompt-id: fig02
+# operation: restyle
+# template: figure_restyle
+# case-id: demo-g01-not-scored
+# style-id: g01-example-series
+# style-lock-sha256: 270a6731f6b4cabe9cb352740897b62ec0fd43c8422750a7c4810eae6ecba5c1
+# content-sha256: 3bf749c6796e640a57959e4d11cfd9a5549e35929c646196002a7628b41d05d5
+# note: 示例，非评分案例。由 case.example.json 归一化得到的工作计划；fig03 在示例计划中为 2 个 cell（以本计划为准）。真实运行时，AI 从 /input/case.json 读取并填写本文件。
+# This file is generated. Pass the PROMPT section verbatim to the image model;
+# keep the NEGATIVE section as its negative prompt when supported.
+# ---
+ROLE: You are a scientific figure illustrator. Restyle the existing figure into the locked series style. Do not invent, remove or reinterpret scientific content.
+
+CASE: demo-g01-not-scored
+NOTE: 示例，非评分案例。由 case.example.json 归一化得到的工作计划；fig03 在示例计划中为 2 个 cell（以本计划为准）。真实运行时，AI 从 /input/case.json 读取并填写本文件。
+
+STYLE LOCK g01-example-series (sha256 270a6731f6b4cabe9cb352740897b62ec0fd43c8422750a7c4810eae6ecba5c1)
+COLOURS (use only these exact hex values; no other colour is allowed): accent=#9B2C2C; background=#FFFFFF; cell=#E6D5C3; ink=#1F2933; membrane=#7C8F3A; primary=#1F6E8C; secondary=#C08A2E
+FONTS: latin=Arial; cjk=Noto Sans CJK SC
+Font fallbacks: Helvetica, sans-serif
+FONT SIZES (pt): panel_label=9; figure_title=8; node_label=7; annotation=6; legend=6
+FONT WEIGHTS: panel_label=bold; node_label=regular; annotation=regular; legend=regular
+STROKE WIDTHS (pt): outline=0.6; connector=0.8; emphasis=1.2
+CONNECTORS: style=solid; arrowhead=filled_triangle; orthogonal=no; label_placement=above
+Line join/cap: round / round
+SHAPES: corner_radius_mm=1; gradient=no; shadow=no
+ICONS: style=flat_minimal; outline_pt=0.4; consistency=one icon idiom per object class; no mixed 3D/line-art/photo styles
+RENDER RECIPES (one fixed idiom per recipe; reuse the approved asset):
+  - bilayer_flat: icon=bilayer; fill_role=membrane; outline_role=ink; outline_width=outline; label_role=node_label; size_rule=same head-group spacing in every figure; notes=two opposing leaflets of round head groups, no shading
+  - cell_round: icon=cell; fill_role=cell; outline_role=ink; outline_width=outline; label_role=node_label; size_rule=same relative cell diameter in every figure; notes=rounded cell body with one flat nucleus; no organelles unless the case names them
+  - marker_triangle: icon=triangle_marker; fill_role=accent; outline_role=ink; outline_width=outline; label_role=annotation; size_rule=same marker size in every figure; notes=reserved for an explicitly labelled marker; do not use as decoration
+  - sphere_flat: icon=sphere; fill_role=secondary; outline_role=ink; outline_width=outline; label_role=node_label; size_rule=same relative diameter in every figure; notes=flat circle with no gloss and no highlight
+LAYOUT CONSTANTS: grid=left-to-right flow; panel_label_position=top-left; panel_label_font_role=panel_label; caption=no; reading_order=left-to-right, top-to-bottom when multiple rows
+MUST: reuse the approved asset and its recipe for the same object in every figure | keep all labels/numbers/units/arrow directions/counts exactly as inventoried | use only palette colours, locked font families and locked stroke widths | new figures join the series with the same style lock
+NEVER: new colours outside the palette | fonts outside the locked families | gradients and drop shadows | redrawing an approved asset as a look-alike | changing, translating, adding or deleting scientific labels | changing object counts, connections, panel labels or orientation
+
+TASK: figure fig02 | operation: restyle. This figure already exists; change VISUAL STYLE ONLY and keep its scientific content.
+
+APPROVED ASSETS — the locked drawing vocabulary for the objects in this figure. Reuse each approved asset exactly; do not draw a look-alike from memory, do not restyle it, and use the same asset and recipe in every other figure of this series.
+- ASSET A01 | object=gold_nanoparticle | recipe=sphere_flat | status=approved | instances in this figure=2
+  locked recipe: icon=sphere; fill=secondary (#C08A2E); outline=ink (#1F2933); outline_width=outline (0.6 pt); label_role=node_label (7 pt); size_rule=same relative diameter in every figure; notes=flat circle with no gloss and no highlight; asset_description=spherical gold nanoparticle, flat circle, no gloss
+  use this approved asset (or its exact embedded markup) in every figure; do not redraw it from memory, do not substitute a look-alike, do not restyle it.
+  source: case-provided asset (illustrative; not bundled) | sha256: n/a
+- ASSET A03 | object=cell | recipe=cell_round | status=approved | instances in this figure=1
+  locked recipe: icon=cell; fill=cell (#E6D5C3); outline=ink (#1F2933); outline_width=outline (0.6 pt); label_role=node_label (7 pt); size_rule=same relative cell diameter in every figure; notes=rounded cell body with one flat nucleus; no organelles unless the case names them; asset_description=flat rounded cell with one nucleus
+  use this approved asset (or its exact embedded markup) in every figure; do not redraw it from memory, do not substitute a look-alike, do not restyle it.
+  source: case-provided asset (illustrative; not bundled) | sha256: n/a
+- ASSET A02 | object=lipid_bilayer | recipe=bilayer_flat | status=approved | instances in this figure=1
+  locked recipe: icon=bilayer; fill=membrane (#7C8F3A); outline=ink (#1F2933); outline_width=outline (0.6 pt); label_role=node_label (7 pt); size_rule=same head-group spacing in every figure; notes=two opposing leaflets of round head groups, no shading; asset_description=flat two-leaflet bilayer segment with round head groups
+  use this approved asset (or its exact embedded markup) in every figure; do not redraw it from memory, do not substitute a look-alike, do not restyle it.
+  source: case-provided asset (illustrative; not bundled) | sha256: n/a
+
+SCIENTIFIC CONTENT TO PRESERVE
+- Required text labels (exact strings; keep spelling, case, symbols, sub/superscripts, units): "b"; "AuNP"; "cell"; "uptake"
+- Required object instances (exact count; each instance must reuse its mapped asset): gold_nanoparticle via A01 x2; cell via A03 x1; lipid_bilayer via A02 x1
+- orientation: "left-to-right"
+- connections: [["AuNP", "cell"]]
+- notes: "two nanoparticles entering one cell"
+
+PRESERVATION RULES
+- Operation: restyle (restyle = keep content and redraw in locked style; new = add a figure that reuses the locked style/assets; replace = rebuild only the requested figure).
+- Source/reference figure: case-provided fig02 (illustrative)
+- Preserve explicitly: existing scientific content of the source figures | object counts and labels in the content inventory | panel labels a/b/c | panel label b at top-left | two nanoparticles entering one cell
+- Scientific integrity: do not change, translate, abbreviate, add or remove any label, number, unit, symbol, count, node, arrow direction, connection, panel label or axis scale. Layout orientation and reading order stay as in the source/plan.
+- Do not: change arrow directions | add a new colour or font
+
+OUTPUT
+- Declared output paths (deliver exactly these): svg=/app/output/fig02_cell.svg; png=/app/output/fig02_cell.png
+- Series default aspect: 3:2 (same canvas policy for every figure).
+- Deliverable: keep an editable SVG when the case allows vector output; provide a PNG preview; in SVG tag every reused object group with data-asset-id="<asset id>" and data-recipe="<recipe id>" so reuse can be checked.
+
+METHOD
+1. Read the source figure and fix its layout skeleton first: canvas, panel count/order, reading direction, node positions and connections. Do not recompose the layout.
+2. Replace every object drawing with its approved asset, keeping the object's meaning, count and relative position. Apply the locked recipe (same shape, fill role, outline, size rule).
+3. Redraw connectors/arrows with the locked stroke and arrowhead. Keep every arrow's direction and every connection.
+4. Retype every label exactly as listed; use only the locked font families and font sizes. Do not translate, abbreviate, add or drop text.
+5. Before returning, re-read the content list and the preservation rules; if anything was lost, fix it.
+
+NEGATIVE PROMPT
+no changed, translated, abbreviated, extra or missing labels/digits/units; no changed object counts, arrow directions, connections, panel labels, orientation or axis scales; no redrawing an approved asset as a look-alike; no extra or missing objects; no watermark, signature, caption, border or UI chrome that is not requested; no colour outside this exact palette: accent=#9B2C2C; background=#FFFFFF; cell=#E6D5C3; ink=#1F2933; membrane=#7C8F3A; primary=#1F6E8C; secondary=#C08A2E; no font outside: Arial, Helvetica, Noto Sans CJK SC, sans-serif; no gradients; no drop shadows, glow or filter effects; no new colours outside the palette; no fonts outside the locked families; no gradients and drop shadows; no redrawing an approved asset as a look-alike; no changing, translating, adding or deleting scientific labels; no changing object counts, connections, panel labels or orientation; no watermark, signature, logo, decorative background, border or caption that was not requested; no content that is not listed in the scientific content inventory
