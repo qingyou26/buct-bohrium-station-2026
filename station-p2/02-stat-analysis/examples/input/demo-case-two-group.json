@@ -1,0 +1,44 @@
+{
+  "case_id": "demo-two-group-example",
+  "title": "示例：两组酶活性比较（合成数据）",
+  "example": true,
+  "example_note": "示例，非评分案例（合成数据，仅用于演示 Skill 流程）",
+  "data": "demo-two-group.csv",
+  "analysis": {
+    "mode": "two_group",
+    "outcome": "enzyme_activity",
+    "group": "group",
+    "question": "Treated 与 Control 的酶活性是否存在差异？差异多大、区间多宽？",
+    "design": "independent groups (synthetic parallel design)",
+    "units": {
+      "enzyme_activity": "U/mL"
+    },
+    "alpha": 0.05,
+    "seed": 20261214,
+    "bootstrap": 2000,
+    "dedup": "exact",
+    "outlier": "flag"
+  },
+  "data_dictionary": {
+    "record_id": {"description": "合成记录编号", "type": "string"},
+    "group": {"description": "处理组（Control=对照，Treated=处理）", "type": "category"},
+    "enzyme_activity": {"description": "酶活性（合成数值）", "type": "number", "unit": "U/mL"},
+    "batch": {"description": "实验批次", "type": "category"},
+    "note": {"description": "备注；示例数据中用于标注合成缺失/离群点", "type": "string"}
+  },
+  "output_contract": [
+    "cleaning_summary",
+    "descriptive_stats",
+    "assumption_checks",
+    "hypothesis_tests",
+    "effect_sizes",
+    "confidence_intervals",
+    "multiple_comparison",
+    "interpretation",
+    "figure_plan",
+    "sources",
+    "uncertainty",
+    "change_log",
+    "reproducibility"
+  ]
+}
