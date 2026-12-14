@@ -1,0 +1,154 @@
+{
+  "case_id": "demo-g01-not-scored",
+  "task_type": "figure_series_style_unification",
+  "note": "示例，非评分案例。合成案例，仅用于演示输入契约与本 Skill 的脚本；不是官方测试案例，也不包含真实实验结果。示例素材用占位路径/文字描述表示，二进制素材未放入提交包。",
+  "style": {
+    "mode": "style_notes_and_reference_figures",
+    "reference_figures": [
+      "demo/style/reference-figure.png"
+    ],
+    "style_notes_file": "examples/input/style-notes.example.txt",
+    "palette": {
+      "background": "#FFFFFF",
+      "ink": "#1F2933",
+      "primary": "#1F6E8C",
+      "secondary": "#C08A2E",
+      "membrane": "#7C8F3A",
+      "cell": "#E6D5C3",
+      "accent": "#9B2C2C"
+    },
+    "fonts": {
+      "latin": "Arial",
+      "cjk": "Noto Sans CJK SC",
+      "fallback": ["Helvetica", "sans-serif"]
+    },
+    "font_sizes_pt": {
+      "panel_label": 9,
+      "figure_title": 8,
+      "node_label": 7,
+      "annotation": 6,
+      "legend": 6
+    },
+    "stroke_widths_pt": {
+      "outline": 0.6,
+      "connector": 0.8,
+      "emphasis": 1.2
+    },
+    "hard_rules": [
+      "flat vector look; no gradients or drop shadows",
+      "same object uses the same approved asset and drawing recipe in every figure",
+      "do not change labels, counts, arrow directions or connections"
+    ]
+  },
+  "figures": [
+    {
+      "figure_id": "fig01",
+      "operation": "restyle",
+      "title": "Uptake pathway",
+      "source_figure": "demo/fig01_uptake.png",
+      "labels": ["a", "AuNP", "membrane", "uptake"],
+      "objects": [
+        {"object": "gold_nanoparticle", "asset_id": "A01", "count": 3},
+        {"object": "lipid_bilayer", "asset_id": "A02", "count": 1}
+      ],
+      "orientation": "left-to-right",
+      "connections": [["AuNP", "membrane"]],
+      "preserve": ["panel label a at top-left", "three nanoparticles crossing one bilayer"],
+      "output": {
+        "svg": "/app/output/fig01_uptake.svg",
+        "png": "/app/output/fig01_uptake.png"
+      }
+    },
+    {
+      "figure_id": "fig02",
+      "operation": "restyle",
+      "title": "Cellular uptake",
+      "source_figure": "demo/fig02_cell.png",
+      "labels": ["b", "AuNP", "cell", "uptake"],
+      "objects": [
+        {"object": "gold_nanoparticle", "asset_id": "A01", "count": 2},
+        {"object": "cell", "asset_id": "A03", "count": 1},
+        {"object": "lipid_bilayer", "asset_id": "A02", "count": 1}
+      ],
+      "orientation": "left-to-right",
+      "connections": [["AuNP", "cell"]],
+      "preserve": ["panel label b at top-left", "two nanoparticles entering one cell"],
+      "output": {
+        "svg": "/app/output/fig02_cell.svg",
+        "png": "/app/output/fig02_cell.png"
+      }
+    },
+    {
+      "figure_id": "fig03",
+      "operation": "new",
+      "title": "Tissue accumulation",
+      "labels": ["c", "AuNP", "cell", "accumulation"],
+      "objects": [
+        {"object": "gold_nanoparticle", "asset_id": "A01", "count": 2},
+        {"object": "cell", "asset_id": "A03", "count": 2},
+        {"object": "lipid_bilayer", "asset_id": "A02", "count": 1}
+      ],
+      "orientation": "left-to-right",
+      "connections": [["AuNP", "cell"]],
+      "preserve": ["reuse the locked assets A01/A02/A03", "new figure joins the same series"],
+      "size": "1800x1200",
+      "output": {
+        "svg": "/app/output/fig03_accumulation.svg",
+        "png": "/app/output/fig03_accumulation.png"
+      }
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "A01",
+      "object": "gold_nanoparticle",
+      "file": "demo/assets/A01_gold_nanoparticle.png",
+      "status": "approved",
+      "description": "spherical gold nanoparticle, flat circle, no gloss"
+    },
+    {
+      "asset_id": "A02",
+      "object": "lipid_bilayer",
+      "file": "demo/assets/A02_lipid_bilayer.png",
+      "status": "approved",
+      "description": "flat two-leaflet bilayer segment with round head groups"
+    },
+    {
+      "asset_id": "A03",
+      "object": "cell",
+      "file": "demo/assets/A03_cell.png",
+      "status": "approved",
+      "description": "flat rounded cell with one nucleus"
+    }
+  ],
+  "constraints": {
+    "must_use_assets": true,
+    "preserve": [
+      "existing scientific content of the source figures",
+      "object counts and labels listed per figure",
+      "panel labels a/b/c"
+    ],
+    "do_not": [
+      "repaint or restyle any approved asset",
+      "add colours or fonts outside the style rules",
+      "change arrow directions or connections"
+    ]
+  },
+  "deliverables": {
+    "figures": "style-unified figure files (editable SVG + PNG preview)",
+    "style_config": "reusable style configuration (JSON recommended)",
+    "asset_mapping": "reusable object -> asset mapping with recipes",
+    "report": "consistency / preservation / delivery report"
+  },
+  "output_contract": [
+    "case_id",
+    "status",
+    "figures",
+    "style_config",
+    "asset_mapping",
+    "qc",
+    "sources",
+    "uncertainty",
+    "change_log"
+  ]
+}
