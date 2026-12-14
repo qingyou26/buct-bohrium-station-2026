@@ -1,0 +1,4 @@
+asset_id,object,source_file,status,note
+A01,gold_nanoparticle,demo/assets/A01_gold_nanoparticle.png,approved,示例素材（占位路径）；实际案例以 case.json 为准
+A02,lipid_bilayer,demo/assets/A02_lipid_bilayer.png,approved,示例素材（占位路径）；实际案例以 case.json 为准
+A03,cell,demo/assets/A03_cell.png,approved,示例素材（占位路径）；实际案例以 case.json 为准
