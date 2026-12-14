@@ -1,0 +1,50 @@
+{
+  "case_id": "demo-viz-001",
+  "status": "ok",
+  "data_file": "examples/input/demo.csv",
+  "n_rows": 6,
+  "columns": [
+    "group",
+    "value",
+    "replicate"
+  ],
+  "numeric_columns": [
+    "value",
+    "replicate"
+  ],
+  "categorical_columns": [
+    "group"
+  ],
+  "missing_counts": {
+    "group": 0,
+    "value": 0,
+    "replicate": 0
+  },
+  "encoding": {
+    "chart_type": "box",
+    "chart_type_basis": "declared in case spec",
+    "x": "group",
+    "y": "value",
+    "group": null
+  },
+  "figure": {
+    "png": "examples/output/figure.png",
+    "pdf": "examples/output/figure.pdf"
+  },
+  "caption": "Box plot of value by group; n=6.",
+  "code_path": "examples/output/plot_code.py",
+  "sources": [
+    {
+      "file": "examples/input/demo.csv",
+      "rows": 6
+    }
+  ],
+  "uncertainty": [],
+  "change_log": [
+    {
+      "action": "inspected",
+      "detail": "columns=3 rows=6",
+      "at": "step 1"
+    }
+  ]
+}
