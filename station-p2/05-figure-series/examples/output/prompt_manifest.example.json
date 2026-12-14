@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.0",
+  "action": "make_prompts",
+  "case_id": "demo-g01-not-scored",
+  "note": "示例，非评分案例。由 case.example.json 归一化得到的工作计划；fig03 在示例计划中为 2 个 cell（以本计划为准）。真实运行时，AI 从 /input/case.json 读取并填写本文件。",
+  "style_id": "g01-example-series",
+  "style_lock_sha256": "270a6731f6b4cabe9cb352740897b62ec0fd43c8422750a7c4810eae6ecba5c1",
+  "templates_sha256": "53f107eb540acc7bb5173af9b0bc66ca30a3da7293e9440f579170f3b746e84a",
+  "suffix": ".example",
+  "prompt_dir": "prompts",
+  "errors": [],
+  "warnings": [],
+  "figures": [
+    {
+      "figure_id": "fig01",
+      "operation": "restyle",
+      "template": "figure_restyle",
+      "prompt_file": "fig01.prompt.example.txt",
+      "prompt_sha256": "e5d144dbad9ce3baba049f3b425c248bc932a99f14aa031772121413cca7cd92",
+      "style_lock_sha256": "270a6731f6b4cabe9cb352740897b62ec0fd43c8422750a7c4810eae6ecba5c1",
+      "content_sha256": "67e121a13ffbf31d74b904ed32f656861b530359bf652f0abaf641311c6c4943",
+      "asset_ids": [
+        "A01",
+        "A02"
+      ],
+      "labels": [
+        "a",
+        "AuNP",
+        "membrane",
+        "uptake"
+      ],
+      "objects": [
+        {
+          "object": "gold_nanoparticle",
+          "asset_id": "A01",
+          "count": 3
+        },
+        {
+          "object": "lipid_bilayer",
+          "asset_id": "A02",
+          "count": 1
+        }
+      ],
+      "output": {
+        "svg": "/app/output/fig01_uptake.svg",
+        "png": "/app/output/fig01_uptake.png"
+      }
+    },
+    {
+      "figure_id": "fig02",
+      "operation": "restyle",
+      "template": "figure_restyle",
+      "prompt_file": "fig02.prompt.example.txt",
+      "prompt_sha256": "a47138566b60e34128ea41e814d1f7ee92b03e6ee0a9878df65e6ee611c26f18",
+      "style_lock_sha256": "270a6731f6b4cabe9cb352740897b62ec0fd43c8422750a7c4810eae6ecba5c1",
+      "content_sha256": "3bf749c6796e640a57959e4d11cfd9a5549e35929c646196002a7628b41d05d5",
+      "asset_ids": [
+        "A01",
+        "A02",
+        "A03"
+      ],
+      "labels": [
+        "b",
+        "AuNP",
+        "cell",
+        "uptake"
+      ],
+      "objects": [
+        {
+          "object": "gold_nanoparticle",
+          "asset_id": "A01",
+          "count": 2
+        },
+        {
+          "object": "cell",
+          "asset_id": "A03",
+          "count": 1
+        },
+        {
+          "object": "lipid_bilayer",
+          "asset_id": "A02",
+          "count": 1
+        }
+      ],
+      "output": {
+        "svg": "/app/output/fig02_cell.svg",
+        "png": "/app/output/fig02_cell.png"
+      }
+    },
+    {
+      "figure_id": "fig03",
+      "operation": "new",
+      "template": "figure_new",
+      "prompt_file": "fig03.prompt.example.txt",
+      "prompt_sha256": "b78399e31b494f19154f9af0f27409b04fa2e39bc13b41442d1ad3bb32e3a6a8",
+      "style_lock_sha256": "270a6731f6b4cabe9cb352740897b62ec0fd43c8422750a7c4810eae6ecba5c1",
+      "content_sha256": "8c5f44dd8df55a59774a5ea05382cb4caf9a37769bc965841fa67698d7c52a2c",
+      "asset_ids": [
+        "A01",
+        "A02",
+        "A03"
+      ],
+      "labels": [
+        "c",
+        "AuNP",
+        "cell",
+        "accumulation"
+      ],
+      "objects": [
+        {
+          "object": "gold_nanoparticle",
+          "asset_id": "A01",
+          "count": 2
+        },
+        {
+          "object": "cell",
+          "asset_id": "A03",
+          "count": 2
+        },
+        {
+          "object": "lipid_bilayer",
+          "asset_id": "A02",
+          "count": 1
+        }
+      ],
+      "output": {
+        "svg": "/app/output/fig03_accumulation.svg",
+        "png": "/app/output/fig03_accumulation.png"
+      }
+    }
+  ],
+  "asset_prompts": [],
+  "assets": [
+    {
+      "asset_id": "A01",
+      "object": "gold_nanoparticle",
+      "recipe": "sphere_flat",
+      "status": "approved",
+      "total_uses": 7,
+      "reuse_required": 7,
+      "source_sha256": null,
+      "source": "case-provided asset (illustrative; not bundled)",
+      "description": "spherical gold nanoparticle, flat circle, no gloss"
+    },
+    {
+      "asset_id": "A02",
+      "object": "lipid_bilayer",
+      "recipe": "bilayer_flat",
+      "status": "approved",
+      "total_uses": 3,
+      "reuse_required": 3,
+      "source_sha256": null,
+      "source": "case-provided asset (illustrative; not bundled)",
+      "description": "flat two-leaflet bilayer segment with round head groups"
+    },
+    {
+      "asset_id": "A03",
+      "object": "cell",
+      "recipe": "cell_round",
+      "status": "approved",
+      "total_uses": 3,
+      "reuse_required": 2,
+      "source_sha256": null,
+      "source": "case-provided asset (illustrative; not bundled)",
+      "description": "flat rounded cell with one nucleus"
+    }
+  ],
+  "verdict": "ready"
+}
