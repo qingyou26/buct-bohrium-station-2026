@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "case_id": "demo-g01-not-scored",
+  "note": "示例，非评分案例。由 case.example.json 归一化得到的工作计划；fig03 在示例计划中为 2 个 cell（以本计划为准）。真实运行时，AI 从 /input/case.json 读取并填写本文件。",
+  "style_config": "examples/input/style-config.example.json",
+  "requirements": {
+    "figure_count": 3,
+    "asset_count": 3
+  },
+  "constraints": {
+    "preserve": [
+      "existing scientific content of the source figures",
+      "object counts and labels in the content inventory",
+      "panel labels a/b/c"
+    ],
+    "do_not": [
+      "change arrow directions",
+      "add a new colour or font"
+    ]
+  },
+  "assets": [
+    {
+      "asset_id": "A01",
+      "object": "gold_nanoparticle",
+      "recipe": "sphere_flat",
+      "status": "approved",
+      "reuse_required": 7,
+      "source": "case-provided asset (illustrative; not bundled)",
+      "description": "spherical gold nanoparticle, flat circle, no gloss"
+    },
+    {
+      "asset_id": "A02",
+      "object": "lipid_bilayer",
+      "recipe": "bilayer_flat",
+      "status": "approved",
+      "reuse_required": 3,
+      "source": "case-provided asset (illustrative; not bundled)",
+      "description": "flat two-leaflet bilayer segment with round head groups"
+    },
+    {
+      "asset_id": "A03",
+      "object": "cell",
+      "recipe": "cell_round",
+      "status": "approved",
+      "reuse_required": 2,
+      "source": "case-provided asset (illustrative; not bundled)",
+      "description": "flat rounded cell with one nucleus"
+    }
+  ],
+  "figures": [
+    {
+      "figure_id": "fig01",
+      "operation": "restyle",
+      "title": "Uptake pathway",
+      "source": "case-provided fig01 (illustrative)",
+      "content": {
+        "labels": ["a", "AuNP", "membrane", "uptake"],
+        "objects": [
+          {"object": "gold_nanoparticle", "asset_id": "A01", "count": 3},
+          {"object": "lipid_bilayer", "asset_id": "A02", "count": 1}
+        ],
+        "orientation": "left-to-right",
+        "connections": [["AuNP", "membrane"]],
+        "notes": "three nanoparticles crossing one bilayer"
+      },
+      "preserve": ["panel label a at top-left", "three nanoparticles crossing one bilayer"],
+      "output": {
+        "svg": "/app/output/fig01_uptake.svg",
+        "png": "/app/output/fig01_uptake.png"
+      }
+    },
+    {
+      "figure_id": "fig02",
+      "operation": "restyle",
+      "title": "Cellular uptake",
+      "source": "case-provided fig02 (illustrative)",
+      "content": {
+        "labels": ["b", "AuNP", "cell", "uptake"],
+        "objects": [
+          {"object": "gold_nanoparticle", "asset_id": "A01", "count": 2},
+          {"object": "cell", "asset_id": "A03", "count": 1},
+          {"object": "lipid_bilayer", "asset_id": "A02", "count": 1}
+        ],
+        "orientation": "left-to-right",
+        "connections": [["AuNP", "cell"]],
+        "notes": "two nanoparticles entering one cell"
+      },
+      "preserve": ["panel label b at top-left", "two nanoparticles entering one cell"],
+      "output": {
+        "svg": "/app/output/fig02_cell.svg",
+        "png": "/app/output/fig02_cell.png"
+      }
+    },
+    {
+      "figure_id": "fig03",
+      "operation": "new",
+      "title": "Tissue accumulation",
+      "content": {
+        "labels": ["c", "AuNP", "cell", "accumulation"],
+        "objects": [
+          {"object": "gold_nanoparticle", "asset_id": "A01", "count": 2},
+          {"object": "cell", "asset_id": "A03", "count": 2},
+          {"object": "lipid_bilayer", "asset_id": "A02", "count": 1}
+        ],
+        "orientation": "left-to-right",
+        "connections": [["AuNP", "cell"]],
+        "notes": "new figure; reuse A01/A02/A03 and the same recipes"
+      },
+      "preserve": ["reuse the locked assets A01/A02/A03", "new figure joins the same series"],
+      "size": "1800x1200",
+      "output": {
+        "svg": "/app/output/fig03_accumulation.svg",
+        "png": "/app/output/fig03_accumulation.png"
+      }
+    }
+  ]
+}
