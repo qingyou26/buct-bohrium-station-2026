@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "description": "Prompt templates for G01 figure-series work. make_prompts.py fills the placeholders; every prompt embeds the SAME style lock, approved asset ids and content invariants. Edit wording only if you keep every placeholder and the preservation clauses.",
+  "placeholders": {
+    "common": ["case_id", "note", "style_contract", "asset_block", "content_block", "constraint_block", "output_block", "negative_block"],
+    "figure": ["figure_id", "operation", "template_sha256"],
+    "asset_sheet": ["asset_id", "object", "description", "recipe_block"]
+  },
+  "default_negative": {
+    "figure": "no watermark, signature, logo, decorative background, border or caption that was not requested; no content that is not listed in the scientific content inventory",
+    "asset": "no scene, no multiple variants, no labels, no watermark; only the single approved object"
+  },
+  "templates": {
+    "figure_restyle": {
+      "label": "Restyle an existing series figure",
+      "prompt": "ROLE: You are a scientific figure illustrator. Restyle the existing figure into the locked series style. Do not invent, remove or reinterpret scientific content.\n\nCASE: {case_id}\nNOTE: {note}\n\n{style_contract}\n\nTASK: figure {figure_id} | operation: {operation}. This figure already exists; change VISUAL STYLE ONLY and keep its scientific content.\n\nAPPROVED ASSETS — the locked drawing vocabulary for the objects in this figure. Reuse each approved asset exactly; do not draw a look-alike from memory, do not restyle it, and use the same asset and recipe in every other figure of this series.\n{asset_block}\n\nSCIENTIFIC CONTENT TO PRESERVE\n{content_block}\n\nPRESERVATION RULES\n{constraint_block}\n\nOUTPUT\n{output_block}\n\nMETHOD\n1. Read the source figure and fix its layout skeleton first: canvas, panel count/order, reading direction, node positions and connections. Do not recompose the layout.\n2. Replace every object drawing with its approved asset, keeping the object's meaning, count and relative position. Apply the locked recipe (same shape, fill role, outline, size rule).\n3. Redraw connectors/arrows with the locked stroke and arrowhead. Keep every arrow's direction and every connection.\n4. Retype every label exactly as listed; use only the locked font families and font sizes. Do not translate, abbreviate, add or drop text.\n5. Before returning, re-read the content list and the preservation rules; if anything was lost, fix it.\n\nNEGATIVE PROMPT\n{negative_block}\n",
+      "negative": ""
+    },
+    "figure_replace": {
+      "label": "Replace/rebuild one figure of the series",
+      "prompt": "ROLE: You are a scientific figure illustrator. Rebuild or replace ONE figure of an existing series while inheriting the locked series style and the approved assets.\n\nCASE: {case_id}\nNOTE: {note}\n\n{style_contract}\n\nTASK: figure {figure_id} | operation: {operation}. Rebuild only this figure; sibling figures are not changed. Where a source figure is present, keep everything that is not part of the requested change identical (layout, labels, counts, connections, orientation).\n\nAPPROVED ASSETS — reuse exactly; the same asset must represent the same object in every figure.\n{asset_block}\n\nSCIENTIFIC CONTENT TO PRESERVE\n{content_block}\n\nPRESERVATION RULES\n{constraint_block}\n\nOUTPUT\n{output_block}\n\nMETHOD\n1. Treat the source figure as the reference for structure. Keep the canvas, panel order, reading direction and node positions.\n2. If only part of the figure changes, keep the rest pixel-faithful in structure and restyle only as needed to match the locked style.\n3. Use the approved asset for every object; keep exact counts.\n4. Copy every label exactly, with the locked fonts and sizes.\n5. Re-check the preservation list before returning.\n\nNEGATIVE PROMPT\n{negative_block}\n",
+      "negative": ""
+    },
+    "figure_new": {
+      "label": "Add a new figure that joins the existing series",
+      "prompt": "ROLE: You are a scientific figure illustrator. Add a NEW figure to an existing series. Reuse the locked series style and the approved assets; do not start a new visual style.\n\nCASE: {case_id}\nNOTE: {note}\n\n{style_contract}\n\nTASK: figure {figure_id} | operation: {operation}. This is a new figure; build the requested content with the SAME canvas policy, palette, fonts, strokes, icon idiom and object marks as the existing figures.\n\nAPPROVED ASSETS — use exactly these approved assets for the same objects; if the new figure needs an object that is not in the map, reuse the closest approved recipe first, and only add a new recipe after checking the style-diff rules.\n{asset_block}\n\nSCIENTIFIC CONTENT TO PRESERVE\n{content_block}\n\nPRESERVATION RULES\n{constraint_block}\n\nOUTPUT\n{output_block}\n\nMETHOD\n1. Read the locked style and the existing figures before drawing; copy their visual grammar, not their content.\n2. Place approved assets at the object positions implied by the requested content; keep counts.\n3. Use the locked palette/font/stroke tokens only.\n4. Do not change any existing figure to make the new one fit; if the style genuinely lacks a recipe, stop and extend the style lock explicitly instead of improvising.\n5. Re-check the content list before returning.\n\nNEGATIVE PROMPT\n{negative_block}\n",
+      "negative": ""
+    },
+    "asset_sheet": {
+      "label": "Generate one reusable object asset (only when the pool lacks it)",
+      "prompt": "ROLE: You are a scientific illustrator producing ONE reusable object asset for a locked figure series. This is an asset sheet, not a figure.\n\nCASE: {case_id}\nNOTE: {note}\n\n{style_contract}\n\nTASK: asset {asset_id} | object: {object}. Description: {description}\n\nLOCKED RECIPE\n{recipe_block}\n\nRULES\n1. Draw only this single object, in the locked icon idiom, using only the locked palette/stroke tokens.\n2. Use a transparent or the locked plain background with no scene, no caption and no labels (unless the recipe explicitly asks for them).\n3. No look-alike variants, no alternate angles, no photo texture, no gradients or shadows unless the style lock allows them.\n4. The approved object will be embedded unchanged in every figure; make it self-contained and readable at the series' smallest displayed size.\n\nOUTPUT\n{output_block}\n\nNEGATIVE PROMPT\n{negative_block}\n",
+      "negative": ""
+    }
+  }
+}
