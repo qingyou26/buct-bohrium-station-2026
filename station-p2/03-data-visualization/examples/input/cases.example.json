@@ -1,0 +1,6 @@
+{
+  "case_id": "demo-viz-001",
+  "data": "demo.csv",
+  "visualization": {"chart_type": "box", "x": "group", "y": "value"},
+  "note": "示例输入（合成数据），非评分案例"
+}
