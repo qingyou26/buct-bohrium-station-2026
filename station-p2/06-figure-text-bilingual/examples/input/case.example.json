@@ -1,0 +1,70 @@
+{
+  "case_id": "example-figure-001",
+  "note": "示例，非评分案例。全部内容为合成造数，用于演示输入形状与流程，不代表任何真实研究或平台测试案例。",
+  "task": "科研绘图｜G04｜文字修正与中英双语排版",
+  "language": "bilingual",
+  "output_language": "zh-en",
+  "figure": {
+    "path": "examples/input/figure-description.example.md",
+    "width": 1200,
+    "height": 800,
+    "dpi": 96,
+    "note": "合成图稿没有 PNG（提交包不收二进制）；图形描述见 figure-description.example.md"
+  },
+  "font_requirement": "保持原图字体族：英文 Arial，中文 Noto Sans CJK SC；轴标题 9 pt，图例/注释 8 pt；字号不得低于角色下限",
+  "labels": [
+    {
+      "label_id": "L01",
+      "locator": "panel (a) x-axis title",
+      "role": "axis-title",
+      "before": "Irradation time (min)",
+      "correct": {"zh": "光照时间 (min)", "en": "Irradiation time (min)"}
+    },
+    {
+      "label_id": "L02",
+      "locator": "panel (a) y-axis title",
+      "role": "axis-title",
+      "before": "Degration rate (%)",
+      "correct": {"zh": "降解率 (%)", "en": "Degradation rate (%)"}
+    },
+    {
+      "label_id": "L03",
+      "locator": "panel (a) legend entry 2",
+      "role": "legend-entry",
+      "before": "0.1 g/L cataylst",
+      "correct": {"zh": "0.1 g/L 催化剂", "en": "0.1 g/L catalyst"}
+    },
+    {
+      "label_id": "L04",
+      "locator": "panel (b) inset annotation",
+      "role": "annotation",
+      "before": "BET surface area (m2/g)",
+      "correct": {"zh": "BET 比表面积 (m²/g)", "en": "BET surface area (m²/g)"}
+    },
+    {
+      "label_id": "L05",
+      "locator": "reaction-condition annotation under panel (b)",
+      "role": "annotation",
+      "before": "25oC, 1 atm",
+      "correct": {"zh": "25 °C，1 atm", "en": "25 °C, 1 atm"},
+      "language_exempt_hint": "只有数值/单位，中文侧没有汉字；脚本语言启发式应豁免"
+    }
+  ],
+  "non_target_labels": [
+    {"label_id": "T01", "locator": "x tick", "text": "0", "policy": "preserve"},
+    {"label_id": "T02", "locator": "x tick", "text": "20", "policy": "preserve"},
+    {"label_id": "T03", "locator": "x tick", "text": "40", "policy": "preserve"},
+    {"label_id": "T04", "locator": "legend entry 1", "text": "Control", "policy": "preserve"},
+    {"label_id": "T05", "locator": "panel (a) annotation", "text": "RhB", "policy": "preserve"},
+    {"label_id": "T06", "locator": "panel (a) corner label", "text": "(a)", "policy": "preserve"},
+    {"label_id": "T07", "locator": "panel (b) corner label", "text": "(b)", "policy": "preserve"}
+  ],
+  "constraints": [
+    "只改 L01–L05 的文字；其余标签、数据点、坐标轴、颜色、图例色块与指向关系全部保持",
+    "不得自行翻译或补写术语；中英文字只能来自本表的 correct 字段",
+    "不得为了缩短文字删掉数字、单位或限定语",
+    "中文与英文各占一行，不把两行并成一条长行",
+    "文字不得遮挡数据点、误差棒、坐标轴、图例色块或其他文字"
+  ],
+  "output_contract": ["figures", "label_verification", "label_table_path"]
+}
