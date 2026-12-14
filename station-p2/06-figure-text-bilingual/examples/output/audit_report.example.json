@@ -1,0 +1,323 @@
+{
+  "tool": "label_audit.py",
+  "version": "1.0",
+  "note": "示例，非评分案例（合成图稿；图稿不在本包中）",
+  "case_id": "example-figure-001",
+  "language": "bilingual",
+  "status": "pass",
+  "summary": {
+    "labels_total": 5,
+    "labels_checked": 5,
+    "labels_passed": 5,
+    "blocking": 0,
+    "warnings": 0,
+    "infos": 0,
+    "layout_errors": 0,
+    "symbol_rule_hits": 0,
+    "misspelling_hits": 0,
+    "observation_complete": true
+  },
+  "policy": {
+    "symbol_policy": "copy_exact",
+    "symbol_rules_apply": [
+      "error"
+    ],
+    "bilingual_join": "\n",
+    "bilingual_order": [
+      "zh",
+      "en"
+    ],
+    "typography_unit": "pt",
+    "figure": {
+      "width": 1200,
+      "height": 800,
+      "dpi": 96.0
+    },
+    "min_gap_px": 2.0
+  },
+  "rows": [
+    {
+      "label_id": "L01",
+      "locator": "panel (a) x-axis title",
+      "role": "axis-title",
+      "language": "bilingual",
+      "language_exempt": false,
+      "before": [
+        "Irradation time (min)"
+      ],
+      "provided": {
+        "zh": "光照时间 (min)",
+        "en": "Irradiation time (min)"
+      },
+      "provided_raw": {
+        "zh": "光照时间 (min)",
+        "en": "Irradiation time (min)"
+      },
+      "expected": "光照时间 (min)\nIrradiation time (min)",
+      "observed": "光照时间 (min)\nIrradiation time (min)",
+      "text_match": true,
+      "language_ok": true,
+      "symbols_ok": true,
+      "bilingual_ok": true,
+      "layout_ok": true,
+      "observed_source": "视觉复核改后合成图稿后逐字读回（示例，非评分案例；正式运行时由视觉模型重读最终图稿）",
+      "symbol_hits": [],
+      "misspelling_hits": [],
+      "issues": [],
+      "verdict": "pass"
+    },
+    {
+      "label_id": "L02",
+      "locator": "panel (a) y-axis title",
+      "role": "axis-title",
+      "language": "bilingual",
+      "language_exempt": false,
+      "before": [
+        "Degration rate (%)"
+      ],
+      "provided": {
+        "zh": "降解率 (%)",
+        "en": "Degradation rate (%)"
+      },
+      "provided_raw": {
+        "zh": "降解率 (%)",
+        "en": "Degradation rate (%)"
+      },
+      "expected": "降解率 (%)\nDegradation rate (%)",
+      "observed": "降解率 (%)\nDegradation rate (%)",
+      "text_match": true,
+      "language_ok": true,
+      "symbols_ok": true,
+      "bilingual_ok": true,
+      "layout_ok": true,
+      "observed_source": "视觉复核改后合成图稿后逐字读回（示例，非评分案例；正式运行时由视觉模型重读最终图稿）",
+      "symbol_hits": [],
+      "misspelling_hits": [],
+      "issues": [],
+      "verdict": "pass"
+    },
+    {
+      "label_id": "L03",
+      "locator": "panel (a) legend entry 2",
+      "role": "legend-entry",
+      "language": "bilingual",
+      "language_exempt": false,
+      "before": [
+        "0.1 g/L cataylst"
+      ],
+      "provided": {
+        "zh": "0.1 g/L 催化剂",
+        "en": "0.1 g/L catalyst"
+      },
+      "provided_raw": {
+        "zh": "0.1 g/L 催化剂",
+        "en": "0.1 g/L catalyst"
+      },
+      "expected": "0.1 g/L 催化剂\n0.1 g/L catalyst",
+      "observed": "0.1 g/L 催化剂\n0.1 g/L catalyst",
+      "text_match": true,
+      "language_ok": true,
+      "symbols_ok": true,
+      "bilingual_ok": true,
+      "layout_ok": true,
+      "observed_source": "视觉复核改后合成图稿后逐字读回（示例，非评分案例；正式运行时由视觉模型重读最终图稿）",
+      "symbol_hits": [],
+      "misspelling_hits": [],
+      "issues": [],
+      "verdict": "pass"
+    },
+    {
+      "label_id": "L04",
+      "locator": "panel (b) inset annotation",
+      "role": "annotation",
+      "language": "bilingual",
+      "language_exempt": false,
+      "before": [
+        "BET surface area (m2/g)"
+      ],
+      "provided": {
+        "zh": "BET 比表面积 (m²/g)",
+        "en": "BET surface area (m²/g)"
+      },
+      "provided_raw": {
+        "zh": "BET 比表面积 (m²/g)",
+        "en": "BET surface area (m²/g)"
+      },
+      "expected": "BET 比表面积 (m²/g)\nBET surface area (m²/g)",
+      "observed": "BET 比表面积 (m²/g)\nBET surface area (m²/g)",
+      "text_match": true,
+      "language_ok": true,
+      "symbols_ok": true,
+      "bilingual_ok": true,
+      "layout_ok": true,
+      "observed_source": "视觉复核改后合成图稿后逐字读回（示例，非评分案例；正式运行时由视觉模型重读最终图稿）",
+      "symbol_hits": [],
+      "misspelling_hits": [],
+      "issues": [],
+      "verdict": "pass"
+    },
+    {
+      "label_id": "L05",
+      "locator": "reaction-condition annotation under panel (b)",
+      "role": "annotation",
+      "language": "bilingual",
+      "language_exempt": true,
+      "before": [
+        "25oC, 1 atm"
+      ],
+      "provided": {
+        "zh": "25 °C，1 atm",
+        "en": "25 °C, 1 atm"
+      },
+      "provided_raw": {
+        "zh": "25 °C，1 atm",
+        "en": "25 °C, 1 atm"
+      },
+      "expected": "25 °C，1 atm\n25 °C, 1 atm",
+      "observed": "25 °C，1 atm\n25 °C, 1 atm",
+      "text_match": true,
+      "language_ok": null,
+      "symbols_ok": true,
+      "bilingual_ok": true,
+      "layout_ok": true,
+      "observed_source": "视觉复核改后合成图稿后逐字读回（示例，非评分案例；正式运行时由视觉模型重读最终图稿）",
+      "symbol_hits": [],
+      "misspelling_hits": [],
+      "issues": [],
+      "verdict": "pass"
+    }
+  ],
+  "issues": [],
+  "mapping": [
+    {
+      "label_id": "L01",
+      "locator": "panel (a) x-axis title",
+      "before": [
+        "Irradation time (min)"
+      ],
+      "expected": "光照时间 (min)\nIrradiation time (min)",
+      "language": "bilingual"
+    },
+    {
+      "label_id": "L02",
+      "locator": "panel (a) y-axis title",
+      "before": [
+        "Degration rate (%)"
+      ],
+      "expected": "降解率 (%)\nDegradation rate (%)",
+      "language": "bilingual"
+    },
+    {
+      "label_id": "L03",
+      "locator": "panel (a) legend entry 2",
+      "before": [
+        "0.1 g/L cataylst"
+      ],
+      "expected": "0.1 g/L 催化剂\n0.1 g/L catalyst",
+      "language": "bilingual"
+    },
+    {
+      "label_id": "L04",
+      "locator": "panel (b) inset annotation",
+      "before": [
+        "BET surface area (m2/g)"
+      ],
+      "expected": "BET 比表面积 (m²/g)\nBET surface area (m²/g)",
+      "language": "bilingual"
+    },
+    {
+      "label_id": "L05",
+      "locator": "reaction-condition annotation under panel (b)",
+      "before": [
+        "25oC, 1 atm"
+      ],
+      "expected": "25 °C，1 atm\n25 °C, 1 atm",
+      "language": "bilingual"
+    }
+  ],
+  "layout": {
+    "labels_with_bbox": 5,
+    "protected_boxes": 4,
+    "role_font_groups": {
+      "annotation": [
+        {
+          "label_id": "L04",
+          "font_pt": 8.0
+        },
+        {
+          "label_id": "L05",
+          "font_pt": 8.0
+        }
+      ],
+      "axis-title": [
+        {
+          "label_id": "L01",
+          "font_pt": 9.0
+        },
+        {
+          "label_id": "L02",
+          "font_pt": 9.0
+        }
+      ],
+      "legend-entry": [
+        {
+          "label_id": "L03",
+          "font_pt": 8.0
+        }
+      ]
+    }
+  },
+  "invariants": [
+    {
+      "id": "I01",
+      "property": "series_colors",
+      "before": [
+        "#1f77b4",
+        "#ff7f0e"
+      ],
+      "after": [
+        "#1f77b4",
+        "#ff7f0e"
+      ],
+      "verified_by": "示例：改前/改后图稿目视复核（合成造数）",
+      "ok": true
+    },
+    {
+      "id": "I02",
+      "property": "data_geometry",
+      "before": "panel (a) 20 points; panel (b) 3 bars; no error bars in (b)",
+      "after": "panel (a) 20 points; panel (b) 3 bars; no error bars in (b)",
+      "verified_by": "示例：重新清点数据点与柱数（合成造数）",
+      "ok": true
+    },
+    {
+      "id": "I03",
+      "property": "legend_mapping",
+      "before": "Control = blue circle; 0.1 g/L catalyst = orange square",
+      "after": "Control = blue circle; 0.1 g/L catalyst = orange square",
+      "verified_by": "示例：逐项核对图例色块与系列标记（合成造数）",
+      "ok": true
+    }
+  ],
+  "case_crosscheck": {
+    "compared_labels": 5,
+    "mismatches": 0,
+    "note": "compared plan.provided against case label.correct"
+  },
+  "symbol_rules_applied": [],
+  "uncertainty_candidates": [],
+  "next_actions": [
+    "no issues; run scripts/contract_check.py and deliver"
+  ],
+  "inputs": {
+    "plan": "C:\\Users\\lenovo\\Documents\\buct\\station-p2\\06-figure-text-bilingual\\examples\\work\\label_plan.example.json",
+    "case": "C:\\Users\\lenovo\\Documents\\buct\\station-p2\\06-figure-text-bilingual\\examples\\input\\case.example.json",
+    "before_labels": "C:\\Users\\lenovo\\Documents\\buct\\station-p2\\06-figure-text-bilingual\\examples\\work\\before_labels.example.json",
+    "after_labels": "C:\\Users\\lenovo\\Documents\\buct\\station-p2\\06-figure-text-bilingual\\examples\\work\\after_labels.example.json",
+    "after_source": "视觉复核改后合成图稿后逐字读回（示例，非评分案例；正式运行时由视觉模型重读最终图稿）"
+  },
+  "outputs": {
+    "report": "C:\\Users\\lenovo\\Documents\\buct\\station-p2\\06-figure-text-bilingual\\examples\\output\\audit_report.example.json",
+    "table": "C:\\Users\\lenovo\\Documents\\buct\\station-p2\\06-figure-text-bilingual\\examples\\output\\label_table.example.md"
+  }
+}
