@@ -1,0 +1,11 @@
+示例，非评分案例。合成样式说明，仅用于演示。
+
+[Style brief given with the example case]
+- Look: flat, minimal scientific cartoon; no gradients, no shadows, no glossy highlights.
+- Palette (hex, strict): background #FFFFFF; ink #1F2933; primary #1F6E8C; secondary #C08A2E; membrane #7C8F3A; cell #E6D5C3; accent #9B2C2C.
+- Fonts: Arial for Latin, Noto Sans CJK SC for Chinese; fallbacks Helvetica, sans-serif.
+- Font sizes (pt): panel labels 9, figure titles 8, node labels 7, annotations 6, legend 6.
+- Stroke widths (pt): outline 0.6, connector 0.8, emphasis 1.2; round caps/joins.
+- Connectors: solid line, filled triangular arrowhead; no orthogonal routing unless the source figure uses it.
+- Objects: gold nanoparticles = flat secondary-coloured spheres; lipid bilayer = two leaflets of membrane-coloured round heads; cell = cell-coloured round body with one flat nucleus.
+- Consistency: the same object in every figure must use the same approved asset and recipe; labels stay exactly as written; counts, arrows and connections do not change.
