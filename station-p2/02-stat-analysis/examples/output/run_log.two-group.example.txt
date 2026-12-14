@@ -1,0 +1,17 @@
+TOOL p2-stat-analysis 1.0.0 (statkit 1.0.0)
+COMMAND scripts/analyze.py --case examples/input/demo-case-two-group.json --out examples/output/result.two-group.example.json --report examples/output/report.two-group.example.md --log examples/output/run_log.two-group.example.txt
+CASE demo-two-group-example
+INPUT C:\Users\lenovo\Documents\buct\station-p2\02-stat-analysis\examples\input\demo-two-group.csv rows=34 sha256=c7d68e84c6dce1ee9855d155157d5ef48e5cc914b2e2075c6fba9deae351572d
+MODE two_group (requested=two_group)
+N raw=34 after_dedup=32 complete=30 analyzed=30
+DUPLICATES policy=exact removed=2
+MISSING excluded_listwise=2
+OUTLIERS policy=flag flagged=1
+ASSUMPTIONS normality=violated homogeneity=ok
+SELECTED Mann-Whitney U test (rule T03)
+PRIMARY statistic=219.5 df=None,None p=0.0001999600079984003 significant=True
+EFFECT {"name": "rank-biserial correlation", "value": 0.9598214285714286, "ci95": [0.8571428571428572, 1.0], "band": "large"}
+RESULT status=ok contract_unresolved=[]
+OUTPUT result=examples\output\result.two-group.example.json report=examples\output\report.two-group.example.md
+SENSITIVITY n=29 p=2.5339506346749473e-08 significant=True changed=False
+ELAPSED_SEC 0.378
