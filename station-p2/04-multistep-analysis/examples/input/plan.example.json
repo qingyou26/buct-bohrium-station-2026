@@ -1,0 +1,31 @@
+{
+  "_note": "示例计划，非评分案例。演示显式任务边界：读哪两张表、算哪些列、按什么分组。",
+  "plan_version": "1.0",
+  "datasets": [
+    {
+      "id": "demo_small",
+      "material": "demo-small.csv",
+      "value_columns": ["glucose_mmol_L", "weight_g"],
+      "group_column": "group",
+      "primary_metric": "glucose_mmol_L",
+      "id_columns": [],
+      "required_columns": ["group", "glucose_mmol_L"],
+      "units": {"glucose_mmol_L": "mmol/L", "weight_g": "g"}
+    },
+    {
+      "id": "demo_replicates",
+      "material": "demo-replicates.json",
+      "value_columns": ["glucose_mmol_L", "weight_g"],
+      "group_column": "group",
+      "primary_metric": "glucose_mmol_L",
+      "required_columns": ["group", "glucose_mmol_L"],
+      "units": {"glucose_mmol_L": "mmol/L", "weight_g": "g"}
+    }
+  ],
+  "required_columns": ["group", "glucose_mmol_L"],
+  "rules": {
+    "missing": "不填补；complete-case",
+    "duplicates": "完全重复行保留首行",
+    "outliers": "Tukey 1.5xIQR 仅标记"
+  }
+}
