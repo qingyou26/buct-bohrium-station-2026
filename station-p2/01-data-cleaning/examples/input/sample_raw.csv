@@ -1,0 +1,16 @@
+sample_id,batch,site,sampled_on,ph,turbidity_ntu,nitrate_mg_L,lead_ug_L,remark
+S001,B1,North,2024-03-01,7.2,1.5,2.4,2.0,ok
+S002,B1,North,2024-03-01,7.4,,-999,3.1,
+S003,B1,South,2024-03-02,6.9,2.1,0,1.8,zero nitrate
+S003,B1,South,2024-03-02,6.9,2.1,0,1.8,zero nitrate
+S004,B1,South,2024-03-02,7.1,1.8,NA,0.002 mg/L,field duplicate
+" s004 ",B1,South,2024/3/2,7.1,1.8,NA,2.0,field duplicate
+S005,B1,East,2024-03-03,7.0,1.9,2.6,2.1,
+S005,B1,East,2024-03-03,7.0,1.9,3.9,2.1,
+S006,B1,East,2024-03-04,7.3,2.0,2.2,1.9,
+S006,B2,East,2024-03-05,7.3,2.0,2.2,1.9,
+S007,B2,West,2024-03-05,7.5,未检测,1.1,<LOD,
+S008,B2,West,2024-03-05,8.1,0,1.6,1.4,detected zero
+S009,B2,West,2024-03-06,18.2,1.7,1.9,2.0,
+S010,B2,West,2024-03-06,7.0,1.8,1.8,2.5e2,
+S011,B2,North,2024/3/7,7.2,-999,1.4,1.7,
