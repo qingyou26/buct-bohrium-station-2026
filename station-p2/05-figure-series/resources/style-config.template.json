@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "style_id": "REPLACE-WITH-CASE-STYLE-ID",
+  "source": {
+    "type": "REPLACE: provided_config | reference_figure | style_notes | mixed | assumed",
+    "refs": [
+      "REPLACE with the real /input/case.json paths or reference figure paths"
+    ],
+    "locked_at": "REPLACE_DATE",
+    "notes": "Fill from the case, then run: python3 scripts/style_lock.py seal --config <this> --out <sealed>. Do not keep placeholder hex values."
+  },
+  "canvas": {
+    "background": "REPLACE_WITH_HEX",
+    "margin_mm": 0,
+    "default_aspect": "REPLACE"
+  },
+  "palette": {
+    "background": "REPLACE_WITH_HEX",
+    "ink": "REPLACE_WITH_HEX",
+    "primary": "REPLACE_WITH_HEX"
+  },
+  "extra_allowed_hex": [],
+  "typography": {
+    "family": {
+      "latin": "REPLACE_WITH_FONT",
+      "cjk": "REPLACE_WITH_FONT_OR_REMOVE"
+    },
+    "fallback": ["REPLACE_WITH_FALLBACK"],
+    "sizes_pt": {
+      "panel_label": 0,
+      "node_label": 0
+    },
+    "weights": {
+      "panel_label": "regular"
+    }
+  },
+  "strokes": {
+    "widths_pt": {
+      "outline": 0,
+      "connector": 0
+    },
+    "connector": {
+      "style": "solid",
+      "arrowhead": "REPLACE",
+      "orthogonal": false
+    },
+    "join": "round",
+    "cap": "round"
+  },
+  "shapes": {
+    "corner_radius_mm": 0,
+    "gradient": false,
+    "shadow": false,
+    "texture": "REPLACE"
+  },
+  "icons": {
+    "style": "REPLACE",
+    "consistency": "one idiom per object class"
+  },
+  "render_recipes": {
+    "REPLACE_recipe_id": {
+      "icon": "REPLACE",
+      "fill_role": "primary",
+      "outline_role": "ink",
+      "outline_width": "outline",
+      "label_role": "node_label",
+      "size_rule": "REPLACE",
+      "notes": "REPLACE"
+    }
+  },
+  "layout": {},
+  "rules": {
+    "require": [
+      "reuse the approved asset and its recipe for the same object in every figure",
+      "keep labels, numbers, units, counts and arrow directions exactly as inventoried",
+      "use only palette colours and locked fonts"
+    ],
+    "forbid": [
+      "new colours outside the palette",
+      "fonts outside the locked families",
+      "redrawing an approved asset as a look-alike"
+    ]
+  }
+}
