@@ -1,0 +1,4 @@
+asset_id,object,recipe,status,total_uses,reuse_required,source,description
+A01,gold_nanoparticle,sphere_flat,approved,7,7,case-provided asset (illustrative; not bundled),"spherical gold nanoparticle, flat circle, no gloss"
+A02,lipid_bilayer,bilayer_flat,approved,3,3,case-provided asset (illustrative; not bundled),flat two-leaflet bilayer segment with round head groups
+A03,cell,cell_round,approved,3,2,case-provided asset (illustrative; not bundled),flat rounded cell with one nucleus
