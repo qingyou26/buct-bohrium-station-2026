@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.0",
+  "style_id": "g01-example-series",
+  "source": {
+    "type": "style_notes",
+    "refs": [
+      "examples/input/case.example.json",
+      "examples/input/style-notes.example.txt"
+    ],
+    "locked_at": "2026-12-14",
+    "notes": "示例，非评分案例。合成风格，仅用于演示 style lock 的提交、校验、封存与复用机制；实际案例的配色/字体/线宽以 /input/case.json 与材料为准。"
+  },
+  "canvas": {
+    "background": "#FFFFFF",
+    "margin_mm": 2.0,
+    "default_aspect": "3:2"
+  },
+  "palette": {
+    "background": "#FFFFFF",
+    "ink": "#1F2933",
+    "primary": "#1F6E8C",
+    "secondary": "#C08A2E",
+    "membrane": "#7C8F3A",
+    "cell": "#E6D5C3",
+    "accent": "#9B2C2C"
+  },
+  "extra_allowed_hex": [],
+  "typography": {
+    "family": {
+      "latin": "Arial",
+      "cjk": "Noto Sans CJK SC"
+    },
+    "fallback": [
+      "Helvetica",
+      "sans-serif"
+    ],
+    "sizes_pt": {
+      "panel_label": 9,
+      "figure_title": 8,
+      "node_label": 7,
+      "annotation": 6,
+      "legend": 6
+    },
+    "weights": {
+      "panel_label": "bold",
+      "node_label": "regular",
+      "annotation": "regular",
+      "legend": "regular"
+    }
+  },
+  "strokes": {
+    "widths_pt": {
+      "outline": 0.6,
+      "connector": 0.8,
+      "emphasis": 1.2
+    },
+    "connector": {
+      "style": "solid",
+      "arrowhead": "filled_triangle",
+      "orthogonal": false,
+      "label_placement": "above"
+    },
+    "join": "round",
+    "cap": "round"
+  },
+  "shapes": {
+    "corner_radius_mm": 1.0,
+    "gradient": false,
+    "shadow": false,
+    "texture": "flat_minimal"
+  },
+  "icons": {
+    "style": "flat_minimal",
+    "outline_pt": 0.4,
+    "consistency": "one icon idiom per object class; no mixed 3D/line-art/photo styles"
+  },
+  "render_recipes": {
+    "sphere_flat": {
+      "icon": "sphere",
+      "fill_role": "secondary",
+      "outline_role": "ink",
+      "outline_width": "outline",
+      "label_role": "node_label",
+      "size_rule": "same relative diameter in every figure",
+      "notes": "flat circle with no gloss and no highlight"
+    },
+    "bilayer_flat": {
+      "icon": "bilayer",
+      "fill_role": "membrane",
+      "outline_role": "ink",
+      "outline_width": "outline",
+      "label_role": "node_label",
+      "size_rule": "same head-group spacing in every figure",
+      "notes": "two opposing leaflets of round head groups, no shading"
+    },
+    "cell_round": {
+      "icon": "cell",
+      "fill_role": "cell",
+      "outline_role": "ink",
+      "outline_width": "outline",
+      "label_role": "node_label",
+      "size_rule": "same relative cell diameter in every figure",
+      "notes": "rounded cell body with one flat nucleus; no organelles unless the case names them"
+    },
+    "marker_triangle": {
+      "icon": "triangle_marker",
+      "fill_role": "accent",
+      "outline_role": "ink",
+      "outline_width": "outline",
+      "label_role": "annotation",
+      "size_rule": "same marker size in every figure",
+      "notes": "reserved for an explicitly labelled marker; do not use as decoration"
+    }
+  },
+  "layout": {
+    "grid": "left-to-right flow",
+    "panel_label_position": "top-left",
+    "panel_label_font_role": "panel_label",
+    "caption": false,
+    "reading_order": "left-to-right, top-to-bottom when multiple rows"
+  },
+  "rules": {
+    "require": [
+      "reuse the approved asset and its recipe for the same object in every figure",
+      "keep all labels/numbers/units/arrow directions/counts exactly as inventoried",
+      "use only palette colours, locked font families and locked stroke widths",
+      "new figures join the series with the same style lock"
+    ],
+    "forbid": [
+      "new colours outside the palette",
+      "fonts outside the locked families",
+      "gradients and drop shadows",
+      "redrawing an approved asset as a look-alike",
+      "changing, translating, adding or deleting scientific labels",
+      "changing object counts, connections, panel labels or orientation"
+    ]
+  },
+  "lock_sha256": "270a6731f6b4cabe9cb352740897b62ec0fd43c8422750a7c4810eae6ecba5c1"
+}
