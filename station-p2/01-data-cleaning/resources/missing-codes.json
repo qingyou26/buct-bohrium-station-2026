@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "meaning": "缺失值 / 未检测 / 低于检出限 / 缺失哨兵码的分类词表。0 默认是真实测量值，不在此表内。",
+  "rules": {
+    "missing_means": "录入缺失或无法判断，输出为空；不许用均值/中位数/回归等填补。",
+    "not_detected": "仪器报告“未检测/未检出”，是一个有信息的观察状态，不是 0，也不是缺失；默认原样保留。",
+    "below_lod": "低于检出限（censored），小于某个 LOD 但有上界；默认原样保留，不当作 0。",
+    "sentinel": "以极端负数等哨兵码写入的缺失；必须依据字典、任务单或本表识别，不得把任意负数都当缺失。",
+    "zero_is_real": true
+  },
+  "canonical": {
+    "missing": "",
+    "not_detected": null,
+    "below_lod": null
+  },
+  "canonical_note": "null 表示保留原值（只做空白/全角规范化）；字符串表示把所有该类 token 统一成该字符串。",
+  "categories": {
+    "missing": [
+      "",
+      "na",
+      "n/a",
+      "n.a.",
+      "nan",
+      "null",
+      "none",
+      "missing",
+      "缺失",
+      "未录入",
+      "未记录",
+      "无数据",
+      "-",
+      "--",
+      "—",
+      "/"
+    ],
+    "not_detected": [
+      "nd",
+      "n.d.",
+      "n.d",
+      "not detected",
+      "not found",
+      "未检测",
+      "未检出",
+      "未测出",
+      "未检测到",
+      "未检出（nd）"
+    ],
+    "below_lod": [
+      "<lod",
+      "<loq",
+      "<dl",
+      "<mdl",
+      "bdl",
+      "below detection limit",
+      "below lod",
+      "below loq",
+      "<检出限",
+      "低于检出限",
+      "低于检测限",
+      "低于定量限"
+    ],
+    "sentinel": [
+      "-999",
+      "-9999",
+      "-99999",
+      "-999.0",
+      "-9999.0",
+      "-99999.0",
+      "-9.99e2",
+      "-9.99e+2",
+      "-1e+3"
+    ]
+  },
+  "token_normalization": {
+    "unicode": "NFKC",
+    "case": "casefold",
+    "whitespace": "trim + collapse inner spaces",
+    "description": "分类时先做规范化；输出时缺失统一为空，未检测/低于检出限默认保留规范化后的原 token。"
+  }
+}
