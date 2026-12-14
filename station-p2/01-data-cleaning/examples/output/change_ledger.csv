@@ -1,0 +1,8 @@
+table_id,source_row,column,before,after,rule_id,action,reason,extra
+sample_raw,2,nitrate_mg_L,-999,,MISS-001,modify,numeric sentinel '-999' treated as missing (not a real measurement),
+sample_raw,5,nitrate_mg_L,NA,,MISS-001,modify,missing-value token 'NA' normalized to blank,
+sample_raw,5,lead_ug_L,0.002 mg/L,2,UNIT-001,modify,unit converted mg/L -> μg/L using factor 1E+3,"{""factor"": ""1E+3"", ""source_unit"": ""mg/L"", ""target_unit"": ""μg/L""}"
+sample_raw,15,sampled_on,2024/3/7,2024-03-07,FMT-002,modify,date normalized to ISO-8601,
+sample_raw,15,turbidity_ntu,-999,,MISS-001,modify,numeric sentinel '-999' treated as missing (not a real measurement),
+sample_raw,4,*,,,DUP-001,drop_row,every cell identical after cell-level canonicalization,"{""kept_source_row"": 3}"
+sample_raw,6,*,,,DUP-002,drop_row,"same normalized key and semantically equal values; differing original formats: lead_ug_L, sample_id","{""kept_source_row"": 5}"
