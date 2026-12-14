@@ -1,0 +1,155 @@
+{
+  "case_id": "example-figure-001",
+  "note": "示例，非评分案例（故意留缺陷的坏稿，用于证明核对器能抓到问题）",
+  "language": "bilingual",
+  "figure": {
+    "input": "/input/figure.png",
+    "output": "/app/output/figure_bilingual.png",
+    "width": 1200,
+    "height": 800,
+    "dpi": 96
+  },
+  "typography_unit": "pt",
+  "symbol_policy": "copy_exact",
+  "symbol_rules_apply": ["error"],
+  "bilingual_join": "\n",
+  "bilingual_order": ["zh", "en"],
+  "min_gap_px": 2,
+  "protected_boxes": [
+    [140, 80, 520, 540],
+    [740, 420, 380, 260],
+    [800, 118, 16, 16],
+    [800, 160, 16, 16]
+  ],
+  "labels": [
+    {
+      "label_id": "L01",
+      "locator": "panel (a) x-axis title",
+      "role": "axis-title",
+      "before": "Irradation time (min)",
+      "provided": {"zh": "光照时间 (min)", "en": "Irradiation time (min)"},
+      "text": {
+        "zh": "光照时间 (min)",
+        "en": "Irradiation time (min)",
+        "bilingual": "光照时间 (min) / Irradiation time (min)"
+      },
+      "source": "case.labels[L01].correct",
+      "layout": {
+        "bbox": [420, 742, 260, 30],
+        "protected_boxes": [],
+        "font_size": 9,
+        "line_height": 1.2,
+        "rotation_deg": 0,
+        "font_required": "Arial + Noto Sans CJK SC",
+        "font_used": "Arial + Noto Sans CJK SC"
+      }
+    },
+    {
+      "label_id": "L02",
+      "locator": "panel (a) y-axis title",
+      "role": "axis-title",
+      "before": "Degration rate (%)",
+      "provided": {"en": "Degradation rate (%)"},
+      "text": {"en": "Degradation rate (%)"},
+      "source": "坏稿示例：漏抄中文侧",
+      "layout": {
+        "bbox": [40, 300, 30, 240],
+        "protected_boxes": [],
+        "font_size": 9,
+        "line_height": 1.2,
+        "rotation_deg": 90,
+        "font_required": "Arial + Noto Sans CJK SC",
+        "font_used": "Arial + Noto Sans CJK SC"
+      }
+    },
+    {
+      "label_id": "L03",
+      "locator": "panel (a) legend entry 2",
+      "role": "legend-entry",
+      "before": "0.1 g/L cataylst",
+      "provided": {"zh": "0.1 g/L 催化剂", "en": "0.1 g/L cataylst"},
+      "text": {
+        "zh": "0.1 g/L 催化剂",
+        "en": "0.1 g/L cataylst",
+        "bilingual": "0.1 g/L 催化剂\n0.1 g/L cataylst"
+      },
+      "source": "坏稿示例：provided 被改、位置压到图例色块、字体记录不符",
+      "layout": {
+        "bbox": [804, 120, 200, 26],
+        "protected_boxes": [[800, 160, 16, 16]],
+        "font_size": 8,
+        "line_height": 1.2,
+        "rotation_deg": 0,
+        "font_required": "Arial + Noto Sans CJK SC",
+        "font_used": "Arial"
+      }
+    },
+    {
+      "label_id": "L04",
+      "locator": "panel (b) inset annotation",
+      "role": "annotation",
+      "before": "BET surface area (m2/g)",
+      "provided": {"zh": "BET 比表面积 (m²/g)", "en": "BET surface area (m²/g)"},
+      "text": {
+        "zh": "BET 比表面积 (m²/g)",
+        "en": "BET surface area (m2/g)",
+        "bilingual": "BET 比表面积 (m²/g)\nBET surface area (m2/g)"
+      },
+      "source": "坏稿示例：英文侧把 m² 换回 m2",
+      "layout": {
+        "bbox": [760, 300, 300, 26],
+        "protected_boxes": [],
+        "font_size": 8,
+        "line_height": 1.2,
+        "rotation_deg": 0,
+        "font_required": "Arial + Noto Sans CJK SC",
+        "font_used": "Arial + Noto Sans CJK SC"
+      }
+    },
+    {
+      "label_id": "L05",
+      "locator": "reaction-condition annotation under panel (b)",
+      "role": "annotation",
+      "before": "25oC, 1 atm",
+      "language_exempt": true,
+      "provided": {"zh": "25 °C，1 atm", "en": "25 °C, 1 atm"},
+      "text": {
+        "zh": "25 °C，1 atm",
+        "en": "25 °C, 2 atm",
+        "bilingual": "25 °C，1 atm\n25 °C, 2 atm"
+      },
+      "source": "坏稿示例：英文侧改成 2 atm、字号 6 pt",
+      "layout": {
+        "bbox": [420, 700, 240, 26],
+        "protected_boxes": [],
+        "font_size": 6,
+        "line_height": 1.2,
+        "rotation_deg": 0,
+        "font_required": "Arial + Noto Sans CJK SC",
+        "font_used": "Arial + Noto Sans CJK SC"
+      }
+    }
+  ],
+  "invariants": [
+    {
+      "id": "I01",
+      "property": "series_colors",
+      "before": ["#1f77b4", "#ff7f0e"],
+      "after": ["#1f77b4", "#d62728"],
+      "verified_by": "坏稿示例：颜色被改"
+    },
+    {
+      "id": "I02",
+      "property": "data_geometry",
+      "before": "panel (a) 20 points; panel (b) 3 bars; no error bars in (b)",
+      "after": "panel (a) 20 points; panel (b) 3 bars; no error bars in (b)"
+    },
+    {
+      "id": "I03",
+      "property": "legend_mapping",
+      "before": "Control = blue circle; 0.1 g/L catalyst = orange square",
+      "after": "Control = blue circle; 0.1 g/L catalyst = orange square",
+      "verified_by": "坏稿示例：图例核对"
+    }
+  ]
+}
