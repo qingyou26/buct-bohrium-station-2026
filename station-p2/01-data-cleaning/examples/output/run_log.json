@@ -1,0 +1,34 @@
+{
+  "version": "1.0.0",
+  "started_at": "2026-12-14T12:31:32Z",
+  "finished_at": "2026-12-14T12:31:33Z",
+  "command": [
+    "C:\\Users\\lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+    "C:\\Users\\lenovo\\Documents\\buct\\station-p2\\01-data-cleaning\\scripts\\dataclean.py",
+    "--case",
+    "C:\\Users\\lenovo\\Documents\\buct\\station-p2\\01-data-cleaning\\examples\\input\\case.json",
+    "--out",
+    "C:\\Users\\lenovo\\Documents\\buct\\station-p2\\01-data-cleaning\\examples\\output",
+    "--work",
+    "C:\\Users\\lenovo\\Documents\\buct\\station-p2\\01-data-cleaning\\examples\\work",
+    "--path-base",
+    "C:\\Users\\lenovo\\Documents\\buct\\station-p2\\01-data-cleaning"
+  ],
+  "case": "examples/input/case.json",
+  "case_id": "example-water-quality-cleaning-001",
+  "tables": [
+    {
+      "table_id": "sample_raw",
+      "rows_before": 15,
+      "rows_after": 13,
+      "cells_changed": 5,
+      "ledger_entries": 7
+    }
+  ],
+  "policy": {
+    "imputation": false,
+    "zero_is_real": true,
+    "impute_refused": false
+  },
+  "deterministic": true
+}
