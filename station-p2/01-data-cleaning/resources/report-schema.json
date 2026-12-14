@@ -1,0 +1,125 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "data-cleaning.quality-report.schema.json",
+  "title": "科研数据清洗质量报告（quality_report.json）",
+  "description": "dataclean.py 生成；qc.py 独立复算其中的行数、空白缺失数、计数守恒与 artifact 路径。数字必须与清洗后的 CSV 一致。",
+  "type": "object",
+  "required": ["schema_version", "generated_by", "generated_at", "policy", "tables", "totals", "sources", "uncertainty", "change_log"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0"},
+    "generated_by": {"type": "string"},
+    "generated_at": {"type": "string"},
+    "case_id": {"type": ["string", "null"]},
+    "policy": {
+      "type": "object",
+      "required": ["impute", "zero_is_real", "outlier_action_default", "ledger"],
+      "properties": {
+        "impute": {"type": "boolean", "const": false},
+        "zero_is_real": {"type": "boolean"},
+        "outlier_action_default": {"type": "string"},
+        "ledger": {"type": "string"}
+      }
+    },
+    "tables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["table_id", "input", "output", "duplicates", "columns", "row_map", "consistency"],
+        "properties": {
+          "table_id": {"type": "string"},
+          "input": {
+            "type": "object",
+            "required": ["path", "sha256", "encoding", "delimiter", "rows_before", "cols_before", "columns_before"],
+            "properties": {
+              "path": {"type": "string"}, "sha256": {"type": "string"}, "encoding": {"type": "string"},
+              "delimiter": {"type": "string"}, "rows_before": {"type": "integer"},
+              "cols_before": {"type": "integer"}, "columns_before": {"type": "array", "items": {"type": "string"}},
+              "encoding_candidates": {"type": "array"},
+              "ragged_rows": {"type": "array"},
+              "duplicate_headers": {"type": "array"}
+            }
+          },
+          "output": {
+            "type": "object",
+            "required": ["path", "sha256", "rows_after", "cols_after", "columns_after"],
+            "properties": {
+              "path": {"type": "string"}, "sha256": {"type": "string"}, "rows_after": {"type": "integer"},
+              "cols_after": {"type": "integer"}, "columns_after": {"type": "array", "items": {"type": "string"}}
+            }
+          },
+          "duplicates": {
+            "type": "object",
+            "required": ["keys", "key_source", "method", "exact_groups", "near_groups", "conflicts", "similar_distinct_keys", "rows_dropped", "rows_kept"],
+            "properties": {
+              "keys": {"type": "array", "items": {"type": "string"}},
+              "key_source": {"type": "string"},
+              "method": {"type": "string"},
+              "exact_groups": {"type": "array"},
+              "near_groups": {"type": "array"},
+              "conflicts": {"type": "array"},
+              "similar_distinct_keys": {"type": "array"},
+              "rows_dropped": {"type": "array"},
+              "rows_kept": {"type": "integer"}
+            }
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "original_name", "inferred_type", "before", "after", "changes", "unit", "outliers"],
+              "properties": {
+                "name": {"type": "string"},
+                "original_name": {"type": "string"},
+                "inferred_type": {"type": "string"},
+                "inferred_type_source": {"type": "string"},
+                "before": {"type": "object", "required": ["n_total", "n_values", "n_missing", "missing_rate", "n_not_detected", "n_below_lod", "n_zero", "tokens"], "description": "missing = 空白 + NA 类 missing token + 数值哨兵；n_values = 非缺失非未检测非低于检出限的实际值"},
+                "after": {"type": "object", "required": ["n_total", "n_values", "n_missing", "missing_rate", "n_not_detected", "n_below_lod", "n_zero"], "description": "从写出的 CSV 重新读取并复算，保证报告与结果表一致"},
+                "changes": {"type": "object", "required": ["n_changed", "by_rule", "n_dropped_rows_with_this_column_changed"]},
+                "unit": {"type": "object", "required": ["source_header", "target", "converted", "pairs", "assumptions"]},
+                "outliers": {"type": "object", "required": ["rule_flagged", "stat_flagged", "action", "methods", "min_n", "examples"]},
+                "rules": {"type": "array", "description": "该列实际采用的规则及来源锚点"},
+                "issues": {"type": "array", "items": {"type": "string"}}
+              }
+            }
+          },
+          "row_map": {"type": "string"},
+          "consistency": {
+            "type": "object",
+            "required": ["rows_before_minus_dropped_equals_after", "per_column_totals_equal_after", "ledger_entries_match_changes"],
+            "properties": {
+              "rows_before_minus_dropped_equals_after": {"type": "boolean"},
+              "per_column_totals_equal_after": {"type": "boolean"},
+              "ledger_entries_match_changes": {"type": "boolean"},
+              "messages": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "required": ["tables", "rows_before", "rows_after", "rows_dropped", "cells_changed", "missing_cells_before", "missing_cells_after", "sentinel_cells", "not_detected_cells", "below_lod_cells", "rule_outliers", "stat_outliers", "unit_conversions", "duplicate_groups_dropped", "key_conflicts"],
+      "properties": {
+        "tables": {"type": "integer"}, "rows_before": {"type": "integer"}, "rows_after": {"type": "integer"},
+        "rows_dropped": {"type": "integer"}, "cells_changed": {"type": "integer"},
+        "missing_cells_before": {"type": "integer"}, "missing_cells_after": {"type": "integer"},
+        "sentinel_cells": {"type": "integer"}, "not_detected_cells": {"type": "integer"},
+        "below_lod_cells": {"type": "integer"}, "rule_outliers": {"type": "integer"},
+        "stat_outliers": {"type": "integer"}, "unit_conversions": {"type": "integer"},
+        "duplicate_groups_dropped": {"type": "integer"}, "key_conflicts": {"type": "integer"}
+      }
+    },
+    "field_issues": {"type": "array"},
+    "sources": {"type": "array"},
+    "uncertainty": {"type": "array"},
+    "change_log": {"type": "array"}
+  },
+  "x-invariants": [
+    "rows_before - len(rows_dropped) == rows_after",
+    "after.n_missing == 清洗后 CSV 中该列的空白单元格数",
+    "after.n_values + after.n_missing + after.n_not_detected + after.n_below_lod == after.n_total",
+    "before.n_values + before.n_missing + before.n_not_detected + before.n_below_lod == before.n_total",
+    "sum(changes.n_changed) == ledger 中 action=modify 的条目数",
+    "totals.rows_after == sum(tables[*].output.rows_after)"
+  ]
+}
