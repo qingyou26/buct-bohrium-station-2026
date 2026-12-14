@@ -1,0 +1,1074 @@
+{
+  "case_id": "demo-three-group-example",
+  "status": "ok",
+  "tool": {
+    "name": "p2-stat-analysis",
+    "version": "1.0.0",
+    "statkit_version": "1.0.0"
+  },
+  "analysis": {
+    "mode": "multi_group",
+    "mode_requested": "multi_group",
+    "design": "independent groups (synthetic dose levels)",
+    "question": "Low、Medium、High 三个剂量组的株高总体是否存在差异？哪些组对在 Holm 校正后仍显著？",
+    "outcome": "plant_height_cm",
+    "group": "dose",
+    "outcome_b": null,
+    "x": null,
+    "y": null,
+    "cat_a": null,
+    "cat_b": null,
+    "unit": "cm",
+    "alpha": 0.05,
+    "seed": 20261214,
+    "bootstrap": 2000,
+    "permutations": 5000,
+    "example": true
+  },
+  "cleaning_summary": {
+    "input": {
+      "kind": "csv",
+      "path": "C:\\Users\\lenovo\\Documents\\buct\\station-p2\\02-stat-analysis\\examples\\input\\demo-three-group.csv",
+      "sha256": "8a5f77c5d31322106b911ac72a3e5a9a7566cd00e32867a5db9c28763458fd7a",
+      "bytes": 945,
+      "encoding": "utf-8-sig",
+      "delimiter": ",",
+      "blank_rows_skipped": 0
+    },
+    "rows": 48,
+    "columns": [
+      "record_id",
+      "dose",
+      "plant_height_cm",
+      "batch",
+      "note"
+    ],
+    "data_dictionary": {
+      "record_id": {
+        "description": "合成记录编号",
+        "type": "string"
+      },
+      "dose": {
+        "description": "剂量组（Low/Medium/High）",
+        "type": "category"
+      },
+      "plant_height_cm": {
+        "description": "株高（合成数值）",
+        "type": "number",
+        "unit": "cm"
+      },
+      "batch": {
+        "description": "实验批次",
+        "type": "category"
+      },
+      "note": {
+        "description": "备注；示例数据中用于标注合成缺失/重复",
+        "type": "string"
+      }
+    },
+    "field_types": {
+      "record_id": "text",
+      "dose": "categorical",
+      "plant_height_cm": "numeric",
+      "batch": "categorical",
+      "note": "categorical"
+    },
+    "units": {
+      "plant_height_cm": "cm"
+    },
+    "missing": {
+      "counts_by_column_raw": {
+        "record_id": 0,
+        "dose": 0,
+        "plant_height_cm": 1,
+        "batch": 0,
+        "note": 47
+      },
+      "counts_by_column_after_dedup": {
+        "record_id": 0,
+        "dose": 0,
+        "plant_height_cm": 1,
+        "batch": 0,
+        "note": 45
+      },
+      "required_columns": [
+        "plant_height_cm",
+        "dose"
+      ],
+      "missing_required_counts": {
+        "record_id": 0,
+        "dose": 0,
+        "plant_height_cm": 1,
+        "batch": 0,
+        "note": 0
+      },
+      "invalid_numeric_by_column": {
+        "record_id": 0,
+        "dose": 0,
+        "plant_height_cm": 0,
+        "batch": 0,
+        "note": 0
+      },
+      "rows_excluded_listwise": 1,
+      "exclusion_reasons": {
+        "missing_plant_height_cm": 1
+      },
+      "excluded_rows_sample": [
+        {
+          "row": 46,
+          "reasons": [
+            "missing_plant_height_cm"
+          ]
+        }
+      ],
+      "total_excluded_rows": 1
+    },
+    "duplicates": {
+      "policy": "exact",
+      "exact_duplicate_rows": [
+        47,
+        48
+      ],
+      "key_duplicate_rows": [],
+      "key_columns": null,
+      "key_incomplete_rows": 0,
+      "rows_removed": 2,
+      "removed_row_numbers": [
+        47,
+        48
+      ]
+    },
+    "outliers": {
+      "method": "Tukey IQR (1.5*IQR) and modified z-score (MAD, |0.6745*(x-median)/MAD|>3.5); union used for sensitivity",
+      "policy": "flag",
+      "vectors": [
+        {
+          "group": "Low",
+          "n": 15,
+          "iqr_flagged_rows": [],
+          "modified_z_flagged_rows": [],
+          "flagged_rows": [],
+          "flagged_values": []
+        },
+        {
+          "group": "Medium",
+          "n": 15,
+          "iqr_flagged_rows": [],
+          "modified_z_flagged_rows": [],
+          "flagged_rows": [],
+          "flagged_values": []
+        },
+        {
+          "group": "High",
+          "n": 15,
+          "iqr_flagged_rows": [],
+          "modified_z_flagged_rows": [],
+          "flagged_rows": [],
+          "flagged_values": []
+        }
+      ],
+      "flagged_rows": [],
+      "total_flagged": 0,
+      "note": "Outliers are flagged, not silently deleted. Small groups (n<4) are not flagged.",
+      "flagged_values": {
+        "outcome": []
+      }
+    },
+    "n_accounting": {
+      "n_raw": 48,
+      "n_after_dedup": 46,
+      "n_complete": 45,
+      "n_analyzed": 45,
+      "steps": [
+        {
+          "step": "raw_rows",
+          "n": 48,
+          "removed": 0,
+          "detail": "rows read from csv"
+        },
+        {
+          "step": "duplicates_removed",
+          "n": 46,
+          "removed": 2,
+          "detail": "policy=exact; exact duplicate rows=2"
+        },
+        {
+          "step": "missing_required_listwise",
+          "n": 45,
+          "removed": 1,
+          "detail": "rows with missing/invalid required fields excluded and counted"
+        },
+        {
+          "step": "outlier_policy",
+          "n": 45,
+          "removed": 0,
+          "detail": "policy=flag; flagged=0"
+        }
+      ],
+      "by_group": {
+        "Low": 15,
+        "Medium": 15,
+        "High": 15
+      },
+      "n_pairs": null,
+      "note": "n_analyzed is the number actually used by the primary test; sensitivity and descriptive tables may use different n as labelled."
+    }
+  },
+  "descriptive_stats": {
+    "variables": [
+      {
+        "name": "plant_height_cm",
+        "role": "outcome",
+        "type": "numeric",
+        "unit": "cm",
+        "overall": {
+          "n": 45,
+          "mean": 22.38,
+          "sd": 3.7406003407328763,
+          "se": 0.5576157759025058,
+          "median": 22.0,
+          "q1": 19.1,
+          "q3": 26.1,
+          "iqr": 7.0,
+          "min": 16.5,
+          "max": 28.5,
+          "range": 12.0,
+          "skewness": 0.1559171340244249,
+          "kurtosis": -1.3132103794552243,
+          "ci95_mean": [
+            21.256199246247792,
+            23.503800753752206
+          ],
+          "cv": 0.1671403190675995
+        },
+        "by_group": [
+          {
+            "group": "Low",
+            "n": 15,
+            "stats": {
+              "n": 15,
+              "mean": 18.220000000000002,
+              "sd": 0.99728202057965,
+              "se": 0.2574971104784711,
+              "median": 18.2,
+              "q1": 17.55,
+              "q3": 18.950000000000003,
+              "iqr": 1.4000000000000021,
+              "min": 16.5,
+              "max": 19.8,
+              "range": 3.3000000000000007,
+              "skewness": -0.07466429770227492,
+              "kurtosis": -0.8492887887184224,
+              "ci95_mean": [
+                17.66772362526848,
+                18.772276374731526
+              ],
+              "cv": 0.0547355664423518
+            }
+          },
+          {
+            "group": "Medium",
+            "n": 15,
+            "stats": {
+              "n": 15,
+              "mean": 21.98,
+              "sd": 0.9777525249264251,
+              "se": 0.25245461638348643,
+              "median": 22.0,
+              "q1": 21.4,
+              "q3": 22.799999999999997,
+              "iqr": 1.3999999999999986,
+              "min": 20.2,
+              "max": 23.4,
+              "range": 3.1999999999999993,
+              "skewness": -0.2886625762543929,
+              "kurtosis": -0.827015371841265,
+              "ci95_mean": [
+                21.438538699477302,
+                22.5214613005227
+              ],
+              "cv": 0.04448373634788103
+            }
+          },
+          {
+            "group": "High",
+            "n": 15,
+            "stats": {
+              "n": 15,
+              "mean": 26.94,
+              "sd": 1.0161552187394545,
+              "se": 0.2623701492893108,
+              "median": 27.0,
+              "q1": 26.200000000000003,
+              "q3": 27.700000000000003,
+              "iqr": 1.5,
+              "min": 25.2,
+              "max": 28.5,
+              "range": 3.3000000000000007,
+              "skewness": -0.16508450303295316,
+              "kurtosis": -0.96352281956963,
+              "ci95_mean": [
+                26.37727199649728,
+                27.50272800350272
+              ],
+              "cv": 0.03771919891386245
+            }
+          }
+        ]
+      },
+      {
+        "name": "dose",
+        "role": "group",
+        "type": "categorical",
+        "counts": {
+          "Low": 15,
+          "Medium": 15,
+          "High": 15
+        }
+      }
+    ],
+    "n": 45,
+    "note": "SD uses n-1; quantiles use R type 7; skewness/kurtosis are bias-corrected."
+  },
+  "assumption_checks": {
+    "alpha": 0.05,
+    "normality": [
+      {
+        "label": "Low",
+        "n": 15,
+        "test": "D'Agostino-Pearson K2 normality test",
+        "alpha": 0.05,
+        "testable": true,
+        "statistic": 0.3232942093989945,
+        "df": 2,
+        "p_value": 0.8507413742057862,
+        "skewness": -0.07466429770227492,
+        "kurtosis_pearson": 2.1507112112815774,
+        "verdict": "consistent_with_normality"
+      },
+      {
+        "label": "Medium",
+        "n": 15,
+        "test": "D'Agostino-Pearson K2 normality test",
+        "alpha": 0.05,
+        "testable": true,
+        "statistic": 0.59540540324005,
+        "df": 2,
+        "p_value": 0.7425220575414302,
+        "skewness": -0.2886625762543929,
+        "kurtosis_pearson": 2.1729846281587353,
+        "verdict": "consistent_with_normality"
+      },
+      {
+        "label": "High",
+        "n": 15,
+        "test": "D'Agostino-Pearson K2 normality test",
+        "alpha": 0.05,
+        "testable": true,
+        "statistic": 0.7187149745169302,
+        "df": 2,
+        "p_value": 0.6981247360391318,
+        "skewness": -0.16508450303295316,
+        "kurtosis_pearson": 2.03647718043037,
+        "verdict": "consistent_with_normality"
+      }
+    ],
+    "homogeneity": {
+      "test": "Levene test (median-centered / Brown-Forsythe)",
+      "alpha": 0.05,
+      "applicable": true,
+      "statistic": 0.00892952056978872,
+      "df1": 2,
+      "df2": 42,
+      "p_value": 0.9911121102712771,
+      "verdict": "consistent_with_homogeneity",
+      "variance_ratio_max_min": 1.080095636580993,
+      "group_variances": {
+        "Low": 0.9945714285714293,
+        "Medium": 0.9559999999999994,
+        "High": 1.0325714285714287
+      }
+    },
+    "normality_status": "ok",
+    "homogeneity_status": "ok",
+    "normality_test_note": "Pure standard-library implementation uses D'Agostino-Pearson K2 (n>=8). Shapiro-Wilk is preferred where SciPy is available; cross-check if the runtime provides it.",
+    "caveats": [
+      "Normality tests have low power in small samples and can be over-sensitive in large samples.",
+      "Levene's test is sensitive to non-normality.",
+      "Post-hoc tests are not Tukey HSD; pairwise Welch t / Mann-Whitney with Holm correction is used."
+    ]
+  },
+  "hypothesis_tests": {
+    "primary": {
+      "test": "One-way ANOVA",
+      "applicable": true,
+      "statistic": 288.5654630782491,
+      "df1": 2,
+      "df2": 42,
+      "p_value": 2.8893665531856857e-25,
+      "ss_between": 573.8879999999998,
+      "ss_within": 41.764,
+      "ss_total": 615.6519999999998,
+      "ms_between": 286.9439999999999,
+      "ms_within": 0.9943809523809525,
+      "eta_squared": 0.9321629751872811,
+      "omega_squared": 0.9274346785461822,
+      "k": 3,
+      "N": 45,
+      "group_means": [
+        18.220000000000002,
+        21.98,
+        26.94
+      ],
+      "group_n": [
+        15,
+        15,
+        15
+      ],
+      "alpha": 0.05,
+      "assumption": "independent observations; normal-ish residuals; equal variance",
+      "direction": "omnibus: any difference among groups",
+      "n_by_group": {
+        "Low": 15,
+        "Medium": 15,
+        "High": 15
+      },
+      "role": "primary",
+      "selection_rule": "T05",
+      "significant": true
+    },
+    "secondary": [
+      {
+        "test": "Welch ANOVA",
+        "applicable": true,
+        "statistic": 276.12726751509103,
+        "df1": 2,
+        "df2": 27.993069437501283,
+        "p_value": 3.7383725079722493e-19,
+        "k": 3,
+        "N": 45,
+        "group_means": [
+          18.220000000000002,
+          21.98,
+          26.94
+        ],
+        "group_variances": [
+          0.9945714285714293,
+          0.9559999999999994,
+          1.0325714285714287
+        ],
+        "weights": [
+          15.081873024992806,
+          15.690376569037667,
+          14.52684006640841
+        ],
+        "alpha": 0.05,
+        "assumption": "independent observations; normal-ish groups; equal variance NOT required",
+        "direction": "omnibus: any difference among groups",
+        "n_by_group": {
+          "Low": 15,
+          "Medium": 15,
+          "High": 15
+        },
+        "role": "secondary"
+      },
+      {
+        "test": "Kruskal-Wallis H test",
+        "applicable": true,
+        "statistic": 39.13043478260869,
+        "H_uncorrected": 39.13043478260869,
+        "df": 2,
+        "p_value": 3.1837140701540534e-09,
+        "epsilon_squared": 0.8840579710144926,
+        "k": 3,
+        "N": 45,
+        "ties_present": false,
+        "alpha": 0.05,
+        "assumption": "independent observations; same distribution shape under H0",
+        "direction": "omnibus: any difference among groups",
+        "n_by_group": {
+          "Low": 15,
+          "Medium": 15,
+          "High": 15
+        },
+        "role": "secondary"
+      }
+    ],
+    "selection": {
+      "rule_id": "T05",
+      "reason": "Normality and variance homogeneity are consistent with the data; one-way ANOVA is primary.",
+      "normality_status": "ok",
+      "homogeneity_status": "ok"
+    },
+    "alpha": 0.05,
+    "significant": true,
+    "family": "omnibus test first; pairwise tests only after a significant omnibus result should be interpreted (see multiple_comparison)",
+    "post_hoc_family_size": 3
+  },
+  "effect_sizes": {
+    "primary": {
+      "name": "eta squared",
+      "value": 0.9321629751872811,
+      "ci95": [
+        0.9143340701305629,
+        0.9565323572783193
+      ],
+      "ci_method": "percentile bootstrap (B=2000, seed=20261214)",
+      "direction": "omnibus",
+      "band": "large",
+      "threshold_kind": "eta2",
+      "B": 2000,
+      "seed": 20261214,
+      "alpha": 0.05,
+      "definition": "SS_between / SS_total for one-way ANOVA (equal-variance decomposition)"
+    },
+    "secondary": [
+      {
+        "name": "omega squared",
+        "value": 0.9274346785461822,
+        "ci95": [
+          0.9079537235629066,
+          0.9532366708550803
+        ],
+        "ci_method": "percentile bootstrap (B=2000, seed=20261215)",
+        "direction": "omnibus",
+        "band": "large",
+        "threshold_kind": "eta2",
+        "B": 2000,
+        "seed": 20261215,
+        "alpha": 0.05,
+        "definition": "(SS_between - (k-1)*MS_within) / (SS_total + MS_within); less biased than eta squared"
+      },
+      {
+        "name": "epsilon squared",
+        "value": 0.8840579710144926,
+        "ci95": [
+          0.8849795110922705,
+          0.8868296147911758
+        ],
+        "ci_method": "percentile bootstrap (B=2000, seed=20261216)",
+        "direction": "omnibus",
+        "band": "large",
+        "threshold_kind": "eta2",
+        "B": 2000,
+        "seed": 20261216,
+        "alpha": 0.05,
+        "definition": "(H - k + 1) / (N - k) for Kruskal-Wallis; robust rank-based effect size"
+      }
+    ],
+    "note": "eta squared / omega squared come from the equal-variance SS decomposition. When Welch ANOVA is primary they are descriptive companions; use epsilon squared when Kruskal-Wallis is primary.",
+    "definitions_ref": "resources/effect-sizes.json"
+  },
+  "confidence_intervals": {
+    "confidence_level": 0.95,
+    "intervals": [
+      {
+        "parameter": "mean(Low)",
+        "estimate": 18.220000000000002,
+        "ci95": [
+          17.66772362526848,
+          18.772276374731526
+        ],
+        "method": "t-based 95% CI of the mean (df=14)",
+        "role": "group_mean"
+      },
+      {
+        "parameter": "mean(Medium)",
+        "estimate": 21.98,
+        "ci95": [
+          21.438538699477302,
+          22.5214613005227
+        ],
+        "method": "t-based 95% CI of the mean (df=14)",
+        "role": "group_mean"
+      },
+      {
+        "parameter": "mean(High)",
+        "estimate": 26.94,
+        "ci95": [
+          26.37727199649728,
+          27.50272800350272
+        ],
+        "method": "t-based 95% CI of the mean (df=14)",
+        "role": "group_mean"
+      },
+      {
+        "parameter": "eta squared",
+        "estimate": 0.9321629751872811,
+        "ci95": [
+          0.9143340701305629,
+          0.9565323572783193
+        ],
+        "method": "percentile bootstrap (B=2000, seed=20261214)",
+        "role": "effect_size"
+      },
+      {
+        "parameter": "omega squared",
+        "estimate": 0.9274346785461822,
+        "ci95": [
+          0.9079537235629066,
+          0.9532366708550803
+        ],
+        "method": "percentile bootstrap (B=2000, seed=20261215)",
+        "role": "effect_size"
+      },
+      {
+        "parameter": "epsilon squared",
+        "estimate": 0.8840579710144926,
+        "ci95": [
+          0.8849795110922705,
+          0.8868296147911758
+        ],
+        "method": "percentile bootstrap (B=2000, seed=20261216)",
+        "role": "effect_size"
+      },
+      {
+        "parameter": "mean difference (Medium - Low)",
+        "estimate": 3.759999999999998,
+        "ci95": [
+          3.0213150821983894,
+          4.498684917801606
+        ],
+        "method": "Welch t-based 95% CI (pairwise; unadjusted)",
+        "role": "pairwise_secondary"
+      },
+      {
+        "parameter": "mean difference (High - Low)",
+        "estimate": 8.719999999999999,
+        "ci95": [
+          7.966957122997148,
+          9.47304287700285
+        ],
+        "method": "Welch t-based 95% CI (pairwise; unadjusted)",
+        "role": "pairwise_secondary"
+      },
+      {
+        "parameter": "mean difference (High - Medium)",
+        "estimate": 4.960000000000001,
+        "ci95": [
+          4.2141177706637585,
+          5.705882229336243
+        ],
+        "method": "Welch t-based 95% CI (pairwise; unadjusted)",
+        "role": "pairwise_secondary"
+      }
+    ],
+    "note": "Pairwise mean-difference CIs are unadjusted; the Holm-adjusted p-values are in multiple_comparison. A 95% CI is not an individual-segment range."
+  },
+  "multiple_comparison": {
+    "applied": true,
+    "family": "all pairwise comparisons among 3 groups",
+    "family_size": 3,
+    "method_primary": "holm",
+    "methods_reported": [
+      "holm",
+      "bonferroni",
+      "fdr_bh"
+    ],
+    "pairwise_test": "Welch two-sample t-test",
+    "alpha": 0.05,
+    "tests": [
+      {
+        "comparison": "Medium - Low",
+        "group_a": "Medium",
+        "group_b": "Low",
+        "test": "Welch two-sample t-test",
+        "statistic": 10.4268360593932,
+        "df": 27.98905549876577,
+        "p_raw": 3.8119428509742174e-11,
+        "mean_diff": 3.759999999999998,
+        "ci95_mean_diff": [
+          3.0213150821983894,
+          4.498684917801606
+        ],
+        "effect": {
+          "name": "Hedges' g",
+          "value": 3.704441067981361,
+          "direction": "Medium - Low"
+        },
+        "p_holm": 3.8119428509742174e-11,
+        "p_bonferroni": 1.1435828552922653e-10,
+        "p_fdr_bh": 3.8119428509742174e-11,
+        "significant_holm": true
+      },
+      {
+        "comparison": "High - Low",
+        "group_a": "High",
+        "group_b": "Low",
+        "test": "Welch two-sample t-test",
+        "statistic": 23.720286854434523,
+        "df": 27.990164330420757,
+        "p_raw": 4.471266150678832e-20,
+        "mean_diff": 8.719999999999999,
+        "ci95_mean_diff": [
+          7.966957122997148,
+          9.47304287700285
+        ],
+        "effect": {
+          "name": "Hedges' g",
+          "value": 8.427331576648898,
+          "direction": "High - Low"
+        },
+        "p_holm": 1.3413798452036495e-19,
+        "p_bonferroni": 1.3413798452036495e-19,
+        "p_fdr_bh": 1.3413798452036495e-19,
+        "significant_holm": true
+      },
+      {
+        "comparison": "High - Medium",
+        "group_a": "High",
+        "group_b": "Medium",
+        "test": "Welch two-sample t-test",
+        "statistic": 13.62249660646328,
+        "df": 27.95854607170172,
+        "p_raw": 7.247158592754213e-14,
+        "mean_diff": 4.960000000000001,
+        "ci95_mean_diff": [
+          4.2141177706637585,
+          5.705882229336243
+        ],
+        "effect": {
+          "name": "Hedges' g",
+          "value": 4.83979373896055,
+          "direction": "High - Medium"
+        },
+        "p_holm": 1.4494317185508425e-13,
+        "p_bonferroni": 2.1741475778262638e-13,
+        "p_fdr_bh": 1.0870737889131319e-13,
+        "significant_holm": true
+      }
+    ],
+    "significant_pairs_holm": [
+      "Medium - Low",
+      "High - Low",
+      "High - Medium"
+    ],
+    "note": "Holm is the primary adjustment; Bonferroni and Benjamini-Hochberg FDR are shown for transparency. FDR controls the expected proportion of false discoveries, not the family-wise error rate."
+  },
+  "interpretation": {
+    "question": "Low、Medium、High 三个剂量组的株高总体是否存在差异？哪些组对在 Holm 校正后仍显著？",
+    "summary": "在 alpha=0.05 下，3 个组的 plant_height_cm（单位：cm） 总体差异达到统计显著性：One-way ANOVA（F(2, 42)=288.565，p<0.0001）。 总体效应量：eta squared=0.932（95% CI [0.914, 0.957]；按约定阈值为大）。 Holm 校正后的两两比较显示：Medium - Low（p_holm<0.0001）；High - Low（p_holm<0.0001）；High - Medium（p_holm<0.0001）。",
+    "statistically_significant": true,
+    "effect_size_band": "large",
+    "practical_significance": "按常用约定阈值，eta squared=0.932 属于“大”量级；这些阈值只是约定，是否具有实际/临床意义应结合领域最小重要差异、测量误差与代价判断。",
+    "what_you_can_say": [
+      "在本样本中，plant_height_cm（单位：cm） 的组间总体差异有统计学意义（One-way ANOVA，p<0.0001）；Holm 校正后显著的组对为：Medium - Low、High - Low、High - Medium；总体效应量为 eta squared=0.932（95% CI [0.914, 0.957]；按约定阈值为大）。"
+    ],
+    "what_you_cannot_say": [
+      "本结果证明处理有效/无效（'proves effective/ineffective'）。",
+      "两组完全相同（no difference），仅因为 p >= alpha。",
+      "差异必然真实存在（the difference is necessarily real）。",
+      "95% CI 包含 95% 的个体观测值。",
+      "统计显著就等于实际/临床意义重大。",
+      "仅凭本统计结果即可作因果推断。",
+      "未做多重比较校正就把任一配对 p<0.05 当作显著。"
+    ],
+    "assumptions_and_caveats": [
+      "设计/前提：独立观测、配对结构或列联表独立性若不成立，上述 p 值和 CI 不可靠。",
+      "数据检查：n 对账：raw_rows → n=48（移除 0）；duplicates_removed → n=46（移除 2）；missing_required_listwise → n=45（移除 1）；outlier_policy → n=45（移除 0）；缺失值（去重后、必需字段处理前）：note=45，plant_height_cm=1 个缺失单元；必需字段缺失或无效的 1 行被整行排除（listwise），已计入 n 对账。；完全重复行 2 条；去重策略为 exact，实际移除 2 条（保留首次出现）。；异常值：未发现满足 IQR 或修正 z 判据的记录；这不等于数据中没有测量错误。",
+      "单位：cm（来自参数/数据字典）。",
+      "检验选择：One-way ANOVA（Normality and variance homogeneity are consistent with the data; one-way ANOVA is primary.）。",
+      "事前两两比较采用 Welch two-sample t-test，并同时报告 Holm、Bonferroni、BH-FDR 三种校正；主校正为 Holm。",
+      "正态性状态=ok；方差齐性状态=ok（alpha=0.05）。",
+      "统计显著不等于实际重要；p 值不是“差异为真的概率”，95% CI 也不是个体取值范围。",
+      "本分析未做样本量/功效计算、未校正未指定的多结局或多变量族；这些需要预先设计。"
+    ],
+    "p_value_interpretation": "p 值是在零假设（如两组分布位置相同或总体无关联）成立时，观察到当前或更极端数据的概率；它不是“差异为真的概率”，也不能单独说明效应大小。",
+    "confidence_interval_interpretation": "95% CI 表示在当前模型与抽样假设下，该估计量的一个区间；它不代表 95% 的个体落在其中，也不能与 p 值分别解读为互相矛盾。",
+    "next_steps": [
+      "核对数据字典中的字段语义、单位与分组定义，并确认没有把字符串/编码值误当数值。",
+      "在报告中同时写清 n 对账、清洗规则、假设检验结果、所选检验及理由、效应量与 95% CI。",
+      "若需因果结论，改用随机化干预或更强的设计；仅靠观察数据的差异/相关不能支持因果。",
+      "若要提高精度，增加样本量或重复测量并预设主要终点与多重比较方案；不要反复换检验凑显著性。"
+    ],
+    "mode": "multi_group_independent",
+    "alpha": 0.05,
+    "primary_test": "One-way ANOVA"
+  },
+  "figure_plan": {
+    "recommended": [
+      {
+        "id": "fig1",
+        "type": "boxplot_with_jitter",
+        "x": "dose",
+        "y": "plant_height_cm",
+        "overlays": [
+          "all points",
+          "mean marker with 95% CI"
+        ],
+        "annotations": [
+          "n per group",
+          "omnibus test p",
+          "effect size (eta^2 or epsilon^2) with CI",
+          "only Holm-adjusted pairwise brackets"
+        ],
+        "rationale": "Three or more groups: show the full distribution; annotate pairwise results only after correction."
+      },
+      {
+        "id": "fig2",
+        "type": "forest_plot_of_pairwise_mean_differences",
+        "x": "mean difference (with 95% CI)",
+        "y": "group pair",
+        "rationale": "Forest plot displays all pairwise estimates and intervals without implying that any pair is 'significant' by visual overlap alone."
+      }
+    ],
+    "avoid": [
+      "multiple separate bar charts",
+      "3-D bars",
+      "sorting groups by mean without saying so"
+    ],
+    "note": "Pairwise brackets must use Holm-adjusted p-values; overall test and effect size belong in the caption.",
+    "selection_ref": "resources/chart-selection.md"
+  },
+  "sensitivity": {
+    "performed": false,
+    "reason": "no observations flagged as outliers"
+  },
+  "n_accounting": {
+    "n_raw": 48,
+    "n_after_dedup": 46,
+    "n_complete": 45,
+    "n_analyzed": 45,
+    "steps": [
+      {
+        "step": "raw_rows",
+        "n": 48,
+        "removed": 0,
+        "detail": "rows read from csv"
+      },
+      {
+        "step": "duplicates_removed",
+        "n": 46,
+        "removed": 2,
+        "detail": "policy=exact; exact duplicate rows=2"
+      },
+      {
+        "step": "missing_required_listwise",
+        "n": 45,
+        "removed": 1,
+        "detail": "rows with missing/invalid required fields excluded and counted"
+      },
+      {
+        "step": "outlier_policy",
+        "n": 45,
+        "removed": 0,
+        "detail": "policy=flag; flagged=0"
+      }
+    ],
+    "by_group": {
+      "Low": 15,
+      "Medium": 15,
+      "High": 15
+    },
+    "n_pairs": null,
+    "note": "n_analyzed is the number actually used by the primary test; sensitivity and descriptive tables may use different n as labelled."
+  },
+  "analysis_summary": {
+    "mode": "multi_group_independent",
+    "groups": [
+      "Low",
+      "Medium",
+      "High"
+    ],
+    "n_by_group": {
+      "Low": 15,
+      "Medium": 15,
+      "High": 15
+    },
+    "outcome": "plant_height_cm",
+    "unit": "cm",
+    "direction": "omnibus (any group difference)",
+    "primary_key": "anova",
+    "primary_test": "One-way ANOVA",
+    "primary_rule": "T05",
+    "statistic": 288.5654630782491,
+    "df": null,
+    "df1": 2,
+    "df2": 42,
+    "p_value": 2.8893665531856857e-25,
+    "significant": true,
+    "effect": {
+      "name": "eta squared",
+      "value": 0.9321629751872811,
+      "ci95": [
+        0.9143340701305629,
+        0.9565323572783193
+      ],
+      "band": "large"
+    },
+    "normality_status": "ok",
+    "homogeneity_status": "ok",
+    "multiplicity_applied": true,
+    "significant_pairs_holm": [
+      "Medium - Low",
+      "High - Low",
+      "High - Medium"
+    ],
+    "pairwise_test": "Welch two-sample t-test",
+    "k": 3
+  },
+  "sources": [
+    {
+      "role": "case",
+      "path": "examples/input/demo-case-three-group.json",
+      "sha256": "8b54068ccf77cbb1b17b2ba4821cb6dc0654d6c24e7441bb379f2634aa88c663",
+      "case_id": "demo-three-group-example"
+    },
+    {
+      "kind": "csv",
+      "path": "C:\\Users\\lenovo\\Documents\\buct\\station-p2\\02-stat-analysis\\examples\\input\\demo-three-group.csv",
+      "sha256": "8a5f77c5d31322106b911ac72a3e5a9a7566cd00e32867a5db9c28763458fd7a",
+      "bytes": 945,
+      "encoding": "utf-8-sig",
+      "delimiter": ",",
+      "rows": 48,
+      "columns": [
+        "record_id",
+        "dose",
+        "plant_height_cm",
+        "batch",
+        "note"
+      ],
+      "blank_rows_skipped": 0,
+      "role": "input_data"
+    },
+    {
+      "role": "data_dictionary",
+      "inline": true
+    }
+  ],
+  "uncertainty": [
+    {
+      "code": "listwise_missing",
+      "detail": "1 row(s) were excluded because a required field was missing or invalid; n dropped from 46 to 45. Counts by column: {\"plant_height_cm\": 1, \"note\": 45}",
+      "severity": "medium"
+    },
+    {
+      "code": "duplicate_rows_removed",
+      "detail": "2 duplicate row(s) removed (policy=exact); removed row numbers: [47, 48]",
+      "severity": "medium"
+    },
+    {
+      "code": "normality_test_method",
+      "detail": "Normality is tested with the pure-standard-library D'Agostino-Pearson K2 (n>=8). If SciPy is available, cross-check with Shapiro-Wilk; do not silently swap tests.",
+      "severity": "info"
+    },
+    {
+      "code": "example_synthetic_data",
+      "detail": "示例，非评分案例（合成数据，仅用于演示 Skill 流程）",
+      "severity": "info"
+    },
+    {
+      "code": "processing_note",
+      "detail": "mode=multi_group",
+      "severity": "info"
+    }
+  ],
+  "change_log": [
+    {
+      "action": "load_data",
+      "detail": "read C:\\Users\\lenovo\\Documents\\buct\\station-p2\\02-stat-analysis\\examples\\input\\demo-three-group.csv (48 rows, 5 columns)"
+    },
+    {
+      "action": "deduplicate",
+      "detail": "policy=exact; exact duplicate rows=2; removed=2; row numbers=[47, 48]"
+    },
+    {
+      "action": "missing_handling",
+      "detail": "listwise deletion of missing/invalid required fields: 1 row(s); n=46 -> 45"
+    },
+    {
+      "action": "outlier_policy",
+      "detail": "policy=flag; flagged=0 row(s); primary n=45"
+    },
+    {
+      "action": "assumptions",
+      "detail": "normality=ok; homogeneity=ok (alpha=0.05)"
+    },
+    {
+      "action": "test_selection",
+      "detail": "rule T05; primary=One-way ANOVA"
+    },
+    {
+      "action": "effect_and_ci",
+      "detail": "primary effect=eta squared with 95% CI; standard-library D'Agostino-Pearson normality, bootstrap seed=20261214 B=2000"
+    },
+    {
+      "action": "multiplicity",
+      "detail": "Holm over 3 pairwise tests (Bonferroni and BH-FDR also reported)"
+    },
+    {
+      "action": "interpretation",
+      "detail": "p, effect size, 95% CI, n and assumptions reported together; no proof/causality wording; limitations listed"
+    },
+    {
+      "action": "not_done",
+      "detail": "no sample-size/power calculation, no causal design adjustment, no correction for unspecified secondary outcomes"
+    },
+    {
+      "action": "processing_note",
+      "detail": "mode=multi_group"
+    },
+    {
+      "action": "contract",
+      "detail": "all 13 output_contract field(s) present/mapped"
+    }
+  ],
+  "reproducibility": {
+    "script": "scripts/analyze.py",
+    "script_version": "1.0.0",
+    "statkit_version": "1.0.0",
+    "command": "scripts/analyze.py --case examples/input/demo-case-three-group.json --out examples/output/result.three-group.example.json --report examples/output/report.three-group.example.md --log examples/output/run_log.three-group.example.txt --quiet",
+    "argv": [
+      "scripts/analyze.py",
+      "--case",
+      "examples/input/demo-case-three-group.json",
+      "--out",
+      "examples/output/result.three-group.example.json",
+      "--report",
+      "examples/output/report.three-group.example.md",
+      "--log",
+      "examples/output/run_log.three-group.example.txt",
+      "--quiet"
+    ],
+    "seed": 20261214,
+    "bootstrap": 2000,
+    "permutations": 5000,
+    "python": "3.12.14",
+    "platform": "win32",
+    "input_sha256": "8a5f77c5d31322106b911ac72a3e5a9a7566cd00e32867a5db9c28763458fd7a",
+    "alpha": 0.05
+  },
+  "output_contract": [
+    "cleaning_summary",
+    "descriptive_stats",
+    "assumption_checks",
+    "hypothesis_tests",
+    "effect_sizes",
+    "confidence_intervals",
+    "multiple_comparison",
+    "interpretation",
+    "figure_plan",
+    "sources",
+    "uncertainty",
+    "change_log",
+    "reproducibility"
+  ],
+  "example": true,
+  "example_note": "示例，非评分案例（合成数据，仅用于演示 Skill 流程）",
+  "contract_field_status": {
+    "cleaning_summary": "present",
+    "descriptive_stats": "present",
+    "assumption_checks": "present",
+    "hypothesis_tests": "present",
+    "effect_sizes": "present",
+    "confidence_intervals": "present",
+    "multiple_comparison": "present",
+    "interpretation": "present",
+    "figure_plan": "present",
+    "sources": "present",
+    "uncertainty": "present",
+    "change_log": "present",
+    "reproducibility": "present"
+  }
+}
