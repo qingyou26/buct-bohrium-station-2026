@@ -1,0 +1,44 @@
+{
+  "case_id": "demo-three-group-example",
+  "title": "示例：三组剂量与株高（合成数据）",
+  "example": true,
+  "example_note": "示例，非评分案例（合成数据，仅用于演示 Skill 流程）",
+  "data": "demo-three-group.csv",
+  "analysis": {
+    "mode": "multi_group",
+    "outcome": "plant_height_cm",
+    "group": "dose",
+    "question": "Low、Medium、High 三个剂量组的株高总体是否存在差异？哪些组对在 Holm 校正后仍显著？",
+    "design": "independent groups (synthetic dose levels)",
+    "units": {
+      "plant_height_cm": "cm"
+    },
+    "alpha": 0.05,
+    "seed": 20261214,
+    "bootstrap": 2000,
+    "dedup": "exact",
+    "outlier": "flag"
+  },
+  "data_dictionary": {
+    "record_id": {"description": "合成记录编号", "type": "string"},
+    "dose": {"description": "剂量组（Low/Medium/High）", "type": "category"},
+    "plant_height_cm": {"description": "株高（合成数值）", "type": "number", "unit": "cm"},
+    "batch": {"description": "实验批次", "type": "category"},
+    "note": {"description": "备注；示例数据中用于标注合成缺失/重复", "type": "string"}
+  },
+  "output_contract": [
+    "cleaning_summary",
+    "descriptive_stats",
+    "assumption_checks",
+    "hypothesis_tests",
+    "effect_sizes",
+    "confidence_intervals",
+    "multiple_comparison",
+    "interpretation",
+    "figure_plan",
+    "sources",
+    "uncertainty",
+    "change_log",
+    "reproducibility"
+  ]
+}
