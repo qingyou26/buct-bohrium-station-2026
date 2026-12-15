@@ -2,6 +2,29 @@
 name: academic-ppt-template-layout
 description: "Apply a supplied presentation template faithfully: inherit master, slide layouts and placeholders instead of styling shapes by hand, map content to the template's slots, enforce font/colour/spacing and slide-size rules, fit figures and tables into the real placeholders, and batch-check every slide for overflow, font drift and broken layout inheritance. Trigger on: 学术PPT模板, 模板适配, 母版, 版式继承, 占位符, 版式约束, template layout, master slide, placeholder."
 ---
+## Step 0 — orient before touching anything
+
+```bash
+python3 scripts/discover.py    # prints the case, the material paths and output_contract
+python3 scripts/scaffold.py    # writes a valid /app/output/result.json immediately
+```
+
+Read the real files discovered from `/input/case.json`; never infer content from
+a file name or from the case label. `discover.py`, `scaffold.py` and
+`contract_check.py` always exit 0 — read their printed output, not the exit code.
+
+## Output contract and budget
+
+The case's `output_contract` lists the fields the grader checks. Every field must
+be present in `/app/output/result.json`: a normal value when available, `null` +
+`uncertainty` + `change_log` when it genuinely cannot be produced. A field that
+is simply absent counts as a failure; an honest gap does not.
+
+The runtime gives 64 model requests and 900 seconds per case. Spend the budget in
+this order: scaffold → read materials → produce the contract fields in order →
+self-check → stop. When ~80% of the budget is gone, write the best complete
+result instead of starting a new idea.
+
 
 # Faithful template application and batch layout checks
 
