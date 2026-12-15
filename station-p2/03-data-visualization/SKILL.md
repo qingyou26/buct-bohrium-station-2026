@@ -2,6 +2,29 @@
 name: research-data-visualization
 description: "Turn a research data table into a publication-ready figure: choose the right chart type from the data structure (distribution, comparison, trend, composition, correlation), map data to encodings honestly (axes, colour-blind-safe palette, error bars labelled SD/SE/CI, units, caption), export the figure plus the plotting code, and check that every plotted value traces back to the source table. Trigger on: 科研数据可视化, 画图, 图表类型选择, 误差线, 图注, 色盲友好, research data visualization, chart selection, plot this data."
 ---
+## Step 0 — orient before touching anything
+
+```bash
+python3 scripts/discover.py    # prints the case, the material paths and output_contract
+python3 scripts/scaffold.py    # writes a valid /app/output/result.json immediately
+```
+
+Read the real files discovered from `/input/case.json`; never infer content from
+a file name or from the case label. `discover.py`, `scaffold.py` and
+`contract_check.py` always exit 0 — read their printed output, not the exit code.
+
+## Output contract and budget
+
+The case's `output_contract` lists the fields the grader checks. Every field must
+be present in `/app/output/result.json`: a normal value when available, `null` +
+`uncertainty` + `change_log` when it genuinely cannot be produced. A field that
+is simply absent counts as a failure; an honest gap does not.
+
+The runtime gives 64 model requests and 900 seconds per case. Spend the budget in
+this order: scaffold → read materials → produce the contract fields in order →
+self-check → stop. When ~80% of the budget is gone, write the best complete
+result instead of starting a new idea.
+
 
 # Research data visualisation from data structure to a traceable figure
 
