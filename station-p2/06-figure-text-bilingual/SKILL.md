@@ -2,6 +2,29 @@
 name: figure-label-bilingual
 description: "Correct figure text labels against a provided correct-text or zh/en/bilingual table, normalise scientific symbols and units (μ, °C, m⁻², sub/superscripts), and lay out the corrected text without overlap or crowding — while leaving every non-target graphic, colour and arrow unchanged. Audits the final labels against the source figure and the plan. Trigger on: 图中文字修正, 中英双语排版, 标签拼写, 科学符号, 单位规范, figure labels, bilingual figure, 文字核对."
 ---
+## Step 0 — orient before touching anything
+
+```bash
+python3 scripts/discover.py    # prints the case, the material paths and output_contract
+python3 scripts/scaffold.py    # writes a valid /app/output/result.json immediately
+```
+
+Read the real files discovered from `/input/case.json`; never infer content from
+a file name or from the case label. `discover.py`, `scaffold.py` and
+`contract_check.py` always exit 0 — read their printed output, not the exit code.
+
+## Output contract and budget
+
+The case's `output_contract` lists the fields the grader checks. Every field must
+be present in `/app/output/result.json`: a normal value when available, `null` +
+`uncertainty` + `change_log` when it genuinely cannot be produced. A field that
+is simply absent counts as a failure; an honest gap does not.
+
+The runtime gives 64 model requests and 900 seconds per case. Spend the budget in
+this order: scaffold → read materials → produce the contract fields in order →
+self-check → stop. When ~80% of the budget is gone, write the best complete
+result instead of starting a new idea.
+
 
 # Figure label correction and bilingual layout with a before/after audit
 
