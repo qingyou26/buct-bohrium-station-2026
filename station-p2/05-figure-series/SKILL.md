@@ -2,6 +2,29 @@
 name: g01-figure-series-style-lock
 description: "科研绘图·系列图的素材与风格统一（G01）：先冻结“对象→素材→画法”映射与 style lock（配色/字体/线宽/图标/recipe），再用同一个锁哈希编译生图/改图 prompt，逐图生成或编辑，并机械核对配色、字体、标签、对象数量与素材复用；新增或替换图稿时沿用已确认的素材和样式配置。Trigger on: 科研绘图, 系列图风格统一, 素材复用, G01, 图稿重绘, 新增图稿, 替换图稿, 配色字体统一, 对象画法一致, 同对象同画法, figure series, consistent figure style, reuse figure assets, restyle figure, match figure style, style lock."
 ---
+## Step 0 — orient before touching anything
+
+```bash
+python3 scripts/discover.py    # prints the case, the material paths and output_contract
+python3 scripts/scaffold.py    # writes a valid /app/output/result.json immediately
+```
+
+Read the real files discovered from `/input/case.json`; never infer content from
+a file name or from the case label. `discover.py`, `scaffold.py` and
+`contract_check.py` always exit 0 — read their printed output, not the exit code.
+
+## Output contract and budget
+
+The case's `output_contract` lists the fields the grader checks. Every field must
+be present in `/app/output/result.json`: a normal value when available, `null` +
+`uncertainty` + `change_log` when it genuinely cannot be produced. A field that
+is simply absent counts as a failure; an honest gap does not.
+
+The runtime gives 64 model requests and 900 seconds per case. Spend the budget in
+this order: scaffold → read materials → produce the contract fields in order →
+self-check → stop. When ~80% of the budget is gone, write the best complete
+result instead of starting a new idea.
+
 
 ## Quick start (do this first)
 
