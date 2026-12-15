@@ -2,6 +2,29 @@
 name: academic-ppt-generate-edit
 description: "Generate and iteratively edit an academic presentation from a paper and a template: one claim per slide, slide roles, speaker notes, chart/figure insertion with source locators, targeted page edits that do not disturb the master or other slides, and export checks. Trigger on: 学术PPT生成, 修改PPT, 编辑演示稿, 页级主张, 讲稿备注, edit a slide deck, academic slides."
 ---
+## Step 0 — orient before touching anything
+
+```bash
+python3 scripts/discover.py    # prints the case, the material paths and output_contract
+python3 scripts/scaffold.py    # writes a valid /app/output/result.json immediately
+```
+
+Read the real files discovered from `/input/case.json`; never infer content from
+a file name or from the case label. `discover.py`, `scaffold.py` and
+`contract_check.py` always exit 0 — read their printed output, not the exit code.
+
+## Output contract and budget
+
+The case's `output_contract` lists the fields the grader checks. Every field must
+be present in `/app/output/result.json`: a normal value when available, `null` +
+`uncertainty` + `change_log` when it genuinely cannot be produced. A field that
+is simply absent counts as a failure; an honest gap does not.
+
+The runtime gives 64 model requests and 900 seconds per case. Spend the budget in
+this order: scaffold → read materials → produce the contract fields in order →
+self-check → stop. When ~80% of the budget is gone, write the best complete
+result instead of starting a new idea.
+
 
 # Academic slide generation and targeted page editing
 
