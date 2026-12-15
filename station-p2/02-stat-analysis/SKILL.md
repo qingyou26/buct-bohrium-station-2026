@@ -2,6 +2,29 @@
 name: statistical-analysis-interpretation
 description: "Run an evidence-preserving statistical analysis on research data: audit missing/duplicate/outlier rows before computing n, check normality and variance homogeneity, choose the test that matches the design (two-group t / Mann-Whitney, multi-group ANOVA / Kruskal-Wallis), report effect size and confidence interval with every p value, correct for multiple comparisons, and write an interpretation that does not overstate the result. Trigger on: 统计分析, 假设检验, 正态性检验, 方差齐性, 效应量, 置信区间, p值, statistical analysis, choose a test, interpret results."
 ---
+## Step 0 — orient before touching anything
+
+```bash
+python3 scripts/discover.py    # prints the case, the material paths and output_contract
+python3 scripts/scaffold.py    # writes a valid /app/output/result.json immediately
+```
+
+Read the real files discovered from `/input/case.json`; never infer content from
+a file name or from the case label. `discover.py`, `scaffold.py` and
+`contract_check.py` always exit 0 — read their printed output, not the exit code.
+
+## Output contract and budget
+
+The case's `output_contract` lists the fields the grader checks. Every field must
+be present in `/app/output/result.json`: a normal value when available, `null` +
+`uncertainty` + `change_log` when it genuinely cannot be produced. A field that
+is simply absent counts as a failure; an honest gap does not.
+
+The runtime gives 64 model requests and 900 seconds per case. Spend the budget in
+this order: scaffold → read materials → produce the contract fields in order →
+self-check → stop. When ~80% of the budget is gone, write the best complete
+result instead of starting a new idea.
+
 
 # Statistical analysis that reports n, assumptions, effect size and CI together
 
