@@ -1,0 +1,378 @@
+{
+  "schema_version": "preflight/1.0",
+  "generated_at": "2026-12-15T12:54:58Z",
+  "tool": {
+    "name": "export_artwork.py",
+    "version": "1.0.0"
+  },
+  "environment": {
+    "pillow": "12.2.0",
+    "matplotlib": "3.10.9",
+    "ghostscript": null
+  },
+  "requirements": {
+    "path": "examples\\input\\requirements.example.json",
+    "canonical": {
+      "file_name": "figure1.tiff",
+      "expected_name": "figure1.tiff",
+      "format": "TIFF",
+      "width_mm": null,
+      "height_mm": null,
+      "dpi": 300.0,
+      "color_mode": "RGB",
+      "compression": null,
+      "font_family": null,
+      "font_type": null,
+      "embed_fonts": null,
+      "transparent": null,
+      "background": null,
+      "line_width_pt": null,
+      "line_width_semantics": null,
+      "max_line_width_pt": null,
+      "max_file_size_bytes": null,
+      "vector": null,
+      "rasterize": null,
+      "size_tolerance_mm": 0.5,
+      "dpi_tolerance": 0.5,
+      "title": null,
+      "author": null
+    },
+    "aliases_used": {
+      "color_mode": "colour_mode",
+      "dpi": "dpi",
+      "file_name": "file_name",
+      "format": "format"
+    },
+    "unmapped_keys": [],
+    "metadata_fields": [
+      "note"
+    ],
+    "warnings": [],
+    "conflicts": [],
+    "provided_fields": [
+      "color_mode",
+      "dpi"
+    ],
+    "resolved": {
+      "file_name": "figure1.tiff",
+      "expected_name": "figure1.tiff",
+      "format": "TIFF",
+      "width_mm": null,
+      "height_mm": null,
+      "dpi": 300.0,
+      "color_mode": "RGB",
+      "compression": null,
+      "font_family": null,
+      "font_type": null,
+      "embed_fonts": null,
+      "transparent": null,
+      "background": null,
+      "line_width_pt": null,
+      "line_width_semantics": null,
+      "max_line_width_pt": null,
+      "max_file_size_bytes": null,
+      "vector": null,
+      "rasterize": null,
+      "size_tolerance_mm": 0.5
+    }
+  },
+  "figure_script": {
+    "path": "examples\\input\\figure_script.example.py",
+    "sha256": "bd8cb5dc64e099e6edb56a86ac22d69f93b64288fb254d33ce02f418509bb6bd"
+  },
+  "file": {
+    "path": "examples\\output\\figure1.tiff",
+    "name": "figure1.tiff",
+    "format": "TIFF",
+    "size_bytes": 51140,
+    "sha256": "a2d46b4107839c8431940aed112bab0dad3b05cd401361accfbb109b27e324f8"
+  },
+  "export": {
+    "engine": "matplotlib 3.10.9",
+    "figure_type": "matplotlib",
+    "dpi_used": 300.0,
+    "size_inches": [
+      4.0,
+      3.0
+    ],
+    "size_mm": [
+      101.6,
+      76.2
+    ],
+    "params": {
+      "intermediate": "PNG rendered at 300.0 dpi",
+      "final": "TIFF via Pillow"
+    },
+    "attempts": [
+      {
+        "engine": "matplotlib->Pillow",
+        "action": "tiff"
+      }
+    ],
+    "notes": [],
+    "defaults_used": [
+      "compression: lzw (TIFF 默认无损压缩)"
+    ],
+    "layout": {
+      "attempts": [
+        {
+          "remedy": "as_created",
+          "overflow_in": {
+            "left_in": 0.01402777777777781,
+            "right_in": 0.0,
+            "bottom_in": 0.10277777777777786,
+            "top_in": 0.0
+          }
+        },
+        {
+          "remedy": "tight_layout",
+          "overflow_in": {
+            "left_in": 0.0,
+            "right_in": 0.0,
+            "bottom_in": 0.0,
+            "top_in": 0.0
+          }
+        }
+      ],
+      "final_overflow_in": {
+        "left_in": 0.0,
+        "right_in": 0.0,
+        "bottom_in": 0.0,
+        "top_in": 0.0
+      }
+    },
+    "resampled": null,
+    "line_width_application": {
+      "applied": false,
+      "changed": 0
+    },
+    "render": null
+  },
+  "checks": [
+    {
+      "id": "readable",
+      "category": "integrity",
+      "required": true,
+      "measured": {
+        "readable": true,
+        "method": "Pillow Image.open + verify + full decode",
+        "details": {
+          "frames": 1,
+          "mode": "RGB",
+          "size_px": [
+            1200,
+            900
+          ],
+          "frame0_loaded": true
+        },
+        "error": null
+      },
+      "pass": true,
+      "applicable": true,
+      "method": "Pillow Image.open + verify + full decode",
+      "source": "file",
+      "detail": "实际读取/解析生成的文件，而非信任导出调用返回值"
+    },
+    {
+      "id": "format",
+      "category": "format",
+      "required": "TIFF",
+      "measured": {
+        "format_detected": "TIFF",
+        "magic_checked": true
+      },
+      "pass": true,
+      "applicable": true,
+      "method": "file magic / parser",
+      "source": "file",
+      "detail": ""
+    },
+    {
+      "id": "file_name",
+      "category": "naming",
+      "required": {
+        "file_name": "figure1.tiff",
+        "expected_path": "figure1.tiff"
+      },
+      "measured": {
+        "actual": "figure1.tiff",
+        "note": "按 requirements.file_name 写文件；缺少扩展名时按 format 补全"
+      },
+      "pass": true,
+      "applicable": true,
+      "method": "path comparison",
+      "source": "export",
+      "detail": ""
+    },
+    {
+      "id": "extension",
+      "category": "naming",
+      "required": {
+        "format": "TIFF",
+        "extension": ".tiff"
+      },
+      "measured": {
+        "actual_extension": ".tiff",
+        "extension_implies": "TIFF"
+      },
+      "pass": true,
+      "applicable": true,
+      "method": "extension vs format",
+      "source": "export",
+      "detail": ""
+    },
+    {
+      "id": "dpi",
+      "category": "resolution",
+      "required": 300.0,
+      "measured": {
+        "measured": {
+          "x": 300.0,
+          "y": 300.0,
+          "unit": "dpi"
+        },
+        "tolerance_dpi": 0.5,
+        "method": "TIFF tags 282/283/296 or Pillow info"
+      },
+      "pass": true,
+      "applicable": true,
+      "method": "TIFF tags 282/283/296 or Pillow info",
+      "source": "file",
+      "detail": ""
+    },
+    {
+      "id": "color_mode",
+      "category": "color",
+      "required": "RGB",
+      "measured": {
+        "measured": {
+          "mode": "RGB",
+          "base": "RGB",
+          "has_alpha": false
+        },
+        "method": "Pillow image mode"
+      },
+      "pass": true,
+      "applicable": true,
+      "method": "Pillow image mode",
+      "source": "file",
+      "detail": ""
+    },
+    {
+      "id": "glyphs",
+      "category": "rendering",
+      "required": true,
+      "measured": {
+        "missing_glyph_warnings": 0,
+        "warnings": [],
+        "method": "matplotlib warnings captured during make_figure/draw/save"
+      },
+      "pass": true,
+      "applicable": true,
+      "method": "captured draw/save warnings",
+      "source": "export",
+      "detail": ""
+    },
+    {
+      "id": "clipping",
+      "category": "completeness",
+      "required": "content must not be clipped",
+      "measured": {
+        "layout_overflow_in": {
+          "left_in": 0.0,
+          "right_in": 0.0,
+          "bottom_in": 0.0,
+          "top_in": 0.0
+        },
+        "border": {
+          "border_content_ratio": 0.0,
+          "edge_content_ratios": {
+            "top": 0.0,
+            "bottom": 0.0,
+            "left": 0.0,
+            "right": 0.0
+          },
+          "touches_border": false
+        },
+        "tolerance_in": 0.01,
+        "layout_attempts": [
+          {
+            "remedy": "as_created",
+            "overflow_in": {
+              "left_in": 0.01402777777777781,
+              "right_in": 0.0,
+              "bottom_in": 0.10277777777777786,
+              "top_in": 0.0
+            }
+          },
+          {
+            "remedy": "tight_layout",
+            "overflow_in": {
+              "left_in": 0.0,
+              "right_in": 0.0,
+              "bottom_in": 0.0,
+              "top_in": 0.0
+            }
+          }
+        ],
+        "method": "figure tight-bbox + non-background border pixels"
+      },
+      "pass": true,
+      "applicable": true,
+      "method": "figure tight-bbox + non-background border pixels",
+      "source": "figure_object+file",
+      "detail": ""
+    },
+    {
+      "id": "non_empty",
+      "category": "completeness",
+      "required": true,
+      "measured": {
+        "non_empty": true,
+        "method": "sampled unique colours"
+      },
+      "pass": true,
+      "applicable": true,
+      "method": "sampled unique colours",
+      "source": "file",
+      "detail": ""
+    },
+    {
+      "id": "requirements_coverage",
+      "category": "requirements",
+      "required": "all requested requirement keys are interpreted",
+      "measured": {
+        "unmapped_keys": [],
+        "metadata_fields": [
+          "note"
+        ],
+        "conflicts": []
+      },
+      "pass": true,
+      "applicable": true,
+      "method": "requirement key normalisation",
+      "source": "requirements",
+      "detail": ""
+    }
+  ],
+  "all_pass": true,
+  "failed": [],
+  "warnings": {
+    "glyph": [],
+    "font": [],
+    "transparency": [],
+    "other": []
+  },
+  "notes": [],
+  "limitations": [
+    "本报告只描述对本脚本实际生成文件的检查结果；没有运行的检查不会出现在 checks 中。",
+    "PDF/EPS 的“可读取”为结构解析；只有 Ghostscript 实际运行时才做渲染测试，不会宣称已验证任何外部软件兼容性。",
+    "TIFF 线宽来自 matplotlib 描边对象而非像素测量；TIFF 字体来自 Text 对象；栅格输出本身不保留矢量/字体对象。",
+    "PDF/EPS 的 dpi 针对嵌入位图的有效分辨率；完全矢量内容不因 dpi 要求失效。",
+    "未安装 Ghostscript 时，PDF/EPS 的 CMYK/灰度转换无法执行，颜色检查会如实失败。",
+    "PIL.Image 输入只支持 TIFF/PDF，且按目标尺寸/dpi 重采样时会如实记录，不代表恢复了原生高分辨率细节。",
+    "环境中未发现 Ghostscript：未对 PDF/EPS 做实际渲染验证。"
+  ],
+  "fatal_error": null,
+  "elapsed_seconds": 1.53
+}
