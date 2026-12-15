@@ -2,6 +2,29 @@
 name: research-data-cleaning
 description: "Clean a research data table by following its data dictionary and metric rules: classify missing-value encodings (blank / NA / -999 / below-LOD vs a genuine 0), flag outliers with a stated basis, deduplicate on a real key, convert units and formats without losing precision, and emit a cleaned table plus a reversible change ledger and a quality report. Trigger on: 科研数据清洗, 缺失值, 异常值, 重复记录, 数据质量报告, clean this CSV, data dictionary, tidy research data."
 ---
+## Step 0 — orient before touching anything
+
+```bash
+python3 scripts/discover.py    # prints the case, the material paths and output_contract
+python3 scripts/scaffold.py    # writes a valid /app/output/result.json immediately
+```
+
+Read the real files discovered from `/input/case.json`; never infer content from
+a file name or from the case label. `discover.py`, `scaffold.py` and
+`contract_check.py` always exit 0 — read their printed output, not the exit code.
+
+## Output contract and budget
+
+The case's `output_contract` lists the fields the grader checks. Every field must
+be present in `/app/output/result.json`: a normal value when available, `null` +
+`uncertainty` + `change_log` when it genuinely cannot be produced. A field that
+is simply absent counts as a failure; an honest gap does not.
+
+The runtime gives 64 model requests and 900 seconds per case. Spend the budget in
+this order: scaffold → read materials → produce the contract fields in order →
+self-check → stop. When ~80% of the budget is gone, write the best complete
+result instead of starting a new idea.
+
 
 # Dictionary-driven research data cleaning with a reversible ledger
 
